@@ -8,6 +8,10 @@ on:
       src_ref:
         description: "Source branch to build (normally main)"
         default: main
+      play:
+        description: "Google Play build (Play's permission rules). Saved as a download on the run, NOT sent to testers."
+        type: boolean
+        default: false
 permissions:
   contents: write
 concurrency: radio-android
@@ -34,10 +38,23 @@ jobs:
           if [ -z "$NJR_KS_PASS" ]; then echo "::error::Add the NJR_KS_PASS secret first"; exit 1; fi
           NJR_KS_PASS=$(printf '%s' "$NJR_KS_PASS" | tr -d '[:space:]'); export NJR_KS_PASS
           echo "Secret length after trimming: ${#NJR_KS_PASS} (should be 35)"
-          gradle -p android assembleRelease -PvCode=$((${{ github.run_number }} + 100)) --no-daemon --stacktrace
+          if [ "${{ inputs.play }}" = "true" ]; then
+            gradle -p android assembleRelease bundleRelease -Pplay=true -PvCode=$((${{ github.run_number }} + 100)) --no-daemon --stacktrace
+          else
+            gradle -p android assembleRelease -PvCode=$((${{ github.run_number }} + 100)) --no-daemon --stacktrace
+          fi
       - name: Check signature
         run: test -f android/app/build/outputs/apk/release/app-release.apk
+      - name: Keep the Google Play build as a download on this run
+        if: ${{ inputs.play }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: nightjar-radio-play-${{ github.run_number }}
+          path: |
+            android/app/build/outputs/bundle/release/app-release.aab
+            android/app/build/outputs/apk/release/app-release.apk
       - name: Publish TEST build (only testers get it — run "Publish app" to send it to Beta)
+        if: ${{ !inputs.play }}
         env: { GH_TOKEN: '${{ github.token }}', GH_REPO: '${{ github.repository }}' }
         run: |
           cp android/app/build/outputs/apk/release/app-release.apk nightjar-radio-beta.apk
