@@ -1875,8 +1875,9 @@ function alarmH(){if(!NAT)return`<div class="nearask"><div><b>Wake up to the rad
 /* Phone settings that can stop the alarm ringing with the screen off — each shown only when it needs fixing. */
 function alarmChecks(){const q=(f,d)=>{try{return f()}catch{return d}};const mk=q(()=>NAT.maker(),''),rows=[];
   if(NAT.notifOk&&!q(()=>NAT.notifOk(),true))rows.push(['al_ntf','🔔','Allow notifications','Needed to show the wake-up screen']);
+  if(NAT.exactOk&&!q(()=>NAT.exactOk(),true))rows.push(['al_ex','⏰','Allow alarms on time','Turn on “Alarms & reminders” so it rings at the exact minute']);
   if(NAT.fullScreenOk&&!q(()=>NAT.fullScreenOk(),true))rows.push(['al_fs','📱','Allow the wake-up screen','Lets the alarm light up your phone, even when locked']);
-  if(!q(()=>NAT.batteryOk(),true))rows.push(['al_bat','🔋','Allow running in the background','So your phone doesn’t put the alarm to sleep']);
+  if(!q(()=>NAT.batteryOk(),true))rows.push(['al_bat','🔋','Allow running in the background',q(()=>NAT.isPlay&&NAT.isPlay(),false)?'Opens Nightjar Radio’s settings: Battery → Unrestricted':'So your phone doesn’t put the alarm to sleep']);
   if(NAT.openMiuiBattery&&/xiaomi|redmi|poco/.test(mk))rows.push(['al_miui','🔋','Battery saver → “No restrictions”','Xiaomi holds back alarms while the screen is off unless Nightjar Radio has no battery restrictions']);
   if(NAT.openAutostart&&/xiaomi|redmi|poco|oppo|realme|oneplus|vivo|huawei|honor/.test(mk))rows.push(['al_auto','🚀','Turn on Autostart',`${/xiaomi|redmi|poco/.test(mk)?'Xiaomi, Redmi and POCO phones':'Your phone'} block alarms from waking apps unless Autostart is on for Nightjar Radio`]);
   if(/tecno|infinix|itel/.test(mk))rows.push(['al_hios','📱','Tecno / Infinix: 3 quick settings','Battery Lab power saving, Phone Master auto-start, and lock the app in recents']);
@@ -1903,6 +1904,7 @@ function alarmWire(){if(!NAT||!$('.alarm'))return;const a=S.alarm;alarmText(a.on
   if($('#al_bat'))$('#al_bat').onclick=()=>{NAT.askBattery();back()};
   if($('#al_ntf'))$('#al_ntf').onclick=()=>{NAT.askNotif();back()};
   if($('#al_fs'))$('#al_fs').onclick=()=>{NAT.askFullScreen();back()};
+  if($('#al_ex'))$('#al_ex').onclick=()=>{NAT.askExact();back()};
   if($('#al_miui'))$('#al_miui').onclick=()=>{NAT.openMiuiBattery();toast('Choose “No restrictions”',4000)};
   if($('#al_hios'))$('#al_hios').onclick=()=>sheet(`<h3>Make the alarm ring on Tecno / Infinix</h3><ol class="hios"><li><b>Settings → Battery Lab → Battery Saving Settings</b> (or App Power Saving Management) → find <b>Nightjar Radio</b> and switch power saving <b>off</b> for it.</li><li>Open the <b>Phone Master</b> app → <b>Toolbox / Application Manager → Auto-start Management</b> → switch <b>Nightjar Radio on</b> (all options).</li><li>Open your recent apps, then pull down on (or long-press) Nightjar Radio and tap the <b>🔒 lock</b>, so it isn’t cleared.</li><li>Also check <b>Settings → Apps → Nightjar Radio → Battery</b> → <b>Unrestricted</b>.</li></ol><p class="dim" style="font-size:13px">Then try <b>⏰ Test it</b> again with the screen off.</p>`);
   if($('#al_auto'))$('#al_auto').onclick=()=>{NAT.openAutostart();toast('Find Nightjar Radio and switch Autostart on',4000)};
@@ -2106,6 +2108,11 @@ function a11ySheet(){const A=A11Y();
 
 /* Accessibility button: sits in the top bar, and floats in the corner once you scroll, so it can always be reached. */
 addEventListener('scroll',()=>{const b=document.getElementById('a11ybtn'),h=document.querySelector('header');if(!b||!h)return;b.classList.toggle('fl',h.getBoundingClientRect().bottom<0)},{passive:true});
+
+/* After the update that follows Google Play's rules: if the alarm is on but exact alarms aren't allowed, say so (at most once a week). */
+(function exN(tries){setTimeout(()=>{try{if(!NAT||!NAT.exactOk||NAT.exactOk())return;const a=LS.get('alarm',{});if(!a||!a.on)return;if(Date.now()-(LS.get('exNudge',0)||0)<7*864e5)return;if((typeof modalOpen!=='undefined'&&modalOpen)||(typeof sheetOpen!=='undefined'&&sheetOpen)){if(tries<20)exN(tries+1);return}LS.set('exNudge',Date.now());
+  sheet(`<h3>⏰ One setting for your alarm</h3><p class="dim" style="font-size:14px;line-height:1.5;margin:0 0 14px">To make sure your wake-up alarm rings at the exact minute, turn on <b>Alarms &amp; reminders</b> for Nightjar Radio. It only takes a moment.</p><div class="btnrow"><button class="pill" id="ex_go" style="background:var(--acc);color:#1a1210">Turn it on</button><button class="pill" id="ex_no">Not now</button></div>`);
+  $('#ex_go').onclick=()=>{NAT.askExact();closeSheet()};$('#ex_no').onclick=()=>closeSheet()}catch(e){}},tries?8000:5000)})(0);
 </script>
 </body>
 </html>
