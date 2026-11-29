@@ -2123,9 +2123,11 @@ function npButtons(){if(!npOK())return;$$('#view .sec').forEach(sc=>{if(sc.query
     if(npMode()==='wifi'&&!NAT.unmetered()&&!b.dataset.ok){b.dataset.ok=1;b.textContent='Uses mobile data — tap again';return}
     npPeek(sts,true);b.disabled=true;b.textContent='♪ Checking…';
     setTimeout(()=>{const got=sts.filter(st=>st&&NPC[st.u]?.t).length;b.disabled=false;b.textContent=got?`♪ ${got} found · refresh`:'♪ No titles · retry'},7000)};h.appendChild(b)})}
-function npScan(){if(!npOK())return;npPaint();npButtons();if(view==='home'||view==='library')npPeek(npAuto())}
+function npScan(){if(!npOK())return;npPaint();npButtons();if(view==='home'||view==='library')npPeek(npAuto());
+  /* Search results: check the stations found, like Home does (same Wi-Fi/data setting) */
+  if(view==='search'&&$('#sres'))npPeek([...$('#sres').querySelectorAll('[data-st]')].map(npSt))}
 let npT=0;if(npOK()){new MutationObserver(()=>{clearTimeout(npT);npT=setTimeout(npScan,250)}).observe(document.getElementById('view'),{childList:true,subtree:true});
-  setInterval(()=>{if(!document.hidden&&(view==='home'||view==='library'))npPeek(npAuto())},60e3)}
+  setInterval(()=>{if(document.hidden)return;if(view==='home'||view==='library')npPeek(npAuto());else if(view==='search'&&$('#sres'))npPeek([...$('#sres').querySelectorAll('[data-st]')].map(npSt))},60e3)}
 const RV=21;
 const NEWS=[
   {v:21,i:'🎄',c:'var(--h-green)',t:'Christmas Radio',d:'A festive collection on Home: Christmas hits, carols and classical, jazz, rockin’ Christmas, stations near you and from around the world, with a countdown to the big day. It’s here until Twelfth Night.'},
