@@ -878,8 +878,33 @@ try{const h=LS.get('songs',[]);if(h.some(x=>/\b[A-Za-z_]+="|https?:\/\/|\s\|\s/.
 function unent(s){if(!s||s.indexOf('&')<0)return s;const N={amp:'&',lt:'<',gt:'>',quot:'"',apos:"'",nbsp:' ',mdash:'—',ndash:'–',hellip:'…',rsquo:'’',lsquo:'‘',rdquo:'”',ldquo:'“'};
   return s.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi,(m,c)=>c[0]==='#'?(()=>{const n=c[1]==='x'||c[1]==='X'?parseInt(c.slice(2),16):+c.slice(1);try{return n>0&&n<0x110000?String.fromCodePoint(n):m}catch{return m}})():(N[c.toLowerCase()]??m))}
 function showSong(){logSong();renderMini();if(A11Y().sr&&song){let l=document.getElementById('srlive');if(!l){l=document.createElement('div');l.id='srlive';l.className='srlive';l.setAttribute('aria-live','polite');document.body.appendChild(l)}l.textContent='Now playing: '+song+(cur?' on '+cur.n:'')}const r=$('#rsong');if(r)r.textContent=song?'♪ '+song:'';$$('.lsong').forEach(x=>x.textContent=song?'♪ '+song:[cur?.c,cur?.tags?.[0]].filter(Boolean).join(' · '));carTick()}
-au.addEventListener('playing',()=>{if(reconn)toast('✓ Back on air');reconn=false;reconnN=0;webPlayed=cur?.u;playing=true;buffering=false;deadU=null;skipN=0;clearTimeout(startT);staticOff();setState();logStart();if(sleepFade)au.volume=stVol(cur)});
-au.addEventListener('pause',()=>{if(!reconn)wantPlay=false;playing=false;buffering=false;staticOff();setState();logEnd()});
+/* Song titles in a web browser. A browser can't read the title hidden inside the stream (the Android app can), so ask the playing
+   station's own server where it publishes one: Icecast status page, AzuraCast, Radio.co, laut.fm or Shoutcast 2. Only the station
+   that's playing, every 20 seconds, straight to that station's server — nothing goes to us or anyone else. */
+const WSG={};let wsgT=0;
+function wsgSources(st){const out=[];let u,m;try{u=new URL(st.url)}catch{return out}if(u.protocol!=='https:')return out;const o=u.origin,p=u.pathname,h=u.hostname;
+  if(/(^|\.)radio\.co$/i.test(h)&&(m=p.match(/^\/(s[0-9a-f]{6,})(\/|$)/i)))out.push(['rco','https://public.radio.co/stations/'+m[1]+'/status']);
+  if(/^stream\.laut\.fm$/i.test(h)&&(m=p.match(/^\/([^/?]+)/)))out.push(['laut','https://api.laut.fm/station/'+m[1]+'/current_song']);
+  if((m=p.match(/^\/(?:radio\/\d+\/|listen\/)([^/]+)/)))out.push(['azura',o+'/api/nowplaying/'+m[1]]);
+  out.push(['ice',o+'/status-json.xsl'],['sc2',o+'/stats?sid=1&json=1']);return out}
+async function wsgTry([k,url],st){try{const c=new AbortController(),to=setTimeout(()=>c.abort(),5000);const r=await fetch(url,{signal:c.signal,cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'});clearTimeout(to);
+    if(!r.ok)return null;const j=await r.json();const at=(a,t)=>a&&t?a+' - '+t:t||'';
+    if(k==='rco')return j.current_track?String(j.current_track.title||''):null;
+    if(k==='laut')return j&&j.title!==undefined?at(j.artist&&j.artist.name,j.title):null;
+    if(k==='azura'){const s=j&&j.now_playing&&j.now_playing.song;return s?(s.text||at(s.artist,s.title)):null}
+    if(k==='ice'){let x=j&&j.icestats&&j.icestats.source;if(!x)return null;x=Array.isArray(x)?x:[x];const p=new URL(st.url).pathname;
+      const one=x.find(v=>{try{return new URL(v.listenurl).pathname===p}catch{return false}})||(x.length===1?x[0]:null);if(!one)return null;
+      return one.title?at(one.artist,one.title):String(one.yp_currently_playing||'')}
+    if(k==='sc2')return j&&typeof j.songtitle==='string'?j.songtitle:null}catch{}return null}
+async function wsgPoll(){clearTimeout(wsgT);if(NAT||!cur||!playing)return;const st=cur,c=WSG[st.u]||(WSG[st.u]={src:null,off:0});
+  if(c.off&&Date.now()-c.off<6e5)return wsgNext();
+  let t=null;for(const s of c.src?[c.src]:wsgSources(st)){t=await wsgTry(s,st);if(t!==null){c.src=s;break}}
+  if(cur?.u!==st.u)return;if(t===null){c.src=null;c.off=Date.now()}
+  else{t=tidySong(String(t).replace(/\s+/g,' ').trim());if(/^(unknown|-|n\/a|untitled|live|on air)$/i.test(t)||sNorm(t)===sNorm(st.n))t='';if(t!==song){song=t;showSong()}}
+  wsgNext()}
+function wsgNext(){clearTimeout(wsgT);wsgT=setTimeout(wsgPoll,20000)}
+au.addEventListener('playing',()=>{clearTimeout(wsgT);wsgT=setTimeout(wsgPoll,1500);if(reconn)toast('✓ Back on air');reconn=false;reconnN=0;webPlayed=cur?.u;playing=true;buffering=false;deadU=null;skipN=0;clearTimeout(startT);staticOff();setState();logStart();if(sleepFade)au.volume=stVol(cur)});
+au.addEventListener('pause',()=>{clearTimeout(wsgT);if(!reconn)wantPlay=false;playing=false;buffering=false;staticOff();setState();logEnd()});
 au.addEventListener('waiting',()=>{buffering=true;setState()});
 au.addEventListener('error',()=>{if(!cur)return;if(webPlayed===cur.u&&wantPlay&&reconnN<10){if(!reconn)toast('📶 Signal dropped — reconnecting…');reconn=true;buffering=true;playing=false;setState();clearTimeout(reconnT);reconnT=setTimeout(webRetry,[2,3,5,8,12,15,20,30,30,30][reconnN++]*1e3);return}reconn=false;clearTimeout(startT);if(!onDead(cur))toast('Couldn’t tune in to '+cur.n+' — try another station',7000)});
 function meta(){if(NAT||!('mediaSession' in navigator)||!cur)return;
