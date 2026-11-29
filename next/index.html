@@ -932,10 +932,12 @@ const WSG={};let wsgT=0;
 function wsgSources(st){const out=[];let u,m;try{u=new URL(st.url)}catch{return out}if(u.protocol!=='https:')return out;const o=u.origin,p=u.pathname,h=u.hostname;
   if(/(^|\.)radio\.co$/i.test(h)&&(m=p.match(/^\/(s[0-9a-f]{6,})(\/|$)/i)))out.push(['rco','https://public.radio.co/stations/'+m[1]+'/status']);
   if(/^stream\.laut\.fm$/i.test(h)&&(m=p.match(/^\/([^/?]+)/)))out.push(['laut','https://api.laut.fm/station/'+m[1]+'/current_song']);
-  if((m=p.match(/^\/(?:radio\/\d+\/|listen\/)([^/]+)/)))out.push(['azura',o+'/api/nowplaying/'+m[1]]);
+  if(/(^|\.)somafm\.com$/i.test(h)&&(m=p.match(/^\/([a-z0-9]+?)(?:-\d+-[a-z0-9]+)?(?:\.[a-z0-9]+)?(?:\/|$)/i)))out.push(['soma','https://somafm.com/songs/'+m[1].toLowerCase()+'.json']);
+  if((m=p.match(/^\/(?:radio\/\d+\/|listen\/)([^/]+)/)))out.push(['azura',o+'/api/nowplaying_static/'+m[1]+'.json'],['azura',o+'/api/nowplaying/'+m[1]]);
   out.push(['ice',o+'/status-json.xsl'],['sc2',o+'/stats?sid=1&json=1']);return out}
 async function wsgTry([k,url],st){try{const c=new AbortController(),to=setTimeout(()=>c.abort(),5000);const r=await fetch(url,{signal:c.signal,cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'});clearTimeout(to);
     if(!r.ok)return null;const j=await r.json();const at=(a,t)=>a&&t?a+' - '+t:t||'';
+    if(k==='soma'){const x=j&&Array.isArray(j.songs)&&j.songs[0];return x?at(x.artist,x.title):null}
     if(k==='rco')return j.current_track?String(j.current_track.title||''):null;
     if(k==='laut')return j&&j.title!==undefined?at(j.artist&&j.artist.name,j.title):null;
     if(k==='azura'){const s=j&&j.now_playing&&j.now_playing.song;return s?(s.text||at(s.artist,s.title)):null}
