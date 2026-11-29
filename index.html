@@ -749,10 +749,14 @@ async function rb(path,ttl=6*36e5){const key='c:'+path,hit=CACHE[key]||(()=>{try
       if(i!==rbOk){rbOk=i;LS.set('rbOk',i)}CACHE[key]={t:Date.now(),d};try{sessionStorage.setItem('njr'+key,JSON.stringify(CACHE[key]))}catch{}return d}catch(e){err=e}}
   throw err||new Error('offline')}
 /* "0R - SPA LOUNGE || Relax, Spa, Calm…" → "0R - SPA LOUNGE": cut keyword lists stuck on the end of station names. */
-const stName=n=>{n=String(n||'').trim().replace(/\s+/g,' ');const a=n.split(/\s*(?:\|\||::|\s\|\s|\s~\s)\s*/)[0];if(a.length>=3)n=a;
+const stName=n=>{n=String(n||'').replace(/\bhttps?:\/\/\S+|\bwww\.\S+/gi,' ').replace(/\s+[-–—|]\s*powered by\b.*$/i,'').replace(/\s*\((?:[^()]*,){2,}[^()]*\)/g,'')
+    .replace(/\s*[(\[]?\b\d{2,3}\s?k(?:bps)?\b(?:\s?(?:mp3|aac\+?|opus|ogg|he-aac))?[)\]]?/gi,'').replace(/^[\s*_#\-–—.]+|[\s*_#\-–—.]+$/g,'').replace(/_{2,}|\*/g,'').trim().replace(/\s+/g,' ');
+  {const h=n.length>8?n.slice(0,n.length/2|0).trim():'';if(h&&(n.match(new RegExp(h.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'g'))||[]).length>1)n=n.slice(0,n.lastIndexOf(h)).trim()||n}const a=n.split(/\s*(?:\|\||::|\s\|\s|\s~\s)\s*/)[0];if(a.length>=3)n=a;
   const d=n.match(/^(.{3,}?)\s[-–—]\s(.+)$/);if(d&&(d[2].match(/,/g)||[]).length>=2)n=d[1];return n};
 const ccName=(cc,c)=>{try{return cc?new Intl.DisplayNames(['en-GB'],{type:'region'}).of(cc.toUpperCase()):c}catch{return c||''}};
-const mk=x=>({u:x.stationuuid,n:stName(x.name),url:x.url_resolved||x.url,fav:/^https:/.test(x.favicon||'')?x.favicon:'',fav2:/^http:\/\//i.test(x.favicon||'')?x.favicon.replace(/^http:/i,'https:'):'',tags:(x.tags||'').split(',').map(t=>t.trim()).filter(Boolean).slice(0,4),cc:x.countrycode||'',c:ccName(x.countrycode,x.country||''),br:x.bitrate||0,hls:!!x.hls,home:x.homepage||'',la:x.geo_lat,lo:x.geo_long,rg:x.state||''});
+const TAGGOOD=/^(pop|rock|jazz|classical|chillout|chill|ambient|lounge|dance|house|techno|trance|electronic|edm|hip ?-?hop|rap|r&b|rnb|soul|funk|blues|country|folk|indie|alternative|metal|punk|reggae|latin|oldies|news|talk|sports?|christmas|christmas music|80s|70s|60s|90s|00s|2000s|lofi|lo-fi|classic rock|hard rock|soft rock|disco|gospel|kids|comedy|easy listening|world|top 40|hits|smooth jazz|piano|acoustic|instrumental|soundtrack|k-pop|bollywood|anime|drum and bass|dubstep|grime)$/i;
+const tagOrder=a=>{const g=a.filter(t=>TAGGOOD.test(t)),o=a.filter(t=>!TAGGOOD.test(t)&&!/^\d+$/.test(t)&&t.length<28),d=a.filter(t=>/^\d+$/.test(t)||t.length>=28);return[...g,...o,...d]};
+const mk=x=>({u:x.stationuuid,n:stName(x.name),url:x.url_resolved||x.url,fav:/^https:/.test(x.favicon||'')?x.favicon:'',fav2:/^http:\/\//i.test(x.favicon||'')?x.favicon.replace(/^http:/i,'https:'):'',tags:tagOrder((x.tags||'').split(',').map(t=>t.trim().replace(/^#/,'')).filter(Boolean)).slice(0,4),cc:x.countrycode||'',c:ccName(x.countrycode,x.country||''),br:x.bitrate||0,hls:!!x.hls,home:x.homepage||'',la:x.geo_lat,lo:x.geo_long,rg:x.state||''});
 const good=x=>(NAT?/^https?:/i:/^https:/i).test(x.url_resolved||'')&&x.lastcheckok!==0&&x.name;
 async function stations(q={},n=60,ttl){const p=new URLSearchParams({hidebroken:'true',...(NAT?{}:{is_https:'true'}),order:'clickcount',reverse:'true',limit:String(n*2),...q});
   const d=await rb('/json/stations/search?'+p,ttl);const seen=new Set();return d.filter(good).map(mk).filter(s=>{const k=s.n.toLowerCase();if(seen.has(k))return false;seen.add(k);return true}).slice(0,n)}
@@ -1027,14 +1031,14 @@ async function globeSpin(){if(globeBusy)return;globeBusy=true;const out=$('#gres
   const fresh=el.filter(c=>!seen.includes(c.iso_3166_1));if(fresh.length>=3)el=fresh;
   /* Look up several countries at once while the globe turns gently, then make one spin to the winner — no long empty spins. */
   const picks=[];for(let k=0;k<4&&el.length;k++){const tot=el.reduce((a,c)=>a+c.stationcount,0);let r0=rnd(tot),q=0;while(q<el.length-1&&r0>=el[q].stationcount){r0-=el[q].stationcount;q++}picks.push(el.splice(q,1)[0].iso_3166_1)}
-  let idle=true;const t0=performance.now(),turn=()=>{if(!idle)return;G.rot=[G.rot[0]+.6,G.rot[1],0];if(!playful())gDraw();const sec=Math.round((performance.now()-t0)/1e3);const sp=$('#gres .gwhere span');if(sp&&sec>=4)sp.textContent=`Tuning in to ${picks.length} countries… ${sec}s`;requestAnimationFrame(turn)};requestAnimationFrame(turn);
+  let idle=true;const t0=performance.now(),turn=()=>{if(!idle)return;G.rot=[G.rot[0]+.6,G.rot[1],0];if(!playful())gDraw();const sec=Math.round((performance.now()-t0)/1e3);const sp=$('#gres .gwhere div span');if(sp&&sec>=4)sp.textContent=`Tuning in to ${picks.length} countries… ${sec}s`;requestAnimationFrame(turn)};requestAnimationFrame(turn);
   const look=cc=>Promise.race([(async()=>{try{const tr=await trueRandom({countrycode:cc},6);if(tr.length>=2)return tr;return await stations({countrycode:cc,order:'random'},40,0)}catch{return[]}})(),new Promise(r=>setTimeout(()=>r([]),12000))]);
   const found=await Promise.all(picks.map(look));idle=false;
   let st,z,cc;for(let k=0;k<picks.length&&!st;k++){const r=found[k];cc=picks[k];
     const nw=r.filter(x=>!heard.has(x.u)),R1=nw.length?nw:r,R2=R1.filter(x=>per[0]==='any'||okHour(per,gPlace(cc,x.rg).tz)),R=R2.length?R2:R1;
     if(R.length){st=R[rnd(R.length)];z=gPlace(cc,st.rg);z=[cc,z.name,z.tz]}}
   if(st){const p0=gPlace(cc,''),feat=G.feats?.find(f=>f.id===(ISO[cc]||CT[cc].n)),ll=p0.ll||(feat&&window.d3?d3.geoCentroid(feat).reverse():null)||CT[cc].ll||[0,0];
-    const sp=$('#gres .gwhere span');if(sp)sp.textContent='Found one — landing…';await gSpinTo(ll[0],ll[1],flag(cc)+' '+p0.name.replace(/^the /,''),feat)}
+    const sp=$('#gres .gwhere div span');if(sp)sp.textContent='Found one — landing…';await gSpinTo(ll[0],ll[1],flag(cc)+' '+p0.name.replace(/^the /,''),feat)}
   if(z){LS.set('gseen2',[z[0],...seen.filter(x=>x!==z[0])].slice(0,3))}
   globeBusy=false;if(!st){if(out)out.innerHTML=errBox();return}
   if($('#gres'))$('#gres').innerHTML=`<div class="gwhere"><span class="gflag">${flag(z[0])}</span><div><b>${esc(z[1].replace(/^the /,'').replace(/^./,c=>c.toUpperCase()))}</b><span>It’s ${zTime(z[2])} there · ${PERS.find(p=>p[0]!=='any'&&p[3](zHour(z[2])))?.[1].toLowerCase()||''}</span></div></div>${rows([st],'Around the world · '+z[1])}`;
@@ -1183,7 +1187,7 @@ let shist=LS.get('shist',[]);
 const sDo=q=>{sq=q.trim();LS.set('sq',sq);if(sq){shist=[sq,...shist.filter(x=>x.toLowerCase()!==sq.toLowerCase())].slice(0,6);LS.set('shist',shist)}render()};
 VIEWS.search=async(el,tok)=>{const sug=SSUG[S.country]||SSUG._;el.innerHTML=`<div class="hero"><div class="mono">Find a station</div><h1>Search<b>.</b></h1></div>
   <div class="sbox"><div class="sglow"></div>
-    <form class="sbar" id="sform">${ic('search')}<input id="sq" placeholder="Station name, e.g. BBC Radio 6" value="${esc(sq)}" autocomplete="off" enterkeyhint="search">${sq?'<button type="button" class="sx" id="sx" aria-label="Clear">✕</button>':''}</form>
+    <form class="sbar" id="sform">${ic('search')}<input id="sq" placeholder="Station, style or country — e.g. jazz in France" value="${esc(sq)}" autocomplete="off" enterkeyhint="search">${sq?'<button type="button" class="sx" id="sx" aria-label="Clear">✕</button>':''}</form>
     <div class="sccw"><span>🌐</span><select class="sel" id="scc"><option value="">Any country</option>${COUNTRIES.map(([c,n])=>`<option value="${c}" ${c===scc?'selected':''}>${flag(c)} ${n}</option>`).join('')}</select></div>
     ${shist.length?`<div class="slab">Recent</div><div class="schips">${shist.map(q=>`<button class="schip rec" data-sq="${esc(q)}">↺ ${esc(q)}</button>`).join('')}</div>`:''}
     ${sq||scc?'':`<div class="slab">Try</div><div class="schips">${sug.map(q=>`<button class="schip" data-sq="${esc(q)}">${esc(q)}</button>`).join('')}</div>`}</div>
@@ -1241,7 +1245,7 @@ async function sportStations(cc){const q=[['tag','sport'],['name','sport']];
   return r.filter(spOk).slice(0,20)}
 /* Keep real sports stations: drop music and news stations that are only loosely tagged "sport" (e.g. Al Jazeera, dance stations). */
 const spOk=x=>{const n=x.n.toLowerCase(),t=(x.tags||[]).join(' ').toLowerCase(),SP=/sport|deport|esporte|futbol|futebol|football|soccer|calcio|fu(ss|ß)ball|voetbal|cricket|espn|baseball|hockey|racing|rugby|golf|tennis|\bnfl\b|\bnba\b|\bmlb\b|\bnhl\b|\bsen\b|talksport|5 ?live/;
-  if(SP.test(n))return true;if(/\b(pop|rock|dance|hits|edm|music|jazz|top ?40|electronic|hip ?hop|rnb|house|techno|latin|reggaeton|oldies|classical)\b/.test(t))return false;
+  if(SP.test(n))return true;if(/\b(pop|rock|dance|hits|edm|music|jazz|top ?40|electronic|hip ?hop|rnb|house|techno|latin|reggaeton|oldies|classical|christian|gospel|religio\w*|worship|preaching|church|culture|ai)\b/.test(t))return false;
   if(/news|jazeera|cnn|world service|\binfo\b/.test(n))return false;return SP.test(t)||/\btalk\b/.test(t)};
 /* ---------- football fixtures (ESPN public scoreboard, TheSportsDB fallback) ---------- */
 const FXU='uefa.champions uefa.europa uefa.europa.conf uefa.nations fifa.worldq.uefa uefa.wchampions uefa.weuro',FXI='fifa.world fifa.friendly fifa.cwc fifa.wwc uefa.champions uefa.euro conmebol.america caf.nations afc.asian.cup concacaf.gold';
@@ -1442,8 +1446,8 @@ function renderNPctl(){if(!npOpen)return;const b=$('#npbig');if(b)b.innerHTML=pl
   const lv=$('#np .rbot .live');if(lv)lv.textContent=buffering?'Tuning':'Live'}
 window.knobTurn=d=>{const k=$('#k2');if(!k)return;const r=(parseFloat(k.style.getPropertyValue('--kr'))||40)+d*55;k.style.setProperty('--kr',r+'deg')};
 function openNP(){if(!cur)return;npOpen=true;renderNP();$('#np').classList.add('on');history.pushState({np:1},'')}
-function closeNP(pop){if(!npOpen)return;npOpen=false;$('#np').classList.remove('on');if(!pop)history.back()}
-addEventListener('popstate',()=>{if(modalOpen)return closeModal(true);if(!$('#wrap').hidden)return wrapClose(true);if(carOn)return carExit(true);if(nlOn)return nlExit(true);if(sheetOpen)return closeSheet(true);if(npOpen)return closeNP(true)});
+function closeNP(pop){if(!npOpen)return;npOpen=false;$('#np').classList.remove('on');if(!pop){skipPop++;history.back()}}
+let skipPop=0;addEventListener('popstate',()=>{if(skipPop>0){skipPop--;return}if(modalOpen)return closeModal(true);if(!$('#wrap').hidden)return wrapClose(true);if(carOn)return carExit(true);if(nlOn)return nlExit(true);if(sheetOpen)return closeSheet(true);if(npOpen)return closeNP(true)});
 
 /* Estimated data used this month, from each session's length × the station's stream quality. */
 function dataUse(){const m0=new Date();m0.setDate(1);m0.setHours(0,0,0,0);let all=0,mob=0;
@@ -1537,7 +1541,7 @@ function pullCarFavs(){try{if(!NAT||!NAT.favEdits)return;const e=JSON.parse(NAT.
 setTimeout(pullCarFavs,1500);setTimeout(()=>{try{betaBadge()}catch{}},300);document.addEventListener('visibilitychange',()=>{if(!document.hidden)pullCarFavs()});setInterval(()=>{if(!document.hidden)pullCarFavs()},8000);
 /* ---------- sheet ---------- */
 let sheetOpen=false;function sheet(h){$('#sheet').innerHTML=h;$('#sheet').classList.add('on');$('#sheetbg').classList.add('on');if(!sheetOpen){sheetOpen=true;history.pushState({sh:1},'')}}
-function closeSheet(pop){if(!sheetOpen)return;sheetOpen=false;$('#sheet').classList.remove('on');$('#sheetbg').classList.remove('on');if(!pop)history.back()}
+function closeSheet(pop){if(!sheetOpen)return;sheetOpen=false;$('#sheet').classList.remove('on');$('#sheetbg').classList.remove('on');if(!pop){skipPop++;history.back()}}
 $('#sheetbg').onclick=()=>{if(Date.now()-lpDone>900)closeSheet()};
 function presetPicker(st){sheet(`<h3>Save to a preset</h3><p class="dim" style="margin-top:-6px">${esc(st.n)}</p>${S.presets.map((p,i)=>`<button class="mi" data-setpre="${i}"><b style="font:600 13px var(--mono);width:22px;color:var(--acc)">${i+1}</b>${p?esc(p.n):'<span class="dim">Empty</span>'}</button>`).join('')}`);
   $$('[data-setpre]').forEach(b=>b.onclick=()=>{const i=+b.dataset.setpre;S.presets[i]={...st};save('presets');closeSheet();toast(`Saved to preset ${i+1}`);burst(innerWidth/2,innerHeight/2,['✦','♪'],['#ffd08a','#86b4ff'],10);renderAll()})}
@@ -1565,7 +1569,7 @@ function settings(){const ago=S.lastBackup?Math.floor((Date.now()-S.lastBackup)/
   <div class="mono" style="margin:16px 0 6px">Backup</div><p class="dim" style="font-size:13px;margin:0 0 10px">Presets, favourites, history and settings in one file. ${ago==null?'Never backed up':ago<1?'Last backup today':'Last backup '+ago+' days ago'}</p>
   <div class="btnrow"><button class="pill amb" id="s_bk">${ic('dl')}Back up now</button><button class="pill" id="s_rs">${ic('ul')}Restore</button></div>
   <button class="pill" id="s_share" style="margin-top:14px">${ic('share')}Share the app</button>
-  ${NAT?`<div class="chsel"><span class="mono">App updates</span><div class="chseg"><button data-chan="stable" class="${chan()==='stable'?'on':''}">🛡️ Stable</button><button data-chan="beta" class="${chan()==='beta'?'on':''}">⚡ Beta</button></div><p id="chtxt">${chan()==='beta'?'You get new versions as soon as they’re released. They may have the odd bug.':'Tried and tested: new versions arrive once they’ve been through beta.'}</p></div><button class="pill" id="s_upd" style="margin-top:10px">${ic('dl')}Check for app updates</button>`:`<a class="pill" href="${APK}" style="margin-top:14px;text-decoration:none">${ic('dl')}Get the Android app</a>`}
+  ${NAT?`<div class="chsel"><span class="mono">App updates</span><div class="chseg"><button data-chan="stable" class="${chan()==='stable'?'on':''}">🛡️ Stable</button><button data-chan="beta" class="${chan()==='beta'?'on':''}">⚡ Beta</button></div><p id="chtxt">${chan()==='beta'?'You get new versions as soon as they’re released. They may have the odd bug.':'Tried and tested: new versions arrive once they’ve been through beta.'}</p></div><button class="pill" id="s_upd" style="margin-top:10px">${ic('dl')}Check for app updates</button>`:`<a class="pill" href="${ROOT}get/" target="_blank" rel="noopener" style="margin-top:14px;text-decoration:none">${ic('dl')}Get the Android app</a>`}
   <input type="file" id="s_file" accept=".txt,.json,text/plain,application/json" hidden>
   <div class="about"><img src="icon-192.png" alt=""><b>Nightjar <em>Radio</em></b><span class="mono" id="s_ver">${verLabel()}</span><p>Live radio after dark</p><i>Made in the UK 🇬🇧</i><a class="bmc" href="https://buymeacoffee.com/Daniturn3" target="_blank" rel="noopener">☕ Buy me a coffee</a><small><a href="mailto:contact@churr.co.uk" data-mail style="color:inherit;text-decoration:underline">✉ contact@churr.co.uk</a><br>Stations from radio-browser.info · <a href="#" id="s_priv" style="color:inherit;text-decoration:underline">Privacy policy</a></small></div>`);
   $('#s_priv').onclick=e=>{e.preventDefault();const u=ROOT+'privacy/';if(NAT&&NAT.openUrl)NAT.openUrl(u);else window.open(u,'_blank','noopener')};
@@ -1596,7 +1600,7 @@ async function wakeLock(on){if(NAT){NAT.keepAwake(!!on);return}try{if(on&&!wl&&n
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&(carOn||nlOn))wakeLock(true);if(!document.hidden)applyDim()});
 function carEnter(){if(!cur)return toast('Pick a station first');carOn=true;const c=$('#car');c.hidden=false;history.pushState({car:1},'');wakeLock(true);fsOn()
   c.innerHTML=`<div class="carhd"><span id="ct"></span><span id="cs"></span><button data-act="carx">Exit</button></div><div class="carsong"><b id="cn"></b><span id="cc"></span></div><div class="carbtns"><button data-act="prev" aria-label="Previous preset">${ic('prev')}</button><button id="carpp" data-act="toggle" aria-label="Play or pause"></button><button data-act="next" aria-label="Next preset">${ic('next')}</button></div>`;carTick();carWake()}
-function carExit(pop){if(!carOn)return;carOn=false;$('#car').hidden=true;fsOff();if(!nlOn)wakeLock(false);if(!pop)history.back()}
+function carExit(pop){if(!carOn)return;carOn=false;$('#car').hidden=true;fsOff();if(!nlOn)wakeLock(false);if(!pop){skipPop++;history.back()}}
 function carWake(){const c=$('#car');c.classList.remove('dim');clearTimeout(carDim);carDim=setTimeout(()=>carOn&&c.classList.add('dim'),20000)}
 $('#car').addEventListener('pointerdown',carWake);
 function carTick(){if(!carOn||!cur)return;$('#ct').textContent=new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});$('#cs').textContent=buffering?'Tuning…':'Live';$('#cn').textContent=cur.n;$('#cc').textContent=song?'♪ '+song:[flag(cur.cc),cur.c,cur.tags[0]].filter(Boolean).join(' · ');$('#carpp').innerHTML=playing||buffering?icf('pause'):icf('play')}
@@ -1604,7 +1608,7 @@ setInterval(carTick,15000);
 let nlIdle,nlTap=0;function poke(){clearTimeout(nlIdle);if(S.nightlight&&!nlOn&&!carOn)nlIdle=setTimeout(()=>{if(playing&&!sheetOpen&&!document.hidden)nlEnter()},20000)}
 ['pointerdown','keydown','scroll'].forEach(e=>addEventListener(e,poke,{passive:true}));
 function nlEnter(){if(nlOn)return;nlOn=true;$('#nl').hidden=false;history.pushState({nl:1},'');wakeLock(true);nlTick()}
-function nlExit(pop){if(!nlOn)return;nlOn=false;$('#nl').hidden=true;if(!carOn)wakeLock(false);if(!pop)history.back();poke()}
+function nlExit(pop){if(!nlOn)return;nlOn=false;$('#nl').hidden=true;if(!carOn)wakeLock(false);if(!pop){skipPop++;history.back()};poke()}
 function nlTick(){if(!nlOn)return;$('#nlc').textContent=new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});$('#nls').textContent=cur?cur.n:'';$('#nlc').style.transform=`translate(${(Math.random()*16-8)|0}px,${(Math.random()*30-15)|0}px)`}
 setInterval(nlTick,60000);
 $('#nl').addEventListener('click',()=>{const t=Date.now();if(t-nlTap<450)return nlExit();nlTap=t;$('#nl').classList.add('hint');setTimeout(()=>$('#nl').classList.remove('hint'),1500)});
@@ -1818,7 +1822,7 @@ document.addEventListener('click',e=>{const t=e.target;
     ({toggle,prev:()=>step(-1),next:()=>step(1),closenp:()=>closeNP(),car:carEnter,carx:()=>carExit(),night:()=>{nlEnter();fsOn()},
       favcur:()=>cur&&toggleFav(cur,a),topreset:()=>cur&&presetPicker(cur),settings,a11y:()=>a11ySheet(),bed:bedtime,wrap:()=>wrapPlay(),globe:globeSpin,near:askNear,spin:()=>window.dialSpin&&window.dialSpin(),eq:()=>eqSheet(),songs:()=>songsSheet(),cast:()=>NAT&&NAT.castPick&&NAT.castPick(),
       share:async()=>{const u=cur.home||ROOT;if(NAT)return NAT.share(cur.n,`I’m listening to ${cur.n} on Nightjar Radio ${u}`);if(navigator.share){toast('Opening share…',1500);try{await navigator.share({title:cur.n,text:`I’m listening to ${cur.n} on Nightjar Radio`,url:u});return}catch(e){if(e&&e.name==='AbortError')return}}try{await navigator.clipboard.writeText(u);toast('🔗 Link copied — paste it anywhere')}catch{toast('Couldn’t share — copy this: '+u,7000)}},
-      sleep:()=>sheet(`<h3>Sleep timer</h3><p class="dim" style="font-size:13px;margin:-6px 0 8px">Fades the radio out and stops it. Want a calm station and the night-light clock too? Use 🌙 Bedtime in More.</p>${[15,30,45,60,90].map(m=>`<button class="mi" data-sl="${m}">${ic('timer')}${m} minutes</button>`).join('')}${sleepAt?`<button class="mi" data-sl="0">${ic('x')}Turn off</button>`:''}`)})[k]?.();return}
+      sleep:()=>sheet(`<h3>Sleep timer</h3><p class="dim" style="font-size:13px;margin:-6px 0 8px">Fades the radio out and stops it. Want a calm station and the night-light clock too? Try 🌙 Bedtime instead.</p>${[15,30,45,60,90].map(m=>`<button class="mi" data-sl="${m}">${ic('timer')}${m} minutes</button>`).join('')}${sleepAt?`<button class="mi" data-sl="0">${ic('x')}Turn off</button>`:''}`)})[k]?.();return}
   const sl=t.closest('[data-sl]');if(sl){const m=+sl.dataset.sl;sleepAt=m?Date.now()+m*6e4:0;if(NAT)NAT.sleep(m);closeSheet();toast(m?`Fading out in ${m} minutes`:'Sleep timer off');renderNPctl();return}
   if(t.closest('#mini'))return openNP()});
 let lpT=null,lpX=0,lpY=0,lpDone=0;
@@ -1857,7 +1861,7 @@ S.alarm=LS.get('alarm',{on:false,h:7,m:0,days:[1,2,3,4,5],st:null,vol:.6});
 if(NAT){try{const a=NAT.getAlarm();if(a){S.alarm={...S.alarm,...JSON.parse(a)};LS.set('alarm',S.alarm)}}catch{}}
 const pad2=n=>String(n).padStart(2,'0');
 function alarmChoices(){const m=new Map();[cur,...S.presets.filter(Boolean),...S.favs,...S.recent.slice(0,12),S.alarm.st].filter(Boolean).forEach(x=>{if(!m.has(x.u))m.set(x.u,x)});return[...m.values()]}
-function alarmH(){if(!NAT)return`<div class="nearask"><div><b>Wake up to the radio</b><span>The wake-up alarm works in the Nightjar Radio Android app, because a web page can’t wake your phone.</span></div><a class="pill amb" href="${APK}" style="text-decoration:none">${ic('dl')}Get the app</a></div>`;
+function alarmH(){if(!NAT)return`<div class="nearask"><div><b>Wake up to the radio</b><span>The wake-up alarm works in the Nightjar Radio Android app, because a web page can’t wake your phone.</span></div><a class="pill amb" href="${ROOT}get/" target="_blank" rel="noopener" style="text-decoration:none">${ic('dl')}Get the app</a></div>`;
   const a=S.alarm,ch=alarmChoices(),D=[[1,'M'],[2,'T'],[3,'W'],[4,'T'],[5,'F'],[6,'S'],[0,'S']];
   return`<div class="alarm${a.on?' on':''}"><div class="alrow"><label class="altime"><span id="al_show">${pad2(a.h)}:${pad2(a.m)}</span><input type="time" id="al_t" value="${pad2(a.h)}:${pad2(a.m)}" aria-label="Alarm time"></label><label class="sw" aria-label="Alarm on or off"><input type="checkbox" id="al_on" ${a.on?'checked':''}><i></i></label></div>
   <div class="mono" id="al_next" style="margin:2px 0 12px"></div>
@@ -1967,7 +1971,7 @@ function queueModal(f){if(modalOpen)MQ.push(f);else f()}
 function modal(html,acts={},cls=''){modalActs=acts;let m=$('#modal');if(!m){m=document.createElement('div');m.id='modal';document.body.append(m);
     m.addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b){const f=modalActs[b.dataset.m];if(f&&f.keep)f();else{closeModal();f&&f()}}else if(e.target===m&&!m.classList.contains('tourm')){const f=modalActs.later||modalActs.close;closeModal();f&&f()}})}
   const was=modalOpen&&m.classList.contains('on');m.className='modal '+cls+(was?' on':'');m.innerHTML=`<div class="mcard${was?' swap':''}">${html}</div>`;if(!was)requestAnimationFrame(()=>m.classList.add('on'));if(!modalOpen){modalOpen=true;history.pushState({m:1},'')}return m}
-function closeModal(pop){const m=$('#modal');if(!modalOpen)return;modalOpen=false;if(m){m.classList.remove('on');setTimeout(()=>{if(!modalOpen)m.remove()},260)}if(!pop)history.back();if(MQ.length)setTimeout(()=>MQ.shift()(),pop?350:450)}
+function closeModal(pop){const m=$('#modal');if(!modalOpen)return;modalOpen=false;if(m){m.classList.remove('on');setTimeout(()=>{if(!modalOpen)m.remove()},260)}if(!pop){skipPop++;history.back()};if(MQ.length)setTimeout(()=>MQ.shift()(),pop?350:450)}
 const TOUR=[
   {i:'logo',c:'var(--acc)',t:'Welcome to Nightjar Radio',d:'Live radio from over 50,000 stations around the world — free, and it keeps playing with the screen off.'},
   {i:'home',c:'var(--h-orange)',t:'Your six presets',d:'Like the buttons on a real radio. While a station plays, tap an empty preset on Home to save it. Long-press one to change or clear it.'},
@@ -2038,7 +2042,7 @@ function wrapPlay(){const d=wrapData();if(d.secs<60)return toast('Listen a littl
   w.onclick=e=>{const b=e.target.closest('[data-w]');if(b){if(b.dataset.w==='close')return wrapClose();if(b.dataset.w==='share'){const txt=`My ${d.y} on Nightjar Radio: ${fmtH(d.secs)} of radio, ${d.top.length} stations${d.ctry.length?`, ${d.ctry.length} countries`:''}. Top station: ${d.top[0].n}.`;if(NAT)NAT.share('My Radio Wrapped',txt);else navigator.share?.({text:txt}).catch(()=>{});return}}
     if(e.clientX<innerWidth*.3){if(k>0){k--;show()}}else if(k<sl.length-1){k++;show()}};
   show()}
-function wrapClose(pop){const w=$('#wrap');if(w.hidden)return;clearTimeout(wrapT);w.hidden=true;w.innerHTML='';if(!pop)history.back()}
+function wrapClose(pop){const w=$('#wrap');if(w.hidden)return;clearTimeout(wrapT);w.hidden=true;w.innerHTML='';if(!pop){skipPop++;history.back()}}
 (()=>{const m=$('#mini');let x0=null,y0=0,dx=0,drag=false;
   m.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY;dx=0;drag=false;m.style.transition='none'},{passive:true});
   m.addEventListener('touchmove',e=>{if(x0==null)return;const tx=e.touches[0].clientX-x0,ty=e.touches[0].clientY-y0;if(!drag&&Math.abs(tx)>10&&Math.abs(tx)>Math.abs(ty))drag=true;
