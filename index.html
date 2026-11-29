@@ -142,7 +142,7 @@ body.playing .live::before{animation:blink 1.6s ease-in-out infinite}@keyframes 
 body.buffering .live{color:var(--acc)}body.buffering .live::before{background:var(--acc)}
 #tabs{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:30;max-width:736px;margin:0 auto;display:flex;padding:5px;border-radius:22px;background:rgb(20,23,36);border:1px solid var(--line)}
 #tabs button{flex:1;display:grid;place-items:center;padding:12px 0;border-radius:16px;color:var(--mut);position:relative}
-#tabs button .i{width:24px;height:24px}
+#tabs button .i{width:24px;height:24px}#tabs button{padding:7px 0 5px;gap:2px}#tabs .tl{font-size:10.5px;font-weight:600;line-height:1.1;letter-spacing:.01em}#tabs button.on::after{display:none}
 #tabs button.on{color:var(--tc);background:color-mix(in srgb,var(--tc) 10%,transparent)}
 #tabs button.on::after{content:'';position:absolute;bottom:4px;width:5px;height:5px;border-radius:50%;background:var(--tc);box-shadow:0 0 8px var(--tc)}
 #tabs [data-tab=home]{--tc:var(--h-orange)}#tabs [data-tab=dial]{--tc:var(--h-blue)}#tabs [data-tab=search]{--tc:var(--h-purple)}#tabs [data-tab=sport]{--tc:var(--h-green)}#tabs [data-tab=library]{--tc:var(--h-pink)}
@@ -200,8 +200,8 @@ body.calm .eq i{animation:none!important;transform:scaleY(.25)}
 .mi{display:flex;align-items:center;gap:14px;width:100%;padding:14px 4px;font-size:16px;text-align:left}
 .mi .i{color:var(--mut)}
 .tog{display:flex;align-items:center;gap:12px;padding:10px 0;font-size:14.5px}.tog input{width:22px;height:22px;accent-color:var(--acc)}
-#toast{position:fixed;left:50%;bottom:calc(160px + env(safe-area-inset-bottom));z-index:90;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#efe6d6;color:#1b1820;padding:11px 18px;border-radius:14px;font-weight:500;font-size:14px;transition:.25s;max-width:86vw;text-align:center}
-#toast.on{opacity:1;transform:translate(-50%,0)}
+#toast{position:fixed;left:50%;bottom:calc(160px + env(safe-area-inset-bottom));z-index:96;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#efe6d6;color:#1b1820;padding:11px 18px;border-radius:14px;font-weight:500;font-size:14px;transition:.25s;max-width:86vw;text-align:center}
+#toast.on{opacity:1;transform:translate(-50%,0)}body.hasmini #toast{bottom:calc(172px + env(safe-area-inset-bottom))}#mini .live.dead{color:#ff8a7a}
 /* car & night */
 #car,#nl{position:fixed;inset:0;z-index:80;background:#000;display:flex;flex-direction:column}
 #car{padding:max(14px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));color:#9c8f80}
@@ -269,7 +269,7 @@ body:not(.calm) .modal.on .tourart{animation:tfloat 3.4s ease-in-out infinite}@k
 .npinfo{text-align:center;margin-top:14px}.npinfo h2{font:italic 400 clamp(26px,7vw,36px)/1.15 var(--serif);margin:0 0 4px}.npinfo p{margin:0 0 4px;color:var(--mut);font-size:13.5px}
 .skins{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:12px 0 8px}.skins button{padding:7px 12px;border-radius:999px;border:1px solid var(--line);font-size:12.5px;color:var(--mut)}.skins button.on{color:var(--acc2);border-color:color-mix(in srgb,var(--acc) 50%,transparent);background:color-mix(in srgb,var(--acc) 12%,transparent)}
 .mq{display:block;flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.mq.run{text-overflow:clip}.mq.run>span{display:inline-block;animation:mq 14s linear infinite}@keyframes mq{to{transform:translateX(-50%)}}
-body.calm .mq.run>span{animation:none}
+body.calm .mq.run>span,html.a-rm .mq.run>span{animation:none;display:block;overflow:hidden;text-overflow:ellipsis}body.calm .mqx,html.a-rm .mqx{display:none}.mqx{font-style:normal}@media (prefers-reduced-motion:reduce){.mq.run>span{animation:none;display:block;overflow:hidden;text-overflow:ellipsis}.mqx{display:none}}
 .radio.wood{width:min(90vw,400px)}
 .wcab{position:relative;border-radius:30px 30px 18px 18px;padding:16px 16px 18px;background:linear-gradient(180deg,#8a5a2e,#5c3a1c 60%,#3e260f);box-shadow:inset 0 2px 0 rgba(255,220,170,.25),inset 0 -8px 20px rgba(0,0,0,.35),0 30px 60px -26px #000}
 .wcab::before{content:'';position:absolute;inset:0;border-radius:inherit;background:repeating-linear-gradient(100deg,rgba(0,0,0,.08) 0 3px,transparent 3px 9px);pointer-events:none}
@@ -340,7 +340,7 @@ a.pill{color:inherit}
 .art .gx{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;background:radial-gradient(circle at 80% 12%,hsl(calc(var(--hue) + 45) 85% 75% / .85) 0 20%,transparent 21%),linear-gradient(155deg,hsl(var(--hue) 62% 50%),hsl(calc(var(--hue) + 35) 55% 22%))}
 .art .gx b{font:italic 600 34cqw/1 var(--serif);color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.35);letter-spacing:-.02em}
 .art .gx em{position:absolute;right:7%;bottom:5%;font-style:normal;font-size:24cqw;line-height:1;filter:drop-shadow(0 1px 3px rgba(0,0,0,.4))}
-.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#fff}
+.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#fff;opacity:0;transition:opacity .25s}.art img.ok{opacity:1}.art.pic .gx{visibility:hidden}.art.pic{background:#1a1d2b}.art img.fit{object-fit:contain!important;background:transparent;padding:9%;box-sizing:border-box;filter:drop-shadow(0 2px 6px rgba(0,0,0,.35))}.art img.bd{opacity:1;object-fit:cover!important;filter:blur(10px) saturate(1.3) brightness(.85);transform:scale(1.5);background:#fff}
 .sky{--t1:transparent;--t2:transparent}
 body[class*="th-"] .a2{--c:var(--t1)}body[class*="th-"] .a3{--c:var(--t2)}
 #thbadge{font-size:18px;margin-left:2px;line-height:1}
@@ -691,7 +691,7 @@ S.geo=LS.get('geo',null);S.gper=LS.get('gper','night');
 const NAT=window.NJR||null;let natList=[],natLoaded=false,natErr='',song='';
 const slim=x=>({u:x.u,n:x.n,url:x.url,fav:x.fav,cc:x.cc,c:x.c,tags:x.tags,hls:x.hls});
 const natSync=k=>{if(!NAT)return;try{const a=k==='presets'?S.presets.filter(Boolean):S[k];NAT.sync(k,JSON.stringify((a||[]).slice(0,40).map(slim)))}catch{}};
-const save=(...k)=>k.forEach(x=>{LS.set(x,S[x]);if(['presets','favs','recent'].includes(x))natSync(x)});
+const save=(...k)=>k.forEach(x=>{LS.set(x,S[x]);if(['presets','favs','recent'].includes(x))natSync(x);if((x==='presets'||x==='favs')&&view==='library'){const l=document.querySelector('.lstats');if(l)try{l.outerHTML=libStats()}catch{}}});
 /* Tester mode is PIN-locked: only Daniel knows the code. (Turning it OFF needs no code.) */
 const TPIN={s:'954c68ba928f058b',h:'bd4d011c3d179f34b0830a916b07598995c40cf2b016aef42544820cd5712048',i:200000};let tpinTries=0;
 async function pinOK(p){try{const e=new TextEncoder(),k=await crypto.subtle.importKey('raw',e.encode(p),'PBKDF2',false,['deriveBits']),b=await crypto.subtle.deriveBits({name:'PBKDF2',salt:e.encode(TPIN.s),iterations:TPIN.i,hash:'SHA-256'},k,256);return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')===TPIN.h}catch{return false}}
@@ -705,8 +705,14 @@ const flag=cc=>cc&&cc.length===2?String.fromCodePoint(...[...cc.toUpperCase()].m
 const initials=n=>esc((n||'?').replace(/[^\p{L}\p{N} ]/gu,'').trim().split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase()||'♪');
 const GLYPH=[['jazz','🎷'],['blues','🎷'],['classic rock','🎸'],['rock','🎸'],['metal','🤘'],['classical','🎻'],['piano','🎹'],['opera','🎭'],['sport','⚽'],['news','📰'],['talk','🎙️'],['dance','🪩'],['house','🪩'],['techno','🎛️'],['electronic','🎛️'],['chill','🌙'],['lounge','🍸'],['ambient','✨'],['sleep','😴'],['lofi','☕'],['lo-fi','☕'],['country','🤠'],['folk','🪕'],['80s','📼'],['70s','🕺'],['60s','🌼'],['90s','💿'],['oldies','📻'],['hip hop','🎤'],['hiphop','🎤'],['rap','🎤'],['reggae','🌴'],['latin','💃'],['salsa','💃'],['soul','💜'],['r&b','💜'],['christian','🕊️'],['gospel','🕊️'],['kids','🧸'],['children','🧸'],['christmas','🎄'],['pop','⭐'],['indie','🎧'],['world','🌍']];
 const glyph=st=>{const t=(st.tags||[]).join(' ').toLowerCase();return(GLYPH.find(([k])=>t.includes(k))||[0,'📻'])[1]};
-const artSrc=st=>{if(st.fav)return st.fav;try{const h=new URL(st.home).hostname;return h?`https://www.google.com/s2/favicons?sz=128&domain=${encodeURIComponent(h)}`:''}catch{return''}};
-const artImg=st=>{const u=artSrc(st);return u?`<img src="${esc(u)}" alt="" loading="lazy" referrerpolicy="no-referrer" onload="if(this.naturalWidth<48)this.remove()" onerror="this.remove()">`:''};
+/* Station logos: try the station's own logo, then its http logo over https, then its website icon; else the drawn tile.
+   Tiny or blank logos are skipped. Square logos fill the tile; wide or tall ones sit whole on a soft blurred copy of themselves. */
+const artC=st=>{const c=[st.fav,st.fav2];try{const h=new URL(st.home).hostname;if(h)c.push(`https://www.google.com/s2/favicons?sz=128&domain=${encodeURIComponent(h)}`)}catch{}return[...new Set(c.filter(Boolean))]};
+const artSrc=st=>artC(st)[0]||'';
+window.njrArt=(im,bad)=>{try{if(!bad&&im.naturalWidth>=48){const r=im.naturalWidth/im.naturalHeight;if(r<.8||r>1.25){im.classList.add('fit');
+      const bd=document.createElement('img');bd.className='bd';bd.alt='';bd.src=im.src;bd.referrerPolicy='no-referrer';im.before(bd)}im.classList.add('ok');im.parentElement&&im.parentElement.classList.add('pic');return}
+    const n=(im.dataset.alt||'').split('|').filter(Boolean);if(n.length){im.dataset.alt=n.slice(1).join('|');im.src=n[0]}else im.remove()}catch{im.remove()}};
+const artImg=st=>{const c=artC(st);return c.length?`<img src="${esc(c[0])}" data-alt="${esc(c.slice(1).join('|'))}" alt="" loading="lazy" referrerpolicy="no-referrer" onload="njrArt(this)" onerror="njrArt(this,1)">`:''};
 const lgo=(st,cls='lg')=>`<div class="${cls} art" style="--hue:${hueOf(st.n)}"><i class="gx"><b>${initials(st.n)}</b><em>${glyph(st)}</em></i>${artImg(st)}</div>`;
 
 /* ---------- radio directory (radio-browser.info, a free community directory) ---------- */
@@ -736,20 +742,82 @@ async function rb(path,ttl=6*36e5){const key='c:'+path,hit=CACHE[key]||(()=>{try
       const r=await fetch(RB[i]+path,{signal:c.signal});clearTimeout(to);if(!r.ok)throw new Error(r.status);const d=await r.json();
       if(i!==rbOk){rbOk=i;LS.set('rbOk',i)}CACHE[key]={t:Date.now(),d};try{sessionStorage.setItem('njr'+key,JSON.stringify(CACHE[key]))}catch{}return d}catch(e){err=e}}
   throw err||new Error('offline')}
-const mk=x=>({u:x.stationuuid,n:(x.name||'').trim().replace(/\s+/g,' '),url:x.url_resolved||x.url,fav:/^https:/.test(x.favicon||'')?x.favicon:'',tags:(x.tags||'').split(',').map(t=>t.trim()).filter(Boolean).slice(0,4),cc:x.countrycode||'',c:x.country||'',br:x.bitrate||0,hls:!!x.hls,home:x.homepage||'',la:x.geo_lat,lo:x.geo_long,rg:x.state||''});
+/* "0R - SPA LOUNGE || Relax, Spa, Calm…" → "0R - SPA LOUNGE": cut keyword lists stuck on the end of station names. */
+const stName=n=>{n=String(n||'').trim().replace(/\s+/g,' ');const a=n.split(/\s*(?:\|\||::|\s\|\s|\s~\s)\s*/)[0];if(a.length>=3)n=a;
+  const d=n.match(/^(.{3,}?)\s[-–—]\s(.+)$/);if(d&&(d[2].match(/,/g)||[]).length>=2)n=d[1];return n};
+const ccName=(cc,c)=>{try{return cc?new Intl.DisplayNames(['en-GB'],{type:'region'}).of(cc.toUpperCase()):c}catch{return c||''}};
+const mk=x=>({u:x.stationuuid,n:stName(x.name),url:x.url_resolved||x.url,fav:/^https:/.test(x.favicon||'')?x.favicon:'',fav2:/^http:\/\//i.test(x.favicon||'')?x.favicon.replace(/^http:/i,'https:'):'',tags:(x.tags||'').split(',').map(t=>t.trim()).filter(Boolean).slice(0,4),cc:x.countrycode||'',c:ccName(x.countrycode,x.country||''),br:x.bitrate||0,hls:!!x.hls,home:x.homepage||'',la:x.geo_lat,lo:x.geo_long,rg:x.state||''});
 const good=x=>(NAT?/^https?:/i:/^https:/i).test(x.url_resolved||'')&&x.lastcheckok!==0&&x.name;
 async function stations(q={},n=60,ttl){const p=new URLSearchParams({hidebroken:'true',...(NAT?{}:{is_https:'true'}),order:'clickcount',reverse:'true',limit:String(n*2),...q});
   const d=await rb('/json/stations/search?'+p,ttl);const seen=new Set();return d.filter(good).map(mk).filter(s=>{const k=s.n.toLowerCase();if(seen.has(k))return false;seen.add(k);return true}).slice(0,n)}
 /* Forgiving station search: ignores punctuation ("kerrang radio" finds "Kerrang! Radio"), word order and filler words. */
 const sNorm=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/&/g,' and ').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
 const SSTOP=new Set('radio fm am the station online live uk digital dab and of'.split(' '));
+/* Smarter search, all on the phone: style words ("chill", "workout"), countries ("rock in Spain", "Irish news"),
+   spelling slips ("clasic fm"), favourites and recent first. Nothing extra leaves the phone. */
+const SSYN={chill:'chillout',chilled:'chillout',chillout:'chillout',relax:'chillout',relaxing:'chillout',calm:'ambient',sleep:'ambient',sleepy:'ambient',ambient:'ambient',
+  study:'lofi',studying:'lofi',focus:'lofi',lofi:'lofi','lo fi':'lofi',workout:'dance',gym:'dance',running:'dance',party:'dance',club:'dance',dance:'dance',
+  edm:'electronic',electronic:'electronic',techno:'techno',house:'house',trance:'trance',dnb:'drum and bass','drum and bass':'drum and bass',jungle:'drum and bass',
+  rap:'hip hop',hiphop:'hip hop','hip hop':'hip hop',rnb:'rnb','r and b':'rnb',grime:'grime',garage:'uk garage',
+  footy:'sports',football:'sports',soccer:'sports',sport:'sports',sports:'sports',cricket:'cricket',rugby:'sports',
+  talk:'talk',talking:'talk',speech:'talk',chat:'talk',news:'news',podcast:'talk',comedy:'comedy',
+  xmas:'christmas',christmas:'christmas',festive:'christmas',
+  sixties:'60s','60s':'60s',seventies:'70s','70s':'70s',eighties:'80s','80s':'80s',nineties:'90s','90s':'90s',noughties:'2000s','00s':'2000s','2000s':'2000s',
+  oldies:'oldies',golden:'oldies',jazz:'jazz',rock:'rock',pop:'pop',metal:'metal',indie:'indie',soul:'soul',funk:'funk',blues:'blues',folk:'folk',
+  country:'country',reggae:'reggae',classical:'classical',orchestra:'classical',opera:'classical',punk:'punk',disco:'disco',gospel:'gospel',christian:'christian',
+  worship:'christian',kids:'kids',children:'kids',latin:'latin',salsa:'latin',kpop:'k-pop','k pop':'k-pop',bollywood:'bollywood',anime:'anime',lounge:'lounge',
+  acoustic:'acoustic',instrumental:'instrumental',piano:'piano',soundtrack:'soundtrack',films:'soundtrack',movie:'soundtrack',retro:'oldies',hits:'hits'};
+const SCTRY={uk:'GB',britain:'GB',british:'GB',england:'GB',scotland:'GB',scottish:'GB',wales:'GB',welsh:'GB',irish:'IE',usa:'US',america:'US',american:'US',
+  canadian:'CA',australian:'AU',aussie:'AU',kiwi:'NZ',french:'FR',german:'DE',spanish:'ES',italian:'IT',dutch:'NL',polish:'PL',portuguese:'PT',brazilian:'BR',
+  mexican:'MX',greek:'GR',swedish:'SE',norwegian:'NO',danish:'DK',finnish:'FI',japanese:'JP',korean:'KR',indian:'IN',turkish:'TR',russian:'RU',ukrainian:'UA',
+  jamaican:'JM',nigerian:'NG',belgian:'BE',swiss:'CH',austrian:'AT',czech:'CZ',hungarian:'HU',romanian:'RO',chinese:'CN',filipino:'PH',thai:'TH'};
+let SCN=null;const sCountry=w=>{if(!SCN){SCN={};COUNTRIES.forEach(([c,n])=>{SCN[sNorm(n)]=c})}return SCTRY[w]||SCN[w]||null};
+const sLev=(a,b)=>{if(Math.abs(a.length-b.length)>2)return 9;let p=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[b.length]};
+const sNear=(w,nw)=>nw.some(x=>x===w||x.startsWith(w)||(w.length>=4&&sLev(w,x.slice(0,w.length+1))<=(w.length>=7?2:1))||(w.length>=4&&sLev(w,x)<=(w.length>=7?2:1)));
+const SSEEN=new Map();
+/* Read a search: which words are styles, which a country, and what's left (a name). */
+function sParse(all){let ws=all.split(' ').filter(Boolean),tags=[],cc=null,rest=[];
+  for(let i=0;i<ws.length;i++){const two=ws[i]+' '+ws[i+1],three=two+' '+ws[i+2];
+    if(SSYN[three]){tags.push(SSYN[three]);i+=2;continue}if(ws[i+1]&&SSYN[two]){tags.push(SSYN[two]);i++;continue}
+    if(ws[i+1]&&sCountry(two)&&!cc){cc=sCountry(two);i++;continue}
+    if(SSYN[ws[i]]){tags.push(SSYN[ws[i]]);continue}if(!cc&&sCountry(ws[i])){cc=sCountry(ws[i]);continue}
+    if(ws[i]!=='in'&&ws[i]!=='from'&&ws[i]!=='music'&&!SSTOP.has(ws[i]))rest.push(ws[i])}
+  return{tags:[...new Set(tags)].slice(0,2),cc,rest}}
 async function smartSearch(sq,scc,n){const base=scc?{countrycode:scc}:{};if(!sq)return stations(base,n);
   const all=sNorm(sq),words=all.split(' ').filter(Boolean),key=words.filter(w=>!SSTOP.has(w)),core=key.length?key:words;
+  const P=sParse(all),cc=scc||P.cc,cb=cc?{countrycode:cc}:{},smart=P.tags.length||(P.cc&&!scc);
   const qs=[sq];if(all&&all!==sq.toLowerCase().trim())qs.push(all);const lw=[...core].sort((a,b)=>b.length-a.length)[0];if(lw&&lw!==all)qs.push(lw);
   if(core.length>1)qs.push(core.join(' '));
-  const res=await Promise.all([...new Set(qs)].map(q=>stations({...base,name:q},n).catch(()=>[])));const m=new Map();res.flat().forEach(x=>{if(!m.has(x.u))m.set(x.u,x)});
-  const flat=all.replace(/ /g,'');const score=x=>{const nn=sNorm(x.n),nf=nn.replace(/ /g,'');if(nn===all||nf===flat)return 4;if(nn.startsWith(all)||nf.startsWith(flat))return 3;if(nf.includes(flat))return 2;return core.every(w=>nn.includes(w))?1:0};
-  return[...m.values()].map((x,i)=>[x,score(x),i]).filter(a=>a[1]>0).sort((a,b)=>b[1]-a[1]||a[2]-b[2]).map(a=>a[0]).slice(0,n)}
+  const jobs=[...new Set(qs)].map(q=>stations({...base,name:q},n).catch(()=>[]));
+  if(smart){P.tags.forEach(t=>jobs.push(stations({...cb,tag:t},n).catch(()=>[])));
+    if(P.rest.length)jobs.push(stations({...cb,name:P.rest.join(' ')},n).catch(()=>[]));else if(!P.tags.length&&P.cc)jobs.push(stations(cb,n).catch(()=>[]))}
+  const m=new Map(),add=x=>{if(!m.has(x.u))m.set(x.u,x)};(await Promise.all(jobs)).flat().forEach(add);
+  const flat=all.replace(/ /g,''),favs=new Set(S.favs.map(x=>x.u)),rec=new Set(S.recent.map(x=>x.u));
+  const nameScore=x=>{const nn=sNorm(x.n),nf=nn.replace(/ /g,'');if(nn===all||nf===flat)return 4;if(nn.startsWith(all)||nf.startsWith(flat))return 3;if(nf.includes(flat))return 2;return core.every(w=>nn.includes(w))?1:0};
+  const smartScore=x=>{if(!smart)return 0;const nn=sNorm(x.n),tg=(x.tags||[]).join(' ').toLowerCase();if(cc&&x.cc!==cc)return 0;
+    const restOk=!P.rest.length||P.rest.every(w=>nn.includes(w)),tagOk=!P.tags.length||P.tags.some(t=>tg.includes(t)||nn.includes(t));
+    return restOk&&tagOk?(P.rest.length?2.5:2):0};
+  const fuzzy=x=>{const nw=sNorm(x.n).split(' ');return core.length&&core.every(w=>w.length<3?nw.includes(w):sNear(w,nw))?.8:0};
+  const score=x=>{const b=Math.max(nameScore(x),smartScore(x));return b?b+(favs.has(x.u)?.6:rec.has(x.u)?.3:0):0};
+  let out=[...m.values()].map((x,i)=>[x,score(x),i]).filter(a=>a[1]>0);
+  let close=false;
+  if(out.length<3&&core.some(w=>w.length>=4)){ // spelling slips: look wider, then keep near matches
+    const long=core.filter(w=>w.length>=4).sort((a,b)=>b.length-a.length)[0],ps=[long.slice(0,Math.max(3,Math.ceil(long.length*.6))),long.slice(-Math.max(3,Math.ceil(long.length*.6)))];
+    (await Promise.all(ps.map(q=>stations({...base,name:q},n*2).catch(()=>[])))).flat().forEach(add);
+    [...S.favs,...S.recent,...S.presets.filter(Boolean),...SSEEN.values()].forEach(add);
+    const have=new Set(out.map(a=>a[0].u));const extra=[...m.values()].map((x,i)=>[x,have.has(x.u)?0:fuzzy(x)+(favs.has(x.u)?.6:0),i]).filter(a=>a[1]>0&&(!scc||a[0].cc===scc));
+    if(extra.length){close=!out.length;out=out.concat(extra)}}
+  const r=out.sort((a,b)=>b[1]-a[1]||a[2]-b[2]).map(a=>a[0]).slice(0,n);
+  r.forEach(x=>{if(SSEEN.size<400)SSEEN.set(x.u,x)});
+  r.note=close?`No exact match — closest to “${sq}”`:smart?`Including ${[...P.tags.map(t=>t.replace(/^./,c=>c.toUpperCase())),P.cc&&!scc?cName(P.cc):''].filter(Boolean).join(' · ')} stations`:'';
+  return r}
+/* "More like this": same style, same country first. */
+async function likeSheet(st){if(!st)return;sheet(`<h3>More like ${esc(st.n)}</h3><div id="likeres">${skRows(5)}</div>`);
+  const t=(st.tags||[]).map(x=>x.toLowerCase().trim()).filter(x=>x.length>1&&!SSTOP.has(x)).slice(0,2);
+  try{const jobs=t.length?t.flatMap(x=>[st.cc?stations({tag:x,countrycode:st.cc},25).catch(()=>[]):null,stations({tag:x},25).catch(()=>[])].filter(Boolean)):[stations(st.cc?{countrycode:st.cc}:{},30)];
+    const m=new Map(),me=sNorm(st.n);(await Promise.all(jobs)).flat().forEach(x=>{if(x.u!==st.u&&sNorm(x.n)!==me&&!m.has(x.u))m.set(x.u,x)});
+    const a=[...m.values()].slice(0,30),el=$('#likeres');if(el)el.innerHTML=a.length?`<p class="dim" style="font-size:13px;margin:0 0 6px">${esc(t.length?t.join(' · '):cName(st.cc))}</p>`+rows(a,'More like '+st.n):'<p class="dim">Nothing similar found.</p>'}
+  catch{const el=$('#likeres');if(el)el.innerHTML=errBox()}}
 function click(st){fetch(RB[rbOk]+'/json/url/'+st.u).catch(()=>{})}
 const MOODS=[['Chill','chillout','#86d9a8'],['Jazz','jazz','#ffad6b'],['80s','80s','#ff9ccc'],['70s','70s','#ffd166'],['90s','90s','#b8a2ff'],['Rock','rock','#ff8a8a'],['Lo-fi','lofi','#86b4ff'],['Classical','classical','#d9c7a7'],['Soul','soul','#ffad6b'],['Dance','dance','#ff9ccc'],['Indie','indie','#86d9a8'],['Country','country','#ffd166'],['Ambient','ambient','#86b4ff'],['News & talk','news','#a3a7b8'],['Sport','sports','#86d9a8'],['Reggae','reggae','#86d9a8'],['Blues','blues','#86b4ff'],['Folk','folk','#d9c7a7'],['Hip hop','hip hop','#b8a2ff'],['Metal','metal','#ff8a8a'],['Oldies','oldies','#ffd166']];
 const COUNTRIES=(()=>{const C='GB IE US CA AU NZ AD AE AF AL AM AO AR AT AZ BA BB BD BE BF BG BH BJ BM BN BO BR BS BT BW BY BZ CD CH CI CL CM CN CO CR CU CV CY CZ DE DK DM DO DZ EC EE EG ES ET FI FJ FO FR GA GE GG GH GI GL GM GN GR GT GY HK HN HR HT HU ID IL IM IN IQ IR IS IT JE JM JO JP KE KG KH KR KW KZ LA LB LC LI LK LR LT LU LV LY MA MC MD ME MG MK ML MM MN MO MT MU MV MW MX MY MZ NA NE NG NI NL NO NP OM PA PE PG PH PK PL PR PS PT PY QA RE RO RS RU RW SA SC SD SE SG SI SK SL SM SN SO SR SV SY TG TH TJ TM TN TO TR TT TW TZ UA UG UY UZ VA VC VE VN WS XK YE ZA ZM ZW'.split(' ');let dn;try{dn=new Intl.DisplayNames(['en-GB'],{type:'region'})}catch{}const nm=c=>{try{return dn?dn.of(c):c}catch{return c}};const top=['GB','IE','US','CA','AU','NZ'];return[...top.map(c=>[c,nm(c)]),...C.filter(c=>!top.includes(c)).map(c=>[c,nm(c)]).sort((a,b)=>a[1].localeCompare(b[1]))]})();
@@ -768,8 +836,14 @@ function play(st,from){if(!st)return;if(LS.get('saver',false)&&!st.lite&&!(from&
     lighter(st).then(a=>{play0(a||st,{...(from||{}),sv:1});if(a)toast(`📉 Data saver: lighter ${a.br}k stream`)});return}play0(st,from)}
 function play0(st,from){if(!st)return;if(miniHidden){miniHidden=false;LS.set('miniHidden',false)}if(cur?.u!==st.u)logEnd();cur=st;S.last=st;save('last');if(from){list=from.list||list;listName=from.name||listName}
   S.recent=[st,...S.recent.filter(x=>x.u!==st.u)].slice(0,30);save('recent');
-  buffering=true;playing=false;setState();staticOn();song='';applyVol(stVol(st));wantPlay=true;reconnN=0;if(NAT&&cast.on){NAT.castPlay(JSON.stringify(slim(st)))}else if(NAT){let L=(from?.list||(list.length?list:S.presets.filter(Boolean))).filter(Boolean),i=L.findIndex(x=>x.u===st.u);if(i<0){L=[st];i=0}else if(st.lite){L=[...L];L[i]=st}natList=L;natLoaded=true;natErr='';NAT.playList(JSON.stringify(L.map(slim)),i)}else{au.src=st.url;au.play().catch(e=>{buffering=false;staticOff();setState();if(e.name==='NotAllowedError')toast('Tap play to start');else toast('That station isn’t answering — try another')})}
+  deadU=null;clearTimeout(startT);if(!(from&&from.step)){skipDir=0;skipN=0}if(!NAT)startT=setTimeout(()=>{if(cur?.u===st.u&&buffering&&!playing&&webPlayed!==st.u){logErr('no answer: '+st.n);try{au.pause()}catch{}if(!onDead(st))toast(webFail(st),7000)}},20000);
+  buffering=true;playing=false;setState();staticOn();song='';applyVol(stVol(st));wantPlay=true;reconnN=0;if(NAT&&cast.on){NAT.castPlay(JSON.stringify(slim(st)))}else if(NAT){let L=(from?.list||(list.length?list:S.presets.filter(Boolean))).filter(Boolean),i=L.findIndex(x=>x.u===st.u);if(i<0){L=[st];i=0}else if(st.lite){L=[...L];L[i]=st}natList=L;natLoaded=true;natErr='';NAT.playList(JSON.stringify(L.map(slim)),i)}else{au.src=st.url;au.play().catch(e=>{buffering=false;staticOff();setState();if(e.name==='NotAllowedError')toast('Tap play to start');else if(e.name!=='AbortError'&&!onDead(st))toast('That station isn’t answering — try another')})}
   click(st);meta();renderAll();firstFly()}
+/* A station that isn't answering: say so (not "Live"), and when it came from Next / the dial, quietly try the next one (up to 4). */
+let deadU=null,skipDir=0,skipN=0,startT=0;
+function onDead(st){if(!st)return false;deadU=st.u;buffering=false;playing=false;staticOff();setState();
+  if(skipDir&&skipN<4&&cur?.u===st.u){skipN++;toast('⏭ '+st.n+' isn’t answering — trying the next one',3500);const d=skipDir;setTimeout(()=>{if(cur?.u===st.u&&!playing)step(d)},900);return true}
+  skipN=0;skipDir=0;return false}
 let wantPlay=false,reconn=false,reconnN=0,reconnT=0,webPlayed=null,cast={on:false,dev:'',s:'off'};
 function webRetry(){if(!cur||!wantPlay||NAT)return;try{au.src=cur.url;au.load();au.play().catch(()=>{})}catch{}}
 addEventListener('online',()=>{if(reconn&&!NAT){clearTimeout(reconnT);setTimeout(webRetry,800)}});
@@ -781,12 +855,12 @@ window.njrCast=e=>{const was=cast.on,wasPlay=cast.s==='playing';cast={on:!!e.on,
 const stVol=st=>st&&S.svol[st.u]!=null?S.svol[st.u]:S.vol;
 function applyVol(v){au.volume=v;if(NAT)NAT.setVolume(v);const r=$('#volr');if(r)r.value=v}
 function toggle(){if(!cur)return;if(NAT&&cast.on){NAT.castToggle();return}wantPlay=!(playing||buffering);if(NAT){if(playing||buffering){NAT.pause()}else if(natLoaded){buffering=true;setState();staticOn();NAT.resume()}else play(cur);return}if(playing){au.pause()}else if(au.src&&au.src===cur.url&&au.readyState>1){au.play().catch(()=>play(cur))}else play(cur)}
-function step(d){if(!cur)return;let L=list.length?list:S.presets.filter(Boolean);if(!L.length)L=S.recent;let i=L.findIndex(x=>x.u===cur.u);i=(i+d+L.length)%L.length;play(L[i]);if(window.knobTurn)knobTurn(d)}
+function step(d){if(!cur)return;let L=list.length?list:S.presets.filter(Boolean);if(!L.length)L=S.recent;let i=L.findIndex(x=>x.u===cur.u);i=(i+d+L.length)%L.length;if(L[i].u===cur.u&&deadU===cur.u){skipDir=0;return}skipDir=d;play(L[i],{step:1});if(window.knobTurn)knobTurn(d)}
 window.njrNative=e=>{if(cast.on)return;const was=playing;if(e.n>0)natLoaded=true;
   if(e.u&&e.u!==cur?.u){const st=[...natList,...S.presets.filter(Boolean),...S.favs,...S.recent].find(x=>x.u===e.u);if(st){logEnd();cur=st;S.last=st;save('last');S.recent=[st,...S.recent.filter(x=>x.u!==st.u)].slice(0,30);save('recent');renderAll();if(carOn)carTick()}}
   const wasRc=reconn;reconn=e.s==='reconnecting';playing=e.s==='playing';buffering=e.s==='buffering'||reconn;if(!buffering)staticOff();
   if(reconn&&!wasRc)toast('📶 Signal dropped — reconnecting…');if(wasRc&&playing)toast('✓ Back on air');
-  if(e.err&&e.err!==natErr){buffering=false;toast('Couldn’t tune in to '+(cur?.n||'that station')+' — try another station')}natErr=e.err||'';
+  if(e.err&&e.err!==natErr&&onDead(cur)){natErr=e.err}else if(e.err&&e.err!==natErr){buffering=false;toast('Couldn’t tune in to '+(cur?.n||'that station')+' — try another station')}natErr=e.err||'';
   if(playing&&!was)logStart();if(!playing&&was)logEnd();
   {const ns=tidySong(e.song||'');if(ns!==song){song=ns;showSong()}}setState()};
 /* Some stations send song titles with HTML codes in them (e.g. &#8212; for a dash) — turn them back into the real characters. */
@@ -804,10 +878,10 @@ try{const h=LS.get('songs',[]);if(h.some(x=>/\b[A-Za-z_]+="|https?:\/\/|\s\|\s/.
 function unent(s){if(!s||s.indexOf('&')<0)return s;const N={amp:'&',lt:'<',gt:'>',quot:'"',apos:"'",nbsp:' ',mdash:'—',ndash:'–',hellip:'…',rsquo:'’',lsquo:'‘',rdquo:'”',ldquo:'“'};
   return s.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi,(m,c)=>c[0]==='#'?(()=>{const n=c[1]==='x'||c[1]==='X'?parseInt(c.slice(2),16):+c.slice(1);try{return n>0&&n<0x110000?String.fromCodePoint(n):m}catch{return m}})():(N[c.toLowerCase()]??m))}
 function showSong(){logSong();renderMini();if(A11Y().sr&&song){let l=document.getElementById('srlive');if(!l){l=document.createElement('div');l.id='srlive';l.className='srlive';l.setAttribute('aria-live','polite');document.body.appendChild(l)}l.textContent='Now playing: '+song+(cur?' on '+cur.n:'')}const r=$('#rsong');if(r)r.textContent=song?'♪ '+song:'';$$('.lsong').forEach(x=>x.textContent=song?'♪ '+song:[cur?.c,cur?.tags?.[0]].filter(Boolean).join(' · '));carTick()}
-au.addEventListener('playing',()=>{if(reconn)toast('✓ Back on air');reconn=false;reconnN=0;webPlayed=cur?.u;playing=true;buffering=false;staticOff();setState();logStart();if(sleepFade)au.volume=stVol(cur)});
+au.addEventListener('playing',()=>{if(reconn)toast('✓ Back on air');reconn=false;reconnN=0;webPlayed=cur?.u;playing=true;buffering=false;deadU=null;skipN=0;clearTimeout(startT);staticOff();setState();logStart();if(sleepFade)au.volume=stVol(cur)});
 au.addEventListener('pause',()=>{if(!reconn)wantPlay=false;playing=false;buffering=false;staticOff();setState();logEnd()});
 au.addEventListener('waiting',()=>{buffering=true;setState()});
-au.addEventListener('error',()=>{if(!cur)return;if(webPlayed===cur.u&&wantPlay&&reconnN<10){if(!reconn)toast('📶 Signal dropped — reconnecting…');reconn=true;buffering=true;playing=false;setState();clearTimeout(reconnT);reconnT=setTimeout(webRetry,[2,3,5,8,12,15,20,30,30,30][reconnN++]*1e3);return}reconn=false;buffering=false;playing=false;staticOff();setState();toast('Couldn’t tune in to '+cur.n+' — try another station')});
+au.addEventListener('error',()=>{if(!cur)return;if(webPlayed===cur.u&&wantPlay&&reconnN<10){if(!reconn)toast('📶 Signal dropped — reconnecting…');reconn=true;buffering=true;playing=false;setState();clearTimeout(reconnT);reconnT=setTimeout(webRetry,[2,3,5,8,12,15,20,30,30,30][reconnN++]*1e3);return}reconn=false;clearTimeout(startT);if(!onDead(cur))toast('Couldn’t tune in to '+cur.n+' — try another station',7000)});
 function meta(){if(NAT||!('mediaSession' in navigator)||!cur)return;
   /* iPhone lock screen, CarPlay "Now Playing", Bluetooth and smart watches: station name, where it's from, its logo (https only, with the app icon as a fallback) */
   try{const fav=/^https:\/\//.test(cur.fav||'')?cur.fav:'',icon=[{src:'icon-512.png',sizes:'512x512',type:'image/png'},{src:'icon-192.png',sizes:'192x192',type:'image/png'}];
@@ -833,7 +907,7 @@ let sleepAt=0,sleepFade=false;setInterval(()=>{if(!sleepAt)return;const left=sle
 /* ---------- views ---------- */
 const TABS=[['home','home'],['dial','dial'],['sport','ball'],['search','search'],['library','lib']];
 let view='home',renderTok=0;const VIEWS={};
-$('#tabs').innerHTML=TABS.map(([t,i])=>`<button data-tab="${t}" aria-label="${({home:'Home',dial:'Radio dial',library:'Favourites and library',search:'Search',sport:'Sport',globe:'Globe'})[t]||t}">${ic(i)}</button>`).join('');
+$('#tabs').innerHTML=TABS.map(([t,i])=>`<button data-tab="${t}" aria-label="${({home:'Home',dial:'Radio dial',library:'Favourites and library',search:'Search',sport:'Sport',globe:'Globe'})[t]||t}">${ic(i)}<span class="tl" aria-hidden="true">${({home:'Home',dial:'Dial',library:'Library',search:'Search',sport:'Sport',globe:'Globe'})[t]||t}</span></button>`).join('');
 function go(v){view=v;$$('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===v));window.scrollTo(0,0);render()}
 function render(){document.body.dataset.view=view;const tok=++renderTok;VIEWS[view]($('#view'),tok)}
 const sec=(t,body,sub='',n='')=>`<section class="sec"><div class="sh"><h2>${n?`<i>${n}</i>`:''}${t}</h2>${sub?`<p>${sub}</p>`:''}</div>${body}</section>`;
@@ -918,14 +992,16 @@ async function globeSpin(){if(globeBusy)return;globeBusy=true;const out=$('#gres
   const tzs=cc=>[CT[cc].tz,...ZONES.filter(z=>z[0]===cc).map(z=>z[2])].filter(Boolean);
   let el=all.filter(c=>per[0]==='any'||tzs(c.iso_3166_1).some(tz=>okHour(per,tz)));if(!el.length)el=all;
   const fresh=el.filter(c=>!seen.includes(c.iso_3166_1));if(fresh.length>=3)el=fresh;
-  let st,z;for(let tries=0;tries<4&&!st&&el.length;tries++){
-    const tot=el.reduce((a,c)=>a+c.stationcount,0);let r0=rnd(tot),k=0;while(k<el.length-1&&r0>=el[k].stationcount){r0-=el[k].stationcount;k++}
-    const cc=el.splice(k,1)[0].iso_3166_1,p0=gPlace(cc,''),feat=G.feats?.find(f=>f.id===(ISO[cc]||CT[cc].n));
-    const ll=p0.ll||(feat&&window.d3?d3.geoCentroid(feat).reverse():null)||CT[cc].ll||[0,0];
-    const look=(async()=>{try{const tr=await trueRandom({countrycode:cc},6);if(tr.length>=2)return tr;return await stations({countrycode:cc,order:'random'},40,0)}catch{return[]}})();
-    const[,r]=await Promise.all([gSpinTo(ll[0],ll[1],flag(cc)+' '+p0.name.replace(/^the /,''),feat),look]);
+  /* Look up several countries at once while the globe turns gently, then make one spin to the winner — no long empty spins. */
+  const picks=[];for(let k=0;k<4&&el.length;k++){const tot=el.reduce((a,c)=>a+c.stationcount,0);let r0=rnd(tot),q=0;while(q<el.length-1&&r0>=el[q].stationcount){r0-=el[q].stationcount;q++}picks.push(el.splice(q,1)[0].iso_3166_1)}
+  let idle=true;const t0=performance.now(),turn=()=>{if(!idle)return;G.rot=[G.rot[0]+.6,G.rot[1],0];if(!playful())gDraw();const sec=Math.round((performance.now()-t0)/1e3);const sp=$('#gres .gwhere span');if(sp&&sec>=4)sp.textContent=`Tuning in to ${picks.length} countries… ${sec}s`;requestAnimationFrame(turn)};requestAnimationFrame(turn);
+  const look=cc=>Promise.race([(async()=>{try{const tr=await trueRandom({countrycode:cc},6);if(tr.length>=2)return tr;return await stations({countrycode:cc,order:'random'},40,0)}catch{return[]}})(),new Promise(r=>setTimeout(()=>r([]),12000))]);
+  const found=await Promise.all(picks.map(look));idle=false;
+  let st,z,cc;for(let k=0;k<picks.length&&!st;k++){const r=found[k];cc=picks[k];
     const nw=r.filter(x=>!heard.has(x.u)),R1=nw.length?nw:r,R2=R1.filter(x=>per[0]==='any'||okHour(per,gPlace(cc,x.rg).tz)),R=R2.length?R2:R1;
     if(R.length){st=R[rnd(R.length)];z=gPlace(cc,st.rg);z=[cc,z.name,z.tz]}}
+  if(st){const p0=gPlace(cc,''),feat=G.feats?.find(f=>f.id===(ISO[cc]||CT[cc].n)),ll=p0.ll||(feat&&window.d3?d3.geoCentroid(feat).reverse():null)||CT[cc].ll||[0,0];
+    const sp=$('#gres .gwhere span');if(sp)sp.textContent='Found one — landing…';await gSpinTo(ll[0],ll[1],flag(cc)+' '+p0.name.replace(/^the /,''),feat)}
   if(z){LS.set('gseen2',[z[0],...seen.filter(x=>x!==z[0])].slice(0,3))}
   globeBusy=false;if(!st){if(out)out.innerHTML=errBox();return}
   if($('#gres'))$('#gres').innerHTML=`<div class="gwhere"><span class="gflag">${flag(z[0])}</span><div><b>${esc(z[1].replace(/^the /,'').replace(/^./,c=>c.toUpperCase()))}</b><span>It’s ${zTime(z[2])} there · ${PERS.find(p=>p[0]!=='any'&&p[3](zHour(z[2])))?.[1].toLowerCase()||''}</span></div></div>${rows([st],'Around the world · '+z[1])}`;
@@ -1086,8 +1162,8 @@ VIEWS.search=async(el,tok)=>{const sug=SSUG[S.country]||SSUG._;el.innerHTML=`<di
   if(!sq&&!scc)return;
   const title=sq?`“${esc(sq)}”`:`${flag(scc)} ${esc(cName(scc))}`;
   try{const r=await smartSearch(sq,scc,50);if(tok!==renderTok)return;
-    $('#sres').innerHTML=r.length?scard(sec(title,rows(r,sq?`“${sq}”`:'Stations'),`${r.length===50?'50+':r.length} station${r.length===1?'':'s'}${scc&&sq?' in '+esc(cName(scc)):''}`,'01'),'🔎','#b8a2ff','#7b5cff')
-      :`<div class="sempty"><div class="semo">🤔</div><b>No stations found</b><span>Try a shorter name, check the spelling, or set the country to “Any country”.</span></div>`;mark()}
+    $('#sres').innerHTML=r.length?scard(sec(title,rows(r,sq?`“${sq}”`:'Stations'),`${r.length===50?'50+':r.length} station${r.length===1?'':'s'}${scc&&sq?' in '+esc(cName(scc)):''}${r.note?' · '+esc(r.note):''}`,'01'),'🔎','#b8a2ff','#7b5cff')
+      :`<div class="sempty"><div class="semo">🤔</div><b>No stations found</b><span>Try a shorter name, a style like “jazz” or “chill”, or set the country to “Any country”.</span></div>`;mark()}
   catch{if(tok===renderTok)$('#sres').innerHTML=errBox()}};
 function bigEv(){if(S.theme==='off')return null;const n0=dayN(new Date()),y=new Date().getFullYear();let best=null;
   for(const e of sportEvents(y-1,y+1)){const t=THEMES[e.id];if(!t||!t.big)continue;const s0=dayN(e.st),day=n0-s0+1;
@@ -1129,7 +1205,11 @@ async function sportStations(cc){const q=[['tag','sport'],['name','sport']];
   const res=await Promise.all(q.map(([k,v])=>stations({countrycode:cc,[k]:v},25).catch(()=>[])));const m=new Map();
   res.flat().forEach(x=>{if(!m.has(x.u))m.set(x.u,x)});let r=[...m.values()];
   if(r.length<3){const t=await stations({countrycode:cc,tag:'talk'},15).catch(()=>[]);t.forEach(x=>{if(!m.has(x.u)){m.set(x.u,x);r.push(x)}})}
-  return r.slice(0,20)}
+  return r.filter(spOk).slice(0,20)}
+/* Keep real sports stations: drop music and news stations that are only loosely tagged "sport" (e.g. Al Jazeera, dance stations). */
+const spOk=x=>{const n=x.n.toLowerCase(),t=(x.tags||[]).join(' ').toLowerCase(),SP=/sport|deport|esporte|futbol|futebol|football|soccer|calcio|fu(ss|ß)ball|voetbal|cricket|espn|baseball|hockey|racing|rugby|golf|tennis|\bnfl\b|\bnba\b|\bmlb\b|\bnhl\b|\bsen\b|talksport|5 ?live/;
+  if(SP.test(n))return true;if(/\b(pop|rock|dance|hits|edm|music|jazz|top ?40|electronic|hip ?hop|rnb|house|techno|latin|reggaeton|oldies|classical)\b/.test(t))return false;
+  if(/news|jazeera|cnn|world service|\binfo\b/.test(n))return false;return SP.test(t)||/\btalk\b/.test(t)};
 /* ---------- football fixtures (ESPN public scoreboard, TheSportsDB fallback) ---------- */
 const FXU='uefa.champions uefa.europa uefa.europa.conf uefa.nations fifa.worldq.uefa uefa.wchampions uefa.weuro',FXI='fifa.world fifa.friendly fifa.cwc fifa.wwc uefa.champions uefa.euro conmebol.america caf.nations afc.asian.cup concacaf.gold';
 const FXL={GB:'eng.1 eng.2 eng.3 eng.4 eng.fa eng.league_cup sco.1 sco.2 sco.tennents sco.cis wal.1 nir.1 eng.w.1',IE:'irl.1 eng.1 sco.1',IM:'eng.1 eng.2',JE:'eng.1 eng.2',GG:'eng.1 eng.2',
@@ -1266,7 +1346,7 @@ VIEWS.sport=async(el,tok)=>{const cn=(COUNTRIES.find(c=>c[0]===S.country)||[S.co
   fxWire(tok);
   const uniq=a=>{const m=new Map();a.forEach(x=>{if(!m.has(x.u))m.set(x.u,x)});return[...m.values()]};
   sportStations(S.country).then(r=>{if(tok!==renderTok||!$('#spcc'))return;$('#spcc').innerHTML=r.length?rows(r,'Sports radio · '+cn):'<div class="empty"><b>No sports stations listed for '+esc(cn)+'</b>The station directory doesn’t have any tagged for sport here yet — try the worldwide list below.</div>';mark()});
-  stations({tag:'sports'},20).then(r=>{if(tok===renderTok&&$('#spww'))$('#spww').innerHTML=r.length?cards(r,'Sports radio worldwide'):'<div class="empty">Nothing here right now.</div>';mark()}).catch(()=>{if($('#spww'))$('#spww').innerHTML=errBox()})};
+  stations({tag:'sports'},40).then(r=>{r=r.filter(spOk).slice(0,20);if(tok===renderTok&&$('#spww'))$('#spww').innerHTML=r.length?cards(r,'Sports radio worldwide'):'<div class="empty">Nothing here right now.</div>';mark()}).catch(()=>{if($('#spww'))$('#spww').innerHTML=errBox()})};
 function libStats(){const wk=Date.now()-7*864e5,secs=S.log.filter(e=>e.t>wk).reduce((a,e)=>a+e.s,0),h=secs/3600,ps=S.presets.filter(Boolean).length;
   return`<div class="lstats"><div style="--a:#ffd166"><b>${S.favs.length}</b><span>favourite${S.favs.length===1?'':'s'}</span></div><div style="--a:#86d9a8"><b>${ps}<small>/6</small></b><span>presets</span></div><div style="--a:#86b4ff"><b>${h>=10?Math.round(h):h>=1?h.toFixed(1):Math.round(secs/60)}<small>${h>=1?'h':'m'}</small></b><span>this week</span></div></div>`}
 VIEWS.library=(el)=>{setTimeout(alarmWire,0);const rc=recapH();el.innerHTML=`<div class="hero"><div class="mono">Your stations</div><h1>Library<b>.</b></h1></div>
@@ -1290,27 +1370,28 @@ function renderAll(){mark();$$('.presets').forEach(p=>p.outerHTML=presetsH());re
 
 /* ---------- players ---------- */
 let miniHidden=LS.get('miniHidden',false);
+const liveTxt=()=>reconn?'Reconnecting':buffering?'Tuning':cur&&deadU===cur.u?'Not answering':playing?'Live':'Paused';
 function renderMini(){const m=$('#mini');if(!cur||(miniHidden&&!playing&&!buffering)){m.hidden=true;document.body.classList.remove('hasmini');return}miniHidden=false;m.hidden=false;document.body.classList.add('hasmini');
-  m.innerHTML=`${lgo(cur)}<div class="meta"><b>${esc(cur.n)}</b><span><i class="live">${reconn?'Reconnecting':buffering?'Tuning':'Live'}</i>${`<em class="ms">${cast.on?'📺 '+esc(cast.dev||'Casting'):song?'♪ '+esc(song):flag(cur.cc)+' '+esc(cur.tags[0]||cur.c||'')}</em>`}</span></div><button class="ib" data-act="favcur" aria-label="Favourite">${isFav(cur)?icf('star'):ic('star')}</button><button class="ib" data-act="toggle" aria-label="Play or pause">${playing||buffering?ic('pause'):ic('play')}</button>`}
+  m.innerHTML=`${lgo(cur)}<div class="meta"><b>${esc(cur.n)}</b><span><i class="live${deadU===cur.u&&!playing&&!buffering?' dead':''}">${liveTxt()}</i>${`<em class="ms">${cast.on?'📺 '+esc(cast.dev||'Casting'):song?'♪ '+esc(song):flag(cur.cc)+' '+esc(cur.tags[0]||cur.c||'')}</em>`}</span></div><button class="ib" data-act="favcur" aria-label="Favourite">${isFav(cur)?icf('star'):ic('star')}</button><button class="ib" data-act="toggle" aria-label="Play or pause">${playing||buffering?ic('pause'):ic('play')}</button>`}
 let npOpen=false;
 const EQ=Array.from({length:22},(_,k)=>`<i style="--d:${(.5+((k*37)%9)/10).toFixed(2)}s;--dl:-${((k*53)%10)/10}s;--h:${(.45+((k*29)%11)/20).toFixed(2)}"></i>`).join('');
 const hueOf=n=>{let h=0;for(const c of n||'')h=(h*31+c.charCodeAt(0))%360;return h};
 setInterval(()=>{const c=$('#rclk');if(c)c.textContent=new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})},15000);
 const SKINS=[['modern','Modern'],['wood','Wooden'],['boom','Boombox'],['car','Car stereo']];
-const mq=t=>t.length>16?`<span class="mq run"><span>${esc(t)}&nbsp;&nbsp;•&nbsp;&nbsp;${esc(t)}&nbsp;&nbsp;•&nbsp;&nbsp;</span></span>`:`<span class="mq">${esc(t)}</span>`;
+const mq=t=>t.length>16?`<span class="mq run"><span>${esc(t)}<i class="mqx" aria-hidden="true">&nbsp;&nbsp;•&nbsp;&nbsp;${esc(t)}&nbsp;&nbsp;•&nbsp;&nbsp;</i></span></span>`:`<span class="mq">${esc(t)}</span>`;
 function radioH(pi,L0,pos){const hue=hueOf(cur.n),np=L0.length>1?(pos/(L0.length-1)).toFixed(3):.5,clk=new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}),
   logo=`${cur.fav?`<img src="${esc(cur.fav)}" alt="" onerror="this.remove()">`:''}${cur.fav?'':initials(cur.n)}`,sub=[cur.c,...cur.tags.slice(0,1)].filter(Boolean).join(' · ');
  if(S.skin==='wood')return`<div class="radio wood" style="--hue:${hue};--np:${np}"><div class="wcab"><div class="wwin"><div class="wscale"><i>88</i><i>92</i><i>96</i><i>100</i><i>104</i><i>108</i></div><div class="wtick"></div><div class="wnd"></div></div>
    <div class="wname">${esc(cur.n)}</div><div class="wlow"><div class="wgrille">${lgo(cur,'wmed')}</div><div class="wknobs"><div class="wknob"></div><div class="wknob k2" id="k2"></div></div></div><div class="wlamp"></div></div><div class="wfeet"><i></i><i></i></div></div>`;
  if(S.skin==='boom')return`<div class="radio boom" style="--hue:${hue}"><div class="bhandle"></div><div class="bbody"><div class="bbtns">${S.presets.map(p=>`<i class="${p&&p.u===cur.u?'on':''}"></i>`).join('')}</div>
-   <div class="brow"><div class="bspk"><i></i></div><div class="bmid"><div class="blcd"><div class="bl1"><span id="rclk">${clk}</span><span class="live">${buffering?'Tuning':'Live'}</span></div><div class="bmarq">${mq(cur.n)}</div><div class="lsong">${song?'♪ '+esc(song):esc(sub)}</div><div class="eq">${EQ}</div></div>
+   <div class="brow"><div class="bspk"><i></i></div><div class="bmid"><div class="blcd"><div class="bl1"><span id="rclk">${clk}</span><span class="live">${liveTxt()}</span></div><div class="bmarq">${mq(cur.n)}</div><div class="lsong">${song?'♪ '+esc(song):esc(sub)}</div><div class="eq">${EQ}</div></div>
    <div class="btape"><i></i><span>NJR · C-90</span><i></i></div></div><div class="bspk"><i></i></div></div></div></div>`;
  if(S.skin==='car')return`<div class="radio cars" style="--hue:${hue}"><div class="cdash"><div class="cunit"><div class="cknob k2" id="k2"></div><div class="clcd"><div class="cl1"><span>${pi>=0?'P'+(pi+1):'FM'}</span>${mq(cur.n)}<span id="rclk">${clk}</span></div>
    <div class="cl2 lsong">${song?'♪ '+esc(song):esc(sub)}</div><div class="eq">${EQ}</div></div></div><div class="cpres">${S.presets.map((p,i)=>`<button data-pre="${i}" class="${p&&p.u===cur.u?'on':''}">${i+1}</button>`).join('')}</div></div></div>`;
  return`<div class="radio" style="--hue:${hueOf(cur.n)}"><div class="rbody"><div class="rscr"><div class="bg"></div>
    <div class="rtop"><span id="rclk">${new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}</span><span class="sp"></span><span class="dab">${cur.hls?'HLS':'WEB'}</span><span>${cur.br?cur.br+'k':''}</span><span class="sig"><i></i><i></i><i></i><i></i></span></div>
    <div class="rmid">${lgo(cur,'rart')}<div class="rname">${esc(cur.n)}</div><div class="rsub">${flag(cur.cc)} ${esc([cur.c,...cur.tags.slice(0,2)].filter(Boolean).join(' · '))}</div><div class="rsong" id="rsong">${song?'♪ '+esc(song):''}</div></div>
-   <div class="rbot"><span class="live">${buffering?'Tuning':'Live'}</span><div class="eq">${EQ}</div><span>${pi>=0?'P'+(pi+1):'NJR'}</span></div><div class="glass"></div></div>
+   <div class="rbot"><span class="live">${liveTxt()}</span><div class="eq">${EQ}</div><span>${pi>=0?'P'+(pi+1):'NJR'}</span></div><div class="glass"></div></div>
    <div class="rstrip"><span class="rled"></span><div class="rspk"></div><div class="rpre">${S.presets.map(p=>`<i class="${p&&p.u===cur.u?'on':''}"></i>`).join('')}</div><div class="knob k2" id="k2"></div></div></div><div class="rfeet"><i></i><i></i></div></div>`}
 function renderNP(){if(!npOpen||!cur)return;const pi=S.presets.findIndex(p=>p&&p.u===cur.u);const np=$('#np'),L0=list.length?list:S.presets.filter(Boolean),pos=Math.max(0,L0.findIndex(x=>x.u===cur.u));
   np.innerHTML=`<div class="nph"><button class="ib" data-act="closenp" aria-label="Close">${ic('down')}</button><div class="t"><div class="mono">Tuned to</div><b>${esc(listName||'Nightjar Radio')}</b></div><button class="ib" data-act="car" aria-label="Car mode">${ic('car')}</button><button class="ib" data-act="a11y" aria-label="Accessibility"><svg viewBox='0 0 24 24' width='22' height='22' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><circle cx='12' cy='4.5' r='1.6'/><path d='M5 8.5l7 1.5 7-1.5'/><path d='M12 10v5'/><path d='M8.5 21l3.5-6 3.5 6'/></svg></button><button class="ib" data-act="night" aria-label="Night-light">${ic('moon')}</button></div>
@@ -1363,7 +1444,7 @@ function sWhen(t){const d=new Date(t),now=new Date(),tm=d.toLocaleTimeString('en
   return day===0?tm:day===1?'Yesterday '+tm:d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})+' '+tm}
 function songRow(x,i){return`<div class="sgr"><div class="sgt"><b>${esc(x.s)}</b><span>${esc(x.n)} · ${sWhen(x.t)}</span></div><button class="sgb yt" data-sy="${i}" aria-label="Find on YouTube">▶</button><button class="sgb sp" data-ss="${i}" aria-label="Find on Spotify">●</button></div>`}
 function songsH(){const h=LS.get('songs',[]);return`<div id="songsec">${scard(sec('What was that song?',h.length?`<div class="sgl">${h.slice(0,6).map(songRow).join('')}</div>${h.length>6?`<button class="pill" data-act="songs" style="margin-top:10px">See all ${h.length} songs</button>`:''}`
-  :'<div class="lempty"><span>🎵</span><b>No songs yet</b>Songs you hear on stations that show titles will be listed here, so you can find them later.</div>',h.length?'Tap ▶ for YouTube or ● for Spotify':'','♪'),'🎵','#ff9ccc','#c56cf0')}</div>`}
+  :'<div class="lempty"><span>🎵</span><b>No songs yet</b>Songs you hear on stations that show titles will be listed here, so you can find them later.'+(NAT?'':' In a web browser only some stations can share song names — the Android app reads them from far more.')+'</div>',h.length?'Tap ▶ for YouTube or ● for Spotify':'','♪'),'🎵','#ff9ccc','#c56cf0')}</div>`}
 function songsSheet(){const h=LS.get('songs',[]);let day='';sheet(`<h3>What was that song?</h3><p class="dim" style="font-size:13px;margin:0 0 6px">${h.length} song${h.length===1?'':'s'} heard · newest first</p>
   <div class="sgl">${h.map((x,i)=>{const d=new Date(x.t).toDateString(),hd=d!==day?(day=d,`<div class="sgd">${sWhen(x.t).replace(/ \d\d:\d\d$/,'').replace(/^\d\d:\d\d$/,'Today')}</div>`):'';return hd+songRow(x,i)}).join('')}</div>
   ${h.length?'<div class="btnrow" style="margin-top:14px"><button class="pill" id="sgclr">Clear history</button></div>':''}`);
@@ -1702,8 +1783,8 @@ document.addEventListener('click',e=>{const t=e.target;
   const a=t.closest('[data-act]');if(a){const k=a.dataset.act;e.stopPropagation();
     ({toggle,prev:()=>step(-1),next:()=>step(1),closenp:()=>closeNP(),car:carEnter,carx:()=>carExit(),night:()=>{nlEnter();fsOn()},
       favcur:()=>cur&&toggleFav(cur,a),topreset:()=>cur&&presetPicker(cur),settings,a11y:()=>a11ySheet(),bed:bedtime,wrap:()=>wrapPlay(),globe:globeSpin,near:askNear,spin:()=>window.dialSpin&&window.dialSpin(),eq:()=>eqSheet(),songs:()=>songsSheet(),cast:()=>NAT&&NAT.castPick&&NAT.castPick(),
-      share:async()=>{const u=cur.home||ROOT;if(NAT)return NAT.share(cur.n,`I’m listening to ${cur.n} on Nightjar Radio ${u}`);try{await navigator.share({title:cur.n,text:`I’m listening to ${cur.n} on Nightjar Radio`,url:u})}catch{try{await navigator.clipboard.writeText(u);toast('Link copied')}catch{}}},
-      sleep:()=>sheet(`<h3>Sleep timer</h3>${[15,30,45,60,90].map(m=>`<button class="mi" data-sl="${m}">${ic('timer')}${m} minutes</button>`).join('')}${sleepAt?`<button class="mi" data-sl="0">${ic('x')}Turn off</button>`:''}`)})[k]?.();return}
+      share:async()=>{const u=cur.home||ROOT;if(NAT)return NAT.share(cur.n,`I’m listening to ${cur.n} on Nightjar Radio ${u}`);if(navigator.share){toast('Opening share…',1500);try{await navigator.share({title:cur.n,text:`I’m listening to ${cur.n} on Nightjar Radio`,url:u});return}catch(e){if(e&&e.name==='AbortError')return}}try{await navigator.clipboard.writeText(u);toast('🔗 Link copied — paste it anywhere')}catch{toast('Couldn’t share — copy this: '+u,7000)}},
+      sleep:()=>sheet(`<h3>Sleep timer</h3><p class="dim" style="font-size:13px;margin:-6px 0 8px">Fades the radio out and stops it. Want a calm station and the night-light clock too? Use 🌙 Bedtime in More.</p>${[15,30,45,60,90].map(m=>`<button class="mi" data-sl="${m}">${ic('timer')}${m} minutes</button>`).join('')}${sleepAt?`<button class="mi" data-sl="0">${ic('x')}Turn off</button>`:''}`)})[k]?.();return}
   const sl=t.closest('[data-sl]');if(sl){const m=+sl.dataset.sl;sleepAt=m?Date.now()+m*6e4:0;if(NAT)NAT.sleep(m);closeSheet();toast(m?`Fading out in ${m} minutes`:'Sleep timer off');renderNPctl();return}
   if(t.closest('#mini'))return openNP()});
 let lpT=null,lpX=0,lpY=0,lpDone=0;
@@ -1886,7 +1967,7 @@ async function bedtime(){let st=isCalm(cur)?cur:[...S.favs,...S.presets.filter(B
   if(cur?.u!==st.u||!(playing||buffering))play(st,{list:[st],name:'Bedtime'});
   const v=Math.min(stVol(st),.45);applyVol(v);
   sleepAt=Date.now()+S.bedMin*6e4;if(NAT)NAT.sleep(S.bedMin);
-  toast(`🌙 ${st.n} · fading out in ${S.bedMin} min`);if(npOpen)closeNP();
+  toast(`🌙 Bedtime: ${st.n}, quieter, fading out in ${S.bedMin} min — night-light clock next`,6000);if(npOpen)closeNP();
   setTimeout(()=>{nlEnter();fsOn()},2600)}
 /* ---------- Radio Wrapped ---------- */
 function wrapData(){const y=new Date().getFullYear(),L=S.log.filter(e=>new Date(e.t).getFullYear()===y&&e.s>0),secs=L.reduce((a,e)=>a+e.s,0);
@@ -1900,6 +1981,8 @@ function wrapData(){const y=new Date().getFullYear(),L=S.log.filter(e=>new Date(
   return{y,secs,top,tags,ctry,hrs,peak,days,bm:mon.indexOf(Math.max(...mon))}}
 const fmtH=sx=>sx>=3600?(sx/3600).toFixed(sx>=36000?0:1)+' hrs':Math.max(1,Math.round(sx/60))+' min';
 const cName=cc=>{try{return new Intl.DisplayNames(['en-GB'],{type:'region'}).of(cc)}catch{return cc}};
+/* Saved stations: long official country names ("The United Kingdom Of Great Britain And Northern Ireland") → short ones. */
+try{['favs','recent','presets'].forEach(k=>{let ch=0;(S[k]||[]).forEach(x=>{if(x&&x.cc&&x.c&&x.c.length>18){const n=ccName(x.cc,x.c);if(n&&n!==x.c){x.c=n;ch=1}}});if(ch)LS.set(k,S[k])});if(S.last&&S.last.cc&&(S.last.c||'').length>18)S.last.c=ccName(S.last.cc,S.last.c)}catch{}
 function wrapSlides(d){const t1=d.top[0],persona=d.peak>=22||d.peak<5?['Night owl','🦉','You come alive after dark — most of your listening happens late at night.']:d.peak<10?['Early bird','🐦','You start the day with the radio on.']:d.peak<17?['Daytime drifter','☀️','The radio keeps you company through the day.']:['Evening unwinder','🌆','Evenings are your radio time.'];
   const lg=st=>st?.fav?`<img src="${esc(st.fav)}" alt="" onerror="this.remove()">`:'';
   const S1=[
@@ -1980,6 +2063,7 @@ function a11ySheet(){const A=A11Y();
   $('#a_back').onclick=()=>settings();$('#a_done').onclick=()=>closeSheet()}
 /* Screen readers: tell TalkBack which chips/tabs are selected (they're shown with the "on" class). */
 (()=>{let q=0;const sync=()=>{q=0;document.querySelectorAll('.chip,.fxsp button,.fxtabs button,[data-ald],[data-gper],[data-vc],[data-xc],[data-dtag],.schip').forEach(b=>{const on=b.classList.contains('on');if(b.getAttribute('aria-pressed')!==String(on))b.setAttribute('aria-pressed',on)});
+  document.querySelectorAll('button.ib[aria-label]:not([title]),.wknob:not([title]),.knob:not([title]),.cknob:not([title])').forEach(b=>{b.title=b.getAttribute('aria-label')||(b.classList.contains('k2')?'Turn to change station':'Volume')});
   document.querySelectorAll('#tabs button').forEach(b=>{const on=b.classList.contains('on');if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')})};
   new MutationObserver(()=>{if(!q)q=requestAnimationFrame(sync)}).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});sync()})();
 
