@@ -483,7 +483,7 @@ body.playing .onair i{background:#fff;box-shadow:0 0 8px #fff;animation:oap 1.6s
 .dbox{padding:12px 14px;border-radius:18px;background:rgba(134,217,168,.05);border:1px solid rgba(134,217,168,.25)}.drow{display:flex;align-items:center;gap:12px}.drow>div{flex:1}.drow b{display:block;font-weight:500;font-size:14.5px}.drow span{display:block;font-size:12px;color:var(--mut);margin-top:2px}
 .duse{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.duse div{padding:10px 12px;border-radius:14px;background:rgba(0,0,0,.2)}.duse b{display:block;font:600 19px var(--mono);color:#86d9a8}.duse span{font-size:11.5px;color:var(--mut)}
 .eqpill{font:inherit;font-size:12.5px;padding:7px 14px;border-radius:99px;border:1px solid rgba(255,179,107,.4);background:rgba(255,179,107,.08);color:var(--cream)}.eqpill b{color:#ffb36b;font-weight:600}
-.eqg{display:grid;grid-template-columns:1fr 1fr;gap:9px}.eqc{position:relative;font:inherit;text-align:left;padding:12px 12px 8px;border-radius:18px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--cream);overflow:hidden}
+.eqg{display:grid;grid-template-columns:1fr 1fr;gap:9px}.eqh{margin:16px 2px 8px;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--dim,#aaa)}.eqsug{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;margin:0 0 4px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.06);font-size:14px}.eqsug .pill{white-space:nowrap;flex:none}.eqc{position:relative;font:inherit;text-align:left;padding:12px 12px 8px;border-radius:18px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--cream);overflow:hidden}
 .eqc.on{border-color:#ffb36b;background:linear-gradient(135deg,rgba(255,179,107,.18),rgba(255,122,89,.06));box-shadow:0 8px 22px -14px rgba(255,150,70,.7)}.eqe{font-size:20px}.eqc b{display:block;font-weight:600;font-size:14.5px;margin-top:4px}
 .eqc small{display:block;font-size:11px;color:var(--mut);line-height:1.35;min-height:30px}.eqsvg{display:block;width:100%;height:30px;margin-top:4px}.eqsvg line{stroke:rgba(255,255,255,.12);stroke-width:1}
 .eqsvg polyline{fill:none;stroke:#86b4ff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.eqc.on .eqsvg polyline{stroke:#ffb36b}
@@ -1426,12 +1426,28 @@ function dataUse(){const m0=new Date();m0.setDate(1);m0.setHours(0,0,0,0);let al
 const EQS=[['flat','〰️','Normal','As the station sends it',[0,0,0,0,0]],['bass','🔊','Bass boost','Deeper, punchier lows',[6,3.5,0,0,1]],['voice','🎙️','Voice','Clearer talk, news & sport',[-4,-1.5,3,4,1]],
  ['treble','✨','Treble','Brighter, crisper highs',[0,0,0,3,6]],['rock','🎸','Rock','Big drums and guitars',[5,2,-1.5,3,4]],['pop','🎤','Pop','Vocals up front',[-1,2,4,2,-1]],
  ['dance','🪩','Dance','Thumping bass, sparkle on top',[6,2,0,2,4]],['jazz','🎷','Jazz','Warm and smooth',[3,1.5,-1,2,3]],['classical','🎻','Classical','Wide and airy',[4,2,-1,2,4]],
- ['night','🌙','Night','Softer bass for late listening',[-4,-2,1,1.5,-2]]];
+ ['night','🌙','Night','Softer bass for late listening',[-4,-2,1,1.5,-2]],
+ ['airpodspro','🎧','AirPods Pro','A little extra clarity and detail',[1.5,.5,0,1.5,1],'hp',/airpods ?pro/i],
+ ['airpodsmax','🎧','AirPods Max','Tighter bass, clearer voices',[-1,-.5,0,1.5,1],'hp',/airpods ?max/i],
+ ['airpods','🎧','AirPods','Fills in bass open-fit buds lose',[5,2.5,0,1,-1],'hp',/airpods/i],
+ ['pixelbuds','🎧','Pixel Buds','Lighter bass, brighter top',[-1,0,.5,1.5,2],'hp',/pixel ?buds/i],
+ ['galaxybuds','🎧','Galaxy Buds','Less boom, clearer vocals',[-2,-1,1,1,0],'hp',/galaxy ?buds|buds ?(\d|pro|fe|live|plus|\+)/i],
+ ['boseqc','🎧','Bose over-ear','QuietComfort & 700 — more detail',[-1.5,-.5,.5,2,1],'hp',/bose(?!.*(earbud|buds))/i],
+ ['bosebuds','🎧','Bose earbuds','QC Earbuds — balanced bass',[-2,-1,.5,1.5,1],'hp',/bose.*(earbud|buds)/i],
+ ['sonyxm','🎧','Sony 1000XM','WH & WF — lifts the dark top end',[-3,-1.5,.5,2,2.5],'hp',/1000 ?xm|wh-|wf-|sony/i],
+ ['beats','🎧','Beats','Reins in the big bass',[-3,-1,1,1.5,1],'hp',/beats|powerbeats/i],
+ ['earbuds','🔌','Wired earbuds','Fuller sound for basic buds',[4,2,0,-1.5,-1],'hp',null]];
+const eqOut=()=>{try{const r=String(NAT&&NAT.audioOut?NAT.audioOut():'').split('|');return r[0]?{wired:r[0]==='wired',name:r[1]||''}:null}catch{return null}};
+const eqGuess=o=>o?(EQS.find(e=>e[6]&&e[6].test(o.name))||(o.wired?EQS.find(e=>e[0]==='earbuds'):null)):null;
 const eqOK=()=>!!(NAT&&NAT.setEq),eqCur=()=>LS.get('eq','flat'),eqName=()=>(EQS.find(e=>e[0]===eqCur())||EQS[0])[2];
 const eqCurve=g=>{const pts=g.map((v,i)=>`${4+i*23},${20-v*1.9}`).join(' ');return`<svg viewBox="0 0 100 40" class="eqsvg"><line x1="0" y1="20" x2="100" y2="20"/><polyline points="${pts}"/></svg>`};
-function eqSheet(){const c=eqCur();sheet(`<h3>Sound</h3><p class="dim" style="font-size:13px;margin:0 0 12px">Pick a sound style. It applies to every station, in the car too.</p>
-  <div class="eqg">${EQS.map(([id,e,n,d,g])=>`<button class="eqc${id===c?' on':''}" data-eq="${id}"><span class="eqe">${e}</span><b>${n}</b><small>${d}</small>${eqCurve(g)}</button>`).join('')}</div>`);
-  $$('[data-eq]').forEach(b=>b.onclick=()=>{LS.set('eq',b.dataset.eq);try{NAT.setEq(b.dataset.eq)}catch{}$$('[data-eq]').forEach(x=>x.classList.toggle('on',x===b));
+function eqSheet(){const c=eqCur(),o=eqOut(),gu=eqGuess(o),card=([id,e,n,d,g])=>`<button class="eqc${id===c?' on':''}" data-eq="${id}"><span class="eqe">${e}</span><b>${n}</b><small>${d}</small>${eqCurve(g)}</button>`;
+  sheet(`<h3>Sound</h3><p class="dim" style="font-size:13px;margin:0 0 12px">Pick your headphones or a sound style. It applies to every station, in the car too.</p>
+  ${gu?`<div class="eqsug"><span>🎧 ${o.name&&!o.wired?`Listening on <b>${esc(o.name)}</b>`:'Headphones plugged in'}</span><button class="pill" data-eq="${gu[0]}">Use ${esc(gu[2])}</button></div>`:''}
+  <h4 class="eqh">Your headphones</h4><div class="eqg">${EQS.filter(e=>e[5]==='hp').map(card).join('')}</div>
+  <p class="dim" style="font-size:12px;margin:8px 2px 0">These balance each model's usual sound. Ears differ, so try a couple and keep the one you like.</p>
+  <h4 class="eqh">Sound styles</h4><div class="eqg">${EQS.filter(e=>e[5]!=='hp').map(card).join('')}</div>`);
+  $$('[data-eq]').forEach(b=>b.onclick=()=>{LS.set('eq',b.dataset.eq);try{NAT.setEq(b.dataset.eq)}catch{}$$('.eqc').forEach(x=>x.classList.toggle('on',x.dataset.eq===b.dataset.eq));
     const p=$('.eqpill b');if(p)p.textContent=eqName();toast('🎚 '+eqName())})}
 setTimeout(()=>{try{if(eqOK())NAT.setEq(eqCur())}catch{}},1500);
 /* ---------- "What was that song?" — history of song titles heard (from stations that send them) ---------- */
