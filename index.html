@@ -81,6 +81,8 @@ header{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px
 .brand span{font:600 22px var(--serif)}.brand em{font-style:italic;font-weight:400;color:var(--acc2)}
 .brand small{font:500 10px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--sky);border:1px solid color-mix(in srgb,var(--sky) 45%,transparent);border-radius:999px;padding:4px 7px 3px;margin-left:2px}
 header .sp{flex:1}
+/* Never push the header buttons off a narrow screen: the badge shrinks (with …) instead. */
+header>button,header>.ib{flex:none}html.a-xl .brand small,html.a-l .brand small{display:none}@media (max-width:400px){.brand small{letter-spacing:.04em;font-size:9px;padding:4px 5px 3px;margin-left:0}header{gap:5px}.brand{gap:6px}.brand span{white-space:nowrap;font-size:19px}.brand img{width:26px;height:26px}}@media (max-width:380px){.brand small{display:none}.brand span{font-size:19px}}@media (max-width:400px){html.a-xl .brand span,html.a-l .brand span{font-size:17px}html.a-xl .brand img,html.a-l .brand img{display:none}}
 .ib{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;color:var(--cream)}
 .hero{padding:22px 2px 6px}.hero h1{font:italic 400 clamp(38px,10vw,56px)/1 var(--serif);margin:8px 0 0}.hero h1 b{font-weight:400;color:var(--acc2)}
 .sec{margin:26px 0 8px}.sh{display:flex;align-items:baseline;gap:10px;margin:0 2px 12px;flex-wrap:wrap}
@@ -649,7 +651,7 @@ html.a-plain{--serif:'Space Grotesk',system-ui,sans-serif}
 <body>
 <div class="sky"><div class="aur a1"></div><div class="aur a2"></div><div class="aur a3"></div><div class="aur a4"></div><div class="stars"></div></div>
 <div id="app">
-  <header><div class="brand" id="brand"><img src="icon-192.png" alt=""><span>Nightjar <em>Radio</em></span><small style="display:none"></small></div><div class="sp"></div><button class="ib" data-act="a11y" aria-label="Accessibility" data-l="Access" id="a11ybtn"><svg viewBox='0 0 24 24' width='22' height='22' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><circle cx='12' cy='4.5' r='1.6'/><path d='M5 8.5l7 1.5 7-1.5'/><path d='M12 10v5'/><path d='M8.5 21l3.5-6 3.5 6'/></svg></button><button class="ib" data-act="settings" aria-label="Settings" data-l="Settings" id="setbtn"></button></header><style>header>#a11ybtn:not(.fl),header>#setbtn{position:relative}header>#a11ybtn:not(.fl)::after,header>#setbtn::after{content:attr(data-l);position:absolute;left:50%;bottom:-13px;transform:translateX(-50%);font-size:9.5px;line-height:1;font-weight:600;letter-spacing:.02em;color:var(--mut);white-space:nowrap;pointer-events:none}</style>
+  <header><div class="brand" id="brand"><img src="icon-192.png" alt=""><span>Nightjar <em>Radio</em></span><small style="display:none"></small></div><div class="sp"></div><button class="ib" data-act="a11y" aria-label="Accessibility" id="a11ybtn"><svg viewBox='0 0 24 24' width='22' height='22' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><circle cx='12' cy='4.5' r='1.6'/><path d='M5 8.5l7 1.5 7-1.5'/><path d='M12 10v5'/><path d='M8.5 21l3.5-6 3.5 6'/></svg></button><button class="ib" data-act="settings" aria-label="Settings" id="setbtn"></button></header>
   <main id="view"></main>
   <footer class="foot"><img src="icon-192.png" alt=""><b>Nightjar <em>Radio</em></b><span>live radio after dark</span><br><a class="bmc" href="https://buymeacoffee.com/Daniturn3" target="_blank" rel="noopener">☕ Buy me a coffee</a></footer>
 </div>
