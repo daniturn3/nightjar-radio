@@ -892,7 +892,10 @@ function showSong(){logSong();renderMini();if(A11Y().sr&&song){let l=document.ge
    station's own server where it publishes one: Icecast status page, AzuraCast, Radio.co, laut.fm or Shoutcast 2. Only the station
    that's playing, every 20 seconds, straight to that station's server — nothing goes to us or anyone else. */
 const WSG={};let wsgT=0;
-function wsgSources(st){const out=[];let u,m;try{u=new URL(st.url)}catch{return out}if(u.protocol!=='https:')return out;const o=u.origin,p=u.pathname,h=u.hostname;
+/* BBC streams carry no song names: BBC's own "now playing" feed has them. Service id from the stream address, else the name. */
+const bbcId=(url,name)=>{const m=String(url||'').toLowerCase().match(/bbc_[a-z0-9_]+/);if(m)return m[0].replace(/_+$/,'');const n=String(name||'').toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/ +/g,' ').trim();if(!n.startsWith('bbc'))return null;
+  for(const[k,v]of[['radio 1 dance','bbc_radio_one_dance'],['radio 1 relax','bbc_radio_one_relax'],['1xtra','bbc_1xtra'],['radio 1','bbc_radio_one'],['radio 2','bbc_radio_two'],['radio 3','bbc_radio_three'],['radio 4 extra','bbc_radio_four_extra'],['radio 4','bbc_radio_fourfm'],['5 live','bbc_radio_five_live'],['radio 5','bbc_radio_five_live'],['6 music','bbc_6music'],['6music','bbc_6music'],['asian network','bbc_asian_network'],['world service','bbc_world_service']])if(new RegExp('\\b'+k+'\\b').test(n))return v;return null};
+function wsgSources(st){const out=[];const bb=bbcId(st.url,st.n);if(bb)out.push(['bbc','https://rms.api.bbc.co.uk/v2/services/'+bb+'/segments/latest']);let u,m;try{u=new URL(st.url)}catch{return out}if(u.protocol!=='https:')return out;const o=u.origin,p=u.pathname,h=u.hostname;if(bb)return out;
   if(/(^|\.)radio\.co$/i.test(h)&&(m=p.match(/^\/(s[0-9a-f]{6,})(\/|$)/i)))out.push(['rco','https://public.radio.co/stations/'+m[1]+'/status']);
   if(/^stream\.laut\.fm$/i.test(h)&&(m=p.match(/^\/([^/?]+)/)))out.push(['laut','https://api.laut.fm/station/'+m[1]+'/current_song']);
   if(/(^|\.)somafm\.com$/i.test(h)&&(m=p.match(/^\/([a-z0-9]+?)(?:-\d+-[a-z0-9]+)?(?:\.[a-z0-9]+)?(?:\/|$)/i)))out.push(['soma','https://somafm.com/songs/'+m[1].toLowerCase()+'.json']);
@@ -900,6 +903,7 @@ function wsgSources(st){const out=[];let u,m;try{u=new URL(st.url)}catch{return 
   out.push(['ice',o+'/status-json.xsl'],['sc2',o+'/stats?sid=1&json=1']);return out}
 async function wsgTry([k,url],st){try{const c=new AbortController(),to=setTimeout(()=>c.abort(),5000);const r=await fetch(url,{signal:c.signal,cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'});clearTimeout(to);
     if(!r.ok)return null;const j=await r.json();const at=(a,t)=>a&&t?a+' - '+t:t||'';
+    if(k==='bbc'){const x=(j&&Array.isArray(j.data)?j.data:[]).find(v=>v&&v.segment_type==='music'&&v.offset&&v.offset.now_playing);return x&&x.titles?at(x.titles.primary,x.titles.secondary):''}
     if(k==='soma'){const x=j&&Array.isArray(j.songs)&&j.songs[0];return x?at(x.artist,x.title):null}
     if(k==='rco')return j.current_track?String(j.current_track.title||''):null;
     if(k==='laut')return j&&j.title!==undefined?at(j.artist&&j.artist.name,j.title):null;
