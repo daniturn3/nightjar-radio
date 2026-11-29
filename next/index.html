@@ -775,13 +775,71 @@ async function stations(q={},n=60,ttl){const p=new URLSearchParams({hidebroken:'
 /* Forgiving station search: ignores punctuation ("kerrang radio" finds "Kerrang! Radio"), word order and filler words. */
 const sNorm=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/&/g,' and ').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
 const SSTOP=new Set('radio fm am the station online live uk digital dab and of'.split(' '));
+/* Smarter search, all on the phone: style words ("chill", "workout"), countries ("rock in Spain", "Irish news"),
+   spelling slips ("clasic fm"), favourites and recent first. Nothing extra leaves the phone. */
+const SSYN={chill:'chillout',chilled:'chillout',chillout:'chillout',relax:'chillout',relaxing:'chillout',calm:'ambient',sleep:'ambient',sleepy:'ambient',ambient:'ambient',
+  study:'lofi',studying:'lofi',focus:'lofi',lofi:'lofi','lo fi':'lofi',workout:'dance',gym:'dance',running:'dance',party:'dance',club:'dance',dance:'dance',
+  edm:'electronic',electronic:'electronic',techno:'techno',house:'house',trance:'trance',dnb:'drum and bass','drum and bass':'drum and bass',jungle:'drum and bass',
+  rap:'hip hop',hiphop:'hip hop','hip hop':'hip hop',rnb:'rnb','r and b':'rnb',grime:'grime',garage:'uk garage',
+  footy:'sports',football:'sports',soccer:'sports',sport:'sports',sports:'sports',cricket:'cricket',rugby:'sports',
+  talk:'talk',talking:'talk',speech:'talk',chat:'talk',news:'news',podcast:'talk',comedy:'comedy',
+  xmas:'christmas',christmas:'christmas',festive:'christmas',
+  sixties:'60s','60s':'60s',seventies:'70s','70s':'70s',eighties:'80s','80s':'80s',nineties:'90s','90s':'90s',noughties:'2000s','00s':'2000s','2000s':'2000s',
+  oldies:'oldies',golden:'oldies',jazz:'jazz',rock:'rock',pop:'pop',metal:'metal',indie:'indie',soul:'soul',funk:'funk',blues:'blues',folk:'folk',
+  country:'country',reggae:'reggae',classical:'classical',orchestra:'classical',opera:'classical',punk:'punk',disco:'disco',gospel:'gospel',christian:'christian',
+  worship:'christian',kids:'kids',children:'kids',latin:'latin',salsa:'latin',kpop:'k-pop','k pop':'k-pop',bollywood:'bollywood',anime:'anime',lounge:'lounge',
+  acoustic:'acoustic',instrumental:'instrumental',piano:'piano',soundtrack:'soundtrack',films:'soundtrack',movie:'soundtrack',retro:'oldies',hits:'hits'};
+const SCTRY={uk:'GB',britain:'GB',british:'GB',england:'GB',scotland:'GB',scottish:'GB',wales:'GB',welsh:'GB',irish:'IE',usa:'US',america:'US',american:'US',
+  canadian:'CA',australian:'AU',aussie:'AU',kiwi:'NZ',french:'FR',german:'DE',spanish:'ES',italian:'IT',dutch:'NL',polish:'PL',portuguese:'PT',brazilian:'BR',
+  mexican:'MX',greek:'GR',swedish:'SE',norwegian:'NO',danish:'DK',finnish:'FI',japanese:'JP',korean:'KR',indian:'IN',turkish:'TR',russian:'RU',ukrainian:'UA',
+  jamaican:'JM',nigerian:'NG',belgian:'BE',swiss:'CH',austrian:'AT',czech:'CZ',hungarian:'HU',romanian:'RO',chinese:'CN',filipino:'PH',thai:'TH'};
+let SCN=null;const sCountry=w=>{if(!SCN){SCN={};COUNTRIES.forEach(([c,n])=>{SCN[sNorm(n)]=c})}return SCTRY[w]||SCN[w]||null};
+const sLev=(a,b)=>{if(Math.abs(a.length-b.length)>2)return 9;let p=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[b.length]};
+const sNear=(w,nw)=>nw.some(x=>x===w||x.startsWith(w)||(w.length>=4&&sLev(w,x.slice(0,w.length+1))<=(w.length>=7?2:1))||(w.length>=4&&sLev(w,x)<=(w.length>=7?2:1)));
+const SSEEN=new Map();
+/* Read a search: which words are styles, which a country, and what's left (a name). */
+function sParse(all){let ws=all.split(' ').filter(Boolean),tags=[],cc=null,rest=[];
+  for(let i=0;i<ws.length;i++){const two=ws[i]+' '+ws[i+1],three=two+' '+ws[i+2];
+    if(SSYN[three]){tags.push(SSYN[three]);i+=2;continue}if(ws[i+1]&&SSYN[two]){tags.push(SSYN[two]);i++;continue}
+    if(ws[i+1]&&sCountry(two)&&!cc){cc=sCountry(two);i++;continue}
+    if(SSYN[ws[i]]){tags.push(SSYN[ws[i]]);continue}if(!cc&&sCountry(ws[i])){cc=sCountry(ws[i]);continue}
+    if(ws[i]!=='in'&&ws[i]!=='from'&&ws[i]!=='music'&&!SSTOP.has(ws[i]))rest.push(ws[i])}
+  return{tags:[...new Set(tags)].slice(0,2),cc,rest}}
 async function smartSearch(sq,scc,n){const base=scc?{countrycode:scc}:{};if(!sq)return stations(base,n);
   const all=sNorm(sq),words=all.split(' ').filter(Boolean),key=words.filter(w=>!SSTOP.has(w)),core=key.length?key:words;
+  const P=sParse(all),cc=scc||P.cc,cb=cc?{countrycode:cc}:{},smart=P.tags.length||(P.cc&&!scc);
   const qs=[sq];if(all&&all!==sq.toLowerCase().trim())qs.push(all);const lw=[...core].sort((a,b)=>b.length-a.length)[0];if(lw&&lw!==all)qs.push(lw);
   if(core.length>1)qs.push(core.join(' '));
-  const res=await Promise.all([...new Set(qs)].map(q=>stations({...base,name:q},n).catch(()=>[])));const m=new Map();res.flat().forEach(x=>{if(!m.has(x.u))m.set(x.u,x)});
-  const flat=all.replace(/ /g,'');const score=x=>{const nn=sNorm(x.n),nf=nn.replace(/ /g,'');if(nn===all||nf===flat)return 4;if(nn.startsWith(all)||nf.startsWith(flat))return 3;if(nf.includes(flat))return 2;return core.every(w=>nn.includes(w))?1:0};
-  return[...m.values()].map((x,i)=>[x,score(x),i]).filter(a=>a[1]>0).sort((a,b)=>b[1]-a[1]||a[2]-b[2]).map(a=>a[0]).slice(0,n)}
+  const jobs=[...new Set(qs)].map(q=>stations({...base,name:q},n).catch(()=>[]));
+  if(smart){P.tags.forEach(t=>jobs.push(stations({...cb,tag:t},n).catch(()=>[])));
+    if(P.rest.length)jobs.push(stations({...cb,name:P.rest.join(' ')},n).catch(()=>[]));else if(!P.tags.length&&P.cc)jobs.push(stations(cb,n).catch(()=>[]))}
+  const m=new Map(),add=x=>{if(!m.has(x.u))m.set(x.u,x)};(await Promise.all(jobs)).flat().forEach(add);
+  const flat=all.replace(/ /g,''),favs=new Set(S.favs.map(x=>x.u)),rec=new Set(S.recent.map(x=>x.u));
+  const nameScore=x=>{const nn=sNorm(x.n),nf=nn.replace(/ /g,'');if(nn===all||nf===flat)return 4;if(nn.startsWith(all)||nf.startsWith(flat))return 3;if(nf.includes(flat))return 2;return core.every(w=>nn.includes(w))?1:0};
+  const smartScore=x=>{if(!smart)return 0;const nn=sNorm(x.n),tg=(x.tags||[]).join(' ').toLowerCase();if(cc&&x.cc!==cc)return 0;
+    const restOk=!P.rest.length||P.rest.every(w=>nn.includes(w)),tagOk=!P.tags.length||P.tags.some(t=>tg.includes(t)||nn.includes(t));
+    return restOk&&tagOk?(P.rest.length?2.5:2):0};
+  const fuzzy=x=>{const nw=sNorm(x.n).split(' ');return core.length&&core.every(w=>w.length<3?nw.includes(w):sNear(w,nw))?.8:0};
+  const score=x=>{const b=Math.max(nameScore(x),smartScore(x));return b?b+(favs.has(x.u)?.6:rec.has(x.u)?.3:0):0};
+  let out=[...m.values()].map((x,i)=>[x,score(x),i]).filter(a=>a[1]>0);
+  let close=false;
+  if(out.length<3&&core.some(w=>w.length>=4)){ // spelling slips: look wider, then keep near matches
+    const long=core.filter(w=>w.length>=4).sort((a,b)=>b.length-a.length)[0],ps=[long.slice(0,Math.max(3,Math.ceil(long.length*.6))),long.slice(-Math.max(3,Math.ceil(long.length*.6)))];
+    (await Promise.all(ps.map(q=>stations({...base,name:q},n*2).catch(()=>[])))).flat().forEach(add);
+    [...S.favs,...S.recent,...S.presets.filter(Boolean),...SSEEN.values()].forEach(add);
+    const have=new Set(out.map(a=>a[0].u));const extra=[...m.values()].map((x,i)=>[x,have.has(x.u)?0:fuzzy(x)+(favs.has(x.u)?.6:0),i]).filter(a=>a[1]>0&&(!scc||a[0].cc===scc));
+    if(extra.length){close=!out.length;out=out.concat(extra)}}
+  const r=out.sort((a,b)=>b[1]-a[1]||a[2]-b[2]).map(a=>a[0]).slice(0,n);
+  r.forEach(x=>{if(SSEEN.size<400)SSEEN.set(x.u,x)});
+  r.note=close?`No exact match — closest to “${sq}”`:smart?`Including ${[...P.tags.map(t=>t.replace(/^./,c=>c.toUpperCase())),P.cc&&!scc?cName(P.cc):''].filter(Boolean).join(' · ')} stations`:'';
+  return r}
+/* "More like this": same style, same country first. */
+async function likeSheet(st){if(!st)return;sheet(`<h3>More like ${esc(st.n)}</h3><div id="likeres">${skRows(5)}</div>`);
+  const t=(st.tags||[]).map(x=>x.toLowerCase().trim()).filter(x=>x.length>1&&!SSTOP.has(x)).slice(0,2);
+  try{const jobs=t.length?t.flatMap(x=>[st.cc?stations({tag:x,countrycode:st.cc},25).catch(()=>[]):null,stations({tag:x},25).catch(()=>[])].filter(Boolean)):[stations(st.cc?{countrycode:st.cc}:{},30)];
+    const m=new Map(),me=sNorm(st.n);(await Promise.all(jobs)).flat().forEach(x=>{if(x.u!==st.u&&sNorm(x.n)!==me&&!m.has(x.u))m.set(x.u,x)});
+    const a=[...m.values()].slice(0,30),el=$('#likeres');if(el)el.innerHTML=a.length?`<p class="dim" style="font-size:13px;margin:0 0 6px">${esc(t.length?t.join(' · '):cName(st.cc))}</p>`+rows(a,'More like '+st.n):'<p class="dim">Nothing similar found.</p>'}
+  catch{const el=$('#likeres');if(el)el.innerHTML=errBox()}}
 function click(st){fetch(RB[rbOk]+'/json/url/'+st.u).catch(()=>{})}
 const MOODS=[['Chill','chillout','#86d9a8'],['Jazz','jazz','#ffad6b'],['80s','80s','#ff9ccc'],['70s','70s','#ffd166'],['90s','90s','#b8a2ff'],['Rock','rock','#ff8a8a'],['Lo-fi','lofi','#86b4ff'],['Classical','classical','#d9c7a7'],['Soul','soul','#ffad6b'],['Dance','dance','#ff9ccc'],['Indie','indie','#86d9a8'],['Country','country','#ffd166'],['Ambient','ambient','#86b4ff'],['News & talk','news','#a3a7b8'],['Sport','sports','#86d9a8'],['Reggae','reggae','#86d9a8'],['Blues','blues','#86b4ff'],['Folk','folk','#d9c7a7'],['Hip hop','hip hop','#b8a2ff'],['Metal','metal','#ff8a8a'],['Oldies','oldies','#ffd166']];
 const COUNTRIES=(()=>{const C='GB IE US CA AU NZ AD AE AF AL AM AO AR AT AZ BA BB BD BE BF BG BH BJ BM BN BO BR BS BT BW BY BZ CD CH CI CL CM CN CO CR CU CV CY CZ DE DK DM DO DZ EC EE EG ES ET FI FJ FO FR GA GE GG GH GI GL GM GN GR GT GY HK HN HR HT HU ID IL IM IN IQ IR IS IT JE JM JO JP KE KG KH KR KW KZ LA LB LC LI LK LR LT LU LV LY MA MC MD ME MG MK ML MM MN MO MT MU MV MW MX MY MZ NA NE NG NI NL NO NP OM PA PE PG PH PK PL PR PS PT PY QA RE RO RS RU RW SA SC SD SE SG SI SK SL SM SN SO SR SV SY TG TH TJ TM TN TO TR TT TW TZ UA UG UY UZ VA VC VE VN WS XK YE ZA ZM ZW'.split(' ');let dn;try{dn=new Intl.DisplayNames(['en-GB'],{type:'region'})}catch{}const nm=c=>{try{return dn?dn.of(c):c}catch{return c}};const top=['GB','IE','US','CA','AU','NZ'];return[...top.map(c=>[c,nm(c)]),...C.filter(c=>!top.includes(c)).map(c=>[c,nm(c)]).sort((a,b)=>a[1].localeCompare(b[1]))]})();
@@ -1152,8 +1210,8 @@ VIEWS.search=async(el,tok)=>{const sug=SSUG[S.country]||SSUG._;el.innerHTML=`<di
   if(!sq&&!scc)return;
   const title=sq?`“${esc(sq)}”`:`${flag(scc)} ${esc(cName(scc))}`;
   try{const r=await smartSearch(sq,scc,50);if(tok!==renderTok)return;
-    $('#sres').innerHTML=r.length?scard(sec(title,rows(r,sq?`“${sq}”`:'Stations'),`${r.length===50?'50+':r.length} station${r.length===1?'':'s'}${scc&&sq?' in '+esc(cName(scc)):''}`,'01'),'🔎','#b8a2ff','#7b5cff')
-      :`<div class="sempty"><div class="semo">🤔</div><b>No stations found</b><span>Try a shorter name, check the spelling, or set the country to “Any country”.</span></div>`;mark()}
+    $('#sres').innerHTML=r.length?scard(sec(title,rows(r,sq?`“${sq}”`:'Stations'),`${r.length===50?'50+':r.length} station${r.length===1?'':'s'}${scc&&sq?' in '+esc(cName(scc)):''}${r.note?' · '+esc(r.note):''}`,'01'),'🔎','#b8a2ff','#7b5cff')
+      :`<div class="sempty"><div class="semo">🤔</div><b>No stations found</b><span>Try a shorter name, a style like “jazz” or “chill”, or set the country to “Any country”.</span></div>`;mark()}
   catch{if(tok===renderTok)$('#sres').innerHTML=errBox()}};
 /* Every big tournament on now (or starting within two weeks) — they can overlap, e.g. the Rugby and Cricket World Cups. */
 function bigList(){if(S.theme==='off')return[];const n0=dayN(TODAY()),y=TODAY().getFullYear(),on=[],pre=[];
@@ -2108,7 +2166,7 @@ document.addEventListener('click',e=>{const t=e.target;
   const dt=t.closest('[data-dtag]');if(dt){dialTag=dt.dataset.dtag;LS.set('dialTag',dialTag);return render()}
   const a=t.closest('[data-act]');if(a){const k=a.dataset.act;e.stopPropagation();
     ({toggle,prev:()=>step(-1),next:()=>step(1),closenp:()=>closeNP(),car:carEnter,carx:()=>carExit(),night:()=>{nlEnter();fsOn()},
-      favcur:()=>cur&&toggleFav(cur,a),topreset:()=>cur&&presetPicker(cur),settings,a11y:()=>a11ySheet(),bed:bedtime,wrap:()=>wrapPlay(),globe:globeSpin,near:askNear,spin:()=>window.dialSpin&&window.dialSpin(),eq:()=>eqSheet(),songs:()=>songsSheet(),bug:()=>fbSheet(),style:styleSheet,npmore:()=>sheet(`<h3>More</h3><button class="mi" data-act="bed">${ic('moon')}Bedtime — calm station, sleep timer, night-light</button><button class="mi" data-act="share">${ic('share')}Share this station</button>${eqOK()?`<button class="mi" data-act="eq">🎚 Sound: ${esc(eqName())}</button>`:''}${NAT&&NAT.castAvailable&&NAT.castAvailable()?`<button class="mi" data-act="cast">${ic('cast')}${cast.on?'Casting — change device':'Cast to a speaker or TV'}</button>`:''}<button class="mi" data-act="style">🎨 Change radio style</button>`),cast:()=>NAT&&NAT.castPick&&NAT.castPick(),
+      favcur:()=>cur&&toggleFav(cur,a),topreset:()=>cur&&presetPicker(cur),settings,a11y:()=>a11ySheet(),bed:bedtime,wrap:()=>wrapPlay(),globe:globeSpin,near:askNear,spin:()=>window.dialSpin&&window.dialSpin(),eq:()=>eqSheet(),songs:()=>songsSheet(),bug:()=>fbSheet(),style:styleSheet,like:()=>likeSheet(cur),npmore:()=>sheet(`<h3>More</h3><button class="mi" data-act="bed">${ic('moon')}Bedtime — calm station, sleep timer, night-light</button><button class="mi" data-act="share">${ic('share')}Share this station</button><button class="mi" data-act="like">📻 More like this</button>${eqOK()?`<button class="mi" data-act="eq">🎚 Sound: ${esc(eqName())}</button>`:''}${NAT&&NAT.castAvailable&&NAT.castAvailable()?`<button class="mi" data-act="cast">${ic('cast')}${cast.on?'Casting — change device':'Cast to a speaker or TV'}</button>`:''}<button class="mi" data-act="style">🎨 Change radio style</button>`),cast:()=>NAT&&NAT.castPick&&NAT.castPick(),
       share:async()=>{const u=cur.home||ROOT;if(NAT)return NAT.share(cur.n,`I’m listening to ${cur.n} on Nightjar Radio (radio.churr.co.uk) ${u}`);try{await navigator.share({title:cur.n,text:`I’m listening to ${cur.n} on Nightjar Radio (radio.churr.co.uk)`,url:u})}catch{try{await navigator.clipboard.writeText(u);toast('Link copied')}catch{}}},
       sleep:()=>sheet(`<h3>Sleep timer</h3>${[15,30,45,60,90].map(m=>`<button class="mi" data-sl="${m}">${ic('timer')}${m} minutes</button>`).join('')}${sleepAt?`<button class="mi" data-sl="0">${ic('x')}Turn off</button>`:''}`)})[k]?.();return}
   const sl=t.closest('[data-sl]');if(sl){const m=+sl.dataset.sl;sleepAt=m?Date.now()+m*6e4:0;if(NAT)NAT.sleep(m);closeSheet();toast(m?`Fading out in ${m} minutes`:'Sleep timer off');renderNPctl();return}
