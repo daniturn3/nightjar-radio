@@ -1665,6 +1665,32 @@ function settings(){const ago=S.lastBackup?Math.floor((Date.now()-S.lastBackup)/
   $('#s_bug').onclick=()=>fbSheet();
   $('#s_bk').onclick=backup;$('#s_bday').onchange=e=>{const v=e.target.value;if(!v&&S.bday){e.target.value='2000-'+S.bday;return}S.bday=v?v.slice(5):'';LS.set('bday',S.bday);toast(S.bday?'🎂 Birthday saved':'Birthday cleared');applyTheme();if(view==='home')render()};if($('#s_bdx'))$('#s_bdx').onclick=()=>{S.bday='';LS.set('bday','');closeSheet();toast('Birthday cleared');applyTheme()};$('#s_th').onchange=e=>{S.theme=e.target.value;LS.set('theme',S.theme);applyTheme();if(view==='home')render()};$('#s_fx').onchange=e=>{S.sfx=e.target.checked;LS.set('sfx',S.sfx)};$('#s_share').onclick=async()=>{const u='https://radio.churr.co.uk/get/',t='Nightjar Radio — free live radio from around the world. Get it here: '+u;if(NAT)return NAT.share('Share Nightjar Radio',t);try{await navigator.share({title:'Nightjar Radio',text:t})}catch{try{await navigator.clipboard.writeText(u);toast('Link copied')}catch{}}};$('#s_bed').onchange=e=>{S.bedMin=+e.target.value;LS.set('bedMin',S.bedMin)};$('#s_tour').onclick=()=>{closeSheet();setTimeout(tour,400)};$('#s_new').onclick=()=>{closeSheet();setTimeout(()=>whatsNew(true),400)};if($('#s_upd'))$('#s_upd').onclick=()=>checkUpdate(true);if($('#s_geo'))$('#s_geo').onclick=()=>{S.geo=null;save('geo');closeSheet();toast('Location forgotten');if(view==='home')render()};$('#s_rs').onclick=()=>$('#s_file').click();
   $('#s_file').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(d.app!=='nightjar-radio')throw 0;Object.keys(localStorage).filter(k=>k.startsWith('njr_')).forEach(k=>localStorage.removeItem(k));Object.entries(d.all).forEach(([k,v])=>localStorage.setItem(k,v));toast('Restored — reloading');setTimeout(()=>location.reload(),700)}catch{toast('That isn’t a Nightjar Radio backup')}}}
+/* ---- Receive from another device: presets, favourites and settings arrive in the link after #sync=
+   (after the #, so they never reach any server). This device looks the stations up itself. ---- */
+const SYNC_KEYS=['skin','theme','a11y','bedMin','sfx','homeOrder','homeHide','eq','eqc','country'];
+const syncB64=u8=>{let s='';for(let i=0;i<u8.length;i++)s+=String.fromCharCode(u8[i]);return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+const syncU8=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+const syncDash=h=>h.length===32?h.replace(/^(.{8})(.{4})(.{4})(.{4})(.{12})$/,'$1-$2-$3-$4-$5'):h;
+async function syncUnpack(t){let b=syncU8(t.slice(1));if(t[0]==='z')b=new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());
+  const d=JSON.parse(new TextDecoder().decode(b));if(!d||d.v!==1||!Array.isArray(d.p)||!Array.isArray(d.f))throw 0;return d}
+async function syncReceive(t){let d;try{d=await syncUnpack(String(t||'').trim())}catch{return toast('That link didn’t work — try sending it again',6000)}
+  const np=d.p.filter(Boolean).length,nf=d.f.length;
+  sheet(`<h3>📲 From your other device</h3><p class="dim" style="font-size:14px;margin:0 0 12px">${np} preset${np===1?'':'s'}, ${nf} favourite${nf===1?'':'s'} and your settings.</p>
+    <div class="btnrow"><button class="pill amb" id="sy_add">Add to this device</button><button class="pill" id="sy_rep">Replace what’s here</button></div>
+    <p class="dim" style="font-size:12px;margin:10px 0 0">“Add” keeps what’s already here and fills empty presets. “Replace” swaps in the other device’s presets, favourites and settings.</p>`);
+  const run=async rep=>{$$('#sy_add,#sy_rep').forEach(b=>b.disabled=true);toast('Copying…',2000);
+    const ids=[...new Set([...d.p,...d.f].filter(Boolean))].map(syncDash),map={};
+    try{for(let i=0;i<ids.length;i+=40){const r=await rb('/json/stations/byuuid?uuids='+ids.slice(i,i+40).join(','),0);(r||[]).forEach(x=>{if(x&&x.stationuuid&&(x.url_resolved||x.url))map[x.stationuuid.replace(/-/g,'')]=mk(x)})}}
+    catch{$$('#sy_add,#sy_rep').forEach(b=>b.disabled=false);return toast('Couldn’t reach the station list — check your connection and try again',6000)}
+    const get=h=>map[h]||null,P=d.p.map(get),F=d.f.map(get).filter(Boolean),miss=ids.length-Object.keys(map).length;
+    if(rep){S.presets=Array.from({length:6},(_,i)=>P[i]||null);S.favs=F}
+    else{S.presets=S.presets.map((x,i)=>x||P[i]||null);const have=new Set(S.favs.map(x=>x.u));F.forEach(x=>{if(!have.has(x.u)){S.favs.push(x);have.add(x.u)}})}
+    save('presets','favs');let reload=false;
+    if(rep&&d.s){Object.entries(d.s).forEach(([k,v])=>{if(SYNC_KEYS.includes(k)&&typeof v==='string'&&v.length<20000){localStorage.setItem('njr_'+k,v);reload=true}})}
+    closeSheet();toast(`✓ Copied ${P.filter(Boolean).length} preset${P.filter(Boolean).length===1?'':'s'} and ${F.length} favourite${F.length===1?'':'s'}`+(miss>0?` · ${miss} station${miss===1?' is':'s are'} no longer listed`:''),6000);
+    if(reload)setTimeout(()=>location.reload(),1600);else render()};
+  $('#sy_add').onclick=()=>run(false);$('#sy_rep').onclick=()=>run(true)}
+if(/^#sync=/.test(location.hash)){const t=location.hash.slice(6);try{history.replaceState(null,'',location.pathname+location.search)}catch{}setTimeout(()=>syncReceive(t),1500)}
 async function backup(){const all={};Object.keys(localStorage).filter(k=>k.startsWith('njr_')).forEach(k=>all[k]=localStorage.getItem(k));const txt=JSON.stringify({app:'nightjar-radio',v:1,at:Date.now(),all}),name=`nightjar-radio-backup-${new Date().toISOString().slice(0,10)}.txt`;
   const done=()=>{S.lastBackup=Date.now();save('lastBackup');toast('Backup saved')};if(NAT){NAT.saveFile(name,txt);return done()}
   try{const f=new File([txt],name,{type:'text/plain'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'Nightjar Radio backup'});return done()}}catch(e){if(e?.name==='AbortError')return}
