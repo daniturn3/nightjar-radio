@@ -360,7 +360,7 @@ body[class*="th-"] .a2{--c:var(--t1)}body[class*="th-"] .a3{--c:var(--t2)}
 .chsel{margin-top:16px;text-align:left}.chsel .mono{display:block;margin-bottom:6px;font-size:11px;opacity:.7}.chseg{display:flex;gap:6px;padding:4px;border-radius:16px;background:rgba(255,255,255,.06)}.chseg button{flex:1;padding:9px;border:0;border-radius:12px;background:none;color:var(--cream);font:600 14px inherit;opacity:.7}.chseg button.on{background:rgba(134,217,168,.18);opacity:1;box-shadow:inset 0 0 0 1px rgba(134,217,168,.5)}.chsel p{margin:6px 2px 0;font-size:12.5px;opacity:.7}
 .fbseg{display:flex;gap:6px;padding:4px;margin:4px 0 10px;border-radius:16px;background:rgba(255,255,255,.06)}.fbseg button{flex:1;padding:9px;border:0;border-radius:12px;background:none;color:var(--cream);font-family:inherit;font-weight:600;font-size:14px;opacity:.7}.fbseg button.on{background:rgba(255,179,71,.18);opacity:1;box-shadow:inset 0 0 0 1px rgba(255,179,71,.5)}
 .fbta{width:100%;box-sizing:border-box;padding:12px 14px;border-radius:16px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.05);color:var(--cream);font-family:inherit;font-size:15px;line-height:1.45;resize:vertical;margin-bottom:10px}
-.footmail{display:inline-block;margin-top:8px;color:var(--mut);font-size:13px;text-decoration:none}.footbug{display:inline-block;margin-top:8px;padding:4px 8px;border:0;background:none;font-family:inherit;font-size:12.5px;color:inherit;opacity:.6}
+html.tv :focus{outline:3px solid #ffd08a!important;outline-offset:3px;box-shadow:0 0 0 6px rgba(255,208,138,.25)}html.tv .card:focus,html.tv .row:focus{transform:scale(1.04);transition:transform .15s}html.tv *{scroll-margin:80px}.footmail{display:inline-block;margin-top:8px;color:var(--mut);font-size:13px;text-decoration:none}.footbug{display:inline-block;margin-top:8px;padding:4px 8px;border:0;background:none;font-family:inherit;font-size:12.5px;color:inherit;opacity:.6}
 #trbl{position:fixed;left:50%;bottom:calc(150px + env(safe-area-inset-bottom));z-index:95;transform:translate(-50%,30px);opacity:0;pointer-events:none;display:flex;align-items:center;gap:10px;padding:10px 12px 10px 16px;border-radius:999px;border:1px solid rgba(255,179,71,.5);background:#1d1a22;color:var(--cream);font-family:inherit;font-size:14px;box-shadow:0 12px 30px -10px #000;transition:.3s;white-space:nowrap}
 #trbl.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}#trbl b{padding:5px 12px;border-radius:99px;background:linear-gradient(135deg,var(--acc,#ffb347),var(--cor,#ff6b4a));color:#1a1210;font-size:13px}#trbl i{font-style:normal;opacity:.5;padding:0 4px}
 .fbql{font-size:12.5px;opacity:.7;margin:2px 2px 6px}.fbch{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.fbch button{padding:7px 12px;border-radius:99px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);color:var(--cream);font-family:inherit;font-size:13.5px}.fbch button.on{background:rgba(255,179,71,.2);border-color:rgba(255,179,71,.6)}
@@ -2008,6 +2008,32 @@ function syncAsk(){sheet(`<h3>📥 Receive from another device</h3><p class="dim
   <input id="sy_in" class="sbar" style="width:100%;padding:14px;border-radius:14px;border:1px solid var(--line);background:#141826;color:var(--cream);font:inherit" placeholder="https://radio.churr.co.uk/#sync=…" autocomplete="off">
   <div class="btnrow" style="margin-top:12px"><button class="pill amb" id="sy_go">Continue</button></div>`);
   $('#sy_go').onclick=()=>{const v=$('#sy_in').value,m=v.match(/#sync=([A-Za-z0-9_-]+)/);if(!m)return toast('That isn’t a Nightjar Radio link',5000);syncReceive(m[1])}}
+/* ---- Android TV / Google TV: get around with the remote. Arrows jump to the nearest thing in that direction
+   (inside whatever is open on top), OK presses it, Back closes it. A bright ring shows where you are. ---- */
+const isTV=(()=>{try{return!!(NAT&&NAT.isTv&&NAT.isTv())}catch{return false}})();
+if(isTV){document.documentElement.classList.add('tv');try{$('meta[name=viewport]').setAttribute('content','width=1280')}catch{}
+  const PICK='[data-st],[data-act],[data-pre],[data-mood],[data-gper],[data-dtag],[data-sgo],[data-ss],[data-sy],[data-w],[data-m],[data-bigfx],[data-eq],[data-sl],[data-setpre]';
+  const FOC='a[href],button:not([disabled]),input:not([type=hidden]),select,textarea,[tabindex]:not([tabindex="-1"])';
+  const tabify=()=>$$(PICK).forEach(x=>{if(!/^(BUTTON|A|INPUT|SELECT|TEXTAREA)$/.test(x.tagName)&&!x.hasAttribute('tabindex'))x.tabIndex=0});
+  new MutationObserver(tabify).observe(document.body,{childList:true,subtree:true});tabify();
+  const shown=e=>{const r=e.getBoundingClientRect();return r.width>4&&r.height>4&&e.offsetParent!==null&&getComputedStyle(e).visibility!=='hidden'};
+  const top=()=>{for(const s of['#modal.on','#car:not([hidden])','#nl:not([hidden])','#wrap:not([hidden])','#sheet.on','#np.on']){const e=$(s);if(e)return e}return document};
+  addEventListener('keydown',e=>{const d={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];
+    if(!d){if(e.key==='Enter'){const a=document.activeElement;if(a&&a.tabIndex===0&&!/^(BUTTON|A|INPUT|SELECT|TEXTAREA)$/.test(a.tagName)){e.preventDefault();a.click()}}return}
+    const a=document.activeElement;
+    if(a&&d[0]&&(a.matches('input[type=range],input[type=text],input[type=search],input:not([type]),textarea')))return;
+    if(a&&a.tagName==='SELECT')return;
+    const root=top(),inRail=!!(a&&a.closest&&a.closest('#tabs'));
+    /* the side menu and the page are separate lanes: up/down stays in the lane, right leaves the menu, left reaches it */
+    let all=[...root.querySelectorAll(FOC)].filter(x=>x!==a&&shown(x)&&(root!==document||(d[1]?(!!x.closest('#tabs'))===inRail:true)&&!(inRail&&d[0]<0)));if(!all.length)return;
+    if(!a||a===document.body||!root.contains(a)){e.preventDefault();all[0].focus();all[0].scrollIntoView({block:'nearest',inline:'nearest'});return}
+    const r=a.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;let best=null,bs=1e9;
+    for(const x of all){const q=x.getBoundingClientRect(),tx=q.left+q.width/2,ty=q.top+q.height/2,along=d[0]?(tx-cx)*d[0]:(ty-cy)*d[1];
+      if(along<4)continue;const lap=d[0]?Math.max(0,Math.min(r.bottom,q.bottom)-Math.max(r.top,q.top)):Math.max(0,Math.min(r.right,q.right)-Math.max(r.left,q.left));
+      const off=lap>0?0:(d[0]?Math.abs(ty-cy):Math.abs(tx-cx)),s=along+off*3;if(s<bs){bs=s;best=x}}
+    e.preventDefault();if(best){best.focus({preventScroll:true});best.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'})}},true);
+  {const o=openNP;openNP=function(){o.apply(this,arguments);setTimeout(()=>{const b=$('#npbig');if(b)b.focus({preventScroll:true})},350)}}
+  addEventListener('load',()=>setTimeout(()=>{if(document.activeElement===document.body){const f=$('#tabs button.on')||$('#tabs button');if(f)f.focus()}},1200))}
 async function backup(){const all={};Object.keys(localStorage).filter(k=>k.startsWith('njr_')).forEach(k=>all[k]=localStorage.getItem(k));const txt=JSON.stringify({app:'nightjar-radio',v:1,at:Date.now(),all}),name=`nightjar-radio-backup-${new Date().toISOString().slice(0,10)}.txt`;
   const done=()=>{S.lastBackup=Date.now();save('lastBackup');toast('Backup saved')};if(NAT){NAT.saveFile(name,txt);return done()}
   try{const f=new File([txt],name,{type:'text/plain'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'Nightjar Radio backup'});return done()}}catch(e){if(e?.name==='AbortError')return}
