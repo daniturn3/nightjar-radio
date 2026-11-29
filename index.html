@@ -646,14 +646,14 @@ html.a-big button,html.a-big .pill,html.a-big .mi,html.a-big select,html.a-big .
 html.a-plain{--serif:'Space Grotesk',system-ui,sans-serif}
 .srlive{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 #a11ybtn.fl{position:fixed;top:calc(env(safe-area-inset-top) + 10px);right:14px;z-index:40;width:44px;height:44px;background:rgba(23,26,40,.94);border:1px solid rgba(234,242,255,.18);border-radius:50%;box-shadow:0 6px 18px rgba(0,0,0,.5)}
-</style>
+.footmail{display:inline-block;margin-top:8px;color:var(--mut);font-size:13px;text-decoration:none}</style>
 </head>
 <body>
 <div class="sky"><div class="aur a1"></div><div class="aur a2"></div><div class="aur a3"></div><div class="aur a4"></div><div class="stars"></div></div>
 <div id="app">
   <header><div class="brand" id="brand"><img src="icon-192.png" alt=""><span>Nightjar <em>Radio</em></span><small style="display:none"></small></div><div class="sp"></div><button class="ib" data-act="a11y" aria-label="Accessibility" id="a11ybtn"><svg viewBox='0 0 24 24' width='22' height='22' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><circle cx='12' cy='4.5' r='1.6'/><path d='M5 8.5l7 1.5 7-1.5'/><path d='M12 10v5'/><path d='M8.5 21l3.5-6 3.5 6'/></svg></button><button class="ib" data-act="settings" aria-label="Settings" id="setbtn"></button></header>
   <main id="view"></main>
-  <footer class="foot"><img src="icon-192.png" alt=""><b>Nightjar <em>Radio</em></b><span>live radio after dark</span><br><a class="bmc" href="https://buymeacoffee.com/Daniturn3" target="_blank" rel="noopener">☕ Buy me a coffee</a></footer>
+  <footer class="foot"><img src="icon-192.png" alt=""><b>Nightjar <em>Radio</em></b><span>live radio after dark</span><br><a class="bmc" href="https://buymeacoffee.com/Daniturn3" target="_blank" rel="noopener">☕ Buy me a coffee</a><br><a class="footmail" href="mailto:contact@churr.co.uk" data-mail>✉ contact@churr.co.uk</a></footer>
 </div>
 <div id="mini" hidden></div>
 <nav id="tabs"></nav>
@@ -702,6 +702,10 @@ function testerPin(){if(tpinTries>=5)return toast('Too many tries — restart th
   sheet(`<h3>🧪 Tester code</h3><p class="dim" style="margin:0 0 10px">This is for testing new versions before release.</p><input id="tpin" type="password" inputmode="numeric" autocomplete="off" maxlength="12" style="width:100%;box-sizing:border-box;padding:12px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.05);color:inherit;font-size:20px;letter-spacing:.3em;text-align:center"><button class="pill amb" id="tpgo" style="width:100%;justify-content:center;margin-top:12px">Unlock</button>`);
   const go=async()=>{const v=$('#tpin').value.trim();if(!v)return;$('#tpgo').disabled=true;const ok=await pinOK(v);if(ok){closeSheet();setTester(true)}else{tpinTries++;$('#tpgo').disabled=false;$('#tpin').value='';toast('That code isn’t right')}};
   $('#tpgo').onclick=go;$('#tpin').onkeydown=e=>{if(e.key==='Enter')go()};setTimeout(()=>$('#tpin')?.focus(),300)}
+/* Contact email. In the Android app, builds before 165 can't open email links, so copy the address instead. */
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('[data-mail]');if(!a||!NAT)return;e.preventDefault();e.stopPropagation();
+  const m='contact@churr.co.uk';let v=0;try{v=+NAT.version()||0}catch{}if(v>=165&&NAT.openUrl)return NAT.openUrl('mailto:'+m);
+  (navigator.clipboard?navigator.clipboard.writeText(m):Promise.reject()).then(()=>toast('✉ '+m+' copied — paste it into your email app')).catch(()=>toast('✉ Email me at '+m,8000))},true);
 let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2600)}
 const flag=cc=>cc&&cc.length===2?String.fromCodePoint(...[...cc.toUpperCase()].map(c=>127397+c.charCodeAt(0))):'🌐';
 const initials=n=>esc((n||'?').replace(/[^\p{L}\p{N} ]/gu,'').trim().split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase()||'♪');
@@ -1519,7 +1523,7 @@ const FAQ=[
   ['How do I move to a new phone?','Settings → “Back up now” saves a small file. On the new phone, open Settings → Restore and pick that file — your favourites, presets and settings come with you.']]]];
 function faq(){sheet(`<button class="pill" id="faqback" style="margin:4px 0 10px">‹ Settings</button><h3>Help &amp; FAQ</h3>
   ${FAQ.map(([g,qs])=>`<div class="mono faqg">${esc(g)}</div>${qs.map(([q,a])=>`<details class="faq"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}`).join('')}
-  <p class="dim" style="font-size:12.5px;margin:18px 0 4px;text-align:center">Still stuck? Try the tour in Settings, or check “What’s new”.<br><a href="#" id="faqpriv" style="color:var(--acc,#ffd08a)">Read the full privacy policy</a></p>`);
+  <p class="dim" style="font-size:12.5px;margin:18px 0 4px;text-align:center">Still stuck? Try the tour in Settings, or check “What’s new”.<br><a href="#" id="faqpriv" style="color:var(--acc,#ffd08a)">Read the full privacy policy</a><br><a href="mailto:contact@churr.co.uk" data-mail style="color:var(--acc,#ffd08a)">✉ Email me: contact@churr.co.uk</a></p>`);
   $('#faqpriv').onclick=e=>{e.preventDefault();const u=ROOT+'privacy/';if(NAT&&NAT.openUrl)NAT.openUrl(u);else window.open(u,'_blank','noopener')};
   $('#faqback').onclick=()=>settings();
   $$('#sheet details.faq').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)$$('#sheet details.faq').forEach(x=>{if(x!==d)x.open=false})}))}
@@ -1561,7 +1565,7 @@ function settings(){const ago=S.lastBackup?Math.floor((Date.now()-S.lastBackup)/
   <button class="pill" id="s_share" style="margin-top:14px">${ic('share')}Share the app</button>
   ${NAT?`<div class="chsel"><span class="mono">App updates</span><div class="chseg"><button data-chan="stable" class="${chan()==='stable'?'on':''}">🛡️ Stable</button><button data-chan="beta" class="${chan()==='beta'?'on':''}">⚡ Beta</button></div><p id="chtxt">${chan()==='beta'?'You get new versions as soon as they’re released. They may have the odd bug.':'Tried and tested: new versions arrive once they’ve been through beta.'}</p></div><button class="pill" id="s_upd" style="margin-top:10px">${ic('dl')}Check for app updates</button>`:`<a class="pill" href="${APK}" style="margin-top:14px;text-decoration:none">${ic('dl')}Get the Android app</a>`}
   <input type="file" id="s_file" accept=".txt,.json,text/plain,application/json" hidden>
-  <div class="about"><img src="icon-192.png" alt=""><b>Nightjar <em>Radio</em></b><span class="mono" id="s_ver">${verLabel()}</span><p>Live radio after dark</p><i>Made in the UK 🇬🇧</i><a class="bmc" href="https://buymeacoffee.com/Daniturn3" target="_blank" rel="noopener">☕ Buy me a coffee</a><small>Stations from radio-browser.info · <a href="#" id="s_priv" style="color:inherit;text-decoration:underline">Privacy policy</a></small></div>`);
+  <div class="about"><img src="icon-192.png" alt=""><b>Nightjar <em>Radio</em></b><span class="mono" id="s_ver">${verLabel()}</span><p>Live radio after dark</p><i>Made in the UK 🇬🇧</i><a class="bmc" href="https://buymeacoffee.com/Daniturn3" target="_blank" rel="noopener">☕ Buy me a coffee</a><small><a href="mailto:contact@churr.co.uk" data-mail style="color:inherit;text-decoration:underline">✉ contact@churr.co.uk</a><br>Stations from radio-browser.info · <a href="#" id="s_priv" style="color:inherit;text-decoration:underline">Privacy policy</a></small></div>`);
   $('#s_priv').onclick=e=>{e.preventDefault();const u=ROOT+'privacy/';if(NAT&&NAT.openUrl)NAT.openUrl(u);else window.open(u,'_blank','noopener')};
   $('#s_cc').onchange=e=>{S.country=e.target.value;save('country');if(view==='home')render()};
   $('#s_ld').onchange=e=>{S.ldim=e.target.value;save('ldim');applyDim()};
