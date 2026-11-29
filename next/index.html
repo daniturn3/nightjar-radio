@@ -935,7 +935,10 @@ function showSong(){logSong();renderMini();if(A11Y().sr&&song){let l=document.ge
 const WSG={};let wsgT=0;
 /* BBC streams carry no song names: BBC's own "now playing" feed has them. Service id from the stream address, else the name. */
 const bbcId=(url,name)=>{const m=String(url||'').toLowerCase().match(/bbc_[a-z0-9_]+/);if(m)return m[0].replace(/_+$/,'');const n=String(name||'').toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/ +/g,' ').trim();if(!n.startsWith('bbc'))return null;
-  for(const[k,v]of[['radio 1 dance','bbc_radio_one_dance'],['radio 1 relax','bbc_radio_one_relax'],['1xtra','bbc_1xtra'],['radio 1','bbc_radio_one'],['radio 2','bbc_radio_two'],['radio 3','bbc_radio_three'],['radio 4 extra','bbc_radio_four_extra'],['radio 4','bbc_radio_fourfm'],['5 live','bbc_radio_five_live'],['radio 5','bbc_radio_five_live'],['6 music','bbc_6music'],['6music','bbc_6music'],['asian network','bbc_asian_network'],['world service','bbc_world_service']])if(new RegExp('\\b'+k+'\\b').test(n))return v;return null};
+  for(const[k,v]of[['radio 1 dance','bbc_radio_one_dance'],['radio 1 relax','bbc_radio_one_relax'],['1xtra','bbc_1xtra'],['radio 1','bbc_radio_one'],['radio 2','bbc_radio_two'],['radio 3','bbc_radio_three'],['radio 4 extra','bbc_radio_four_extra'],['radio 4','bbc_radio_fourfm'],['5 live','bbc_radio_five_live'],['radio 5','bbc_radio_five_live'],['6 music','bbc_6music'],['6music','bbc_6music'],['asian network','bbc_asian_network'],['world service','bbc_world_service']])if(new RegExp('\\b'+k+'\\b').test(n))return v;return bbcLocal(n)};
+/* BBC nations and local stations by name: "BBC Radio Bristol" → bbc_radio_bristol (a wrong guess just finds nothing) */
+const bbcLocal=n=>{if(/\bscotland\b/.test(n))return'bbc_radio_scotland_fm';if(/\bwales\b/.test(n))return'bbc_radio_wales_fm';if(/\bcymru\b/.test(n))return'bbc_radio_cymru';if(/\bulster\b/.test(n))return'bbc_radio_ulster';if(/^bbc london\b/.test(n))return'bbc_london';
+  const m=n.match(/^bbc radio ([a-z ]{3,40})$/);if(!m)return null;const w=m[1].split(' ').filter(x=>x&&!['and','fm','the','uk','live','england'].includes(x));return w.length&&w.length<=3?'bbc_radio_'+w.join('_'):null};
 /* Big stream hosts publish their own "now playing" feeds: Triton (StreamTheWorld), Aiir, Nobex, iono.fm. Mount/key from the stream address. */
 const tritonMounts=p=>{const seg=p.replace(/\/+$/,'').split('/').filter(x=>x&&!/^hls$/i.test(x)&&!/^playlist/i.test(x)).pop();if(!seg)return[];const b=seg.split('.')[0].toUpperCase().replace(/_(SC|ADP|HLS)$/,'');if(!/^[A-Z0-9_]{3,40}$/.test(b))return[];return[...new Set([b,b.replace(/(AAC|MP3)$/,'')])].filter(x=>x.length>=3)};
 const abcId=(h,p,n)=>{if(/mediahubaustralia\.com$|abc\.net\.au$/.test(h)){const q=p.toUpperCase();for(const[k,v]of[['2TJW','triplej'],['DJDW','doublej'],['UNEW','unearthed'],['JAZW','jazz'],['CTRW','country'],['2FMW','classic'],['2FM','classic']])if(q.includes('/'+k))return v}
@@ -2446,12 +2449,14 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&view==='l
 /* ---------- now playing in lists (Android app: peeks at each stream's song title) ---------- */
 const NPC={},NPU={},npMode=()=>LS.get('npMode','wifi'),NPFRESH=90e3;
 const npOK=()=>!!(NAT&&NAT.peek);
+/* App builds from 172 ask a station's own song feed (BBC, Triton, Zeno…) in lists too, so those HLS streams can be included */
+const npFeed=st=>{try{return NAT.version()>=172&&!!(/bbc_[a-z0-9_]+/i.test(st.url)||wsgFeeds(new URL(st.url),'').length)}catch{return false}};
 function npSt(el){if(el.dataset.pre!=null)return S.presets[+el.dataset.pre];const l=L[el.dataset.st];return l?.arr[+el.dataset.i]}
 function npPaint(root){(root||document).querySelectorAll('[data-st],.pre[data-pre]').forEach(el=>{const st=npSt(el);if(!st)return;let n=el.querySelector('.npl');
   if(!n){n=document.createElement('i');n.className='npl';(el.querySelector('.meta')||el).appendChild(n)}const c=NPC[st.u],fresh=c&&Date.now()-c.at<6e5;
   const t=fresh&&c.t?'♪ '+c.t:fresh&&c.ask&&!c.t?'no song info':'';n.classList.toggle('none',!(fresh&&c.t));if(n.textContent!==t)n.textContent=t})}
 function npPeek(sts,force){if(!npOK())return 0;const m=npMode();if(!force&&(m==='off'||(m==='wifi'&&!NAT.unmetered())))return 0;
-  const now=Date.now(),seen=new Set(),need=sts.filter(st=>st&&st.u&&/^https?:/i.test(st.url||'')&&!st.hls&&!seen.has(st.u)&&seen.add(st.u)).filter(st=>{const c=NPC[st.u];if(force&&c)c.ask=1;if(!c)return true;if(c.pending&&now-c.pending<15e3)return false;return now-c.at>NPFRESH}).slice(0,30);
+  const now=Date.now(),seen=new Set(),need=sts.filter(st=>st&&st.u&&/^https?:/i.test(st.url||'')&&(!st.hls||npFeed(st))&&!seen.has(st.u)&&seen.add(st.u)).filter(st=>{const c=NPC[st.u];if(force&&c)c.ask=1;if(!c)return true;if(c.pending&&now-c.pending<15e3)return false;return now-c.at>NPFRESH}).slice(0,30);
   if(!need.length){npPaint();return 0}need.forEach(st=>{NPU[st.url]=st.u;NPC[st.u]=Object.assign(NPC[st.u]||{t:'',at:0},{pending:now},force?{ask:1}:{})});
   try{NAT.peek(JSON.stringify(need.map(st=>st.url)))}catch{}return need.length}
 window.njrPeek=e=>{if(!e||!e.u)return;const id=NPU[e.u];if(!id)return;const o=NPC[id]||{};NPC[id]={t:tidySong(String(e.t||'')),at:Date.now(),pending:0,ask:o.ask};npPaint()};
