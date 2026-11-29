@@ -922,7 +922,15 @@ const bbcId=(url,name)=>{const m=String(url||'').toLowerCase().match(/bbc_[a-z0-
   for(const[k,v]of[['radio 1 dance','bbc_radio_one_dance'],['radio 1 relax','bbc_radio_one_relax'],['1xtra','bbc_1xtra'],['radio 1','bbc_radio_one'],['radio 2','bbc_radio_two'],['radio 3','bbc_radio_three'],['radio 4 extra','bbc_radio_four_extra'],['radio 4','bbc_radio_fourfm'],['5 live','bbc_radio_five_live'],['radio 5','bbc_radio_five_live'],['6 music','bbc_6music'],['6music','bbc_6music'],['asian network','bbc_asian_network'],['world service','bbc_world_service']])if(new RegExp('\\b'+k+'\\b').test(n))return v;return null};
 /* Big stream hosts publish their own "now playing" feeds: Triton (StreamTheWorld), Aiir, Nobex, iono.fm. Mount/key from the stream address. */
 const tritonMounts=p=>{const seg=p.replace(/\/+$/,'').split('/').filter(x=>x&&!/^hls$/i.test(x)&&!/^playlist/i.test(x)).pop();if(!seg)return[];const b=seg.split('.')[0].toUpperCase().replace(/_(SC|ADP|HLS)$/,'');if(!/^[A-Z0-9_]{3,40}$/.test(b))return[];return[...new Set([b,b.replace(/(AAC|MP3)$/,'')])].filter(x=>x.length>=3)};
-function wsgFeeds(u){const h=u.hostname.toLowerCase(),p=u.pathname;let m;
+const abcId=(h,p,n)=>{if(/mediahubaustralia\.com$|abc\.net\.au$/.test(h)){const q=p.toUpperCase();for(const[k,v]of[['2TJW','triplej'],['DJDW','doublej'],['UNEW','unearthed'],['JAZW','jazz'],['CTRW','country'],['2FMW','classic'],['2FM','classic']])if(q.includes('/'+k))return v}
+  n=String(n||'').toLowerCase().replace(/[^a-z ]/g,' ').replace(/ +/g,' ').trim();if(!(n.includes('abc')||n.startsWith('triple j')||n.startsWith('double j')||n.includes('triplej')))return null;
+  for(const[k,v]of[['triple j unearthed','unearthed'],['unearthed','unearthed'],['double j','doublej'],['triple j','triplej'],['triplej','triplej'],['abc jazz','jazz'],['abc country','country'],['abc classic','classic']])if(n.includes(k))return v;return null};
+function wsgFeeds(u,nm){const h=u.hostname.toLowerCase(),p=u.pathname;let m;const ab=abcId(h,p,nm);
+  if(ab)return[['abc','https://music.abcradio.net.au/api/v1/plays/search.json?station='+ab+'&limit=1&order=desc']];
+  if(/(^|\.)radioparadise\.com$/.test(h)){const q=p.toLowerCase();return[['rp','https://api.radioparadise.com/api/now_playing?chan='+(/mellow/.test(q)?1:/rock/.test(q)?2:/global|world|eclectic/.test(q)?3:0)]]}
+  if(/^kexp/.test(h)&&/(streamguys1\.com|kexp\.org)$/.test(h))return[['kexp','https://api.kexp.org/v2/plays/?limit=1']];
+  if(/(ntslive\.net|nts\.live)$/.test(h))return[['nts'+(/stream2|\/2(\/|$)/.test(p)?'2':'1'),'https://www.nts.live/api/v2/live']];
+  if(/\.securenetsystems\.net$/.test(h)&&!/^streamdb/.test(h)&&(m=p.match(/^\/([A-Za-z0-9_]{3,20})(?:[/.?]|$)/))){const c=m[1].toUpperCase();return['streamdb7web','streamdb3web'].map(x=>['snet','https://'+x+'.securenetsystems.net/player_status_update/'+c+'.xml'])}
   if(/(^|\.)streamtheworld\.com$/.test(h))return tritonMounts(p).map(x=>['triton','https://np.tritondigital.com/public/nowplaying?mountName='+x+'&numberToFetch=1&eventType=track']);
   if(h==='stream.aiir.com'&&(m=p.match(/^\/([A-Za-z0-9]{6,24})(?:[/.]|$)/)))return[['aiir','https://streaming-api.aiir.com/mounts/metadata/history/'+m[1]+'?limit=1']];
   if(/(^|\.)nobexpartners\.com$/.test(h)&&(m=p.match(/^\/station_([A-Za-z0-9_-]{2,60})/)))return[['nobex','https://streaming-api.nobexpartners.com/public/stations/'+m[1]+'/now-playing']];
@@ -932,7 +940,7 @@ function wsgFeeds(u){const h=u.hostname.toLowerCase(),p=u.pathname;let m;
   if(/(^|\.)cloudrad\.io$/.test(h)&&h!=='public.cloudrad.io'&&(m=p.match(/^\/([A-Za-z0-9_-]{2,60})(?:[/.]|$)/)))return[['cloudrad','https://public.cloudrad.io/'+m[1]+'/status']];
   if(h==='edge.iono.fm'&&(m=p.match(/^\/xice\/([A-Za-z0-9-]+?)(?:_(?:low|medium|high|hq|lq))?(?:\.[a-z0-9]+)?$/i)))return[['iono','https://edge.iono.fm/xmetadata/'+m[1]]];
   return[]}
-function wsgSources(st){const out=[];const bb=bbcId(st.url,st.n);if(bb)out.push(['bbc','https://rms.api.bbc.co.uk/v2/services/'+bb+'/segments/latest']);let u,m;try{u=new URL(st.url)}catch{return out}if(bb)return out;out.push(...wsgFeeds(u));if(u.protocol!=='https:')return out;const o=u.origin,p=u.pathname,h=u.hostname;
+function wsgSources(st){const out=[];const bb=bbcId(st.url,st.n);if(bb)out.push(['bbc','https://rms.api.bbc.co.uk/v2/services/'+bb+'/segments/latest']);let u,m;try{u=new URL(st.url)}catch{return out}if(bb)return out;out.push(...wsgFeeds(u,st.n));if(u.protocol!=='https:')return out;const o=u.origin,p=u.pathname,h=u.hostname;
   if(/(^|\.)radio\.co$/i.test(h)&&(m=p.match(/^\/(s[0-9a-f]{6,})(\/|$)/i)))out.push(['rco','https://public.radio.co/stations/'+m[1]+'/status']);
   if(/^stream\.laut\.fm$/i.test(h)&&(m=p.match(/^\/([^/?]+)/)))out.push(['laut','https://api.laut.fm/station/'+m[1]+'/current_song']);
   if(/(^|\.)somafm\.com$/i.test(h)&&(m=p.match(/^\/([a-z0-9]+?)(?:-\d+-[a-z0-9]+)?(?:\.[a-z0-9]+)?(?:\/|$)/i)))out.push(['soma','https://somafm.com/songs/'+m[1].toLowerCase()+'.json']);
@@ -943,7 +951,12 @@ async function wsgTry([k,url],st){try{const c=new AbortController(),to=setTimeou
       try{while(!/^data:.*$/m.test(b)&&b.length<2e4){const{value,done}=await rd.read();if(done)break;b+=dc.decode(value,{stream:true})}}finally{clearTimeout(t2);c.abort()}const d=b.match(/^data:(.*)$/m);if(!d)return null;tx=d[1].trim()}else tx=await r.text();const at=(a,t)=>a&&t?a+' - '+t:t||'';
     if(k==='triton'){if(!/<nowplaying-info[\s>]/.test(tx))return null;const pr=n=>{const x=tx.match(new RegExp('<property name="'+n+'"[^>]*>(?:<!\\[CDATA\\[)?([\\s\\S]*?)(?:]]>)?</property>'));return x?x[1].replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;|&apos;/g,"'").trim():''};
       const s0=+pr('cue_time_start'),d=+pr('cue_time_duration');if(s0&&Date.now()>s0+(d>0&&d<=18e5?d:6e5)+6e4)return'';return at(pr('track_artist_name'),pr('cue_title'))}
+    if(k==='snet'){if(!tx.includes('<'))return null;const tg=n=>{const x=tx.match(new RegExp('<'+n+'[^>]*>(?:<!\\[CDATA\\[)?([\\s\\S]*?)(?:]]>)?</'+n+'>','i'));return x?x[1].replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;|&apos;/g,"'").trim():null};const t=tg('title')??tg('song');return t===null?null:at(tg('artist'),t)}
     const j=JSON.parse(tx);
+    if(k==='rp')return j?at(j.artist,j.title):'';
+    if(k==='kexp'){const r=j&&j.results&&j.results[0];if(!r||r.play_type!=='trackplay')return'';const a=Date.parse(r.airdate);if(a&&Date.now()-a>9e5)return'';return at(r.artist,r.song)}
+    if(k==='abc'){const it=j&&j.items&&j.items[0];if(!it)return'';const a=Date.parse(it.played_time);if(a&&Date.now()-a>9e5)return'';const rc=it.recording;if(!rc)return'';const ar=rc.artists||[];const pa=ar.find(x=>x.type==='primary')||ar[0];return at(pa&&pa.name,rc.title)}
+    if(k==='nts1'||k==='nts2'){const r=(j&&j.results||[]).find(x=>String(x.channel_name)===k.slice(3));return r&&r.now?String(r.now.broadcast_title||''):''}
     if(k==='aiir'){const a=Array.isArray(j)?j[0]:(j&&(j.data||j.items||j.history)||[])[0]||j;if(!a)return'';if(a.timestamp>0&&Date.now()-a.timestamp>9e5)return'';return String(a.title||'')}
     if(k==='nobex'){if(j&&j.online===false)return'';const n=j&&j.now_playing;return n?at(n.artist,n.title):''}
     if(k==='rking'){const e=Date.parse(j&&j.end_at);if(e&&Date.now()>e+6e4)return'';return j?at(j.artist,j.title):''}
