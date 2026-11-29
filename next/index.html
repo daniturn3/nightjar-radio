@@ -1514,21 +1514,23 @@ const EQS=[['flat','〰️','Normal','As the station sends it',[0,0,0,0,0]],['ba
  ['sonyxm','🎧','Sony 1000XM','WH & WF — lifts the dark top end',[-3,-1.5,.5,2,2.5],'hp',/1000 ?xm|wh-|wf-|sony/i],
  ['beats','🎧','Beats','Reins in the big bass',[-3,-1,1,1.5,1],'hp',/beats|powerbeats/i],
  ['earbuds','🔌','Wired earbuds','Fuller sound for basic buds',[4,2,0,-1.5,-1],'hp',null]];
-const eqCOK=()=>!!(NAT&&NAT.setEqCustom),eqCG=()=>{const g=LS.get('eqc',null);return Array.isArray(g)&&g.length===5?g.map(v=>Math.max(-12,Math.min(12,+v||0))):[0,0,0,0,0]};
+/* Headphone presets + Make your own: Test now; Beta from 1 Jun 2027, Stable from 11 Jun 2027 (00:00 UK) — Daniel 29 Nov. */
+const EQNEW=()=>/\/next\//.test(location.pathname)||Date.now()>=(/\/beta\//.test(location.pathname)?Date.UTC(2027,4,31,23):Date.UTC(2027,5,10,23));
+const eqCOK=()=>EQNEW()&&!!(NAT&&NAT.setEqCustom),eqCG=()=>{const g=LS.get('eqc',null);return Array.isArray(g)&&g.length===5?g.map(v=>Math.max(-12,Math.min(12,+v||0))):[0,0,0,0,0]};
 const EQB=[['Deep bass','60 Hz'],['Bass','230 Hz'],['Middle','910 Hz'],['Voices','3.6 kHz'],['Sparkle','14 kHz']];
 const eqOut=()=>{try{const r=String(NAT&&NAT.audioOut?NAT.audioOut():'').split('|');return r[0]?{wired:r[0]==='wired',name:r[1]||''}:null}catch{return null}};
 const eqGuess=o=>o?(EQS.find(e=>e[6]&&e[6].test(o.name))||(o.wired?EQS.find(e=>e[0]==='earbuds'):null)):null;
 const eqOK=()=>!!(NAT&&NAT.setEq),eqCur=()=>LS.get('eq','flat'),eqName=()=>(EQS.find(e=>e[0]===eqCur())||EQS[0])[2];
 const eqCurve=g=>{const pts=g.map((v,i)=>`${4+i*23},${20-v*1.9}`).join(' ');return`<svg viewBox="0 0 100 40" class="eqsvg"><line x1="0" y1="20" x2="100" y2="20"/><polyline points="${pts}"/></svg>`};
-function eqSheet(){const c=eqCur(),o=eqOut(),gu=eqGuess(o),card=([id,e,n,d,g])=>`<button class="eqc${id===c?' on':''}" data-eq="${id}"><span class="eqe">${e}</span><b>${n}</b><small>${d}</small>${eqCurve(id==='custom'?eqCG():g)}</button>`,cg=eqCG();
-  sheet(`<h3>Sound</h3><p class="dim" style="font-size:13px;margin:0 0 12px">Pick your headphones or a sound style. It applies to every station, in the car too.</p>
+function eqSheet(){const c=eqCur(),nw=EQNEW(),o=nw?eqOut():null,gu=eqGuess(o),card=([id,e,n,d,g])=>`<button class="eqc${id===c?' on':''}" data-eq="${id}"><span class="eqe">${e}</span><b>${n}</b><small>${d}</small>${eqCurve(id==='custom'?eqCG():g)}</button>`,cg=eqCG();
+  sheet(`<h3>Sound</h3><p class="dim" style="font-size:13px;margin:0 0 12px">Pick ${nw?'your headphones or ':''}a sound style. It applies to every station, in the car too.</p>
   ${gu?`<div class="eqsug"><span>🎧 ${o.name&&!o.wired?`Listening on <b>${esc(o.name)}</b>`:'Headphones plugged in'}</span><button class="pill" data-eq="${gu[0]}">Use ${esc(gu[2])}</button></div>`:''}
-  <h4 class="eqh">Your headphones</h4><select id="eq_hp" class="eqsel" aria-label="Your headphones"><option value="">Choose your headphones…</option>${EQS.filter(e=>e[5]==='hp').sort((x,y)=>x[2].localeCompare(y[2])).map(([id,,n])=>`<option value="${id}"${id===c?' selected':''}>${n}</option>`).join('')}</select>
+  ${nw?`<h4 class="eqh">Your headphones</h4><select id="eq_hp" class="eqsel" aria-label="Your headphones"><option value="">Choose your headphones…</option>${EQS.filter(e=>e[5]==='hp').sort((x,y)=>x[2].localeCompare(y[2])).map(([id,,n])=>`<option value="${id}"${id===c?' selected':''}>${n}</option>`).join('')}</select>
   <p class="dim" id="eq_hpd" style="font-size:13px;margin:6px 2px 0">${(EQS.find(e=>e[0]===c&&e[5]==='hp')||[])[3]||''}</p>
-  <p class="dim" style="font-size:12px;margin:8px 2px 0">These balance each model's usual sound. Ears differ, so try a couple and keep the one you like.</p>
+  <p class="dim" style="font-size:12px;margin:8px 2px 0">These balance each model's usual sound. Ears differ, so try a couple and keep the one you like.</p>`:''}
   ${eqCOK()?`<h4 class="eqh">Make your own</h4><div class="eqown${c==='custom'?' on':''}">${EQB.map(([n,f],i)=>`<label class="eqsl"><span><b>${n}</b> <small>${f}</small></span><input type="range" min="-12" max="12" step="1" value="${Math.round(cg[i])}" data-band="${i}" aria-label="${n} ${f}"><output>${cg[i]>0?'+':''}${Math.round(cg[i])} dB</output></label>`).join('')}
    <div class="btnrow" style="margin-top:6px"><button class="pill" id="eq_from">Copy current style</button><button class="pill" id="eq_zero">Reset to flat</button></div></div>`:''}
-  <h4 class="eqh">Sound styles</h4><div class="eqg">${EQS.filter(e=>!e[5]).map(card).join('')}</div>`);
+  ${nw?'<h4 class="eqh">Sound styles</h4>':''}<div class="eqg">${EQS.filter(e=>!e[5]).map(card).join('')}</div>`);
   const hs=$('#eq_hp');if(hs)hs.onchange=()=>{const id=hs.value;if(!id)return;LS.set('eq',id);try{NAT.setEq(id)}catch{}
     $$('.eqc').forEach(x=>x.classList.remove('on'));const o=$('.eqown');if(o)o.classList.remove('on');$('#eq_hpd').textContent=(EQS.find(e=>e[0]===id)||[])[3]||'';
     const p=$('.eqpill b');if(p)p.textContent=eqName();toast('🎧 '+eqName())};
