@@ -1428,11 +1428,26 @@ const EQS=[['flat','〰️','Normal','As the station sends it',[0,0,0,0,0]],['ba
  ['dance','🪩','Dance','Thumping bass, sparkle on top',[6,2,0,2,4]],['jazz','🎷','Jazz','Warm and smooth',[3,1.5,-1,2,3]],['classical','🎻','Classical','Wide and airy',[4,2,-1,2,4]],
  ['night','🌙','Night','Softer bass for late listening',[-4,-2,1,1.5,-2]],
  ['custom','🎛️','Custom','Your own sound',[0,0,0,0,0],'own'],
+ ['audiotech','🎧','Audio-Technica','ATH-M50x & co — smoother top',[-1,-0.5,1,0,-1.5],'hp',/ath-|audio-?technica/i],
+ ['bowers','🎧','Bowers & Wilkins','Px7 / Px8 — a touch more clarity',[-1.5,-1,0,1.5,1],'hp',/bowers|b&w|px7|px8|\bpi[5-8]\b/i],
+ ['gaming','🎧','Gaming headset','HyperX, SteelSeries, Razer & co',[-1,-1,1,1.5,0],'hp',/hyperx|steelseries|arctis|razer|corsair|logitech|astro/i],
+ ['freebuds','🎧','Huawei FreeBuds','Cleaner bass, clearer voices',[-1.5,-0.5,0.5,1,1],'hp',/freebuds|freeclip|huawei/i],
+ ['jabra','🎧','Jabra','Elite buds — gentle tidy-up',[-1,-0.5,0.5,1,1],'hp',/jabra/i],
+ ['jbl','🎧','JBL','Tune, Live & Tour — less boom',[-3,-1,1,1,-0.5],'hp',/jbl/i],
+ ['linkbuds','🎧','Sony LinkBuds','Adds the bass open buds lose',[4,2,0,0.5,-0.5],'hp',/linkbuds/i],
+ ['marshall','🎧','Marshall','Major & Motif — opens up the top',[-2,-1,0,1,2],'hp',/marshall|major ?i|motif|minor ?i/i],
+ ['nothingear','🎧','Nothing Ear / CMF','Warmer, less sharp',[1.5,0.5,0,-0.5,-1],'hp',/nothing|^ear ?\(|cmf/i],
+ ['oneplusbuds','🎧','OnePlus Buds','Lighter bass, clearer vocals',[-2,-1,0.5,1,0.5],'hp',/oneplus|nord buds/i],
+ ['redmibuds','🎧','Redmi / Xiaomi Buds','Balanced and clearer',[-2,-1,0.5,1,0.5],'hp',/redmi|xiaomi/i],
+ ['sennheiser','🎧','Sennheiser','Momentum — brighter, less dark',[-2,-1,0.5,1.5,2],'hp',/sennheiser|momentum|accentum/i],
+ ['shokz','🎧','Shokz (bone)','Adds bass bone-conduction lacks',[6,3,0,-1,-1],'hp',/shokz|openrun|openmove|openswim|openfit/i],
+ ['skullcandy','🎧','Skullcandy','Tames bass, lifts vocals',[-3,-1,1.5,1.5,0],'hp',/skullcandy|crusher|hesh|indy|dime|\bjib/i],
+ ['soundcore','🎧','Soundcore (Anker)','Liberty, Life & Space — less boom',[-3,-1.5,1,1.5,1],'hp',/soundcore|anker|liberty ?\d|life ?(q|p|a|note|dot)|space ?(q|one)/i],
  ['airpodspro','🎧','AirPods Pro','A little extra clarity and detail',[1.5,.5,0,1.5,1],'hp',/airpods ?pro/i],
  ['airpodsmax','🎧','AirPods Max','Tighter bass, clearer voices',[-1,-.5,0,1.5,1],'hp',/airpods ?max/i],
  ['airpods','🎧','AirPods','Fills in bass open-fit buds lose',[5,2.5,0,1,-1],'hp',/airpods/i],
  ['pixelbuds','🎧','Pixel Buds','Lighter bass, brighter top',[-1,0,.5,1.5,2],'hp',/pixel ?buds/i],
- ['galaxybuds','🎧','Galaxy Buds','Less boom, clearer vocals',[-2,-1,1,1,0],'hp',/galaxy ?buds|buds ?(\d|pro|fe|live|plus|\+)/i],
+ ['galaxybuds','🎧','Galaxy Buds','Less boom, clearer vocals',[-2,-1,1,1,0],'hp',/galaxy ?buds/i],
  ['boseqc','🎧','Bose over-ear','QuietComfort & 700 — more detail',[-1.5,-.5,.5,2,1],'hp',/bose(?!.*(earbud|buds))/i],
  ['bosebuds','🎧','Bose earbuds','QC Earbuds — balanced bass',[-2,-1,.5,1.5,1],'hp',/bose.*(earbud|buds)/i],
  ['sonyxm','🎧','Sony 1000XM','WH & WF — lifts the dark top end',[-3,-1.5,.5,2,2.5],'hp',/1000 ?xm|wh-|wf-|sony/i],
@@ -1447,7 +1462,7 @@ const eqCurve=g=>{const pts=g.map((v,i)=>`${4+i*23},${20-v*1.9}`).join(' ');retu
 function eqSheet(){const c=eqCur(),o=eqOut(),gu=eqGuess(o),card=([id,e,n,d,g])=>`<button class="eqc${id===c?' on':''}" data-eq="${id}"><span class="eqe">${e}</span><b>${n}</b><small>${d}</small>${eqCurve(id==='custom'?eqCG():g)}</button>`,cg=eqCG();
   sheet(`<h3>Sound</h3><p class="dim" style="font-size:13px;margin:0 0 12px">Pick your headphones or a sound style. It applies to every station, in the car too.</p>
   ${gu?`<div class="eqsug"><span>🎧 ${o.name&&!o.wired?`Listening on <b>${esc(o.name)}</b>`:'Headphones plugged in'}</span><button class="pill" data-eq="${gu[0]}">Use ${esc(gu[2])}</button></div>`:''}
-  <h4 class="eqh">Your headphones</h4><select id="eq_hp" class="eqsel" aria-label="Your headphones"><option value="">Choose your headphones…</option>${EQS.filter(e=>e[5]==='hp').map(([id,,n])=>`<option value="${id}"${id===c?' selected':''}>${n}</option>`).join('')}</select>
+  <h4 class="eqh">Your headphones</h4><select id="eq_hp" class="eqsel" aria-label="Your headphones"><option value="">Choose your headphones…</option>${EQS.filter(e=>e[5]==='hp').sort((x,y)=>x[2].localeCompare(y[2])).map(([id,,n])=>`<option value="${id}"${id===c?' selected':''}>${n}</option>`).join('')}</select>
   <p class="dim" id="eq_hpd" style="font-size:13px;margin:6px 2px 0">${(EQS.find(e=>e[0]===c&&e[5]==='hp')||[])[3]||''}</p>
   <p class="dim" style="font-size:12px;margin:8px 2px 0">These balance each model's usual sound. Ears differ, so try a couple and keep the one you like.</p>
   ${eqCOK()?`<h4 class="eqh">Make your own</h4><div class="eqown${c==='custom'?' on':''}">${EQB.map(([n,f],i)=>`<label class="eqsl"><span><b>${n}</b> <small>${f}</small></span><input type="range" min="-12" max="12" step="1" value="${Math.round(cg[i])}" data-band="${i}" aria-label="${n} ${f}"><output>${cg[i]>0?'+':''}${Math.round(cg[i])} dB</output></label>`).join('')}
