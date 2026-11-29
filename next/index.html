@@ -344,7 +344,7 @@ a.pill{color:inherit}
 .art .gx{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;background:radial-gradient(circle at 80% 12%,hsl(calc(var(--hue) + 45) 85% 75% / .85) 0 20%,transparent 21%),linear-gradient(155deg,hsl(var(--hue) 62% 50%),hsl(calc(var(--hue) + 35) 55% 22%))}
 .art .gx b{font:italic 600 34cqw/1 var(--serif);color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.35);letter-spacing:-.02em}
 .art .gx em{position:absolute;right:7%;bottom:5%;font-style:normal;font-size:24cqw;line-height:1;filter:drop-shadow(0 1px 3px rgba(0,0,0,.4))}
-.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#fff}
+.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#fff;opacity:0;transition:opacity .25s}.art img.ok{opacity:1}.art.pic .gx{visibility:hidden}.art.pic{background:#1a1d2b}.art img.fit{object-fit:contain!important;background:transparent;padding:9%;box-sizing:border-box;filter:drop-shadow(0 2px 6px rgba(0,0,0,.35))}.art img.bd{opacity:1;object-fit:cover!important;filter:blur(10px) saturate(1.3) brightness(.85);transform:scale(1.5);background:#fff}
 .sky{--t1:transparent;--t2:transparent}
 body[class*="th-"] .a2{--c:var(--t1)}body[class*="th-"] .a3{--c:var(--t2)}
 #thbadge{font-size:18px;margin-left:2px;line-height:1}
@@ -737,8 +737,14 @@ const flag=cc=>cc&&cc.length===2?String.fromCodePoint(...[...cc.toUpperCase()].m
 const initials=n=>esc((n||'?').replace(/[^\p{L}\p{N} ]/gu,'').trim().split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase()||'♪');
 const GLYPH=[['jazz','🎷'],['blues','🎷'],['classic rock','🎸'],['rock','🎸'],['metal','🤘'],['classical','🎻'],['piano','🎹'],['opera','🎭'],['sport','⚽'],['news','📰'],['talk','🎙️'],['dance','🪩'],['house','🪩'],['techno','🎛️'],['electronic','🎛️'],['chill','🌙'],['lounge','🍸'],['ambient','✨'],['sleep','😴'],['lofi','☕'],['lo-fi','☕'],['country','🤠'],['folk','🪕'],['80s','📼'],['70s','🕺'],['60s','🌼'],['90s','💿'],['oldies','📻'],['hip hop','🎤'],['hiphop','🎤'],['rap','🎤'],['reggae','🌴'],['latin','💃'],['salsa','💃'],['soul','💜'],['r&b','💜'],['christian','🕊️'],['gospel','🕊️'],['kids','🧸'],['children','🧸'],['christmas','🎄'],['pop','⭐'],['indie','🎧'],['world','🌍']];
 const glyph=st=>{const t=(st.tags||[]).join(' ').toLowerCase();return(GLYPH.find(([k])=>t.includes(k))||[0,'📻'])[1]};
-const artSrc=st=>{if(st.fav)return st.fav;try{const h=new URL(st.home).hostname;return h?`https://www.google.com/s2/favicons?sz=128&domain=${encodeURIComponent(h)}`:''}catch{return''}};
-const artImg=st=>{const u=artSrc(st);return u?`<img src="${esc(u)}" alt="" loading="lazy" referrerpolicy="no-referrer" onload="if(this.naturalWidth<48)this.remove()" onerror="this.remove()">`:''};
+/* Station logos: try the station's own logo, then its http logo over https, then its website icon; else the drawn tile.
+   Tiny or blank logos are skipped. Square logos fill the tile; wide or tall ones sit whole on a soft blurred copy of themselves. */
+const artC=st=>{const c=[st.fav,st.fav2];try{const h=new URL(st.home).hostname;if(h)c.push(`https://www.google.com/s2/favicons?sz=128&domain=${encodeURIComponent(h)}`)}catch{}return[...new Set(c.filter(Boolean))]};
+const artSrc=st=>artC(st)[0]||'';
+window.njrArt=(im,bad)=>{try{if(!bad&&im.naturalWidth>=48){const r=im.naturalWidth/im.naturalHeight;if(r<.8||r>1.25){im.classList.add('fit');
+      const bd=document.createElement('img');bd.className='bd';bd.alt='';bd.src=im.src;bd.referrerPolicy='no-referrer';im.before(bd)}im.classList.add('ok');im.parentElement&&im.parentElement.classList.add('pic');return}
+    const n=(im.dataset.alt||'').split('|').filter(Boolean);if(n.length){im.dataset.alt=n.slice(1).join('|');im.src=n[0]}else im.remove()}catch{im.remove()}};
+const artImg=st=>{const c=artC(st);return c.length?`<img src="${esc(c[0])}" data-alt="${esc(c.slice(1).join('|'))}" alt="" loading="lazy" referrerpolicy="no-referrer" onload="njrArt(this)" onerror="njrArt(this,1)">`:''};
 const lgo=(st,cls='lg')=>`<div class="${cls} art" style="--hue:${hueOf(st.n)}"><i class="gx"><b>${initials(st.n)}</b><em>${glyph(st)}</em></i>${artImg(st)}</div>`;
 
 /* ---------- radio directory (radio-browser.info, a free community directory) ---------- */
@@ -768,7 +774,7 @@ async function rb(path,ttl=6*36e5){const key='c:'+path,hit=CACHE[key]||(()=>{try
       const r=await fetch(RB[i]+path,{signal:c.signal});clearTimeout(to);if(!r.ok)throw new Error(r.status);const d=await r.json();
       if(i!==rbOk){rbOk=i;LS.set('rbOk',i)}CACHE[key]={t:Date.now(),d};try{sessionStorage.setItem('njr'+key,JSON.stringify(CACHE[key]))}catch{}return d}catch(e){err=e}}
   throw err||new Error('offline')}
-const mk=x=>({u:x.stationuuid,n:(x.name||'').trim().replace(/\s+/g,' '),url:x.url_resolved||x.url,fav:/^https:/.test(x.favicon||'')?x.favicon:'',tags:(x.tags||'').split(',').map(t=>t.trim()).filter(Boolean).slice(0,4),cc:x.countrycode||'',c:x.country||'',br:x.bitrate||0,cd:(x.codec||'').toUpperCase().slice(0,8),hls:!!x.hls,home:x.homepage||'',la:x.geo_lat,lo:x.geo_long,rg:x.state||''});
+const mk=x=>({u:x.stationuuid,n:(x.name||'').trim().replace(/\s+/g,' '),url:x.url_resolved||x.url,fav:/^https:/.test(x.favicon||'')?x.favicon:'',fav2:/^http:\/\//i.test(x.favicon||'')?x.favicon.replace(/^http:/i,'https:'):'',tags:(x.tags||'').split(',').map(t=>t.trim()).filter(Boolean).slice(0,4),cc:x.countrycode||'',c:x.country||'',br:x.bitrate||0,cd:(x.codec||'').toUpperCase().slice(0,8),hls:!!x.hls,home:x.homepage||'',la:x.geo_lat,lo:x.geo_long,rg:x.state||''});
 const good=x=>(NAT?/^https?:/i:/^https:/i).test(x.url_resolved||'')&&x.lastcheckok!==0&&x.name;
 async function stations(q={},n=60,ttl){const p=new URLSearchParams({hidebroken:'true',...(NAT?{}:{is_https:'true'}),order:'clickcount',reverse:'true',limit:String(n*2),...q});
   const d=await rb('/json/stations/search?'+p,ttl);const seen=new Set();return d.filter(good).map(mk).filter(s=>{const k=s.n.toLowerCase();if(seen.has(k))return false;seen.add(k);return true}).slice(0,n)}
