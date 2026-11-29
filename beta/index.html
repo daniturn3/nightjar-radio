@@ -920,14 +920,28 @@ const WSG={};let wsgT=0;
 /* BBC streams carry no song names: BBC's own "now playing" feed has them. Service id from the stream address, else the name. */
 const bbcId=(url,name)=>{const m=String(url||'').toLowerCase().match(/bbc_[a-z0-9_]+/);if(m)return m[0].replace(/_+$/,'');const n=String(name||'').toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/ +/g,' ').trim();if(!n.startsWith('bbc'))return null;
   for(const[k,v]of[['radio 1 dance','bbc_radio_one_dance'],['radio 1 relax','bbc_radio_one_relax'],['1xtra','bbc_1xtra'],['radio 1','bbc_radio_one'],['radio 2','bbc_radio_two'],['radio 3','bbc_radio_three'],['radio 4 extra','bbc_radio_four_extra'],['radio 4','bbc_radio_fourfm'],['5 live','bbc_radio_five_live'],['radio 5','bbc_radio_five_live'],['6 music','bbc_6music'],['6music','bbc_6music'],['asian network','bbc_asian_network'],['world service','bbc_world_service']])if(new RegExp('\\b'+k+'\\b').test(n))return v;return null};
-function wsgSources(st){const out=[];const bb=bbcId(st.url,st.n);if(bb)out.push(['bbc','https://rms.api.bbc.co.uk/v2/services/'+bb+'/segments/latest']);let u,m;try{u=new URL(st.url)}catch{return out}if(u.protocol!=='https:')return out;const o=u.origin,p=u.pathname,h=u.hostname;if(bb)return out;
+/* Big stream hosts publish their own "now playing" feeds: Triton (StreamTheWorld), Aiir, Nobex, iono.fm. Mount/key from the stream address. */
+const tritonMounts=p=>{const seg=p.replace(/\/+$/,'').split('/').filter(x=>x&&!/^hls$/i.test(x)&&!/^playlist/i.test(x)).pop();if(!seg)return[];const b=seg.split('.')[0].toUpperCase().replace(/_(SC|ADP|HLS)$/,'');if(!/^[A-Z0-9_]{3,40}$/.test(b))return[];return[...new Set([b,b.replace(/(AAC|MP3)$/,'')])].filter(x=>x.length>=3)};
+function wsgFeeds(u){const h=u.hostname.toLowerCase(),p=u.pathname;let m;
+  if(/(^|\.)streamtheworld\.com$/.test(h))return tritonMounts(p).map(x=>['triton','https://np.tritondigital.com/public/nowplaying?mountName='+x+'&numberToFetch=1&eventType=track']);
+  if(h==='stream.aiir.com'&&(m=p.match(/^\/([A-Za-z0-9]{6,24})(?:[/.]|$)/)))return[['aiir','https://streaming-api.aiir.com/mounts/metadata/history/'+m[1]+'?limit=1']];
+  if(/(^|\.)nobexpartners\.com$/.test(h)&&(m=p.match(/^\/station_([A-Za-z0-9_-]{2,60})/)))return[['nobex','https://streaming-api.nobexpartners.com/public/stations/'+m[1]+'/now-playing']];
+  if(h==='edge.iono.fm'&&(m=p.match(/^\/xice\/([A-Za-z0-9-]+?)(?:_(?:low|medium|high|hq|lq))?(?:\.[a-z0-9]+)?$/i)))return[['iono','https://edge.iono.fm/xmetadata/'+m[1]]];
+  return[]}
+function wsgSources(st){const out=[];const bb=bbcId(st.url,st.n);if(bb)out.push(['bbc','https://rms.api.bbc.co.uk/v2/services/'+bb+'/segments/latest']);let u,m;try{u=new URL(st.url)}catch{return out}if(bb)return out;out.push(...wsgFeeds(u));if(u.protocol!=='https:')return out;const o=u.origin,p=u.pathname,h=u.hostname;
   if(/(^|\.)radio\.co$/i.test(h)&&(m=p.match(/^\/(s[0-9a-f]{6,})(\/|$)/i)))out.push(['rco','https://public.radio.co/stations/'+m[1]+'/status']);
   if(/^stream\.laut\.fm$/i.test(h)&&(m=p.match(/^\/([^/?]+)/)))out.push(['laut','https://api.laut.fm/station/'+m[1]+'/current_song']);
   if(/(^|\.)somafm\.com$/i.test(h)&&(m=p.match(/^\/([a-z0-9]+?)(?:-\d+-[a-z0-9]+)?(?:\.[a-z0-9]+)?(?:\/|$)/i)))out.push(['soma','https://somafm.com/songs/'+m[1].toLowerCase()+'.json']);
   if((m=p.match(/^\/(?:radio\/\d+\/|listen\/)([^/]+)/)))out.push(['azura',o+'/api/nowplaying_static/'+m[1]+'.json'],['azura',o+'/api/nowplaying/'+m[1]]);
   out.push(['ice',o+'/status-json.xsl'],['sc2',o+'/stats?sid=1&json=1']);return out}
 async function wsgTry([k,url],st){try{const c=new AbortController(),to=setTimeout(()=>c.abort(),5000);const r=await fetch(url,{signal:c.signal,cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'});clearTimeout(to);
-    if(!r.ok)return null;const j=await r.json();const at=(a,t)=>a&&t?a+' - '+t:t||'';
+    if(!r.ok)return k==='iono'&&r.status===404?'':null;const tx=await r.text();const at=(a,t)=>a&&t?a+' - '+t:t||'';
+    if(k==='triton'){if(!/<nowplaying-info[\s>]/.test(tx))return null;const pr=n=>{const x=tx.match(new RegExp('<property name="'+n+'"[^>]*>(?:<!\\[CDATA\\[)?([\\s\\S]*?)(?:]]>)?</property>'));return x?x[1].replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;|&apos;/g,"'").trim():''};
+      const s0=+pr('cue_time_start'),d=+pr('cue_time_duration');if(s0&&Date.now()>s0+(d>0&&d<=18e5?d:6e5)+6e4)return'';return at(pr('track_artist_name'),pr('cue_title'))}
+    const j=JSON.parse(tx);
+    if(k==='aiir'){const a=Array.isArray(j)?j[0]:(j&&(j.data||j.items||j.history)||[])[0]||j;if(!a)return'';if(a.timestamp>0&&Date.now()-a.timestamp>9e5)return'';return String(a.title||'')}
+    if(k==='nobex'){if(j&&j.online===false)return'';const n=j&&j.now_playing;return n?at(n.artist,n.title):''}
+    if(k==='iono')return j&&(j.event||'song')==='song'?at(j.artist,j.title):'';
     if(k==='bbc'){const x=(j&&Array.isArray(j.data)?j.data:[]).find(v=>v&&v.segment_type==='music'&&v.offset&&v.offset.now_playing);return x&&x.titles?at(x.titles.primary,x.titles.secondary):''}
     if(k==='soma'){const x=j&&Array.isArray(j.songs)&&j.songs[0];return x?at(x.artist,x.title):null}
     if(k==='rco')return j.current_track?String(j.current_track.title||''):null;
