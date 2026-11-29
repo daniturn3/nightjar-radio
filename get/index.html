@@ -72,6 +72,7 @@ footer nav a{text-decoration:none;color:var(--cream);opacity:.85}footer nav a+a:
 .faq summary::after{content:'+';position:absolute;right:18px;top:50%;transform:translateY(-50%);font-size:22px;color:var(--acc);transition:transform .2s}.faq details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
 .faq p{margin:0;padding:0 18px 16px;color:var(--mut);font-size:14.5px}.faq a{color:var(--sky)}
 </style>
+<style>.soon{font-style:normal;opacity:.7;font-size:.92em}</style>
 </head><body class="nojs">
 <main>
   <div class="hero">
@@ -112,7 +113,7 @@ footer nav a{text-decoration:none;color:var(--cream);opacity:.85}footer nav a+a:
       <div><i>🧩</i><span><b>Widgets</b>Presets and controls on your home screen.*</span></div>
     </div>
     <h3 class="plus">Plus lots more</h3>
-    <div class="chips"><span>🏠 Near you</span><span>❤️ Favourites</span><span>🔎 Search 50,000+ stations</span><span>⭐ Most loved worldwide</span><span>🏆 Sport &amp; live scores</span><span>🎄 Christmas Radio</span><span>🎁 Radio Wrapped</span><span>🪵 Radio skins</span><span>🎚️ Equaliser*</span><span>🌙 Night-light</span><span>📺 Chromecast*</span><span>📶 Auto-reconnect</span><span>💾 Data saver*</span><span>⚡ App shortcuts*</span></div>
+    <div class="chips"><span>🏠 Near you</span><span>❤️ Favourites</span><span>🔎 Search 50,000+ stations</span><span>⭐ Most loved worldwide</span><span>🏆 Sport &amp; live scores</span><span>🎄 Christmas Radio</span><span>🎁 Radio Wrapped</span><span>🪵 Radio skins</span><span>🎚️ Equaliser*</span><span>🌙 Night-light</span><span>📺 Chromecast*</span><span>📶 Auto-reconnect</span><span>💾 Data saver*</span><span>⚡ App shortcuts*<em class="soon" data-until="2027-02-11T00:00:00Z"> · coming soon</em></span></div>
     <p class="note">* In the Android app.</p>
   </section>
 
@@ -214,5 +215,7 @@ Promise.all(['radio-pubbeta','radio-app'].map(t=>fetch('https://api.github.com/r
   addEventListener('resize',kick);render();
   setInterval(()=>{if(auto&&!drag&&!document.hidden&&cf.getBoundingClientRect().top<innerHeight&&cf.getBoundingClientRect().bottom>0)step(1)},3800)})();
 </script>
+<script>/* "coming soon" labels hide themselves once the update is out (11 Feb 2027) */
+document.querySelectorAll(".soon[data-until]").forEach(function(e){if(Date.now()>=Date.parse(e.dataset.until))e.remove()});</script>
 </body>
 </html>
