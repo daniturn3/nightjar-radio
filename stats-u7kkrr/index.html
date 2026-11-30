@@ -25,9 +25,11 @@ td:last-child,th:last-child{text-align:right}.bar{height:6px;border-radius:3px;b
 <h1 style="margin-top:34px">Listening</h1>
 <div class="big" id="lhrs">…</div><div style="color:#a3a7b8" id="lhrsl">hours listened this month</div>
 <div class="cards"><div class="c"><i>🎧 People a day</i><b id="lday">…</b><span>average this month</span></div><div class="c"><i>✨ New people</i><b id="lnew">…</b><span>first day this month</span></div>
-<div class="c"><i>🔁 Still listening</i><b id="lkeep">…</b><span id="lkeepl">a day, after their first week</span></div><div class="c"><i>⏱️ Per person</i><b id="lper">…</b><span>minutes a day, average</span></div></div>
-<table><thead><tr><th>Month</th><th>Hours</th><th>People/day</th><th>New</th></tr></thead><tbody id="lrows"></tbody></table>
-<p class="note" id="lnote">Each phone or browser sends one anonymous total a day (minutes listened, app or browser, and whether it's in its first day, week, month or older) — no ID, so the same person on two days counts twice in “people a day” but once in each day. Your own Test copy isn't counted. Switched off by anyone who turns it off in Settings.</p>
+<div class="c"><i>🔁 Still listening</i><b id="lkeep">…</b><span id="lkeepl">a day, after their first week</span></div><div class="c"><i>⏱️ Per person</i><b id="lper">…</b><span>minutes a day, average</span></div>
+<div class="c"><i>📱 Time in use</i><b id="luse">…</b><span>on screen or playing, this month</span></div><div class="c"><i>🚪 Sessions</i><b id="lses">…</b><span id="lsesl">times opened this month</span></div></div>
+<div class="chs" id="lall"></div>
+<table><thead><tr><th>Month</th><th>Listened</th><th>In use</th><th>Sessions</th><th>People/day</th></tr></thead><tbody id="lrows"></tbody></table>
+<p class="note" id="lnote">Each phone or browser sends one anonymous total a day (minutes listened, minutes in use, times opened, app or browser, and whether it's in its first day, week, month or older). A session starts each time the app is opened fresh; “in use” means on screen or playing — no ID, so the same person on two days counts twice in “people a day” but once in each day. Your own Test copy isn't counted. Switched off by anyone who turns it off in Settings.</p>
 <button onclick="load();views();listening()">↻ Refresh</button>
 <p class="note">Counts include repeat downloads and your own. Beta vs Stable is worked out from downloads — people who switch channel inside the app aren’t counted again, and the app never reports who uses which. Versions before build 105 weren't recorded. Website views count page opens on radio.churr.co.uk (not the old address), including yours; bots are left out. This page isn't linked anywhere, but it isn't password-protected either.</p></main>
 <script>
@@ -65,13 +67,16 @@ views();
 </script><script>
 /* Listening — anonymous daily totals from stats.churr.co.uk (no IDs) */
 async function listening(){try{const R=await fetch('https://stats.churr.co.uk/days',{cache:'no-store'}).then(x=>x.json());
- const M={};for(const r of R){const m=r.d.slice(0,7),x=M[m]||(M[m]={min:0,n:0,days:new Set(),newp:0,keep:0,keepDays:new Set()});x.min+=r.m;x.n+=r.n;x.days.add(r.d);if(r.a==='d1')x.newp+=r.n;if(r.a==='m1'||r.a==='old'){x.keep+=r.n;x.keepDays.add(r.d)}}
+ const hm=v=>{v=Math.round(v);return v<60?v+'m':Math.floor(v/60).toLocaleString('en-GB')+'h '+(v%60)+'m'};
+ const M={};let AM=0,AU=0,AO=0;for(const r of R){AM+=r.m;AU+=r.u||0;AO+=r.o||0;const m=r.d.slice(0,7),x=M[m]||(M[m]={min:0,n:0,u:0,o:0,days:new Set(),newp:0,keep:0,keepDays:new Set()});x.min+=r.m;x.n+=r.n;x.u+=r.u||0;x.o+=r.o||0;x.days.add(r.d);if(r.a==='d1')x.newp+=r.n;if(r.a==='m1'||r.a==='old'){x.keep+=r.n;x.keepDays.add(r.d)}}
  const ks=Object.keys(M).sort().reverse();if(!ks.length)throw 0;const now=ks[0],x=M[now],nd=Math.max(1,x.days.size);
  const mn=m=>new Date(m+'-01').toLocaleDateString('en-GB',{month:'long',year:'numeric'});
  lhrs.textContent=fmt(Math.round(x.min/60));lhrsl.textContent='hours listened in '+mn(now);lday.textContent=fmt(Math.round(x.n/nd));lnew.textContent=fmt(x.newp);
  lkeep.textContent=fmt(Math.round(x.keep/nd));lper.textContent=x.n?fmt(Math.round(x.min/x.n)):'0';
- lrows.innerHTML=ks.map(k=>{const y=M[k];return`<tr><td>${mn(k)}</td><td>${fmt(Math.round(y.min/60))}</td><td>${fmt(Math.round(y.n/Math.max(1,y.days.size)))}</td><td>${fmt(y.newp)}</td></tr>`}).join('')}
- catch(e){lhrs.textContent='—';lhrsl.textContent='not switched on yet';lrows.innerHTML='<tr><td colspan=4>No listening totals yet — they start the day after it’s switched on.</td></tr>'}}
+ luse.textContent=hm(x.u);lses.textContent=fmt(x.o);lsesl.textContent=x.o?'times opened · '+hm(x.u/x.o)+' each on average':'times opened this month';
+ lall.innerHTML=`<div>🏆 <b>All time:</b> ${hm(AM)} listened · ${hm(AU)} in use · ${fmt(AO)} sessions</div>`;
+ lrows.innerHTML=ks.map(k=>{const y=M[k];return`<tr><td>${mn(k)}</td><td>${hm(y.min)}</td><td>${hm(y.u)}</td><td>${fmt(y.o)}</td><td>${fmt(Math.round(y.n/Math.max(1,y.days.size)))}</td></tr>`}).join('')}
+ catch(e){lhrs.textContent='—';lhrsl.textContent='not switched on yet';lrows.innerHTML='<tr><td colspan=5>No listening totals yet — they start the day after it’s switched on.</td></tr>'}}
 listening();
 </script>
 </body></html>

@@ -1083,7 +1083,8 @@ function staticOff(){if(!noise)return;try{ng.gain.linearRampToValueAtTime(0,actx
 function logStart(){if(!cur)return;if(sess&&sess.u===cur.u)return;sess={u:cur.u,n:cur.n,tg:cur.tags[0]||'',cc:cur.cc||'',t:Date.now(),s:0,b:cur.br||0,m:metered()?1:0};S.log.push(sess);if(S.log.length>4000)S.log=S.log.slice(-4000)}
 function logEnd(){sess=null;save('log')}
 /* Anonymous listening totals (Settings can switch this off). Once a day: one message with minutes listened that day,
-   app or browser, the site copy, and how long since first use (first day / week / month / longer). No ID, no stations, nothing else. */
+   app or browser, the site copy, how long since first use (first day / week / month / longer), how many times the app was opened
+   (each fresh start is a session) and how long it was in use (on screen or playing). No ID, no stations, nothing else. */
 const STATS_URL='https://stats.churr.co.uk/ping';
 const dkey=t=>{const x=new Date(t);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
 async function statsSend(){try{if(!LS.get('stats',true)||WEBCH==='test')return;const today=dkey(Date.now());
@@ -1091,9 +1092,13 @@ async function statsSend(){try{if(!LS.get('stats',true)||WEBCH==='test')return;c
   let open=LS.get('stDays',[]);if(!open.includes(today)){open=[...open,today].slice(-20);LS.set('stDays',open)}
   const due=open.filter(d=>d<today&&d>LS.get('stSent','')).slice(-7);if(!due.length)return;
   const sec={};for(const x of S.log){const d=dkey(x.t);if(due.includes(d))sec[d]=(sec[d]||0)+(x.s||0)}
-  for(const d of due){const age=Math.round((new Date(d)-new Date(dkey(first)))/864e5);
-    const r=await fetch(STATS_URL,{method:'POST',body:JSON.stringify({d,m:Math.min(1440,Math.round((sec[d]||0)/60)),k:NAT?'app':'web',a:age<1?'d1':age<7?'w1':age<30?'m1':'old',c:WEBCH}),credentials:'omit',referrerPolicy:'no-referrer',keepalive:true});
+  const use=LS.get('stUse',{});
+  for(const d of due){const age=Math.round((new Date(d)-new Date(dkey(first)))/864e5),us=use[d]||{o:0,s:0};
+    const r=await fetch(STATS_URL,{method:'POST',body:JSON.stringify({d,m:Math.min(1440,Math.round((sec[d]||0)/60)),k:NAT?'app':'web',a:age<1?'d1':age<7?'w1':age<30?'m1':'old',c:WEBCH,o:Math.min(200,us.o||0),u:Math.min(1440,Math.round((us.s||0)/60))}),credentials:'omit',referrerPolicy:'no-referrer',keepalive:true});
     if(!r.ok)return;LS.set('stSent',d)}}catch{}}
+/* usage per day: sessions (fresh starts) and seconds in use (on screen or playing) */
+function stUse(f){const u=LS.get('stUse',{}),d=dkey(Date.now()),x=u[d]||(u[d]={o:0,s:0});f(x);for(const k of Object.keys(u).sort().slice(0,-20))delete u[k];LS.set('stUse',u)}
+stUse(x=>x.o++);{let t=Date.now();setInterval(()=>{const n=Date.now(),g=Math.min(60,(n-t)/1e3);t=n;if(!document.hidden||playing)stUse(x=>x.s+=g)},15000)}
 setTimeout(statsSend,8000);setInterval(statsSend,3*36e5);
 setInterval(()=>{if(playing&&sess){sess.s+=5;if(sess.s%60===0)save('log')}},5000);
 /* sleep timer */
