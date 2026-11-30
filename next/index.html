@@ -747,7 +747,13 @@ const glyph=st=>{const t=(st.tags||[]).join(' ').toLowerCase();return(GLYPH.find
    Tiny or blank logos are skipped. Square logos fill the tile; wide or tall ones sit whole on a soft blurred copy of themselves. */
 /* Order: the directory's logo → same logo over https → (app only) the plain http logo, which the app can show → the station
    website's standard app icon → Google's website-icon service. App builds 174+ then read the website itself for the logo it declares. */
-const artC=st=>{const c=[st.fav,st.fav2];if(NAT&&st.fav2)c.push(st.fav2.replace(/^https:/i,'http:'));try{const u=new URL(st.home),h=u.hostname;if(h&&/^https?:$/.test(u.protocol)){c.push(`https://${h}/apple-touch-icon.png`);c.push(`https://www.google.com/s2/favicons?sz=128&domain=${encodeURIComponent(h)}`)}}catch{}return[...new Set(c.filter(Boolean))]};
+/* A station's real website: unwrap redirect links (google.com/url?url=…, facebook l.php?u=…) and ignore big general sites,
+   whose icon is never the station's (e.g. a Google logo on a BBC station whose listed website was a Google search link). */
+const NOTHOME=/(^|\.)(google\.[a-z.]+|goo\.gl|g\.co|facebook\.com|fb\.me|fb\.com|instagram\.com|twitter\.com|x\.com|t\.co|youtube\.com|youtu\.be|tiktok\.com|linktr\.ee|bit\.ly|tinyurl\.com|ow\.ly|wikipedia\.org|wikimedia\.org|apple\.com|tunein\.com|radio\.garden|onlineradiobox\.com|streema\.com|mytuner-radio\.com|radio\.net|radio\.de|radio\.fr|radio\.it|radio\.es|radio-browser\.info|radiotime\.com|zeno\.fm|radioguide\.fm|internet-radio\.com|shoutcast\.com|myradiostream\.com|radionomy\.com|soundcloud\.com|mixcloud\.com|spotify\.com|whatsapp\.com|telegram\.me|t\.me|blogspot\.com|wordpress\.com|wix\.com|github\.io)$/i;
+const homeOf=st=>{try{let u=new URL(st.home);for(let i=0;i<2;i++){const q=u.searchParams.get('url')||u.searchParams.get('q')||u.searchParams.get('u');
+      if(/(^|\.)(google\.[a-z.]+|facebook\.com)$/i.test(u.hostname)&&q&&/^https?:\/\//i.test(q))u=new URL(q);else break}
+    return/^https?:$/.test(u.protocol)&&!NOTHOME.test(u.hostname)?u.href:''}catch{return''}};
+const artC=st=>{const c=[st.fav,st.fav2];if(NAT&&st.fav2)c.push(st.fav2.replace(/^https:/i,'http:'));try{const u=new URL(homeOf(st)),h=u.hostname;if(h&&/^https?:$/.test(u.protocol)){c.push(`https://${h}/apple-touch-icon.png`);c.push(`https://www.google.com/s2/favicons?sz=128&domain=${encodeURIComponent(h)}`)}}catch{}return[...new Set(c.filter(Boolean))]};
 /* Logos found by reading station websites (app 174+), remembered per website for 2 weeks */
 const LOGOH=(()=>{try{return JSON.parse(localStorage.getItem('njr_logoH')||'{}')}catch{return{}}})(),LOGOW={};
 const logoSave=()=>{try{const k=Object.keys(LOGOH);if(k.length>500)k.sort((a,b)=>LOGOH[a].t-LOGOH[b].t).slice(0,k.length-400).forEach(x=>delete LOGOH[x]);localStorage.setItem('njr_logoH',JSON.stringify(LOGOH))}catch{}};
@@ -761,7 +767,7 @@ const artSrc=st=>artC(st)[0]||'';
 window.njrArt=(im,bad)=>{try{if(!bad&&im.naturalWidth>=48){const r=im.naturalWidth/im.naturalHeight;if(r<.8||r>1.25){im.classList.add('fit');
       const bd=document.createElement('img');bd.className='bd';bd.alt='';bd.src=im.src;bd.referrerPolicy='no-referrer';im.before(bd)}im.classList.add('ok');im.parentElement&&im.parentElement.classList.add('pic');return}
     const n=(im.dataset.alt||'').split('|').filter(Boolean);if(n.length){im.dataset.alt=n.slice(1).join('|');im.src=n[0]}else if(!siteLogo(im))im.remove()}catch{im.remove()}};
-const artImg=st=>{const c=artC(st);return c.length?`<img src="${esc(c[0])}" data-alt="${esc(c.slice(1).join('|'))}" data-home="${esc(st.home||'')}" alt="" loading="lazy" referrerpolicy="no-referrer" onload="njrArt(this)" onerror="njrArt(this,1)">`:''};
+const artImg=st=>{const c=artC(st);return c.length?`<img src="${esc(c[0])}" data-alt="${esc(c.slice(1).join('|'))}" data-home="${esc(homeOf(st))}" alt="" loading="lazy" referrerpolicy="no-referrer" onload="njrArt(this)" onerror="njrArt(this,1)">`:''};
 const lgo=(st,cls='lg')=>`<div class="${cls} art" style="--hue:${hueOf(st.n)}"><i class="gx"><b>${initials(st.n)}</b><em>${glyph(st)}</em></i>${artImg(st)}</div>`;
 
 /* ---------- radio directory (radio-browser.info, a free community directory) ---------- */
