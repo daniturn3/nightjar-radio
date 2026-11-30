@@ -1306,8 +1306,11 @@ VIEWS.search=async(el,tok)=>{const sug=SSUG[S.country]||SSUG._;el.innerHTML=`<di
 async function sRes(tok,n,cur){
   const title=sq?`“${esc(sq)}”`:`${flag(scc)} ${esc(cName(scc))}`;
   try{const r=await smartSearch(sq,scc,50);if(tok!==renderTok||n!==cur())return;
-    $('#sres').innerHTML=r.length?scard(sec(title,rows(r,sq?`“${sq}”`:'Stations'),`${r.length===50?'50+':r.length} station${r.length===1?'':'s'}${scc&&sq?' in '+esc(cName(scc)):''}${r.note?' · '+esc(r.note):''}`,'01'),'🔎','#b8a2ff','#7b5cff')
-      :`<div class="sempty"><div class="semo">🤔</div><b>No stations found</b><span>Try a shorter name, a style like “jazz” or “chill”, or set the country to “Any country”.</span></div>`;mark()}
+    /* a name search limited to one country finds little → also show matches from everywhere else */
+    let ex=[];if(sq&&scc&&r.length<12){const seen=new Set(r.map(x=>x.u));ex=(await smartSearch(sq,'',50).catch(()=>[])).filter(x=>x.cc!==scc&&!seen.has(x.u)).slice(0,30);if(tok!==renderTok||n!==cur())return}
+    const exH=ex.length?scard(sec('🌍 Other countries',rows(ex,`“${sq}” worldwide`),`${ex.length===30?'30+':ex.length} more outside ${esc(cName(scc))}`,'02'),'🌍','#86b4ff','#4f7dff'):'';
+    $('#sres').innerHTML=r.length?scard(sec(title,rows(r,sq?`“${sq}”`:'Stations'),`${r.length===50?'50+':r.length} station${r.length===1?'':'s'}${scc&&sq?' in '+esc(cName(scc)):''}${r.note?' · '+esc(r.note):''}`,'01'),'🔎','#b8a2ff','#7b5cff')+exH
+      :ex.length?`<div class="dim" style="padding:4px 4px 10px">Nothing in ${esc(cName(scc))} — here's what's elsewhere.</div>`+exH:`<div class="sempty"><div class="semo">🤔</div><b>No stations found</b><span>Try a shorter name, a style like “jazz” or “chill”, or set the country to “Any country”.</span></div>`;mark()}
   catch{if(tok===renderTok&&n===cur())$('#sres').innerHTML=errBox()}}
 function bigEv(){if(S.theme==='off')return null;const n0=dayN(new Date()),y=new Date().getFullYear();let best=null;
   for(const e of sportEvents(y-1,y+1)){const t=THEMES[e.id];if(!t||!t.big)continue;const s0=dayN(e.st),day=n0-s0+1;
