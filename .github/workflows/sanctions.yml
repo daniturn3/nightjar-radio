@@ -1,0 +1,17 @@
+name: Sanctions list check
+# Every Monday: refresh sanctions/hosts.json from the official UK Sanctions List (the app hides matching stations).
+on:
+  schedule:
+    - cron: '41 5 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Update the list
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: python3 .github/scripts/sanctions.py
