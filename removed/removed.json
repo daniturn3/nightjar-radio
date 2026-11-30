@@ -1,5 +1,12 @@
 {
-"about": "Stations removed at their owner's request. Add the station's uuid (from the directory) and/or its stream/website address. The app hides them everywhere.",
-"stations": [],
-"hosts": []
+ "about": "Stations hidden from Nightjar Radio: removed at their owner's request, or run by a group banned in the UK (Home Office proscribed list). Add the station's uuid (from the directory) and/or its stream/website address. The app hides them everywhere.",
+ "stations": [
+  {
+   "uuid": "03ecebf1-7164-11e9-af37-52543be04c81",
+   "name": "Al Nour Radio (Lebanon)",
+   "date": "2026-11-30",
+   "why": "Hezbollah radio; Hezbollah is proscribed in the UK"
+  }
+ ],
+ "hosts": []
 }
