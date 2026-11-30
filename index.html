@@ -1041,6 +1041,19 @@ function staticOff(){if(!noise)return;try{ng.gain.linearRampToValueAtTime(0,actx
 /* listening log */
 function logStart(){if(!cur)return;if(sess&&sess.u===cur.u)return;sess={u:cur.u,n:cur.n,tg:cur.tags[0]||'',cc:cur.cc||'',t:Date.now(),s:0,b:cur.br||0,m:metered()?1:0};S.log.push(sess);if(S.log.length>4000)S.log=S.log.slice(-4000)}
 function logEnd(){sess=null;save('log')}
+/* Anonymous listening totals (Settings can switch this off). Once a day: one message with minutes listened that day,
+   app or browser, the site copy, and how long since first use (first day / week / month / longer). No ID, no stations, nothing else. */
+const STATS_URL='https://stats.churr.co.uk/ping';
+const dkey=t=>{const x=new Date(t);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
+async function statsSend(){try{if(!LS.get('stats',true)||WEBCH==='test')return;const today=dkey(Date.now());
+  let first=LS.get('first',0);if(!first){first=(S.log[0]&&S.log[0].t)||Date.now();LS.set('first',first)}
+  let open=LS.get('stDays',[]);if(!open.includes(today)){open=[...open,today].slice(-20);LS.set('stDays',open)}
+  const due=open.filter(d=>d<today&&d>LS.get('stSent','')).slice(-7);if(!due.length)return;
+  const sec={};for(const x of S.log){const d=dkey(x.t);if(due.includes(d))sec[d]=(sec[d]||0)+(x.s||0)}
+  for(const d of due){const age=Math.round((new Date(d)-new Date(dkey(first)))/864e5);
+    const r=await fetch(STATS_URL,{method:'POST',body:JSON.stringify({d,m:Math.min(1440,Math.round((sec[d]||0)/60)),k:NAT?'app':'web',a:age<1?'d1':age<7?'w1':age<30?'m1':'old',c:WEBCH}),credentials:'omit',referrerPolicy:'no-referrer',keepalive:true});
+    if(!r.ok)return;LS.set('stSent',d)}}catch{}}
+setTimeout(statsSend,8000);setInterval(statsSend,3*36e5);
 setInterval(()=>{if(playing&&sess){sess.s+=5;if(sess.s%60===0)save('log')}},5000);
 /* sleep timer */
 let sleepAt=0,sleepFade=false;setInterval(()=>{if(!sleepAt)return;const left=sleepAt-Date.now();if(left<=0){sleepAt=0;if(NAT){renderNPctl();return}let v=au.volume;sleepFade=true;const f=setInterval(()=>{v-=.05;if(v<=0){clearInterval(f);au.pause();au.volume=stVol(cur);sleepFade=false;toast('Sleep timer — goodnight 🌙')}else au.volume=v},300)}renderNPctl()},1000);
@@ -1634,7 +1647,7 @@ const FAQ=[
   ['Why isn’t the match commentary on?','Commentary depends on each station’s broadcasting rights. Some stations play music instead of commentary online, or only stream it in their own country — try another station.'],
   ['Where do the football fixtures come from?','From ESPN’s public scores feed, shown in your own time zone for your home country’s leagues. It shows what’s on, but not which station has the commentary.']]],
  ['Privacy & your data',[
-  ['What does Nightjar Radio know about me?','Nothing personal. There’s no account, no ads and no tracking. Your favourites, presets, settings and listening stats are kept only on your phone.'],
+  ['What does Nightjar Radio know about me?','Nothing personal. There’s no account, no ads and no tracking. Your favourites, presets, settings and listening history are kept only on your phone. Once a day the app sends one anonymous total — how many minutes were listened that day — with no ID and no stations. You can switch that off in Settings.'],
   ['Who does the app talk to?','The station directory (radio-browser.info), the radio stations themselves when you listen, ESPN for football fixtures, and Google’s icon service for some station logos. “Near you” sends your approximate position to the station directory once, to find local stations — it isn’t stored by the app.'],
   ['How do I move to a new phone?','Settings → “Back up now” saves a small file. On the new phone, open Settings → Restore and pick that file — your favourites, presets and settings come with you.']]]];
 function faq(){sheet(`<button class="pill" id="faqback" style="margin:4px 0 10px">‹ Settings</button><h3>Help &amp; FAQ</h3>
@@ -1673,6 +1686,7 @@ function settings(){const ago=S.lastBackup?Math.floor((Date.now()-S.lastBackup)/
   <div style="margin-top:12px"><label class="tog"><input type="checkbox" id="s_sfx" ${S.staticfx?'checked':''}>Radio static while tuning</label>
   <label class="tog"><input type="checkbox" id="s_fx" ${S.sfx?'checked':''}>Sound effects — globe whoosh, ticks and chime</label>
   <label class="tog"><input type="checkbox" id="s_nl" ${S.nightlight?'checked':''}>Night-light clock after 20 seconds untouched while playing</label>
+  <label class="tog"><input type="checkbox" id="s_st" ${LS.get('stats',true)?'checked':''}>Share anonymous listening totals — just minutes listened each day, no ID (<a href="privacy/" target="_blank" style="color:inherit">privacy</a>)</label>
   <label class="tog"><input type="checkbox" id="s_pl" ${playful()?'checked':''}>Playful touches — bouncy buttons and sparkles</label></div>
   <div class="btnrow" style="margin-top:8px"><button class="pill" id="s_tour">${ic('play')}Show the tour</button><button class="pill" id="s_new">✦ What’s new</button><button class="pill" id="s_faq">? Help &amp; FAQ</button><button class="pill" id="s_home">✎ Customise Home</button>${eqOK()?'<button class="pill" id="s_eq">🎚 Sound / equaliser</button>':''}</div>
   ${S.geo?`<button class="pill" id="s_geo" style="margin-top:10px">${ic('x')}Forget my location</button>`:''}
@@ -1688,7 +1702,7 @@ function settings(){const ago=S.lastBackup?Math.floor((Date.now()-S.lastBackup)/
   $('#s_a11y').onclick=()=>a11ySheet();
   $('#s_sfx').onchange=e=>{S.staticfx=e.target.checked;save('staticfx')};
   $('#s_nl').onchange=e=>{S.nightlight=e.target.checked;save('nightlight');poke()};
-  $('#s_pl').onchange=e=>{S.playful=e.target.checked;save('playful');document.body.classList.toggle('calm',!playful())};
+  $('#s_st').onchange=e=>{LS.set('stats',e.target.checked);if(!e.target.checked)LS.set('stDays',[])};$('#s_pl').onchange=e=>{S.playful=e.target.checked;save('playful');document.body.classList.toggle('calm',!playful())};
   if($('#s_np'))$('#s_np').onchange=e=>{LS.set('npMode',e.target.value);npScan()};
   $('#s_saver').onchange=e=>{LS.set('saver',e.target.checked);toast(e.target.checked?'📉 Data saver on':'Data saver off')};
   {let n=0,t=0;$('#s_ver').onclick=()=>{if(Date.now()-t>1500)n=0;t=Date.now();if(++n<7){if(n>=4)toast(`${7-n} more…`,900);return}n=0;tester()?setTester(false):testerPin()}}

@@ -22,7 +22,13 @@ td:last-child,th:last-child{text-align:right}.bar{height:6px;border-radius:3px;b
 <div class="c"><i>🌐 In a browser</i><b id="vwb">…</b><span>last 30 days</span></div><div class="c"><i>📱 In the Android app</i><b id="vwa">…</b><span>last 30 days</span></div></div>
 <div class="vchart" id="vchart"></div>
 <table><thead><tr><th>Page</th><th>7 days</th><th>30 days</th></tr></thead><tbody id="vrows"></tbody></table>
-<button onclick="load();views()">↻ Refresh</button>
+<h1 style="margin-top:34px">Listening</h1>
+<div class="big" id="lhrs">…</div><div style="color:#a3a7b8" id="lhrsl">hours listened this month</div>
+<div class="cards"><div class="c"><i>🎧 People a day</i><b id="lday">…</b><span>average this month</span></div><div class="c"><i>✨ New people</i><b id="lnew">…</b><span>first day this month</span></div>
+<div class="c"><i>🔁 Still listening</i><b id="lkeep">…</b><span id="lkeepl">a day, after their first week</span></div><div class="c"><i>⏱️ Per person</i><b id="lper">…</b><span>minutes a day, average</span></div></div>
+<table><thead><tr><th>Month</th><th>Hours</th><th>People/day</th><th>New</th></tr></thead><tbody id="lrows"></tbody></table>
+<p class="note" id="lnote">Each phone or browser sends one anonymous total a day (minutes listened, app or browser, and whether it's in its first day, week, month or older) — no ID, so the same person on two days counts twice in “people a day” but once in each day. Your own Test copy isn't counted. Switched off by anyone who turns it off in Settings.</p>
+<button onclick="load();views();listening()">↻ Refresh</button>
 <p class="note">Counts include repeat downloads and your own. Beta vs Stable is worked out from downloads — people who switch channel inside the app aren’t counted again, and the app never reports who uses which. Versions before build 105 weren't recorded. Website views count page opens on radio.churr.co.uk (not the old address), including yours; bots are left out. This page isn't linked anywhere, but it isn't password-protected either.</p></main>
 <script>
 const GH='https://api.github.com/repos/daniturn3/nightjar-radio/releases/tags/',fmt=n=>n.toLocaleString('en-GB'),day=d=>new Date(d).toLocaleDateString('en-GB',{day:'numeric',month:'short'});
@@ -56,4 +62,16 @@ async function views(){try{const d=await fetch('https://radio.churr.co.uk/__view
  const first=Object.keys(d).sort()[0];vw30l.textContent=first?'page opens · counting since '+day(first):'page opens';
 }catch(e){vw7.textContent='—';vwall.textContent='—';vwalll.textContent='not switched on yet';vrows.innerHTML='<tr><td colspan=3>Website views aren’t switched on yet.</td></tr>'}}
 views();
-</script></body></html>
+</script><script>
+/* Listening — anonymous daily totals from stats.churr.co.uk (no IDs) */
+async function listening(){try{const R=await fetch('https://stats.churr.co.uk/days',{cache:'no-store'}).then(x=>x.json());
+ const M={};for(const r of R){const m=r.d.slice(0,7),x=M[m]||(M[m]={min:0,n:0,days:new Set(),newp:0,keep:0,keepDays:new Set()});x.min+=r.m;x.n+=r.n;x.days.add(r.d);if(r.a==='d1')x.newp+=r.n;if(r.a==='m1'||r.a==='old'){x.keep+=r.n;x.keepDays.add(r.d)}}
+ const ks=Object.keys(M).sort().reverse();if(!ks.length)throw 0;const now=ks[0],x=M[now],nd=Math.max(1,x.days.size);
+ const mn=m=>new Date(m+'-01').toLocaleDateString('en-GB',{month:'long',year:'numeric'});
+ lhrs.textContent=fmt(Math.round(x.min/60));lhrsl.textContent='hours listened in '+mn(now);lday.textContent=fmt(Math.round(x.n/nd));lnew.textContent=fmt(x.newp);
+ lkeep.textContent=fmt(Math.round(x.keep/nd));lper.textContent=x.n?fmt(Math.round(x.min/x.n)):'0';
+ lrows.innerHTML=ks.map(k=>{const y=M[k];return`<tr><td>${mn(k)}</td><td>${fmt(Math.round(y.min/60))}</td><td>${fmt(Math.round(y.n/Math.max(1,y.days.size)))}</td><td>${fmt(y.newp)}</td></tr>`}).join('')}
+ catch(e){lhrs.textContent='—';lhrsl.textContent='not switched on yet';lrows.innerHTML='<tr><td colspan=4>No listening totals yet — they start the day after it’s switched on.</td></tr>'}}
+listening();
+</script>
+</body></html>
