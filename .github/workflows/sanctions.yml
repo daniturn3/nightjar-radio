@@ -1,5 +1,6 @@
 name: Sanctions list check
 # Every Monday: refresh sanctions/hosts.json from the official UK Sanctions List (the app hides matching stations).
+# Also watches the Home Office banned-groups lists (terrorism + state threats) and opens an issue when they change.
 on:
   schedule:
     - cron: '41 5 * * 1'
@@ -15,3 +16,6 @@ jobs:
       - name: Update the list
         env: { GH_TOKEN: '${{ github.token }}' }
         run: python3 .github/scripts/sanctions.py
+      - name: Watch the banned groups lists (terrorism + state threats)
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: python3 .github/scripts/banned_watch.py
