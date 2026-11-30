@@ -343,9 +343,17 @@ a.pill{color:inherit}
 .about p{margin:10px 0 2px;font:italic 400 16px var(--serif);color:var(--cream)}.about i{display:block;font-size:13px;color:var(--mut);font-style:normal}.about small{display:block;margin-top:10px;font-size:10.5px;color:var(--dim)}
 [data-pre]{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}[data-pre] img{pointer-events:none;-webkit-user-drag:none}
 .art{position:relative;overflow:hidden;container-type:size}
-.art .gx{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;background:radial-gradient(circle at 80% 12%,hsl(calc(var(--hue) + 45) 85% 75% / .85) 0 20%,transparent 21%),linear-gradient(155deg,hsl(var(--hue) 62% 50%),hsl(calc(var(--hue) + 35) 55% 22%))}
-.art .gx b{font:italic 600 34cqw/1 var(--serif);color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.35);letter-spacing:-.02em}
-.art .gx em{position:absolute;right:7%;bottom:5%;font-style:normal;font-size:24cqw;line-height:1;filter:drop-shadow(0 1px 3px rgba(0,0,0,.4))}
+/* Drawn tile for stations with no logo: two-tone colour from the name, soft broadcast rings, a sheen, bold initials, style badge */
+.art .gx{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;
+  background:radial-gradient(120% 90% at 85% -10%,rgba(255,255,255,.28),transparent 55%),
+    repeating-radial-gradient(circle at 12% 112%,rgba(255,255,255,.13) 0 1.5%,transparent 1.5% 13%),
+    linear-gradient(150deg,hsl(var(--hue) 72% 58%),hsl(calc(var(--hue) + 28) 66% 42%) 55%,hsl(calc(var(--hue) + 52) 58% 24%));
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),inset 0 -14cqw 22cqw -10cqw rgba(0,0,0,.35)}
+.art .gx b{font:italic 600 32cqw/1 var(--serif);color:#fff;letter-spacing:-.02em;margin:0 6cqw 12cqw 0;text-shadow:0 2px 10px rgba(0,0,0,.3),0 1px 0 rgba(0,0,0,.2)}
+.art .gx em{position:absolute;right:5%;bottom:5%;display:grid;place-items:center;width:27cqw;height:27cqw;border-radius:50%;font-style:normal;font-size:15cqw;line-height:1;
+  background:rgba(255,255,255,.2);box-shadow:inset 0 0 0 1px rgba(255,255,255,.3),0 2px 6px rgba(0,0,0,.25);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+
+
 .art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#fff;opacity:0;transition:opacity .25s}.art img.ok{opacity:1}.art.pic .gx{visibility:hidden}.art.pic{background:#1a1d2b}.art img.fit{object-fit:contain!important;background:transparent;padding:9%;box-sizing:border-box;filter:drop-shadow(0 2px 6px rgba(0,0,0,.35))}.art img.bd{opacity:1;object-fit:cover!important;filter:blur(10px) saturate(1.3) brightness(.85);transform:scale(1.5);background:#fff}
 .sky{--t1:transparent;--t2:transparent}
 body[class*="th-"] .a2{--c:var(--t1)}body[class*="th-"] .a3{--c:var(--t2)}
@@ -760,14 +768,33 @@ const logoSave=()=>{try{const k=Object.keys(LOGOH);if(k.length>500)k.sort((a,b)=
 const siteOK=()=>{try{return!!(NAT&&NAT.siteLogo&&NAT.version()>=174)}catch{return false}};
 const siteKey=home=>{try{const u=new URL(home);return/^https?:$/.test(u.protocol)?u.hostname.replace(/^www\./,''):''}catch{return''}};
 window.njrLogo=e=>{const k=siteKey(e&&e.h||'');if(!k)return;LOGOH[k]={u:String(e.u||''),t:Date.now()};logoSave();(LOGOW[k]||[]).forEach(im=>{try{if(!im.isConnected)return;if(LOGOH[k].u){im.dataset.site='done';im.src=LOGOH[k].u}else im.remove()}catch{}});delete LOGOW[k]};
+/* The same station is often listed again in the directory (another quality, an HLS copy, a typo'd name), and another
+   copy may have a working logo: "BBC Radio 5 Live (UK-HLS-Akamai)" has none, "BBC Radio 5 Live" does. Names must match after
+   tidying (and the country, when known). One directory lookup per name, remembered for 2 weeks. */
+const twinBase=n=>String(n||'').toLowerCase().replace(/\([^)]*\)|\[[^\]]*\]/g,' ').split(/\s[|–—]\s|\s-\s|\s\|\|/)[0]
+  .replace(/\b(hq|hd|lq|sd|aac\+?|mp3|ogg|opus|flac|hls|\d{2,3}\s?kb?(ps)?|kbps|low|high|mobile|backup|stream|webradio|official)\b/g,' ')
+  .replace(/[^\p{L}\p{N} ]/gu,' ').replace(/\s+/g,' ').trim();
+const LOGOT=(()=>{try{return JSON.parse(localStorage.getItem('njr_logoT')||'{}')}catch{return{}}})(),LOGOTW={};
+const twinSave=()=>{try{const k=Object.keys(LOGOT);if(k.length>500)k.sort((a,b)=>LOGOT[a].t-LOGOT[b].t).slice(0,k.length-400).forEach(x=>delete LOGOT[x]);localStorage.setItem('njr_logoT',JSON.stringify(LOGOT))}catch{}};
+function twinUse(im,list){const seen=new Set([im.src,...(im.dataset.tried||'').split('|')]);const l=list.filter(u=>!seen.has(u));
+  if(!l.length){if(!siteLogo(im))im.remove();return}im.dataset.alt=l.slice(1).join('|');im.src=l[0]}
+function twinLogo(im){if(im.dataset.twin)return false;im.dataset.twin=1;const base=twinBase(im.dataset.name),cc=im.dataset.cc||'';if(base.length<3)return false;
+  const key=base+'|'+cc,c=LOGOT[key];if(c&&Date.now()-c.t<12096e5){if(!c.u.length)return false;twinUse(im,c.u);return true}
+  if(LOGOTW[key]){LOGOTW[key].push(im);return true}LOGOTW[key]=[im];
+  rb(`/json/stations/search?name=${encodeURIComponent(base)}${cc?'&countrycode='+cc:''}&hidebroken=true&order=votes&reverse=true&limit=40`).then(d=>{
+    const u=[];for(const x of d||[]){const fv=String(x.favicon||'').trim();if(!fv||twinBase(stName(x.name))!==base)continue;
+      if(/^https:/i.test(fv))u.push(fv);else if(/^http:/i.test(fv)){u.push(fv.replace(/^http:/i,'https:'));if(NAT)u.push(fv)}}
+    return[...new Set(u)].slice(0,6)}).catch(()=>[]).then(u=>{LOGOT[key]={u,t:Date.now()};twinSave();
+    (LOGOTW[key]||[]).forEach(x=>{try{if(x.isConnected){if(u.length)twinUse(x,u);else if(!siteLogo(x))x.remove()}}catch{}});delete LOGOTW[key]});
+  return true}
 function siteLogo(im){const home=im.dataset.home||'',k=siteKey(home);if(!k||!siteOK()||im.dataset.site==='done')return false;im.dataset.site='done';
   const c=LOGOH[k];if(c&&Date.now()-c.t<12096e5){if(c.u){im.src=c.u;return true}return false}
   (LOGOW[k]=LOGOW[k]||[]).push(im);if(LOGOW[k].length===1)try{NAT.siteLogo(home)}catch{delete LOGOW[k];return false}return true}
 const artSrc=st=>artC(st)[0]||'';
 window.njrArt=(im,bad)=>{try{if(!bad&&im.naturalWidth>=48){const r=im.naturalWidth/im.naturalHeight;if(r<.8||r>1.25){im.classList.add('fit');
       const bd=document.createElement('img');bd.className='bd';bd.alt='';bd.src=im.src;bd.referrerPolicy='no-referrer';im.before(bd)}im.classList.add('ok');im.parentElement&&im.parentElement.classList.add('pic');return}
-    const n=(im.dataset.alt||'').split('|').filter(Boolean);if(n.length){im.dataset.alt=n.slice(1).join('|');im.src=n[0]}else if(!siteLogo(im))im.remove()}catch{im.remove()}};
-const artImg=st=>{const c=artC(st);return c.length?`<img src="${esc(c[0])}" data-alt="${esc(c.slice(1).join('|'))}" data-home="${esc(homeOf(st))}" alt="" loading="lazy" referrerpolicy="no-referrer" onload="njrArt(this)" onerror="njrArt(this,1)">`:''};
+    im.dataset.tried=((im.dataset.tried||'')+'|'+im.src).slice(-3000);const n=(im.dataset.alt||'').split('|').filter(Boolean);if(n.length){im.dataset.alt=n.slice(1).join('|');im.src=n[0]}else if(!twinLogo(im)&&!siteLogo(im))im.remove()}catch{im.remove()}};
+const artImg=st=>{const c=artC(st);if(!c.length&&twinBase(st.n).length>=3)c.push('data:,');return c.length?`<img src="${esc(c[0])}" data-alt="${esc(c.slice(1).join('|'))}" data-home="${esc(homeOf(st))}" data-name="${esc(st.n||'')}" data-cc="${esc(st.cc||'')}" alt="" loading="lazy" referrerpolicy="no-referrer" onload="njrArt(this)" onerror="njrArt(this,1)">`:''};
 const lgo=(st,cls='lg')=>`<div class="${cls} art" style="--hue:${hueOf(st.n)}"><i class="gx"><b>${initials(st.n)}</b><em>${glyph(st)}</em></i>${artImg(st)}</div>`;
 
 /* ---------- radio directory (radio-browser.info, a free community directory) ---------- */
