@@ -1019,8 +1019,13 @@ function wsgSources(st){const out=[];const bb=bbcId(st.url,st.n);if(bb)out.push(
   if(/^stream\.laut\.fm$/i.test(h)&&(m=p.match(/^\/([^/?]+)/)))out.push(['laut','https://api.laut.fm/station/'+m[1]+'/current_song']);
   if(/(^|\.)somafm\.com$/i.test(h)&&(m=p.match(/^\/([a-z0-9]+?)(?:-\d+-[a-z0-9]+)?(?:\.[a-z0-9]+)?(?:\/|$)/i)))out.push(['soma','https://somafm.com/songs/'+m[1].toLowerCase()+'.json']);
   if((m=p.match(/^\/(?:radio\/\d+\/|listen\/)([^/]+)/)))out.push(['azura',o+'/api/nowplaying_static/'+m[1]+'.json'],['azura',o+'/api/nowplaying/'+m[1]]);
-  out.push(['ice',o+'/status-json.xsl'],['sc2',o+'/stats?sid=1&json=1']);return out}
-async function wsgTry([k,url],st){try{const c=new AbortController(),to=setTimeout(()=>c.abort(),5000);const r=await fetch(url,{signal:c.signal,cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'});clearTimeout(to);
+  out.push(['ice',o+'/status-json.xsl'],['sc2',o+'/stats?sid=1&json=1']);
+  /* last resort: the song title inside the stream itself, where the server lets browsers read it (e.g. Heart, Capital, Smooth, Classic FM) */
+  if(!/\.m3u8($|\?)/i.test(p))out.push(['icy',st.url]);return out}
+async function wsgTry([k,url],st){try{const c=new AbortController(),to=setTimeout(()=>c.abort(),5000);const r=await fetch(url,{signal:c.signal,cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',...(k==='icy'?{headers:{'Icy-MetaData':'1'}}:{})});clearTimeout(to);
+    if(k==='icy'){/* read up to the first metadata block, then hang up (a few KB) */const mi=+r.headers.get('icy-metaint');if(!r.ok||!(mi>0&&mi<=65536)||!r.body){c.abort();return null}
+      const rd=r.body.getReader(),t2=setTimeout(()=>c.abort(),8000);let buf=new Uint8Array(0);try{while(buf.length<mi+1+4080){const{value,done}=await rd.read();if(done)break;const nb=new Uint8Array(buf.length+value.length);nb.set(buf);nb.set(value,buf.length);buf=nb;if(buf.length>mi&&buf.length>=mi+1+buf[mi]*16)break}}catch{}finally{clearTimeout(t2);c.abort()}
+      if(buf.length<=mi)return null;const ml=buf[mi]*16;if(!ml)return'';const meta=new TextDecoder().decode(buf.slice(mi+1,mi+1+ml)).replace(/\0+$/,'');const x=meta.match(/StreamTitle='(.*?)';/);return x?x[1].trim():''}
     if(!r.ok)return k==='iono'&&r.status===404?'':null;let tx;if(k==='zeno'){/* live feed that stays open: first "data:" line, then hang up */const rd=r.body.getReader(),dc=new TextDecoder();let b='';const t2=setTimeout(()=>c.abort(),8000);
       try{while(!/^data:.*$/m.test(b)&&b.length<2e4){const{value,done}=await rd.read();if(done)break;b+=dc.decode(value,{stream:true})}}finally{clearTimeout(t2);c.abort()}const d=b.match(/^data:(.*)$/m);if(!d)return null;tx=d[1].trim()}else tx=await r.text();const at=(a,t)=>a&&t?a+' - '+t:t||'';
     if(k==='triton'){if(!/<nowplaying-info[\s>]/.test(tx))return null;const pr=n=>{const x=tx.match(new RegExp('<property name="'+n+'"[^>]*>(?:<!\\[CDATA\\[)?([\\s\\S]*?)(?:]]>)?</property>'));return x?x[1].replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;|&apos;/g,"'").trim():''};
@@ -1341,13 +1346,13 @@ VIEWS.dial=async(el,tok)=>{window.dialSpin=null;el.innerHTML=`<div class="hero">
   const at=()=>Math.max(0,Math.min(N*2-2,Math.round(d.scrollLeft/60)));
   const show=(j,live)=>{const i=j/2,onSt=Number.isInteger(i),st=onSt?dialList[i]:null;$('#freq').innerHTML=`${(88+(j/2)*(20/Math.max(1,N-1))).toFixed(1)}<small>MHz</small>`;
     $('#dialcard').classList.toggle('lock',!!st);$('#dialcard').innerHTML=st?`${lgo(st)}<div style="min-width:0;flex:1"><b>${esc(st.n)}</b><span>${flag(st.cc)} ${esc([st.c,...st.tags.slice(0,2)].filter(Boolean).join(' · '))}</span></div><button class="ib st${isFav(st)?' on':''}" data-dfav="${i}" aria-label="${isFav(st)?'Remove '+esc(st.n)+' from favourites':'Add '+esc(st.n)+' to favourites'}">${isFav(st)?icf('star'):ic('star')}</button>`:'<div class="dim">· · · static · · ·</div>';
-    if(onSt&&live&&i!==lastI){lastI=i;play(st,{list:dialList,name:'The dial · '+dialTag})}
+    if(onSt&&live&&i!==lastI){lastI=i;play(st,{list:dialList,name:'The dial · '+dialTag,step:live==='spin'});if(live==='spin'){skipDir=1;skipN=0}}
     if(!onSt&&live&&S.staticfx&&playing){/* passing between stations */}};
   const startI=Math.max(0,dialList.findIndex(s=>s.u===cur?.u));d.scrollLeft=startI*2*60;lastI=cur&&dialList[startI]?.u===cur.u?startI:-1;show(startI*2,false);
   turn();d.addEventListener('scroll',()=>{turn();const j=at();show(j,false);clearTimeout(settle);if(d.dataset.spin)return;settle=setTimeout(()=>show(at(),true),420)},{passive:true});
   window.dialSpin=()=>{if(d.dataset.spin)return;const from=d.scrollLeft,cj=at();const heard=new Set(S.recent.slice(0,15).map(x=>x.u));let j,g=0;do{j=rnd(N)*2;g++}while(g<60&&N>4&&(Math.abs(j-cj)<8||heard.has(dialList[j/2].u)));
     const to=j*60,dur=playful()?6000:0,t0=performance.now();d.dataset.spin=1;d.style.scrollSnapType='none';staticOn();
-    const f=t=>{const k=dur?Math.min(1,(t-t0)/dur):1,e=1-Math.pow(1-k,4);d.scrollLeft=from+(to-from)*e;if(k<1)requestAnimationFrame(f);else{d.style.scrollSnapType='';delete d.dataset.spin;show(j,true);if(dialList[j/2]?.u===cur?.u&&!buffering)staticOff()}};requestAnimationFrame(f)}};
+    const f=t=>{const k=dur?Math.min(1,(t-t0)/dur):1,e=1-Math.pow(1-k,4);d.scrollLeft=from+(to-from)*e;if(k<1)requestAnimationFrame(f);else{d.style.scrollSnapType='';delete d.dataset.spin;show(j,'spin');if(dialList[j/2]?.u===cur?.u&&!buffering)staticOff()}};requestAnimationFrame(f)}};
 let sq=LS.get('sq',''),scc=LS.get('scc','');
 const SSUG={GB:['BBC Radio 2','Kerrang!','Classic FM','Radio X','Heart','Jazz FM','Absolute 80s','talkSPORT','Capital','Smooth'],IE:['RTÉ Radio 1','Today FM','Newstalk','2FM','Classic Hits'],
  US:['NPR','KEXP','Classic rock','Smooth jazz','Country hits','Hip hop'],AU:['triple j','ABC Classic','Smooth FM','KIIS'],_:['Jazz','Lo-fi','Classic rock','80s hits','Chillout','News','Classical','Reggae']};
@@ -1363,13 +1368,16 @@ VIEWS.search=async(el,tok)=>{const sug=SSUG[S.country]||SSUG._;el.innerHTML=`<di
   $('#sform').onsubmit=e=>{e.preventDefault();$('#sq').blur();sDo($('#sq').value)};
   if($('#sx'))$('#sx').onclick=()=>{sq='';LS.set('sq','');render()};
   $$('[data-sq]').forEach(b=>b.onclick=()=>sDo(b.dataset.sq));
-  $('#scc').onchange=()=>{scc=$('#scc').value;LS.set('scc',scc);render()};
+  $('#scc').onchange=()=>{scc=$('#scc').value;LS.set('scc',scc);const v=$('#sq').value.trim();if(v!==sq){sq=v;LS.set('sq',sq)}render()};
+  {let tT=0,tN=0;$('#sq').addEventListener('input',e=>{clearTimeout(tT);const v=e.target.value.trim();if(v.length===1)return;tT=setTimeout(()=>{if(tok!==renderTok)return;sq=v;LS.set('sq',sq);if(!sq&&!scc){$('#sres').innerHTML=`<div class="sempty"><div class="semo">📻</div><b>Over 50,000 stations</b><span>Type a name above, tap a suggestion, or pick a country to browse.</span></div>`;return}$('#sres').innerHTML=scard(sec(sq?`“${esc(sq)}”`:`${flag(scc)} ${esc(cName(scc))}`,skRows(6),'Searching…','01'),'🔎','#b8a2ff','#7b5cff');sRes(tok,++tN,()=>tN)},650)})}
   if(!sq&&!scc)return;
+  sRes(tok,0,()=>0)};
+async function sRes(tok,n,cur){
   const title=sq?`“${esc(sq)}”`:`${flag(scc)} ${esc(cName(scc))}`;
-  try{const r=await smartSearch(sq,scc,50);if(tok!==renderTok)return;
+  try{const r=await smartSearch(sq,scc,50);if(tok!==renderTok||n!==cur())return;
     $('#sres').innerHTML=r.length?scard(sec(title,rows(r,sq?`“${sq}”`:'Stations'),`${r.length===50?'50+':r.length} station${r.length===1?'':'s'}${scc&&sq?' in '+esc(cName(scc)):''}${r.note?' · '+esc(r.note):''}`,'01'),'🔎','#b8a2ff','#7b5cff')
       :`<div class="sempty"><div class="semo">🤔</div><b>No stations found</b><span>Try a shorter name, a style like “jazz” or “chill”, or set the country to “Any country”.</span></div>`;mark()}
-  catch{if(tok===renderTok)$('#sres').innerHTML=errBox()}};
+  catch{if(tok===renderTok&&n===cur())$('#sres').innerHTML=errBox()}}
 /* Every big tournament on now (or starting within two weeks) — they can overlap, e.g. the Rugby and Cricket World Cups. */
 function bigList(){if(S.theme==='off')return[];const n0=dayN(TODAY()),y=TODAY().getFullYear(),on=[],pre=[];
   for(const e of sportEvents(y-1,y+1)){const t=THEMES[e.id];if(!t||!t.big)continue;const s0=dayN(e.st),day=n0-s0+1;
@@ -2403,7 +2411,7 @@ document.addEventListener('click',e=>{const t=e.target;
   const fv=t.closest('[data-fav]');if(fv){e.stopPropagation();const st=L[fv.dataset.fav]?.arr[fv.dataset.i];if(st)toggleFav(st,fv);return}
   const df=t.closest('[data-dfav]');if(df){toggleFav(dialList[df.dataset.dfav],df);return}
   const sr=t.closest('[data-st]');if(sr){const o=L[sr.dataset.st];if(!o)return;const st=o.arr[sr.dataset.i];if(cur?.u===st.u&&(playing||buffering))return openNP();play(st,{list:o.arr,name:o.name});return}
-  const pr=t.closest('[data-pre]');if(pr){const i=+pr.dataset.pre,p=S.presets[i];if(p){if(cur?.u===p.u&&(playing||buffering))return openNP();play(p,{list:S.presets.filter(Boolean),name:'Presets'})}else if(cur){S.presets[i]={...cur};save('presets');toast(`Saved to preset ${i+1}`);burst(px,py,['✦','♪'],['#ffd08a','#86b4ff']);renderAll()}else presetMenu(i);return}
+  const pr=t.closest('[data-pre]');if(pr){const i=+pr.dataset.pre,p=S.presets[i];if(p){if(cur?.u===p.u&&(playing||buffering))return openNP();play(p,{list:S.presets.filter(Boolean),name:'Presets'})}else if(cur&&deadU===cur.u){toast(cur.n+' isn’t answering, so it wasn’t saved — play another station first')}else if(cur){S.presets[i]={...cur};save('presets');toast(`Saved to preset ${i+1}`);burst(px,py,['✦','♪'],['#ffd08a','#86b4ff']);renderAll()}else presetMenu(i);return}
   const sg=t.closest('[data-sgo]');if(sg){sq=sg.dataset.sgo;LS.set('sq',sq);return go('search')}
   const bf=t.closest('[data-bigfx]');if(bf){fxSport=bf.dataset.bigfx;LS.set('fxSport',fxSport);LS.set('fxOpen',true);const sc=()=>setTimeout(()=>$('#fx')?.scrollIntoView({behavior:'smooth',block:'start'}),400);if(view==='sport')render();else go('sport');sc();return}
   const md=t.closest('[data-mood]');if(md){if(md.dataset.mood==='sports')return go('sport');dialTag=md.dataset.mood;LS.set('dialTag',dialTag);return go('dial')}
