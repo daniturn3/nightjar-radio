@@ -829,10 +829,16 @@ async function trueRandom(q={},want=1,avoid=new Set()){const key=JSON.stringify(
 /* Stations from broadcasters under UK sanctions are never shown or played (Daniel, 30 Nov 2026; UK Sanctions List):
    RT (TV-Novosti) and Sputnik/RIA (Rossiya Segodnya) and Tsargrad — "Internet Services Sanctions"; VGTRK (Radio Rossii, Vesti FM, Mayak, Kultura, Yunost) — asset freeze;
    Blood & Honour (28 Radio). Matched on stream/homepage address, plus a few VGTRK names on relays. */
-const SANC_H=/(^|\.)(rttv\.com|rt\.com|ria\.ru|icecast-rian\.cdnvideo\.ru|radiosputnik\.ru|sputniknews\.com|sputnik\.by|sputnik-abkhazia\.info|sputnik-ossetia\.ru|sarabic\.ae|anlatilaninotesi\.com\.tr|noticiaslatam\.lat|tsargrad\.tv|vgtrk\.ru|smotrim\.ru|radiorus\.ru|radiomayak\.ru|radiovesti\.ru|cultradio\.ru|radiounost\.ru|vesti42\.ru|vestinn\.ru|vestiorel\.ru|gtrk22\.ru|gtrk-vyatka\.ru|rtr\.spb\.ru|vgtrk15\.hostingradio\.ru|bloodandhonour\.(co\.uk|com|org)|alnour\.com\.lb)$/i;
+const SANC_H=/(^|\.)(rttv\.com|rt\.com|ria\.ru|icecast-rian\.cdnvideo\.ru|radiosputnik\.ru|sputniknews\.com|sputnik\.by|sputnik-abkhazia\.info|sputnik-ossetia\.ru|sarabic\.ae|anlatilaninotesi\.com\.tr|noticiaslatam\.lat|tsargrad\.tv|vgtrk\.ru|smotrim\.ru|radiorus\.ru|radiomayak\.ru|radiovesti\.ru|cultradio\.ru|radiounost\.ru|vesti42\.ru|vestinn\.ru|vestiorel\.ru|gtrk22\.ru|gtrk-vyatka\.ru|rtr\.spb\.ru|vgtrk15\.hostingradio\.ru|bloodandhonour\.(co\.uk|com|org)|alnour\.com\.lb|solovievfm\.hostingradio\.ru)$/i;
+/* hate stations (white power / neo-Nazi / fascist) and explicit adult stations: hidden everywhere (search, globe, dial, surprise) */
+const BAD_H=/(^|\.)(radioalbion\.com|radiocamarad\.com|eurofolkradio\.com|sexsoundradio\.com|shop-lady-sava\.de)$/i,BAD_IP=/^93\.115\.53\.175$/;
+const BAD_T=/(^|,)\s*(white power|white pride|nsbm|ns black metal|national socialis[mt]|rahowa|rock against communism|rechtsrock|legionar|1488|erotic|erotica|erotik|bdsm|porn|porno|xxx|hentai|adults? only|18\+)\s*(,|$)/i;
+const BAD_N=/\b(sex|sexy|sextime|erotic|erotica|erotik|porno?|xxx|hentai|aryan|white power)\b/i;
 const SANC_N=/радио росси|radio (of )?russia\b|вести ?(fm|фм)|vesti ?fm|радио маяк|радиостанция маяк|маяк \(|radio mayak|^mayak$|радио юность|радио культура|radio .?cultura.? - moscow|^radiorus$|^mayakfm/i;
 function sanctioned(x){try{if(RM_U.size&&RM_U.has(x.stationuuid||x.u))return true;const hs=[x.url_resolved,x.url,x.homepage].filter(Boolean).map(u=>{try{return new URL(u).hostname}catch{return''}});
   if(hs.some(h=>SANC_H.test(h)))return true;
+  if(hs.some(h=>BAD_H.test(h)||BAD_IP.test(h)))return true;
+  {const t=x.tags||x.t||'',n=x.name||x.n||'';if(BAD_T.test(typeof t==='string'?t:[].concat(t).join(',')))return true;if(BAD_N.test(n.replace(/sex pistols/ig,'')))return true}
   if(SANC_X.size&&hs.some(h=>{h=h.toLowerCase().replace(/^www\./,'');for(const x of SANC_X)if(h===x||h.endsWith('.'+x))return true;return false}))return true;
   if(RM_H.size&&hs.some(h=>{h=h.toLowerCase().replace(/^www\./,'');for(const x of RM_H)if(h===x||h.endsWith('.'+x))return true;return false}))return true;
   if(hs.some(h=>/vgtrk\.cdnvideo\.ru$/i.test(h))&&!/moscowfm|capitalfm|moscowtalk/i.test(x.url_resolved||x.url||''))return true;
