@@ -19,7 +19,6 @@ User-agent: ImagesiftBot
 User-agent: Timpibot
 User-agent: AI2Bot
 User-agent: Ai2Bot-Dolma
-User-agent: PetalBot
 User-agent: YouBot
 User-agent: DuckAssistBot
 User-agent: MistralAI-User
