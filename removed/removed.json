@@ -1,0 +1,5 @@
+{
+"about": "Stations removed at their owner's request. Add the station's uuid (from the directory) and/or its stream/website address. The app hides them everywhere.",
+"stations": [],
+"hosts": []
+}
