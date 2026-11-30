@@ -794,10 +794,20 @@ async function trueRandom(q={},want=1,avoid=new Set()){const key=JSON.stringify(
     if(RNDC[key])RNDC[key].n=n;
     for(const x of got)if(x&&!seen.has(x.u)&&out.length<want){seen.add(x.u);out.push(x)}}
   return out}
+/* Stations from broadcasters under UK sanctions are never shown or played (Daniel, 30 Nov 2026; UK Sanctions List):
+   RT (TV-Novosti) and Sputnik/RIA (Rossiya Segodnya) and Tsargrad — "Internet Services Sanctions"; VGTRK (Radio Rossii, Vesti FM, Mayak, Kultura, Yunost) — asset freeze;
+   Blood & Honour (28 Radio). Matched on stream/homepage address, plus a few VGTRK names on relays. */
+const SANC_H=/(^|\.)(rttv\.com|rt\.com|ria\.ru|icecast-rian\.cdnvideo\.ru|radiosputnik\.ru|sputniknews\.com|sputnik\.by|sputnik-abkhazia\.info|sputnik-ossetia\.ru|sarabic\.ae|anlatilaninotesi\.com\.tr|noticiaslatam\.lat|tsargrad\.tv|vgtrk\.ru|smotrim\.ru|radiorus\.ru|radiomayak\.ru|radiovesti\.ru|cultradio\.ru|radiounost\.ru|vesti42\.ru|vestinn\.ru|vestiorel\.ru|gtrk22\.ru|gtrk-vyatka\.ru|rtr\.spb\.ru|vgtrk15\.hostingradio\.ru|bloodandhonour\.(co\.uk|com|org))$/i;
+const SANC_N=/радио росси|radio (of )?russia\b|вести ?(fm|фм)|vesti ?fm|радио маяк|радиостанция маяк|маяк \(|radio mayak|^mayak$|радио юность|радио культура|radio .?cultura.? - moscow|^radiorus$|^mayakfm/i;
+function sanctioned(x){try{const hs=[x.url_resolved,x.url,x.homepage].filter(Boolean).map(u=>{try{return new URL(u).hostname}catch{return''}});
+  if(hs.some(h=>SANC_H.test(h)))return true;
+  if(hs.some(h=>/vgtrk\.cdnvideo\.ru$/i.test(h))&&!/moscowfm|capitalfm|moscowtalk/i.test(x.url_resolved||x.url||''))return true;
+  const n=x.name||x.n||'',cc=x.countrycode||x.cc||'';return (cc==='RU'||cc==='KZ'||!cc)&&SANC_N.test(n)}catch{return false}}
+const noSanc=d=>Array.isArray(d)?d.filter(x=>!(x&&x.stationuuid&&sanctioned(x))):d;
 async function rb(path,ttl=6*36e5){const key='c:'+path,hit=CACHE[key]||(()=>{try{return JSON.parse(sessionStorage.getItem('njr'+key))}catch{return null}})();
   if(hit&&Date.now()-hit.t<ttl)return hit.d;let err;
   for(let k=0;k<RB.length;k++){const i=(rbOk+k)%RB.length;try{const c=new AbortController(),to=setTimeout(()=>c.abort(),8000);
-      const r=await fetch(RB[i]+path,{signal:c.signal});clearTimeout(to);if(!r.ok)throw new Error(r.status);const d=await r.json();
+      const r=await fetch(RB[i]+path,{signal:c.signal});clearTimeout(to);if(!r.ok)throw new Error(r.status);const d=noSanc(await r.json());
       if(i!==rbOk){rbOk=i;LS.set('rbOk',i)}CACHE[key]={t:Date.now(),d};try{sessionStorage.setItem('njr'+key,JSON.stringify(CACHE[key]))}catch{}return d}catch(e){err=e}}
   throw err||new Error('offline')}
 /* "0R - SPA LOUNGE || Relax, Spa, Calm…" → "0R - SPA LOUNGE": cut keyword lists stuck on the end of station names. */
@@ -894,7 +904,7 @@ async function lighter(st){const base=st.n.replace(/\(?\b\d{2,3}\s?k(bps)?\b\)?/
   const r=await Promise.race([stations({name:base},40,3600).catch(()=>[]),new Promise(z=>setTimeout(()=>z([]),2500))]),nb=sNorm(base);
   const c=r.filter(x=>x.u!==st.u&&!x.hls&&x.br>=24&&x.br<=96&&x.br<(st.br||999)&&((st.home&&x.home===st.home)||sNorm(x.n).startsWith(nb))).sort((a,b)=>b.br-a.br)[0];
   return c?{...st,url:c.url,br:c.br,lite:1}:null}
-function play(st,from){if(!st)return;if(LS.get('saver',false)&&!st.lite&&!(from&&from.sv)&&(st.br||0)>96&&metered()){
+function play(st,from){if(!st)return;if(sanctioned(st)){toast('This station isn’t available in Nightjar Radio');return}if(LS.get('saver',false)&&!st.lite&&!(from&&from.sv)&&(st.br||0)>96&&metered()){
     lighter(st).then(a=>{play0(a||st,{...(from||{}),sv:1});if(a)toast(`📉 Data saver: lighter ${a.br}k stream`)});return}play0(st,from)}
 function play0(st,from){if(!st)return;if(miniHidden){miniHidden=false;LS.set('miniHidden',false)}if(cur?.u!==st.u)logEnd();cur=st;S.last=st;save('last');if(from){list=from.list||list;listName=from.name||listName}
   S.recent=[st,...S.recent.filter(x=>x.u!==st.u)].slice(0,30);save('recent');
