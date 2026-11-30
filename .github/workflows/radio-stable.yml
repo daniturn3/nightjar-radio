@@ -30,3 +30,7 @@ jobs:
           else
             python3 .github/scripts/channels.py auto-stable
           fi
+      - name: Daily download count (for the stats page)
+        if: always()
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: python3 .github/scripts/dl_snapshot.py || true

@@ -718,7 +718,7 @@ const slim=x=>({u:x.u,n:x.n,url:x.url,fav:x.fav,cc:x.cc,c:x.c,tags:x.tags,hls:x.
 const natSync=k=>{if(!NAT)return;try{const a=k==='presets'?S.presets.filter(Boolean):S[k];NAT.sync(k,JSON.stringify((a||[]).slice(0,40).map(slim)))}catch{}};
 const save=(...k)=>k.forEach(x=>{LS.set(x,S[x]);if(['presets','favs','recent'].includes(x))natSync(x);if((x==='presets'||x==='favs')&&view==='library'){const l=document.querySelector('.lstats');if(l)try{l.outerHTML=libStats()}catch{}}});
 /* Recent errors, only ever sent if the person sends a problem report themselves. */
-const ERRS=[];function logErr(m){try{ERRS.push(new Date().toTimeString().slice(0,5)+' '+String(m).slice(0,160));if(ERRS.length>8)ERRS.shift()}catch{}}
+const ERRS=[];function logErr(m){try{stF('er');ERRS.push(new Date().toTimeString().slice(0,5)+' '+String(m).slice(0,160));if(ERRS.length>8)ERRS.shift()}catch{}}
 addEventListener('error',e=>{logErr((e.message||'error')+(e.lineno?' (line '+e.lineno+')':''));trouble('app')});addEventListener('unhandledrejection',e=>logErr('promise: '+(e.reason&&e.reason.message||e.reason)));
 /* "Having trouble?" — offered when things keep going wrong (3 failed stations in 10 min, or 2 app errors), at most once an hour. */
 const TRB=[];function trouble(kind){try{const now=Date.now();TRB.push({kind,t:now});while(TRB.length&&now-TRB[0].t>6e5)TRB.shift();
@@ -928,7 +928,7 @@ function play0(st,from){if(!st)return;if(miniHidden){miniHidden=false;LS.set('mi
   click(st);meta();renderAll();firstFly()}
 /* A station that isn't answering: say so (not "Live"), and when it came from Next / the dial, quietly try the next one (up to 4). */
 let deadU=null,skipDir=0,skipN=0,startT=0;
-function onDead(st){if(!st)return false;deadU=st.u;buffering=false;playing=false;staticOff();setState();
+function onDead(st){stF('pe');if(!st)return false;deadU=st.u;buffering=false;playing=false;staticOff();setState();
   if(skipDir&&skipN<4&&cur?.u===st.u){skipN++;toast('⏭ '+st.n+' isn’t answering — trying the next one',3500);const d=skipDir;setTimeout(()=>{if(cur?.u===st.u&&!playing)step(d)},900);return true}
   skipN=0;skipDir=0;return false}
 let wantPlay=false,reconn=false,reconnN=0,reconnT=0,webPlayed=null,cast={on:false,dev:'',s:'off'};
@@ -1078,9 +1078,11 @@ async function statsSend(){try{if(!LS.get('stats',true)||WEBCH==='test')return;c
   const sec={};for(const x of S.log){const d=dkey(x.t);if(due.includes(d))sec[d]=(sec[d]||0)+(x.s||0)}
   const use=LS.get('stUse',{});
   for(const d of due){const age=Math.round((new Date(d)-new Date(dkey(first)))/864e5),us=use[d]||{o:0,s:0};
-    const r=await fetch(STATS_URL,{method:'POST',body:JSON.stringify({d,m:Math.min(1440,Math.round((sec[d]||0)/60)),k:NAT?'app':'web',a:age<1?'d1':age<7?'w1':age<30?'m1':'old',c:WEBCH,o:Math.min(200,us.o||0),u:Math.min(1440,Math.round((us.s||0)/60))}),credentials:'omit',referrerPolicy:'no-referrer',keepalive:true});
+    const r=await fetch(STATS_URL,{method:'POST',body:JSON.stringify({d,m:Math.min(1440,Math.round((sec[d]||0)/60)),k:NAT?'app':'web',a:age<1?'d1':age<7?'w1':age<30?'m1':'old',c:WEBCH,o:Math.min(200,us.o||0),u:Math.min(1440,Math.round((us.s||0)/60)),f:Object.fromEntries(['g','dl','q','al','sl','pe','er'].map(k=>[k,Math.min(5000,(us.f||{})[k]||0)]))}),credentials:'omit',referrerPolicy:'no-referrer',keepalive:true});
     if(!r.ok)return;LS.set('stSent',d)}}catch{}}
 /* usage per day: sessions (fresh starts) and seconds in use (on screen or playing) */
+/* feature counts (numbers only): g globe spins, dl dial spins, q searches, al alarms set, sl sleep timers, pe stations that failed to play, er app errors */
+function stF(k){try{stUse(x=>{const f=x.f||(x.f={});f[k]=(f[k]||0)+1})}catch{}}
 function stUse(f){const u=LS.get('stUse',{}),d=dkey(Date.now()),x=u[d]||(u[d]={o:0,s:0});f(x);for(const k of Object.keys(u).sort().slice(0,-20))delete u[k];LS.set('stUse',u)}
 stUse(x=>x.o++);{let t=Date.now();setInterval(()=>{const n=Date.now(),g=Math.min(60,(n-t)/1e3);t=n;if(!document.hidden||playing)stUse(x=>x.s+=g)},15000)}
 setTimeout(statsSend,8000);setInterval(statsSend,3*36e5);
@@ -1166,7 +1168,7 @@ function whooshStop(){if(!wh)return;const w=wh;wh=null;try{w.g.gain.setTargetAtT
 function gSpinTo(lat,lon,label,feat){return new Promise(res=>{G.sel=null;G.pin=null;G.label='';const from=[...G.rot];let to0=-lon;while(to0<from[0]+740)to0+=360;const to1=Math.max(-55,Math.min(55,-lat*.85)),dur=playful()?7500:0,t0=performance.now();G.spinning=true;let pk=0,pe=0,tickA=from[0];if(dur)whooshStart();
   const step=t=>{const k=dur?Math.min(1,(t-t0)/dur):1,e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;G.rot=[from[0]+(to0-from[0])*e,from[1]+(to1-from[1])*e,0];if(!playful())gDraw();if(dur){const sp=k>pk?Math.min(1,((e-pe)/(k-pk))/3):0;pk=k;pe=e;whooshSet(sp);if(G.rot[0]-tickA>=15){tickA+=15*Math.floor((G.rot[0]-tickA)/15);sfxTick(.35+sp*.65)}}
     if(k<1)requestAnimationFrame(step);else{whooshStop();if(dur)sfxChime();G.rot[0]=((G.rot[0]%360)+540)%360-180;G.spinning=false;G.sel=feat||null;G.pin=[lon,lat];G.label=label;G.t0=performance.now();gDraw();res()}};requestAnimationFrame(step)})}
-async function globeSpin(){if(globeBusy)return;globeBusy=true;const out=$('#gres');gData();
+async function globeSpin(){if(globeBusy)return;stF('g');globeBusy=true;const out=$('#gres');gData();
   const per=PERS.find(p=>p[0]===S.gper)||PERS[0];
   if(out)out.innerHTML=`<div class="gwhere"><span class="gflag">🌍</span><div><b>Spinning…</b><span>Finding somewhere it’s ${per[0]==='any'?'anywhere':per[1].toLowerCase()} right now</span></div></div>`;
   /* Truly random: every country Radio Browser has, weighted by how many stations it has, then a truly random station there —
@@ -1324,14 +1326,14 @@ VIEWS.dial=async(el,tok)=>{window.dialSpin=null;el.innerHTML=`<div class="hero">
     if(!onSt&&live&&S.staticfx&&playing){/* passing between stations */}};
   const startI=Math.max(0,dialList.findIndex(s=>s.u===cur?.u));d.scrollLeft=startI*2*60;lastI=cur&&dialList[startI]?.u===cur.u?startI:-1;show(startI*2,false);
   turn();d.addEventListener('scroll',()=>{turn();const j=at();show(j,false);clearTimeout(settle);if(d.dataset.spin)return;settle=setTimeout(()=>show(at(),true),420)},{passive:true});
-  window.dialSpin=()=>{if(d.dataset.spin)return;const from=d.scrollLeft,cj=at();const heard=new Set(S.recent.slice(0,15).map(x=>x.u));let j,g=0;do{j=rnd(N)*2;g++}while(g<60&&N>4&&(Math.abs(j-cj)<8||heard.has(dialList[j/2].u)));
+  window.dialSpin=()=>{if(d.dataset.spin)return;stF('dl');const from=d.scrollLeft,cj=at();const heard=new Set(S.recent.slice(0,15).map(x=>x.u));let j,g=0;do{j=rnd(N)*2;g++}while(g<60&&N>4&&(Math.abs(j-cj)<8||heard.has(dialList[j/2].u)));
     const to=j*60,dur=playful()?6000:0,t0=performance.now();d.dataset.spin=1;d.style.scrollSnapType='none';staticOn();
     const f=t=>{const k=dur?Math.min(1,(t-t0)/dur):1,e=1-Math.pow(1-k,4);d.scrollLeft=from+(to-from)*e;if(k<1)requestAnimationFrame(f);else{d.style.scrollSnapType='';delete d.dataset.spin;show(j,'spin');if(dialList[j/2]?.u===cur?.u&&!buffering)staticOff()}};requestAnimationFrame(f)}};
 let sq=LS.get('sq',''),scc=LS.get('scc','');
 const SSUG={GB:['BBC Radio 2','Kerrang!','Classic FM','Radio X','Heart','Jazz FM','Absolute 80s','talkSPORT','Capital','Smooth'],IE:['RTÉ Radio 1','Today FM','Newstalk','2FM','Classic Hits'],
  US:['NPR','KEXP','Classic rock','Smooth jazz','Country hits','Hip hop'],AU:['triple j','ABC Classic','Smooth FM','KIIS'],_:['Jazz','Lo-fi','Classic rock','80s hits','Chillout','News','Classical','Reggae']};
 let shist=LS.get('shist',[]);
-const sDo=q=>{sq=q.trim();LS.set('sq',sq);if(sq){shist=[sq,...shist.filter(x=>x.toLowerCase()!==sq.toLowerCase())].slice(0,6);LS.set('shist',shist)}render()};
+const sDo=q=>{stF('q');sq=q.trim();LS.set('sq',sq);if(sq){shist=[sq,...shist.filter(x=>x.toLowerCase()!==sq.toLowerCase())].slice(0,6);LS.set('shist',shist)}render()};
 VIEWS.search=async(el,tok)=>{const sug=SSUG[S.country]||SSUG._;el.innerHTML=`<div class="hero"><div class="mono">Find a station</div><h1>Search<b>.</b></h1></div>
   <div class="sbox"><div class="sglow"></div>
     <form class="sbar" id="sform">${ic('search')}<input id="sq" placeholder="Station, style or country — e.g. jazz in France" value="${esc(sq)}" autocomplete="off" enterkeyhint="search">${sq?'<button type="button" class="sx" id="sx" aria-label="Clear">✕</button>':''}</form>
@@ -2101,7 +2103,7 @@ document.addEventListener('click',e=>{const t=e.target;
       favcur:()=>cur&&toggleFav(cur,a),topreset:()=>cur&&presetPicker(cur),settings,a11y:()=>a11ySheet(),bed:bedtime,wrap:()=>wrapPlay(),globe:globeSpin,near:askNear,spin:()=>window.dialSpin&&window.dialSpin(),eq:()=>eqSheet(),songs:()=>songsSheet(),bug:()=>fbSheet(),style:styleSheet,like:()=>likeSheet(cur),npmore:()=>sheet(`<h3>More</h3><button class="mi" data-act="bed">${ic('moon')}Bedtime — calm station, fades out in ${S.bedMin} min, night-light clock</button><button class="mi" data-act="share">${ic('share')}Share this station</button><button class="mi" data-act="like">📻 More like this</button>${eqOK()?`<button class="mi" data-act="eq">🎚 Sound: ${esc(eqName())}</button>`:''}${NAT&&NAT.castAvailable&&NAT.castAvailable()?`<button class="mi" data-act="cast">${ic('cast')}${cast.on?'Casting — change device':'Cast to a speaker or TV'}</button>`:''}<button class="mi" data-act="style">🎨 Change radio style</button>`),cast:()=>NAT&&NAT.castPick&&NAT.castPick(),
       share:async()=>{const u=cur.home||ROOT;if(NAT)return NAT.share(cur.n,`I’m listening to ${cur.n} on Nightjar Radio ${u}`);if(navigator.share){toast('Opening share…',1500);try{await navigator.share({title:cur.n,text:`I’m listening to ${cur.n} on Nightjar Radio`,url:u});return}catch(e){if(e&&e.name==='AbortError')return}}try{await navigator.clipboard.writeText(u);toast('🔗 Link copied — paste it anywhere')}catch{toast('Couldn’t share — copy this: '+u,7000)}},
       sleep:()=>sheet(`<h3>Sleep timer</h3><p class="dim" style="font-size:13px;margin:-6px 0 8px">Fades the radio out and stops it. Want a calm station and the night-light clock too? Try 🌙 Bedtime instead.</p>${[15,30,45,60,90].map(m=>`<button class="mi" data-sl="${m}">${ic('timer')}${m} minutes</button>`).join('')}${sleepAt?`<button class="mi" data-sl="0">${ic('x')}Turn off</button>`:''}`)})[k]?.();return}
-  const sl=t.closest('[data-sl]');if(sl){const m=+sl.dataset.sl;sleepAt=m?Date.now()+m*6e4:0;if(NAT)NAT.sleep(m);closeSheet();toast(m?`Fading out in ${m} minutes`:'Sleep timer off');renderNPctl();return}
+  const sl=t.closest('[data-sl]');if(sl){const m=+sl.dataset.sl;if(m)stF('sl');sleepAt=m?Date.now()+m*6e4:0;if(NAT)NAT.sleep(m);closeSheet();toast(m?`Fading out in ${m} minutes`:'Sleep timer off');renderNPctl();return}
   if(t.closest('#mini'))return openNP()});
 let lpT=null,lpX=0,lpY=0,lpDone=0;
 const lpFire=pr=>{clearTimeout(lpT);lpT=null;if(Date.now()-lpDone<600)return;lpDone=Date.now();try{navigator.vibrate?.(15)}catch{}presetMenu(+pr.dataset.pre)};
@@ -2166,7 +2168,7 @@ function alarmRep(){const el=$('#alrep');if(!el||!NAT.alarmLog)return;let a=[];t
 function alarmText(t){const el=$('#al_next');if(!el)return;if(!t||!S.alarm.on){el.textContent=S.alarm.on?'Pick at least one day':'Alarm off';return}
   const d=new Date(t),mins=Math.round((t-Date.now())/6e4),hh=Math.floor(mins/60),mm=mins%60,today=new Date().toDateString()===d.toDateString(),tom=new Date(Date.now()+864e5).toDateString()===d.toDateString();
   el.textContent=`Rings ${today?'today':tom?'tomorrow':d.toLocaleDateString('en-GB',{weekday:'long'})} at ${d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})} · in ${hh?hh+'h ':''}${mm}m`}
-function alarmSave(quiet){const a=S.alarm;if(!a.st){const c=alarmChoices()[0];if(c)a.st=c}if(a.on&&!a.st){a.on=false;toast('Choose a station for the alarm first')}
+function alarmSave(quiet){const a=S.alarm;if(!quiet&&a.on)stF('al');if(!a.st){const c=alarmChoices()[0];if(c)a.st=c}if(a.on&&!a.st){a.on=false;toast('Choose a station for the alarm first')}
   LS.set('alarm',a);const t=+NAT.setAlarm(JSON.stringify({...a,st:a.st?slim(a.st):null}));alarmText(t);$('.alarm')?.classList.toggle('on',a.on);if($('#al_on'))$('#al_on').checked=a.on;
   if(!quiet&&a.on&&t)toast('⏰ '+$('#al_next').textContent)}
 function alarmWire(){if(!NAT||!$('.alarm'))return;const a=S.alarm;alarmText(a.on?+NAT.nextAlarm():0);
@@ -2289,7 +2291,7 @@ async function bedtime(){let st=isCalm(cur)?cur:[...S.favs,...S.presets.filter(B
   if(!st)return toast('Couldn’t find a calm station — try again');
   if(cur?.u!==st.u||!(playing||buffering))play(st,{list:[st],name:'Bedtime'});
   const v=Math.min(stVol(st),.45);applyVol(v);
-  sleepAt=Date.now()+S.bedMin*6e4;if(NAT)NAT.sleep(S.bedMin);
+  stF('sl');sleepAt=Date.now()+S.bedMin*6e4;if(NAT)NAT.sleep(S.bedMin);
   toast(`🌙 Bedtime: ${st.n}, quieter, fading out in ${S.bedMin} min — night-light clock next`,6000);if(npOpen)closeNP();
   setTimeout(()=>{nlEnter();fsOn()},2600)}
 /* ---------- Radio Wrapped ---------- */

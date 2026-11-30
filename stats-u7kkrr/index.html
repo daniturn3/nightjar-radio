@@ -29,6 +29,14 @@ td:last-child,th:last-child{text-align:right}.bar{height:6px;border-radius:3px;b
 <div class="c"><i>📱 Time in use</i><b id="luse">…</b><span>on screen or playing, this month</span></div><div class="c"><i>🚪 Sessions</i><b id="lses">…</b><span id="lsesl">times opened this month</span></div></div>
 <div class="chs" id="lall"></div>
 <table><thead><tr><th>Month</th><th>Listened</th><th>In use</th><th>Sessions</th><th>People/day</th></tr></thead><tbody id="lrows"></tbody></table>
+<h1 style="margin-top:34px">What people use</h1><div style="color:#a3a7b8" id="fmon">this month</div>
+<div class="cards"><div class="c"><i>🌍 Globe spins</i><b id="fg">…</b></div><div class="c"><i>📻 Dial spins</i><b id="fdl">…</b></div>
+<div class="c"><i>🔎 Searches</i><b id="fq">…</b></div><div class="c"><i>⏰ Alarms set</i><b id="fal">…</b></div><div class="c"><i>🌙 Sleep timers</i><b id="fsl">…</b></div></div>
+<h1 style="margin-top:34px">Problems</h1><div style="color:#a3a7b8">a sudden jump after an update means something broke</div>
+<div class="cards"><div class="c"><i>📵 Stations that wouldn’t play</i><b id="fpe">…</b><span id="fpel">this month</span></div><div class="c"><i>⚠️ App errors</i><b id="fer">…</b><span id="ferl">this month</span></div></div>
+<table><thead><tr><th>Day</th><th>Wouldn’t play</th><th>Errors</th></tr></thead><tbody id="prows"></tbody></table>
+<h1 style="margin-top:34px">Downloads vs new people</h1><div style="color:#a3a7b8">Android app only — how many downloads turned into someone actually using it</div>
+<table><thead><tr><th>Month</th><th>Downloads</th><th>New app users</th><th>Never used</th></tr></thead><tbody id="drows"></tbody></table>
 <p class="note" id="lnote">Each phone or browser sends one anonymous total a day (minutes listened, minutes in use, times opened, app or browser, and whether it's in its first day, week, month or older). A session starts each time the app is opened fresh; “in use” means on screen or playing — no ID, so the same person on two days counts twice in “people a day” but once in each day. Your own Test copy isn't counted. Switched off by anyone who turns it off in Settings.</p>
 <button onclick="load();views();listening()">↻ Refresh</button>
 <p class="note">Counts include repeat downloads and your own. Beta vs Stable is worked out from downloads — people who switch channel inside the app aren’t counted again, and the app never reports who uses which. Versions before build 105 weren't recorded. Website views count page opens on radio.churr.co.uk (not the old address), including yours; bots are left out. This page isn't linked anywhere, but it isn't password-protected either.</p></main>
@@ -75,6 +83,18 @@ async function listening(){try{const R=await fetch('https://stats.churr.co.uk/da
  lkeep.textContent=fmt(Math.round(x.keep/nd));lper.textContent=x.n?fmt(Math.round(x.min/x.n)):'0';
  luse.textContent=hm(x.u);lses.textContent=fmt(x.o);lsesl.textContent=x.o?'times opened · '+hm(x.u/x.o)+' each on average':'times opened this month';
  lall.innerHTML=`<div>🏆 <b>All time:</b> ${hm(AM)} listened · ${hm(AU)} in use · ${fmt(AO)} sessions</div>`;
+
+ /* features + problems (this month, per day) */
+ const F={g:0,dl:0,q:0,al:0,sl:0,pe:0,er:0},PD={};for(const r of R){if(r.d.slice(0,7)===now)for(const k in F)F[k]+=r[k]||0;(PD[r.d]=PD[r.d]||{pe:0,er:0,n:0}),PD[r.d].pe+=r.pe||0,PD[r.d].er+=r.er||0,PD[r.d].n+=r.n}
+ fmon.textContent=mn(now);for(const k in F)window['f'+k].textContent=fmt(F[k]);
+ fpel.textContent=x.n?(F.pe/x.n).toFixed(1)+' per person a day':'this month';ferl.textContent=x.n?(F.er/x.n).toFixed(1)+' per person a day':'this month';
+ prows.innerHTML=Object.keys(PD).sort().reverse().slice(0,10).map(k=>`<tr><td>${day(k)}</td><td>${fmt(PD[k].pe)}</td><td>${fmt(PD[k].er)}</td></tr>`).join('');
+ /* downloads vs new app users */
+ try{const dd=await fetch('../stats/dl-daily.json?'+Date.now()).then(r=>r.ok?r.json():{});const dk=Object.keys(dd).sort(),DM={};
+  for(const m of [...new Set(dk.map(k=>k.slice(0,7)))]){const inM=dk.filter(k=>k.startsWith(m)),before=dk.filter(k=>k<m+'-01');const start=before.length?dd[before[before.length-1]]:dd[inM[0]];DM[m]=dd[inM[inM.length-1]]-start}
+  const NA={};for(const r of R)if(r.k==='app'&&r.a==='d1'){const m=r.d.slice(0,7);NA[m]=(NA[m]||0)+r.n}
+  const ms=[...new Set([...Object.keys(DM),...Object.keys(NA)])].sort().reverse();
+  drows.innerHTML=ms.length?ms.map(m=>{const dl=DM[m],nu=NA[m]||0;return`<tr><td>${mn(m)}</td><td>${dl==null?'—':fmt(dl)}</td><td>${fmt(nu)}</td><td>${dl==null?'—':fmt(Math.max(0,dl-nu))}</td></tr>`}).join(''):'<tr><td colspan=4>Starts filling in from tomorrow.</td></tr>'}catch{}
  lrows.innerHTML=ks.map(k=>{const y=M[k];return`<tr><td>${mn(k)}</td><td>${hm(y.min)}</td><td>${hm(y.u)}</td><td>${fmt(y.o)}</td><td>${fmt(Math.round(y.n/Math.max(1,y.days.size)))}</td></tr>`}).join('')}
  catch(e){lhrs.textContent='—';lhrsl.textContent='not switched on yet';lrows.innerHTML='<tr><td colspan=5>No listening totals yet — they start the day after it’s switched on.</td></tr>'}}
 listening();
