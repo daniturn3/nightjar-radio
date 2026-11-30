@@ -1053,7 +1053,7 @@ async function statsSend(){try{if(!LS.get('stats',true)||WEBCH==='test')return;c
   const sec={};for(const x of S.log){const d=dkey(x.t);if(due.includes(d))sec[d]=(sec[d]||0)+(x.s||0)}
   const use=LS.get('stUse',{});
   for(const d of due){const age=Math.round((new Date(d)-new Date(dkey(first)))/864e5),us=use[d]||{o:0,s:0};
-    const r=await fetch(STATS_URL,{method:'POST',body:JSON.stringify({d,m:Math.min(1440,Math.round((sec[d]||0)/60)),k:NAT?'app':'web',a:age<1?'d1':age<7?'w1':age<30?'m1':'old',c:WEBCH,o:Math.min(200,us.o||0),u:Math.min(1440,Math.round((us.s||0)/60)),f:Object.fromEntries(['g','dl','q','al','sl','pe','er'].map(k=>[k,Math.min(5000,(us.f||{})[k]||0)]))}),credentials:'omit',referrerPolicy:'no-referrer',keepalive:true});
+    const r=await fetch(STATS_URL,{method:'POST',body:JSON.stringify({d,m:Math.min(1440,Math.round((sec[d]||0)/60)),k:NAT?(()=>{try{return NAT.installer&&NAT.installer()==='com.android.vending'}catch{return false}})()?'play':'app':'web',a:age<1?'d1':age<7?'w1':age<30?'m1':'old',c:WEBCH,o:Math.min(200,us.o||0),u:Math.min(1440,Math.round((us.s||0)/60)),f:Object.fromEntries(['g','dl','q','al','sl','pe','er'].map(k=>[k,Math.min(5000,(us.f||{})[k]||0)]))}),credentials:'omit',referrerPolicy:'no-referrer',keepalive:true});
     if(!r.ok)return;LS.set('stSent',d)}}catch{}}
 /* usage per day: sessions (fresh starts) and seconds in use (on screen or playing) */
 /* feature counts (numbers only): g globe spins, dl dial spins, q searches, al alarms set, sl sleep timers, pe stations that failed to play, er app errors */

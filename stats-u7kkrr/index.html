@@ -29,6 +29,10 @@ td:last-child,th:last-child{text-align:right}.bar{height:6px;border-radius:3px;b
 <div class="c"><i>📱 Time in use</i><b id="luse">…</b><span>on screen or playing, this month</span></div><div class="c"><i>🚪 Sessions</i><b id="lses">…</b><span id="lsesl">times opened this month</span></div></div>
 <div class="chs" id="lall"></div>
 <table><thead><tr><th>Month</th><th>Listened</th><th>In use</th><th>Sessions</th><th>People/day</th></tr></thead><tbody id="lrows"></tbody></table>
+<h1 style="margin-top:34px">Play Store</h1><div style="color:#a3a7b8">people who installed from Google Play — your testers during the closed test</div>
+<div class="cards"><div class="c"><i>🎧 People a day</i><b id="pday">…</b><span id="pmon">this month</span></div><div class="c"><i>⏱️ Listened</i><b id="plis">…</b><span>this month</span></div>
+<div class="c"><i>🚪 Sessions</i><b id="pses">…</b><span>this month</span></div><div class="c"><i>⚠️ Problems</i><b id="pprob">…</b><span>wouldn’t play + errors, this month</span></div></div>
+<table><thead><tr><th>Day</th><th>People</th><th>Listened</th><th>Problems</th></tr></thead><tbody id="pprows"></tbody></table>
 <h1 style="margin-top:34px">What people use</h1><div style="color:#a3a7b8" id="fmon">this month</div>
 <div class="cards"><div class="c"><i>🌍 Globe spins</i><b id="fg">…</b></div><div class="c"><i>📻 Dial spins</i><b id="fdl">…</b></div>
 <div class="c"><i>🔎 Searches</i><b id="fq">…</b></div><div class="c"><i>⏰ Alarms set</i><b id="fal">…</b></div><div class="c"><i>🌙 Sleep timers</i><b id="fsl">…</b></div></div>
@@ -84,6 +88,12 @@ async function listening(){try{const R=await fetch('https://stats.churr.co.uk/da
  luse.textContent=hm(x.u);lses.textContent=fmt(x.o);lsesl.textContent=x.o?'times opened · '+hm(x.u/x.o)+' each on average':'times opened this month';
  lall.innerHTML=`<div>🏆 <b>All time:</b> ${hm(AM)} listened · ${hm(AU)} in use · ${fmt(AO)} sessions</div>`;
 
+ /* Play Store installs only */
+ {const P=R.filter(r=>r.k==='play'),pm=P.filter(r=>r.d.slice(0,7)===now),pdays=new Set(pm.map(r=>r.d)).size||1,PD2={};
+  for(const r of P){const z=PD2[r.d]||(PD2[r.d]={n:0,m:0,pr:0});z.n+=r.n;z.m+=r.m;z.pr+=(r.pe||0)+(r.er||0)}
+  pday.textContent=fmt(Math.round(pm.reduce((a,r)=>a+r.n,0)/pdays));pmon.textContent='average · '+mn(now);plis.textContent=hm(pm.reduce((a,r)=>a+r.m,0));
+  pses.textContent=fmt(pm.reduce((a,r)=>a+(r.o||0),0));pprob.textContent=fmt(pm.reduce((a,r)=>a+(r.pe||0)+(r.er||0),0));
+  pprows.innerHTML=Object.keys(PD2).length?Object.keys(PD2).sort().reverse().slice(0,14).map(k=>`<tr><td>${day(k)}</td><td>${fmt(PD2[k].n)}</td><td>${hm(PD2[k].m)}</td><td>${fmt(PD2[k].pr)}</td></tr>`).join(''):'<tr><td colspan=4>No Play Store installs yet.</td></tr>'}
  /* features + problems (this month, per day) */
  const F={g:0,dl:0,q:0,al:0,sl:0,pe:0,er:0},PD={};for(const r of R){if(r.d.slice(0,7)===now)for(const k in F)F[k]+=r[k]||0;(PD[r.d]=PD[r.d]||{pe:0,er:0,n:0}),PD[r.d].pe+=r.pe||0,PD[r.d].er+=r.er||0,PD[r.d].n+=r.n}
  fmon.textContent=mn(now);for(const k in F)window['f'+k].textContent=fmt(F[k]);
