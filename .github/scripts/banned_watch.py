@@ -18,7 +18,7 @@ PAGES = [
     "/government/publications/understanding-the-national-security-state-threats-act-2026",
     "/government/publications/national-security-state-threats-act-2026-factsheet",
 ]
-SEARCHES = ["state threats designated", "proscribed terrorist organisation order", "proscription order"]
+SEARCHES = ["designated proscribed"]  # results are newest-first, so this is really "the latest 100 Home Office items"
 
 
 def get(url):
@@ -37,7 +37,7 @@ def news():
     out = {}
     for q in SEARCHES:
         u = "https://www.gov.uk/api/search.json?" + urllib.parse.urlencode({
-            "q": q, "count": 15, "order": "-public_timestamp", "filter_organisations": "home-office",
+            "q": q, "count": 100, "order": "-public_timestamp", "filter_organisations": "home-office",
             "fields": "title,link,public_timestamp"})
         for r in get(u).get("results", []):
             t = (r.get("title") or "")
