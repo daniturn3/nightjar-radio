@@ -669,6 +669,7 @@ html.a-big button,html.a-big .pill,html.a-big .mi,html.a-big select,html.a-big .
 html.a-plain{--serif:'Space Grotesk',system-ui,sans-serif}
 .srlive{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 #a11ybtn.fl{position:fixed;top:calc(env(safe-area-inset-top) + 10px);right:14px;z-index:40;width:44px;height:44px;background:rgba(23,26,40,.94);border:1px solid rgba(234,242,255,.18);border-radius:50%;box-shadow:0 6px 18px rgba(0,0,0,.5)}
+.row:focus-visible,.card:focus-visible{outline:3px solid #ffd08a;outline-offset:2px}
 </style>
 </head>
 <body>
@@ -1126,6 +1127,7 @@ let view='home',renderTok=0;const VIEWS={};
 $('#tabs').innerHTML=TABS.map(([t,i])=>`<button data-tab="${t}" aria-label="${({home:'Home',dial:'Radio dial',library:'Favourites and library',search:'Search',sport:'Sport',globe:'Globe'})[t]||t}">${ic(i)}<span class="tl" aria-hidden="true">${({home:'Home',dial:'Dial',library:'Library',search:'Search',sport:'Sport',globe:'Globe'})[t]||t}</span></button>`).join('');
 /* Leaving Home adds one history step, so Back (phone browser, or the app's Back button) returns to Home instead of leaving the app. */
 let tabHist=false;
+addEventListener('keydown',e=>{const t=e.target;if(document.documentElement.classList.contains('tv'))return;if((e.key==='Enter'||e.key===' ')&&t&&t.getAttribute&&t.getAttribute('role')==='button'&&t.tagName!=='BUTTON'&&!e.repeat){e.preventDefault();t.click()}});
 function go(v,pop){const was=view;view=v;$$('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===v));window.scrollTo(0,0);render();
   if(pop)return;try{if(v!=='home'&&was==='home'&&!tabHist){history.pushState({tab:1},'');tabHist=true}else if(v==='home'&&tabHist){tabHist=false;skipPop++;history.back()}}catch{}}
 function render(){document.body.dataset.view=view;const tok=++renderTok;VIEWS[view]($('#view'),tok)}
@@ -1133,8 +1135,10 @@ const sec=(t,body,sub='',n='')=>`<section class="sec"><div class="sh"><h2>${n?`<
 const skRows=n=>Array.from({length:n},()=>'<div class="sk" style="height:60px;margin:8px 0"></div>').join('');
 const skCards=()=>`<div class="hs">${Array.from({length:4},()=>'<div class="sk" style="flex:none;width:132px;height:172px"></div>').join('')}</div>`;
 const L={};let lid=0;function reg(arr,name){const k='l'+(++lid);L[k]={arr,name};return k}
-const rowH=(st,k,i)=>`<div class="row${cur?.u===st.u?' now':''}" data-st="${k}" data-i="${i}">${lgo(st)}<div class="meta"><b>${esc(st.n)}</b><span>${L[k]?.near&&st.km!=null?`${st.km<1?'Under 1':Math.round(st.km)} km away · `:flag(st.cc)+' '}${esc([L[k]?.near?'':st.c,...st.tags.slice(0,2)].filter(Boolean).join(' · '))}</span></div><button class="ib st${isFav(st)?' on':''}" data-fav="${k}" data-i="${i}" aria-label="Favourite">${isFav(st)?icf('star'):ic('star')}</button></div>`;
-const cardH=(st,k,i)=>`<div class="card" data-st="${k}" data-i="${i}">${lgo(st)}<b>${esc(st.n)}</b><span>${flag(st.cc)} ${esc(st.tags[0]||st.c||'')}</span></div>`;
+/* Screen readers / keyboards: each station is a labelled button ("Play BBC Radio 2, United Kingdom"), each star names its station. */
+const stLab=st=>esc(st.n+(st.c?', '+st.c:'')),favLab=st=>esc((isFav(st)?'Remove '+st.n+' from favourites':'Add '+st.n+' to favourites'));
+const rowH=(st,k,i)=>`<div class="row${cur?.u===st.u?' now':''}" data-st="${k}" data-i="${i}" role="button" tabindex="0" aria-label="Play ${stLab(st)}">${lgo(st)}<div class="meta"><b>${esc(st.n)}</b><span>${L[k]?.near&&st.km!=null?`${st.km<1?'Under 1':Math.round(st.km)} km away · `:flag(st.cc)+' '}${esc([L[k]?.near?'':st.c,...st.tags.slice(0,2)].filter(Boolean).join(' · '))}</span></div><button class="ib st${isFav(st)?' on':''}" data-fav="${k}" data-i="${i}" aria-label="${favLab(st)}" aria-pressed="${isFav(st)}">${isFav(st)?icf('star'):ic('star')}</button></div>`;
+const cardH=(st,k,i)=>`<div class="card" data-st="${k}" data-i="${i}" role="button" tabindex="0" aria-label="Play ${stLab(st)}">${lgo(st)}<b>${esc(st.n)}</b><span>${flag(st.cc)} ${esc(st.tags[0]||st.c||'')}</span></div>`;
 const rows=(arr,name,near)=>{const k=reg(arr,name);if(near)L[k].near=1;return arr.map((s,i)=>rowH(s,k,i)).join('')};
 const cards=(arr,name)=>{const k=reg(arr,name);return`<div class="hs">${arr.map((s,i)=>cardH(s,k,i)).join('')}</div>`};
 const errBox=()=>`<div class="empty"><b>Static on the line</b>Couldn’t reach the radio directory — check your connection.</div>`;
@@ -1410,7 +1414,7 @@ function evCard(id=THID){const t=id&&THEMES[id];if(!t||!t.greet||['spring','summ
     else line='Merry Christmas & happy holidays'}
   else if(t.sport){const n0=dayN(d),y=d.getFullYear(),e=sportEvents(y-1,y+1).find(e=>e.id===id&&n0>=dayN(e.st)&&n0<dayN(e.st)+e.len);
     if(e){const day=n0-dayN(e.st)+1;pct=day/e.len;line=e.len===1?'It’s today':`Day ${day} of ${e.len}`+(e.len-day?` · ${e.len-day} day${e.len-day>1?'s':''} to go`:' · final day!')}p=gr}
-  const btn=t.sport?`${t.fxs?`<button data-bigfx="${t.fxs}">📊 Live scores</button>`:''}<button data-sgo="${esc(t.q||'sport')}">📻 Find coverage</button>`:`<button data-sgo="${esc(EVQ[id]||t.name)}">🎵 Play ${esc(t.name.replace(/^Your /,''))} radio</button>`;
+  const btn=t.sport?`${t.fxs?`<button data-bigfx="${t.fxs}">📊 Live scores</button>`:''}<button data-sgo="${esc(t.q||'sport')}">📻 Find coverage</button>`:`<button data-sgo="${esc(EVQ[id]||t.name)}" data-sgoplay="${esc(t.name.replace(/^Your /,''))}">🎵 Play ${esc(t.name.replace(/^Your /,''))} radio</button>`;
   const pp=(t.p&&t.p.length?t.p:[t.badge]);
   return`<div class="bigev evc" style="--ba:${t.c[0]};--bb:${t.c[2]}"><div class="bgsky">${pp.concat(pp).concat(pp).slice(0,8).map((g,i)=>`<i style="--x:${8+i*12}%;--d:${i*.6}s">${g}</i>`).join('')}</div>
     <div class="bgtop"><span class="bgem">${t.badge}</span><div><b>${esc(t.name)}</b><span>${esc(line)}</span></div></div>${p&&p!==line?`<p>${esc(p)}</p>`:''}
@@ -2129,7 +2133,10 @@ document.addEventListener('click',e=>{const t=e.target;
   const df=t.closest('[data-dfav]');if(df){toggleFav(dialList[df.dataset.dfav],df);return}
   const sr=t.closest('[data-st]');if(sr){const o=L[sr.dataset.st];if(!o)return;const st=o.arr[sr.dataset.i];if(cur?.u===st.u&&(playing||buffering))return openNP();play(st,{list:o.arr,name:o.name});return}
   const pr=t.closest('[data-pre]');if(pr){const i=+pr.dataset.pre,p=S.presets[i];if(p){if(cur?.u===p.u&&(playing||buffering))return openNP();play(p,{list:S.presets.filter(Boolean),name:'Presets'})}else if(cur&&deadU===cur.u){toast(cur.n+' isn’t answering, so it wasn’t saved — play another station first')}else if(cur){S.presets[i]={...cur};save('presets');toast(`Saved to preset ${i+1}`);burst(px,py,['✦','♪'],['#ffd08a','#86b4ff']);renderAll()}else presetMenu(i);return}
-  const sg=t.closest('[data-sgo]');if(sg){sq=sg.dataset.sgo;LS.set('sq',sq);return go('search')}
+  const sg=t.closest('[data-sgo]');if(sg){sq=sg.dataset.sgo;LS.set('sq',sq);
+    /* "Play Christmas radio": start the top station straight away and show the rest underneath (search list) */
+    if(sg.dataset.sgoplay){const nm=sg.dataset.sgoplay,q=sq;smartSearch(q,'',50).then(r=>{const ok=r.filter(x=>!deadU||x.u!==deadU);if(ok[0])play(ok[0],{list:ok,name:nm+' radio'});else toast('Couldn’t find a station right now — pick one below')}).catch(()=>{})}
+    return go('search')}
   const bf=t.closest('[data-bigfx]');if(bf){fxSport=bf.dataset.bigfx;LS.set('fxSport',fxSport);LS.set('fxOpen',true);const sc=()=>setTimeout(()=>$('#fx')?.scrollIntoView({behavior:'smooth',block:'start'}),400);if(view==='sport')render();else go('sport');sc();return}
   const md=t.closest('[data-mood]');if(md){if(md.dataset.mood==='sports')return go('sport');dialTag=md.dataset.mood;LS.set('dialTag',dialTag);return go('dial')}
   const gp=t.closest('[data-gper]');if(gp){S.gper=gp.dataset.gper;save('gper');$$('[data-gper]').forEach(b=>b.classList.toggle('on',b===gp));return}
