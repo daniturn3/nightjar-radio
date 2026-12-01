@@ -1100,7 +1100,10 @@ let sleepAt=0,sleepFade=false;setInterval(()=>{if(!sleepAt)return;const left=sle
 const TABS=[['home','home'],['dial','dial'],['sport','ball'],['search','search'],['library','lib']];
 let view='home',renderTok=0;const VIEWS={};
 $('#tabs').innerHTML=TABS.map(([t,i])=>`<button data-tab="${t}" aria-label="${({home:'Home',dial:'Radio dial',library:'Favourites and library',search:'Search',sport:'Sport',globe:'Globe'})[t]||t}">${ic(i)}<span class="tl" aria-hidden="true">${({home:'Home',dial:'Dial',library:'Library',search:'Search',sport:'Sport',globe:'Globe'})[t]||t}</span></button>`).join('');
-function go(v){view=v;$$('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===v));window.scrollTo(0,0);render()}
+/* Leaving Home adds one history step, so Back (phone browser, or the app's Back button) returns to Home instead of leaving the app. */
+let tabHist=false;
+function go(v,pop){const was=view;view=v;$$('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===v));window.scrollTo(0,0);render();
+  if(pop)return;try{if(v!=='home'&&was==='home'&&!tabHist){history.pushState({tab:1},'');tabHist=true}else if(v==='home'&&tabHist){tabHist=false;skipPop++;history.back()}}catch{}}
 function render(){document.body.dataset.view=view;const tok=++renderTok;VIEWS[view]($('#view'),tok)}
 const sec=(t,body,sub='',n='')=>`<section class="sec"><div class="sh"><h2>${n?`<i>${n}</i>`:''}${t}</h2>${sub?`<p>${sub}</p>`:''}</div>${body}</section>`;
 const skRows=n=>Array.from({length:n},()=>'<div class="sk" style="height:60px;margin:8px 0"></div>').join('');
@@ -1608,7 +1611,7 @@ function renderNPctl(){if(!npOpen)return;const b=$('#npbig');if(b)b.innerHTML=pl
 window.knobTurn=d=>{const k=$('#k2');if(!k)return;const r=(parseFloat(k.style.getPropertyValue('--kr'))||40)+d*55;k.style.setProperty('--kr',r+'deg')};
 function openNP(){if(!cur)return;npOpen=true;renderNP();$('#np').classList.add('on');history.pushState({np:1},'')}
 function closeNP(pop){if(!npOpen)return;npOpen=false;$('#np').classList.remove('on');if(!pop){skipPop++;history.back()}}
-let skipPop=0;addEventListener('popstate',()=>{if(skipPop>0){skipPop--;return}if(modalOpen)return closeModal(true);if(!$('#wrap').hidden)return wrapClose(true);if(carOn)return carExit(true);if(nlOn)return nlExit(true);if(sheetOpen)return closeSheet(true);if(npOpen)return closeNP(true)});
+let skipPop=0;addEventListener('popstate',()=>{if(skipPop>0){skipPop--;return}if(modalOpen)return closeModal(true);if(!$('#wrap').hidden)return wrapClose(true);if(carOn)return carExit(true);if(nlOn)return nlExit(true);if(sheetOpen)return closeSheet(true);if(npOpen)return closeNP(true);if(tabHist){tabHist=false;if(view!=='home')go('home',true)}});
 
 /* Estimated data used this month, from each session's length × the station's stream quality. */
 function dataUse(){const m0=new Date();m0.setDate(1);m0.setHours(0,0,0,0);let all=0,mob=0;
