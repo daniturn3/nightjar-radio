@@ -842,10 +842,15 @@ let SANC_X=new Set(LS.get('sancH',[]));fetch('sanctions/hosts.json',{cache:'no-c
 let RM_U=new Set(LS.get('rmU',[])),RM_H=new Set(LS.get('rmH',[]));fetch('removed/removed.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;
   const u=(j.stations||[]).map(x=>typeof x==='string'?x:x.uuid).filter(Boolean),h=(j.hosts||[]).map(x=>String(x).toLowerCase());RM_U=new Set(u);RM_H=new Set(h);LS.set('rmU',u);LS.set('rmH',h)}).catch(()=>{});
 const noSanc=d=>Array.isArray(d)?d.filter(x=>!(x&&x.stationuuid&&sanctioned(x))):d;
+/* Website only: browsers block http streams on an https page, so stream hosts known to also serve https (BBC, Global, Triton, Zeno…) are
+   upgraded instead of hidden. Only plain addresses (no port) — Icecast ports rarely speak https. */
+const WEB_HTTPS=/(^|\.)(akamaized\.net|musicradio\.com|streamtheworld\.com|zeno\.fm|zenolive\.com|laut\.fm|somafm\.com|radioparadise\.com|sharp-stream\.com|radio\.co|radioca\.st|aiir\.com|securenetsystems\.net|radioking\.com|hellorayo\.co\.uk|bbci\.co\.uk|bbc\.co\.uk)$/i;
+function webUrl(u){if(NAT||!/^http:\/\//i.test(u||''))return u;try{const x=new URL(u);if(!x.port&&WEB_HTTPS.test(x.hostname)){x.protocol='https:';return x.href}}catch{}return u}
+function webUp(d){if(!NAT&&Array.isArray(d))d.forEach(x=>{if(x&&typeof x==='object'){if(x.url_resolved)x.url_resolved=webUrl(x.url_resolved);if(x.url)x.url=webUrl(x.url)}});return d}
 async function rb(path,ttl=6*36e5){const key='c:'+path,hit=CACHE[key]||(()=>{try{return JSON.parse(sessionStorage.getItem('njr'+key))}catch{return null}})();
   if(hit&&Date.now()-hit.t<ttl)return hit.d;let err;
   for(let k=0;k<RB.length;k++){const i=(rbOk+k)%RB.length;try{const c=new AbortController(),to=setTimeout(()=>c.abort(),8000);
-      const r=await fetch(RB[i]+path,{signal:c.signal});clearTimeout(to);if(!r.ok)throw new Error(r.status);const d=noSanc(await r.json());
+      const r=await fetch(RB[i]+path,{signal:c.signal});clearTimeout(to);if(!r.ok)throw new Error(r.status);const d=webUp(noSanc(await r.json()));
       if(i!==rbOk){rbOk=i;LS.set('rbOk',i)}CACHE[key]={t:Date.now(),d};try{sessionStorage.setItem('njr'+key,JSON.stringify(CACHE[key]))}catch{}return d}catch(e){err=e}}
   throw err||new Error('offline')}
 /* "0R - SPA LOUNGE || Relax, Spa, Calm…" → "0R - SPA LOUNGE": cut keyword lists stuck on the end of station names. */
@@ -858,8 +863,8 @@ const TAGGOOD=/^(pop|rock|jazz|classical|chillout|chill|ambient|lounge|dance|hou
 const tagOrder=a=>{const g=a.filter(t=>TAGGOOD.test(t)),o=a.filter(t=>!TAGGOOD.test(t)&&!/^\d+$/.test(t)&&t.length<28),d=a.filter(t=>/^\d+$/.test(t)||t.length>=28);return[...g,...o,...d]};
 const mk=x=>({u:x.stationuuid,n:stName(x.name),url:x.url_resolved||x.url,fav:/^https:/.test(x.favicon||'')?x.favicon:'',fav2:/^http:\/\//i.test(x.favicon||'')?x.favicon.replace(/^http:/i,'https:'):'',tags:tagOrder([...new Set((x.tags||'').split(',').map(t=>t.trim().replace(/^#/,'').toLowerCase()).filter(Boolean))]).slice(0,4),cc:x.countrycode||'',c:ccName(x.countrycode,x.country||''),br:x.bitrate||0,cd:(x.codec||'').toUpperCase().slice(0,8),hls:!!x.hls,home:x.homepage||'',la:x.geo_lat,lo:x.geo_long,rg:x.state||''});
 const good=x=>(NAT?/^https?:/i:/^https:/i).test(x.url_resolved||'')&&x.lastcheckok!==0&&x.name;
-async function stations(q={},n=60,ttl){const p=new URLSearchParams({hidebroken:'true',...(NAT?{}:{is_https:'true'}),order:'clickcount',reverse:'true',limit:String(n*2),...q});
-  const d=await rb('/json/stations/search?'+p,ttl);const seen=new Set();return d.filter(good).map(mk).filter(s=>{const k=s.n.toLowerCase();if(seen.has(k))return false;seen.add(k);return true}).slice(0,n)}
+async function stations(q={},n=60,ttl){const p=new URLSearchParams({hidebroken:'true',order:'clickcount',reverse:'true',limit:String(n*2),...q});
+  const d=await rb('/json/stations/search?'+p,ttl);const seen=new Set();return d.filter(good).map(mk).filter(s=>NAT||!/^http:/i.test(s.url)).filter(s=>{const k=s.n.toLowerCase();if(seen.has(k))return false;seen.add(k);return true}).slice(0,n)}
 /* Forgiving station search: ignores punctuation ("kerrang radio" finds "Kerrang! Radio"), word order and filler words. */
 const sNorm=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/&/g,' and ').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
 const SSTOP=new Set('radio fm am the station online live uk digital dab and of'.split(' '));
@@ -898,6 +903,8 @@ async function smartSearch(sq,scc,n){const base=scc?{countrycode:scc}:{};if(!sq)
   const P=sParse(all),cc=scc||P.cc,cb=cc?{countrycode:cc}:{},smart=P.tags.length||(P.cc&&!scc);
   const qs=[sq];if(all&&all!==sq.toLowerCase().trim())qs.push(all);const lw=[...core].sort((a,b)=>b.length-a.length)[0];if(lw&&lw!==all)qs.push(lw);
   if(core.length>1)qs.push(core.join(' '));
+  /* "Radio Four" ↔ "Radio 4" */
+  {const NW=['zero','one','two','three','four','five','six','seven','eight','nine','ten'];const d=all.replace(/\b(zero|one|two|three|four|five|six|seven|eight|nine|ten)\b/g,w=>String(NW.indexOf(w))),w=all.replace(/\b(10|[0-9])\b/g,x=>NW[+x]);if(d!==all)qs.push(d);if(w!==all&&/\bradio\b/.test(all))qs.push(w)}
   const jobs=[...new Set(qs)].map(q=>stations({...base,name:q},n).catch(()=>[]));
   if(smart){P.tags.forEach(t=>jobs.push(stations({...cb,tag:t},n).catch(()=>[])));
     if(P.rest.length)jobs.push(stations({...cb,name:P.rest.join(' ')},n).catch(()=>[]));else if(!P.tags.length&&P.cc)jobs.push(stations(cb,n).catch(()=>[]))}
@@ -947,7 +954,7 @@ function play(st,from){if(!st)return;if(sanctioned(st)){toast('This station isn�
 function play0(st,from){if(!st)return;if(miniHidden){miniHidden=false;LS.set('miniHidden',false)}if(cur?.u!==st.u)logEnd();cur=st;S.last=st;save('last');if(from){list=from.list||list;listName=from.name||listName}
   S.recent=[st,...S.recent.filter(x=>x.u!==st.u)].slice(0,30);save('recent');
   deadU=null;clearTimeout(startT);if(!(from&&from.step)){skipDir=0;skipN=0}if(!NAT)startT=setTimeout(()=>{if(cur?.u===st.u&&buffering&&!playing&&webPlayed!==st.u){logErr('no answer: '+st.n);try{au.pause()}catch{}if(!onDead(st))toast(webFail(st),7000)}},20000);
-  buffering=true;playing=false;setState();staticOn();song='';applyVol(stVol(st));wantPlay=true;reconnN=0;if(NAT&&cast.on){NAT.castPlay(JSON.stringify(slim(st)))}else if(NAT){let L=(from?.list||(list.length?list:S.presets.filter(Boolean))).filter(Boolean),i=L.findIndex(x=>x.u===st.u);if(i<0){L=[st];i=0}else if(st.lite){L=[...L];L[i]=st}natList=L;natLoaded=true;natErr='';NAT.playList(JSON.stringify(L.map(slim)),i)}else{au.src=st.url;au.play().catch(e=>{buffering=false;staticOff();setState();if(e.name==='NotAllowedError')toast('Tap play to start');else if(e.name!=='AbortError'&&!onDead(st))toast('That station isn’t answering — try another')})}
+  buffering=true;playing=false;setState();staticOn();song='';applyVol(stVol(st));wantPlay=true;reconnN=0;if(NAT&&cast.on){NAT.castPlay(JSON.stringify(slim(st)))}else if(NAT){let L=(from?.list||(list.length?list:S.presets.filter(Boolean))).filter(Boolean),i=L.findIndex(x=>x.u===st.u);if(i<0){L=[st];i=0}else if(st.lite){L=[...L];L[i]=st}natList=L;natLoaded=true;natErr='';NAT.playList(JSON.stringify(L.map(slim)),i)}else{au.src=webUrl(st.url);au.play().catch(e=>{buffering=false;staticOff();setState();if(e.name==='NotAllowedError')toast('Tap play to start');else if(e.name!=='AbortError'&&!onDead(st))toast('That station isn’t answering — try another')})}
   click(st);meta();renderAll();firstFly()}
 /* A station that isn't answering: say so (not "Live"), and when it came from Next / the dial, quietly try the next one (up to 4). */
 let deadU=null,skipDir=0,skipN=0,startT=0;
