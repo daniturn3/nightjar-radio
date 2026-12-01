@@ -1874,6 +1874,7 @@ const THEMES={
   rwc:{name:'Rugby World Cup',badge:'🏉',greet:'The Rugby World Cup is on',fx:'float',p:['🏉','🏆','✨'],c:['#3fbf7f','#d6f5e3','#ffd166'],sport:1,big:1,fxs:'rugby',q:'rugby',tag:'The world’s best rugby nations chasing the Webb Ellis Cup'},
   cwc:{name:'Cricket World Cup',badge:'🏏',greet:'The Cricket World Cup is on',fx:'float',p:['🏏','🏆','✨'],c:['#4a90e2','#dbe9ff','#3fbf7f'],sport:1,big:1,fxs:'cricket',q:'cricket',tag:'Fifty overs, fourteen nations, one trophy'},
   wt20wc:{name:'Women’s T20 World Cup',badge:'🏏',greet:'The Women’s T20 World Cup is on',fx:'float',p:['🏏','💥','🏆','✨'],c:['#ff6b9d','#ffd1e6','#3fbf7f'],sport:1,big:1,fxs:'cricket',q:'cricket',tag:'The world’s best in the short format, every ball on the radio'},
+  wct:{name:'Women’s Champions Trophy',badge:'🏏',greet:'The Women’s Champions Trophy is on',fx:'float',p:['🏏','🏆','✨'],c:['#ff6b9d','#ffd1e6','#4a90e2'],sport:1,big:1,fxs:'cricket',q:'cricket',tag:'Six of the best, one-day cricket at its sharpest'},
   w6n:{name:'Women’s Six Nations',badge:'🏉',greet:'Women’s Six Nations weekend',fx:'none',c:['#ff6b9d','#ffd1e6','#4a90e2'],sport:1},
   wfacup:{name:'Women’s FA Cup Final',badge:'🏆',greet:'It’s Women’s FA Cup Final day at Wembley',fx:'none',c:['#ffd166','#fff1c2','#ff6b9d'],sport:1},
   t20wc:{name:'T20 World Cup',badge:'🏏',greet:'The T20 World Cup is on',fx:'float',p:['🏏','💥','🏆','✨'],c:['#9b5de5','#e8dcff','#3fbf7f'],sport:1,big:1,fxs:'cricket',q:'cricket',tag:'Sixes, super overs and late nights'},
@@ -1901,7 +1902,8 @@ const SPORT=[['darts','2027-01-03',1,0,UKI.concat(['NL','BE','DE'])],['ausopen',
   ['uclfinal','2027-06-05',1],['ascot','2027-06-15',5,0,UKI],['wwc','2027-06-24',32],['ashes','2027-06-18',46,0,['GB','AU','IM','JE','GG']],['tdf','2027-07-02',24],
   ['hurling','2027-07-18',1,0,['IE']],['gaafootball','2027-07-25',1,0,['IE']],['usopen','2027-08-29',15],['ryder','2027-09-17',3],['rwc','2027-10-01',44,0,RUGBY],['cwc','2027-10-02',51,0,CRICKET],
   ['boxingtest','2026-12-26',1,0,['AU']],['euro','2028-06-09',31,0,EUR],['olympics','2028-07-14',17],['giro','2027-05-08',23,0,['IT','SM','VA','CH']],['asiancup','2027-12-23',30,0,'SA AE QA KW BH OM YE IQ IR JO SY LB PS JP KR CN AU IN ID TH VN MY UZ KG TJ TM KZ PH SG HK TW KP BD LK NP AF'.split(' ')],['worldcup','2030-06-08',44],['t20wc','2028-10-12',32,0,CRICKET],['wt20wc','2028-09-07',25,0,CRICKET],['paralympics','2028-08-15',13],['winterolympics','2030-02-01',17],['winterparalympics','2030-03-01',10],
-  ['olympics','2032-07-23',17],['paralympics','2032-08-24',13],['winterolympics','2034-02-10',17]];
+  ['olympics','2032-07-23',17],['paralympics','2032-08-24',13],['winterolympics','2034-02-10',17],
+  ['wct','2027-02-14',15,0,CRICKET],['t20wc','2030-07-04',32,0,CRICKET],['cwc','2031-10-09',46,0,CRICKET]];
 const nthDay=(y,m,wd,n)=>{const d=new Date(y,m,1);d.setDate(1+((wd-d.getDay()+7)%7)+7*(n-1));return d};
 const lastDay=(y,m,wd)=>{const d=new Date(y,m+1,0);d.setDate(d.getDate()-((d.getDay()-wd+7)%7));return d};
 function sportRules(y){const add=(id,st,len,cc)=>({id,st,len,cc});const w=new Date(firstMon(y,7));w.setDate(w.getDate()-35);
