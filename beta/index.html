@@ -2139,7 +2139,11 @@ document.addEventListener('click',e=>{const t=e.target;
   const pr=t.closest('[data-pre]');if(pr){const i=+pr.dataset.pre,p=S.presets[i];if(p){if(cur?.u===p.u&&(playing||buffering))return openNP();play(p,{list:S.presets.filter(Boolean),name:'Presets'})}else if(cur&&deadU===cur.u){toast(cur.n+' isn’t answering, so it wasn’t saved — play another station first')}else if(cur){S.presets[i]={...cur};save('presets');toast(`Saved to preset ${i+1}`);burst(px,py,['✦','♪'],['#ffd08a','#86b4ff']);renderAll()}else presetMenu(i);return}
   const sg=t.closest('[data-sgo]');if(sg){sq=sg.dataset.sgo;LS.set('sq',sq);
     /* "Play Christmas radio": start the top station straight away and show the rest underneath (search list) */
-    if(sg.dataset.sgoplay){const nm=sg.dataset.sgoplay,q=sq;smartSearch(q,'',50).then(r=>{const ok=r.filter(x=>!deadU||x.u!==deadU);if(ok[0])play(ok[0],{list:ok,name:nm+' radio'});else toast('Couldn’t find a station right now — pick one below')}).catch(()=>{})}
+    if(sg.dataset.sgoplay){const nm=sg.dataset.sgoplay,q=sq;smartSearch(q,'',50).then(r=>{const ok=r.filter(x=>!deadU||x.u!==deadU);
+      /* A random station whose styles (or name) match the button, from the best-known 25 — not always the same top one. */
+      const w=q.toLowerCase().split(/\s+/).filter(x=>x.length>2),fit=x=>w.some(k=>(x.tags||[]).some(t=>t.includes(k))||(x.n||'').toLowerCase().includes(k)),
+        pool=(ok.filter(fit).length?ok.filter(fit):ok).slice(0,25),pick=pool[Math.floor(Math.random()*pool.length)];
+      if(pick)play(pick,{list:[pick,...ok.filter(x=>x!==pick)],name:nm+' radio'});else toast('Couldn’t find a station right now — pick one below')}).catch(()=>{})}
     return go('search')}
   const bf=t.closest('[data-bigfx]');if(bf){fxSport=bf.dataset.bigfx;LS.set('fxSport',fxSport);LS.set('fxOpen',true);const sc=()=>setTimeout(()=>$('#fx')?.scrollIntoView({behavior:'smooth',block:'start'}),400);if(view==='sport')render();else go('sport');sc();return}
   const md=t.closest('[data-mood]');if(md){if(md.dataset.mood==='sports')return go('sport');dialTag=md.dataset.mood;LS.set('dialTag',dialTag);return go('dial')}
