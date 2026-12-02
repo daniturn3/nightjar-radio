@@ -2266,6 +2266,9 @@ go('home');renderMini();if(cur)meta();poke();setTimeout(onboard,700);
 (()=>{const d=new URLSearchParams(location.search).get('do');if(!d)return;history.replaceState(null,'',location.pathname);
   setTimeout(()=>{if(d==='bedtime')bedtime();else if(d==='globe'){go('home');setTimeout(()=>{$('#gres')?.scrollIntoView({block:'center',behavior:'smooth'});globeSpin()},350)}else if(d==='dial')go('dial');else if(d==='favs')go('library')},450)})();
 
+/* Fresh copy after a long time away: back on screen after 6+ hours in the background with nothing playing → quietly load the newest version. */
+let hidAt=0;document.addEventListener('visibilitychange',()=>{if(document.hidden){hidAt=Date.now();return}const away=hidAt?Date.now()-hidAt:0;hidAt=0;if(away<6*36e5||playing||buffering||wantPlay||carOn||nlOn||!navigator.onLine||/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName||''))return;
+  try{const u=new URL(location.href);if(NAT)u.searchParams.set('t',Date.now());u.hash='';location.replace(u.href)}catch{location.reload()}});
 if(!NAT&&'serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 if(NAT){natSync('presets');natSync('favs');natSync('recent');NAT.setVolume(S.vol);document.body.classList.add('native')}
 
