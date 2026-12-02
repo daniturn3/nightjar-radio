@@ -654,7 +654,7 @@ html.a-big button,html.a-big .pill,html.a-big .mi,html.a-big select,html.a-big .
 html.a-plain{--serif:'Space Grotesk',system-ui,sans-serif}
 .srlive{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 #a11ybtn.fl{position:fixed;top:calc(env(safe-area-inset-top) + 10px);right:14px;z-index:40;width:44px;height:44px;background:rgba(23,26,40,.94);border:1px solid rgba(234,242,255,.18);border-radius:50%;box-shadow:0 6px 18px rgba(0,0,0,.5)}
-.footmail{display:inline-block;margin-top:8px;color:var(--mut);font-size:13px;text-decoration:none}</style>
+.footmail{display:inline-block;margin-top:8px;color:var(--mut);font-size:13px;text-decoration:none}.mcaine{margin:6px 0 0;font-size:13px;opacity:.72;letter-spacing:.01em}</style>
 </head>
 <body>
 <div class="sky"><div class="aur a1"></div><div class="aur a2"></div><div class="aur a3"></div><div class="aur a4"></div><div class="stars"></div></div>
@@ -1291,7 +1291,7 @@ function homeCustom(){const ord=homeAll(),hid=LS.get('homeHide',[]);
 function hcard(id,html){const h=HSEC.find(x=>x[0]===id);if(!h||!html.startsWith('<section class="sec">'))return html;
   return html.replace('<section class="sec">',`<section class="sec hcard" style="--a:${h[4]};--b:${h[5]};--hc:${h[4]}">`).replace(/<h2><i>(\d+)<\/i>/,`<h2><span class="hico">${h[2]}</span>`)}
 VIEWS.home=async(el,tok)=>{const cn=(COUNTRIES.find(c=>c[0]===S.country)||[S.country,cName(S.country)])[1];let n=0;const N=()=>String(++n).padStart(2,'0');
-  el.innerHTML=`<div class="hero"><div class="oarow"><span class="onair"><i></i>On air</span><span class="mono oadate">${new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})}</span></div><h1>${greet()}<b>.</b></h1>${bigH()||evCard()}${(()=>{const h=new Date().getHours();return h>=19||h<4})()?`<button class="pill bedp" data-act="bed">${ic('moon')}Bedtime — calm station, fades out in ${S.bedMin} min, night-light clock</button>`:''}</div>
+  el.innerHTML=`<div class="hero"><div class="oarow"><span class="onair"><i></i>On air</span><span class="mono oadate">${new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})}</span></div><h1>${greet()}<b>.</b></h1>${S.country==='GB'&&TODAY().toLocaleDateString('en-CA',{timeZone:'Europe/London'})==='2026-12-02'?'<p class="mcaine">🎬 Sir Michael Caine, 1933–2026 · thank you for the films</p>':''}${bigH()||evCard()}${(()=>{const h=new Date().getHours();return h>=19||h<4})()?`<button class="pill bedp" data-act="bed">${ic('moon')}Bedtime — calm station, fades out in ${S.bedMin} min, night-light clock</button>`:''}</div>
   ${homeOrder().map(id=>{const P={
     sotd:()=>'<div id="hsotd"><div class="sk" style="height:150px;border-radius:22px;margin-top:14px"></div></div>',
     presets:()=>sec('Your presets',presetsH(),S.presets.some(Boolean)?'Tap to tune in · long-press a preset to change it':'Tap an empty preset while a station is playing to save it there',N()),
