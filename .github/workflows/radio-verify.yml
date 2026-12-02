@@ -1,0 +1,31 @@
+name: Download check text on release pages
+# Adds (or refreshes) the "Check your download is the real one" section from .github/verify.md on every release page.
+on:
+  push:
+    branches: [main]
+    paths: ['.github/verify.md']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: radio-android
+jobs:
+  verify-text:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: .github, sparse-checkout-cone-mode: false }
+      - name: Update release pages
+        env: { GH_TOKEN: '${{ github.token }}', GH_REPO: '${{ github.repository }}' }
+        run: |
+          python3 - <<'PY'
+          import json, subprocess
+          foot = open('.github/verify.md').read()
+          mark = '### 🔒 Check your download is the real one'
+          for r in json.loads(subprocess.check_output(['gh', 'api', 'repos/${{ github.repository }}/releases'])):
+              b = r.get('body') or ''
+              if mark in b:
+                  b = b[:b.index(mark)].rstrip().removesuffix('---').rstrip()
+              open('body.md', 'w').write(b.rstrip() + '\n' + foot)
+              subprocess.run(['gh', 'release', 'edit', r['tag_name'], '--notes-file', 'body.md'], check=True)
+              print('updated', r['tag_name'])
+          PY

@@ -15,5 +15,5 @@ jobs:
         env: { GH_TOKEN: '${{ github.token }}' }
         run: |
           n=$(gh release view radio-app --json name -q .name | grep -o '[0-9]*$')
-          { cat release-notes.md; echo; echo "_Build ${n}_"; } > notes.md
+          { cat release-notes.md; echo; echo "_Build ${n}_"; cat .github/verify.md; } > notes.md
           gh release edit radio-app --notes-file notes.md

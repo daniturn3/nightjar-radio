@@ -70,7 +70,8 @@ def save(d, msg):
 
 def notes(n, label):
     body = pathlib.Path("release-notes.md").read_text() if pathlib.Path("release-notes.md").exists() else ""
-    pathlib.Path("notes.md").write_text(f"{body}\n\n_{label} build {n}_\n")
+    v = pathlib.Path(".github/verify.md").read_text() if pathlib.Path(".github/verify.md").exists() else ""
+    pathlib.Path("notes.md").write_text(f"{body}\n\n_{label} build {n}_\n{v}")
 
 def now(): return datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0)
 
