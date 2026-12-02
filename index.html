@@ -1385,7 +1385,7 @@ function evCard(){const t=TH,id=THID;if(!t||!id||!t.greet||['spring','summer','a
     else line='Merry Christmas & happy holidays'}
   else if(t.sport){const n0=dayN(d),y=d.getFullYear(),e=sportEvents(y-1,y+1).find(e=>e.id===id&&n0>=dayN(e.st)&&n0<dayN(e.st)+e.len);
     if(e){const day=n0-dayN(e.st)+1;pct=day/e.len;line=e.len===1?'It’s today':`Day ${day} of ${e.len}`+(e.len-day?` · ${e.len-day} day${e.len-day>1?'s':''} to go`:' · final day!')}p=gr}
-  const btn=t.sport?`${t.fxs?`<button data-bigfx="${t.fxs}">📊 Live scores</button>`:''}<button data-sgo="${esc(t.q||'sport')}">📻 Find coverage</button>`:`<button data-sgo="${esc(EVQ[id]||t.name)}">🎵 Play ${esc(t.name.replace(/^Your /,''))} radio</button>`;
+  const btn=t.sport?`${t.fxs?`<button data-bigfx="${t.fxs}">📊 Live scores</button>`:''}<button data-sgo="${esc(t.q||'sport')}">📻 Find coverage</button>`:`<button data-sgo="${esc(EVQ[id]||t.name)}" data-sgoplay="${esc(t.name.replace(/^Your /,''))}">🎵 Play ${esc(t.name.replace(/^Your /,''))} radio</button>`;
   const pp=(t.p&&t.p.length?t.p:[t.badge]);
   return`<div class="bigev evc" style="--ba:${t.c[0]};--bb:${t.c[2]}"><div class="bgsky">${pp.concat(pp).concat(pp).slice(0,8).map((g,i)=>`<i style="--x:${8+i*12}%;--d:${i*.6}s">${g}</i>`).join('')}</div>
     <div class="bgtop"><span class="bgem">${t.badge}</span><div><b>${esc(t.name)}</b><span>${esc(line)}</span></div></div>${p&&p!==line?`<p>${esc(p)}</p>`:''}
@@ -2011,7 +2011,14 @@ document.addEventListener('click',e=>{const t=e.target;
   const df=t.closest('[data-dfav]');if(df){toggleFav(dialList[df.dataset.dfav],df);return}
   const sr=t.closest('[data-st]');if(sr){const o=L[sr.dataset.st];if(!o)return;const st=o.arr[sr.dataset.i];if(cur?.u===st.u&&(playing||buffering))return openNP();play(st,{list:o.arr,name:o.name});return}
   const pr=t.closest('[data-pre]');if(pr){const i=+pr.dataset.pre,p=S.presets[i];if(p){if(cur?.u===p.u&&(playing||buffering))return openNP();play(p,{list:S.presets.filter(Boolean),name:'Presets'})}else if(cur&&deadU===cur.u){toast(cur.n+' isn’t answering, so it wasn’t saved — play another station first')}else if(cur){S.presets[i]={...cur};save('presets');toast(`Saved to preset ${i+1}`);burst(px,py,['✦','♪'],['#ffd08a','#86b4ff']);renderAll()}else presetMenu(i);return}
-  const sg=t.closest('[data-sgo]');if(sg){sq=sg.dataset.sgo;LS.set('sq',sq);return go('search')}
+  const sg=t.closest('[data-sgo]');if(sg){sq=sg.dataset.sgo;LS.set('sq',sq);
+    /* "Play Christmas radio": start the top station straight away and show the rest underneath (search list) */
+    if(sg.dataset.sgoplay){const nm=sg.dataset.sgoplay,q=sq;smartSearch(q,'',50).then(r=>{const ok=r.filter(x=>!deadU||x.u!==deadU);
+      /* A random station whose styles (or name) match the button, from the best-known 25 — not always the same top one. */
+      const w=q.toLowerCase().split(/\s+/).filter(x=>x.length>2),fit=x=>w.some(k=>(x.tags||[]).some(t=>t.includes(k))||(x.n||'').toLowerCase().includes(k)),
+        pool=(ok.filter(fit).length?ok.filter(fit):ok).slice(0,25),pick=pool[Math.floor(Math.random()*pool.length)];
+      if(pick)play(pick,{list:[pick,...ok.filter(x=>x!==pick)],name:nm+' radio'});else toast('Couldn’t find a station right now — pick one below')}).catch(()=>{})}
+    return go('search')}
   const bf=t.closest('[data-bigfx]');if(bf){fxSport=bf.dataset.bigfx;LS.set('fxSport',fxSport);LS.set('fxOpen',true);const sc=()=>setTimeout(()=>$('#fx')?.scrollIntoView({behavior:'smooth',block:'start'}),400);if(view==='sport')render();else go('sport');sc();return}
   const md=t.closest('[data-mood]');if(md){if(md.dataset.mood==='sports')return go('sport');dialTag=md.dataset.mood;LS.set('dialTag',dialTag);return go('dial')}
   const gp=t.closest('[data-gper]');if(gp){S.gper=gp.dataset.gper;save('gper');$$('[data-gper]').forEach(b=>b.classList.toggle('on',b===gp));return}
