@@ -39,6 +39,8 @@ td:last-child,th:last-child{text-align:right}.bar{height:6px;border-radius:3px;b
 <h1 style="margin-top:34px">Problems</h1><div style="color:#a3a7b8">a sudden jump after an update means something broke</div>
 <div class="cards"><div class="c"><i>📵 Stations that wouldn’t play</i><b id="fpe">…</b><span id="fpel">this month</span></div><div class="c"><i>⚠️ App errors</i><b id="fer">…</b><span id="ferl">this month</span></div></div>
 <table><thead><tr><th>Day</th><th>Wouldn’t play</th><th>Errors</th></tr></thead><tbody id="prows"></tbody></table>
+<h2 style="margin:22px 0 6px;font-size:17px">What the errors were</h2><div style="color:#a3a7b8;font-size:13px">last 30 days, most common first — paste these to Claude to fix them</div>
+<table><thead><tr><th>Error</th><th>Times</th><th>Days</th><th>Last seen</th></tr></thead><tbody id="erows"><tr><td colspan="4">…</td></tr></tbody></table>
 <h1 style="margin-top:34px">Downloads vs new people</h1><div style="color:#a3a7b8">Android app only — how many downloads turned into someone actually using it</div>
 <table><thead><tr><th>Month</th><th>Downloads</th><th>New app users</th><th>Never used</th></tr></thead><tbody id="drows"></tbody></table>
 <p class="note" id="lnote">Each phone or browser sends one anonymous total a day (minutes listened, minutes in use, times opened, app or browser, and whether it's in its first day, week, month or older). A session starts each time the app is opened fresh; “in use” means on screen or playing — no ID, so the same person on two days counts twice in “people a day” but once in each day. Your own Test copy isn't counted. Switched off by anyone who turns it off in Settings.</p>
@@ -107,6 +109,12 @@ async function listening(){try{const R=await fetch('https://stats.churr.co.uk/da
   drows.innerHTML=ms.length?ms.map(m=>{const dl=DM[m],nu=NA[m]||0;return`<tr><td>${mn(m)}</td><td>${dl==null?'—':fmt(dl)}</td><td>${fmt(nu)}</td><td>${dl==null?'—':fmt(Math.max(0,dl-nu))}</td></tr>`}).join(''):'<tr><td colspan=4>Starts filling in from tomorrow.</td></tr>'}catch{}
  lrows.innerHTML=ks.map(k=>{const y=M[k];return`<tr><td>${mn(k)}</td><td>${hm(y.min)}</td><td>${hm(y.u)}</td><td>${fmt(y.o)}</td><td>${fmt(Math.round(y.n/Math.max(1,y.days.size)))}</td></tr>`}).join('')}
  catch(e){lhrs.textContent='—';lhrsl.textContent='not switched on yet';lrows.innerHTML='<tr><td colspan=5>No listening totals yet — they start the day after it’s switched on.</td></tr>'}}
+async function errs(){const t=document.getElementById('erows');try{const R=await fetch('https://stats.churr.co.uk/errs',{cache:'no-store'}).then(x=>x.json());
+  const g={};for(const x of R){const k=x.msg;g[k]=g[k]||{n:0,d:new Set(),last:''};g[k].n+=x.n;g[k].d.add(x.d);if(x.d>g[k].last)g[k].last=x.d}
+  const rows=Object.entries(g).sort((a,b)=>b[1].n-a[1].n).slice(0,25);const e=v=>String(v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  t.innerHTML=rows.length?rows.map(([m,v])=>`<tr><td style="font-family:ui-monospace,monospace;font-size:12px;word-break:break-word">${e(m)}</td><td>${v.n}</td><td>${v.d.size}</td><td>${e(v.last)}</td></tr>`).join(''):'<tr><td colspan="4">No errors recorded yet 🎉</td></tr>'}
+  catch{t.innerHTML='<tr><td colspan="4">Error details will show once the new stats Worker is pasted in.</td></tr>'}}
+errs();
 listening();
 </script>
 </body></html>

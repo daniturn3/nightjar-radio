@@ -1083,12 +1083,16 @@ async function statsSend(){try{if(!LS.get('stats',true)||WEBCH==='test')return;c
   const sec={};for(const x of S.log){const d=dkey(x.t);if(due.includes(d))sec[d]=(sec[d]||0)+(x.s||0)}
   const use=LS.get('stUse',{});
   for(const d of due){const age=Math.round((new Date(d)-new Date(dkey(first)))/864e5),us=use[d]||{o:0,s:0};
-    const r=await fetch(STATS_URL,{method:'POST',body:JSON.stringify({d,m:Math.min(1440,Math.round((sec[d]||0)/60)),k:NAT?(()=>{try{return NAT.installer&&NAT.installer()==='com.android.vending'}catch{return false}})()?'play':'app':'web',a:age<1?'d1':age<7?'w1':age<30?'m1':'old',c:WEBCH,o:Math.min(200,us.o||0),u:Math.min(1440,Math.round((us.s||0)/60)),f:Object.fromEntries(['g','dl','q','al','sl','pe','er'].map(k=>[k,Math.min(5000,(us.f||{})[k]||0)]))}),credentials:'omit',referrerPolicy:'no-referrer',keepalive:true});
+    const r=await fetch(STATS_URL,{method:'POST',body:((b,t)=>(t=JSON.stringify(b)).length>1400?JSON.stringify({...b,e:{}}):t)({d,m:Math.min(1440,Math.round((sec[d]||0)/60)),k:NAT?(()=>{try{return NAT.installer&&NAT.installer()==='com.android.vending'}catch{return false}})()?'play':'app':'web',a:age<1?'d1':age<7?'w1':age<30?'m1':'old',c:WEBCH,o:Math.min(200,us.o||0),u:Math.min(1440,Math.round((us.s||0)/60)),f:Object.fromEntries(['g','dl','q','al','sl','pe','er'].map(k=>[k,Math.min(5000,(us.f||{})[k]||0)])),e:us.e||{}}),credentials:'omit',referrerPolicy:'no-referrer',keepalive:true});
     if(!r.ok)return;LS.set('stSent',d)}}catch{}}
 /* usage per day: sessions (fresh starts) and seconds in use (on screen or playing) */
 /* feature counts (numbers only): g globe spins, dl dial spins, q searches, al alarms set, sl sleep timers, pe stations that failed to play, er app errors */
 function stF(k){try{stUse(x=>{const f=x.f||(x.f={});f[k]=(f[k]||0)+1})}catch{}}
-addEventListener('error',()=>stF('er'));addEventListener('unhandledrejection',()=>stF('er'));
+/* Anonymous error labels for the stats page: only real app errors (not stream drops), web links/emails stripped, max 5 kinds a day.
+   Harmless browser hiccups (play() interrupted / not allowed) aren't counted. */
+function errNote(m){try{let s=String(m||'error').replace(/^Uncaught /,'').replace(/https?:\/\/\S+/g,'[link]').replace(/[\w.+-]+@[\w-]+\.[\w.]+/g,'[email]').replace(/\s+/g,' ').trim().slice(0,100)||'error';stUse(x=>{const f=x.f||(x.f={});f.er=(f.er||0)+1;const e=x.e||(x.e={});if(e[s]||Object.keys(e).length<5)e[s]=Math.min(5000,(e[s]||0)+1)})}catch{}}
+const errSkip=r=>!!r&&/^(AbortError|NotAllowedError|NotSupportedError)$/.test(r.name||'');
+addEventListener('error',e=>errNote((e.message||'error')+(e.lineno?' (line '+e.lineno+')':'')));addEventListener('unhandledrejection',e=>{if(!errSkip(e.reason))errNote('promise: '+(e.reason&&e.reason.message||e.reason))});
 function stUse(f){const u=LS.get('stUse',{}),d=dkey(Date.now()),x=u[d]||(u[d]={o:0,s:0});f(x);for(const k of Object.keys(u).sort().slice(0,-20))delete u[k];LS.set('stUse',u)}
 stUse(x=>x.o++);{let t=Date.now();setInterval(()=>{const n=Date.now(),g=Math.min(60,(n-t)/1e3);t=n;if(!document.hidden||playing)stUse(x=>x.s+=g)},15000)}
 setTimeout(statsSend,8000);setInterval(statsSend,3*36e5);
