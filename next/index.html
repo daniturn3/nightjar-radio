@@ -869,8 +869,13 @@ function streamKey(u){try{const x=new URL(u);let path=decodeURIComponent(x.pathn
   if(h.length>1&&/^(listen|stream|streaming|streams|ice|icecast|edge|cdn|s|live|radio|play|audio|media|server|srv)\d*$/.test(h[0])&&!KEYGEN.test(path)&&path.replace(/\W/g,'').length>=3)h.shift();
   const q=[...x.searchParams].filter(([k])=>!KEYTRK.test(k)).map(([k,v])=>k+'='+v).sort().join('&');return h.join('.')+':'+(x.port||'')+path+(q?'?'+q:'')}catch{return''}}
 function oneCopy(d){if(!Array.isArray(d)||!d.some(x=>x&&x.stationuuid))return d;const favs=new Set((S.favs||[]).map(x=>x.u)),score=x=>(good(x)?1e10:0)+(favs.has(x.stationuuid)?1e9:0)+(x.favicon?1e7:0)+(x.tags?1e6:0)+(x.lastcheckok?1e5:0)+(+x.votes||0)+(+x.clickcount||0)/1e3;
-  const best=new Map(),keyOf=new Map();d.forEach(x=>{if(!x||!x.stationuuid)return;const k=streamKey(x.url_resolved||x.url);if(!k)return;keyOf.set(x,k);const b=best.get(k);if(!b||score(x)>score(b))best.set(k,x)});
-  const done=new Set();return d.filter(x=>{const k=keyOf.get(x);if(!k)return true;if(done.has(k))return false;done.add(k);return true}).map(x=>{const k=keyOf.get(x);return k?best.get(k):x})}
+  const grp=new Map(),keyOf=new Map();d.forEach(x=>{if(!x||!x.stationuuid)return;const k=streamKey(x.url_resolved||x.url);if(!k)return;keyOf.set(x,k);(grp.get(k)||grp.set(k,[]).get(k)).push(x)});
+  /* The kept copy borrows what it lacks from the others: logo, a real homepage (not just the stream address, so the website logo works), tags, map spot. */
+  const isStream=(h,x)=>!h||h===x.url||h===x.url_resolved;
+  const pick=k=>{const g=grp.get(k);if(g.length<2)return g[0];g.sort((a,b)=>score(b)-score(a));const m={...g[0]};for(const o of g.slice(1)){if(!m.favicon&&o.favicon)m.favicon=o.favicon;
+      if(isStream(m.homepage,m)&&!isStream(o.homepage,o))m.homepage=o.homepage;if(!m.tags&&o.tags)m.tags=o.tags;if(m.geo_lat==null&&o.geo_lat!=null){m.geo_lat=o.geo_lat;m.geo_long=o.geo_long}
+      if(!m.language&&o.language)m.language=o.language}return m};
+  const done=new Map();return d.filter(x=>{const k=keyOf.get(x);if(!k)return true;if(done.has(k))return false;done.set(k,pick(k));return true}).map(x=>{const k=keyOf.get(x);return k?done.get(k):x})}
 async function rb(path,ttl=6*36e5){const key='c:'+path,hit=CACHE[key]||(()=>{try{return JSON.parse(sessionStorage.getItem('njr'+key))}catch{return null}})();
   if(hit&&Date.now()-hit.t<ttl)return hit.d;let err;
   for(let k=0;k<RB.length;k++){const i=(rbOk+k)%RB.length;try{const c=new AbortController(),to=setTimeout(()=>c.abort(),8000);
