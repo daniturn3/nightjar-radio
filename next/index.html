@@ -859,10 +859,22 @@ const noSanc=d=>Array.isArray(d)?d.filter(x=>!(x&&x.stationuuid&&sanctioned(x)))
 const WEB_HTTPS=/(^|\.)(akamaized\.net|musicradio\.com|streamtheworld\.com|zeno\.fm|zenolive\.com|laut\.fm|somafm\.com|radioparadise\.com|sharp-stream\.com|radio\.co|radioca\.st|aiir\.com|securenetsystems\.net|radioking\.com|hellorayo\.co\.uk|bbci\.co\.uk|bbc\.co\.uk)$/i;
 function webUrl(u){if(NAT||!/^http:\/\//i.test(u||''))return u;try{const x=new URL(u);if(!x.port&&WEB_HTTPS.test(x.hostname)){x.protocol='https:';return x.href}}catch{}return u}
 function webUp(d){if(!NAT&&Array.isArray(d))d.forEach(x=>{if(x&&typeof x==='object'){if(x.url_resolved)x.url_resolved=webUrl(x.url_resolved);if(x.url)x.url=webUrl(x.url)}});return d}
+/* One listing per stream: the directory often has the same stream added twice by different people ("Pyongyang" and "Pyongyang FM Radio"
+   are both myradio24 69366, on listen7.myradio24.com and myradio24.org/…m3u). streamKey() drops the TLD, mirror sub-domains (www, listen7,
+   stream2, ice1…) when the path is distinctive, playlist endings, ";" and tracking parameters. oneCopy() keeps the best listing
+   (a favourite, then logo, tags, votes) in the place of the first one. Not used for byuuid look-ups. */
+const KEYGEN=/^\/?(|;|stream|live|radio|listen|high|low|mp3|aac|ogg|hi|lo|main|autodj|1|2)$/i,KEYTRK=/^(aw_|dist|ref|source|src|listening-?from|ua|tvf|awparams|_|t|nocache|cb|uuid|lsid|aggregator|icy|type|cache|ts|rnd|random|nc)/i;
+function streamKey(u){try{const x=new URL(u);let path=decodeURIComponent(x.pathname).toLowerCase().replace(/\/;?$/,'').replace(/\.(m3u8?|pls|xspf|asx)$/,'');
+  if(/\.m3u8$/i.test(x.pathname))path+='.hls';let h=x.hostname.toLowerCase().replace(/^www\./,'').split('.');if(h.length>1&&!/^\d+$/.test(h[h.length-1]))h.pop();
+  if(h.length>1&&/^(listen|stream|streaming|streams|ice|icecast|edge|cdn|s|live|radio|play|audio|media|server|srv)\d*$/.test(h[0])&&!KEYGEN.test(path)&&path.replace(/\W/g,'').length>=3)h.shift();
+  const q=[...x.searchParams].filter(([k])=>!KEYTRK.test(k)).map(([k,v])=>k+'='+v).sort().join('&');return h.join('.')+':'+(x.port||'')+path+(q?'?'+q:'')}catch{return''}}
+function oneCopy(d){if(!Array.isArray(d)||!d.some(x=>x&&x.stationuuid))return d;const favs=new Set((S.favs||[]).map(x=>x.u)),score=x=>(good(x)?1e10:0)+(favs.has(x.stationuuid)?1e9:0)+(x.favicon?1e7:0)+(x.tags?1e6:0)+(x.lastcheckok?1e5:0)+(+x.votes||0)+(+x.clickcount||0)/1e3;
+  const best=new Map(),keyOf=new Map();d.forEach(x=>{if(!x||!x.stationuuid)return;const k=streamKey(x.url_resolved||x.url);if(!k)return;keyOf.set(x,k);const b=best.get(k);if(!b||score(x)>score(b))best.set(k,x)});
+  const done=new Set();return d.filter(x=>{const k=keyOf.get(x);if(!k)return true;if(done.has(k))return false;done.add(k);return true}).map(x=>{const k=keyOf.get(x);return k?best.get(k):x})}
 async function rb(path,ttl=6*36e5){const key='c:'+path,hit=CACHE[key]||(()=>{try{return JSON.parse(sessionStorage.getItem('njr'+key))}catch{return null}})();
   if(hit&&Date.now()-hit.t<ttl)return hit.d;let err;
   for(let k=0;k<RB.length;k++){const i=(rbOk+k)%RB.length;try{const c=new AbortController(),to=setTimeout(()=>c.abort(),8000);
-      const r=await fetch(RB[i]+path,{signal:c.signal});clearTimeout(to);if(!r.ok)throw new Error(r.status);const d=webUp(noSanc(await r.json()));
+      const r=await fetch(RB[i]+path,{signal:c.signal});clearTimeout(to);if(!r.ok)throw new Error(r.status);let d=webUp(noSanc(await r.json()));if(!/\/byuuid/.test(path))d=oneCopy(d);
       if(i!==rbOk){rbOk=i;LS.set('rbOk',i)}CACHE[key]={t:Date.now(),d};try{sessionStorage.setItem('njr'+key,JSON.stringify(CACHE[key]))}catch{}return d}catch(e){err=e}}
   throw err||new Error('offline')}
 /* "0R - SPA LOUNGE || Relax, Spa, Calm…" → "0R - SPA LOUNGE": cut keyword lists stuck on the end of station names. */
