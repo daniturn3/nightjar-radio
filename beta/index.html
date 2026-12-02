@@ -2402,6 +2402,11 @@ go('home');renderMini();if(cur)meta();poke();setTimeout(onboard,700);
 (()=>{const d=new URLSearchParams(location.search).get('do');if(!d)return;history.replaceState(null,'',location.pathname);
   setTimeout(()=>{if(d==='bedtime')bedtime();else if(d==='globe'){go('home');setTimeout(()=>{$('#gres')?.scrollIntoView({block:'center',behavior:'smooth'});globeSpin()},350)}else if(d==='dial')go('dial');else if(d==='favs')go('library')},450)})();
 
+/* App opened from its saved copy (build 179+): check the server for a newer page in the background. If the page changed and nothing
+   has started playing yet, quietly load the new one; otherwise the next open gets it (this check also refreshes the saved copy). */
+(function pageFresh(){if(!NAT)return;let nav=null;try{nav=performance.getEntriesByType('navigation')[0]}catch{}const cached=!!nav&&nav.transferSize===0,t0=Date.now(),key='pgH_'+WEBCH;
+  setTimeout(()=>fetch(location.pathname,{cache:'no-cache'}).then(r=>r.ok?r.text():null).then(tx=>{if(!tx)return;let h=0;for(let i=0;i<tx.length;i++)h=(h*31+tx.charCodeAt(i))|0;
+    const prev=LS.get(key,null);LS.set(key,h);if(cached&&prev!==null&&prev!==h&&Date.now()-t0<20e3&&!playing&&!buffering&&!wantPlay)location.replace(location.pathname+'?t='+Date.now())}).catch(()=>{}),400)})();
 /* Fresh copy after a long time away: back on screen after 6+ hours in the background with nothing playing → quietly load the newest version. */
 let hidAt=0;document.addEventListener('visibilitychange',()=>{if(document.hidden){hidAt=Date.now();return}const away=hidAt?Date.now()-hidAt:0;hidAt=0;if(away<6*36e5||playing||buffering||wantPlay||carOn||nlOn||!navigator.onLine||/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName||''))return;
   try{const u=new URL(location.href);if(NAT)u.searchParams.set('t',Date.now());u.hash='';location.replace(u.href)}catch{location.reload()}});
