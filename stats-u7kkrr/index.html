@@ -42,10 +42,12 @@ td:last-child,th:last-child{text-align:right}.bar{height:6px;border-radius:3px;b
 <table><thead><tr><th>Day</th><th>Wouldn’t play</th><th>Errors</th></tr></thead><tbody id="prows"></tbody></table>
 <h2 style="margin:22px 0 6px;font-size:17px">What the errors were</h2><div style="color:#a3a7b8;font-size:13px">last 30 days, most common first — paste these to Claude to fix them</div>
 <table><thead><tr><th>Error</th><th>Times</th><th>Days</th><th>Last seen</th></tr></thead><tbody id="erows"><tr><td colspan="4">…</td></tr></tbody></table>
+<h2 style="margin:22px 0 6px;font-size:17px">Which stations wouldn’t play</h2><div style="color:#a3a7b8;font-size:13px">last 30 days, most people first · 🚫 = hidden from lists, the globe and the dial (failed for 3+ app users on 2+ days this week; comes back by itself once it works again) · 🌐 = only in a browser (often a browser-blocked stream, fine in the app)</div>
+<table><thead><tr><th>Station</th><th>People</th><th>Times</th><th>Days</th><th>Last seen</th></tr></thead><tbody id="drows"><tr><td colspan="5">…</td></tr></tbody></table>
 <h1 style="margin-top:34px">Downloads vs new people</h1><div style="color:#a3a7b8">Android app only — how many downloads turned into someone actually using it</div>
 <table><thead><tr><th>Month</th><th>Downloads</th><th>New app users</th><th>Never used</th></tr></thead><tbody id="drows"></tbody></table>
 <p class="note" id="lnote">Each phone or browser sends one anonymous total a day (minutes listened, minutes in use, times opened, app or browser, and whether it's in its first day, week, month or older). A session starts each time the app is opened fresh; “in use” means on screen or playing — no ID, so the same person on two days counts twice in “people a day” but once in each day. Your own Test copy isn't counted. Switched off by anyone who turns it off in Settings.</p>
-<button onclick="load();views();listening()">↻ Refresh</button>
+<button onclick="load();views();listening();errs();deads()">↻ Refresh</button>
 <p class="note">Counts include repeat downloads and your own. Beta vs Stable is worked out from downloads — people who switch channel inside the app aren’t counted again, and the app never reports who uses which. Versions before build 105 weren't recorded. Website views count page opens on radio.churr.co.uk (not the old address), including yours; bots are left out. This page isn't linked anywhere, but it isn't password-protected either.</p></main>
 <script>
 const GH='https://api.github.com/repos/daniturn3/nightjar-radio/releases/tags/',fmt=n=>n.toLocaleString('en-GB'),day=d=>new Date(d).toLocaleDateString('en-GB',{day:'numeric',month:'short'});
@@ -119,7 +121,12 @@ async function errs(){const t=document.getElementById('erows');try{const R=await
   const rows=Object.entries(g).sort((a,b)=>b[1].n-a[1].n).slice(0,25);const e=v=>String(v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   t.innerHTML=rows.length?rows.map(([m,v])=>`<tr><td style="font-family:ui-monospace,monospace;font-size:12px;word-break:break-word">${e(m)}</td><td>${v.n}</td><td>${v.d.size}</td><td>${e(v.last)}</td></tr>`).join(''):'<tr><td colspan="4">No errors recorded yet 🎉</td></tr>'}
   catch{t.innerHTML='<tr><td colspan="4">Error details will show once the new stats Worker is pasted in.</td></tr>'}}
-errs();
+async function deads(){const t=document.getElementById('drows');try{const [R,L]=await Promise.all([fetch('https://stats.churr.co.uk/dead',{cache:'no-store'}).then(x=>x.json()),fetch('https://stats.churr.co.uk/deadlist',{cache:'no-store'}).then(x=>x.json()).catch(()=>[])]);
+  const hid=new Set(L),g={};for(const x of R){const v=g[x.u]=g[x.u]||{name:'',p:0,n:0,d:new Set(),last:'',app:false};if(x.name)v.name=x.name;v.p+=x.people;v.n+=x.times;v.d.add(x.d);if(x.d>v.last)v.last=x.d;if(x.k==='app')v.app=true}
+  const rows=Object.entries(g).sort((a,b)=>b[1].p-a[1].p||b[1].n-a[1].n).slice(0,40);const e=v=>String(v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  t.innerHTML=rows.length?rows.map(([u,v])=>`<tr><td>${hid.has(u)?'🚫 ':''}${v.app?'':'🌐 '}<a href="https://www.radio-browser.info/history/${e(u)}" target="_blank" rel="noopener" style="color:inherit">${e(v.name||u.slice(0,8))}</a></td><td>${v.p}</td><td>${v.n}</td><td>${v.d.size}</td><td>${e(v.last)}</td></tr>`).join(''):'<tr><td colspan="5">None recorded yet — names are kept from 3 Dec</td></tr>'}
+  catch{t.innerHTML='<tr><td colspan="5">Couldn’t load (the stats Worker may need updating)</td></tr>'}}
+deads();errs();
 listening();
 </script>
 </body></html>
