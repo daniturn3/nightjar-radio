@@ -1096,7 +1096,9 @@ addEventListener('error',e=>errNote((e.message||'error')+(e.lineno?' (line '+e.l
 function stUse(f){const u=LS.get('stUse',{}),d=dkey(Date.now()),x=u[d]||(u[d]={o:0,s:0});f(x);for(const k of Object.keys(u).sort().slice(0,-20))delete u[k];LS.set('stUse',u)}
 stUse(x=>x.o++);{let t=Date.now();setInterval(()=>{const n=Date.now(),g=Math.min(60,(n-t)/1e3);t=n;if(!document.hidden||playing)stUse(x=>x.s+=g)},15000)}
 setTimeout(statsSend,8000);setInterval(statsSend,3*36e5);
-setInterval(()=>{if(playing&&sess){sess.s+=5;if(sess.s%60===0)save('log')}},5000);
+/* Listening time by the clock (hidden pages only get timers about once a minute, so +5 a tick undercounted). */
+{let lt=Date.now(),ls=0;setInterval(()=>{const n=Date.now(),g=Math.min(90,(n-lt)/1e3);lt=n;if(!playing||!sess)return;
+  sess.s=Math.round(sess.s+g);if(n-ls>6e4){ls=n;save('log')}},5000)}
 /* sleep timer */
 let sleepAt=0,sleepFade=false;setInterval(()=>{if(!sleepAt)return;const left=sleepAt-Date.now();if(left<=0){sleepAt=0;if(NAT){renderNPctl();return}let v=au.volume;sleepFade=true;const f=setInterval(()=>{v-=.05;if(v<=0){clearInterval(f);au.pause();au.volume=stVol(cur);sleepFade=false;toast('Sleep timer — goodnight 🌙')}else au.volume=v},300)}renderNPctl()},1000);
 
