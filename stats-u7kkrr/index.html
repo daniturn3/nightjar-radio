@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
 <title>Nightjar Radio · stats</title><link rel="icon" href="../icon-192.png">
-<style>body{margin:0;min-height:100vh;background:radial-gradient(90% 60% at 80% -10%,rgba(63,111,224,.35),transparent 60%),#0c0e16;color:#f3ecdf;font:16px/1.5 system-ui,sans-serif}
+<style>tr.fixed .em{text-decoration:line-through;opacity:.55}tr.fixed td{opacity:.75}.fx{font-family:system-ui,sans-serif;font-size:12px;margin-top:4px;color:#7fd99a}.fx.again{color:#ffb36b}body{margin:0;min-height:100vh;background:radial-gradient(90% 60% at 80% -10%,rgba(63,111,224,.35),transparent 60%),#0c0e16;color:#f3ecdf;font:16px/1.5 system-ui,sans-serif}
 main{max-width:520px;margin:0 auto;padding:36px 20px}h1{font:italic 400 34px Georgia,serif;margin:0 0 4px}.mono{font:600 11px ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:#86b4ff}
 .big{font:italic 400 72px/1 Georgia,serif;color:#ffd08a;margin:18px 0 4px}.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0}
 .c{padding:16px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid rgba(234,242,255,.1)}.c b{display:block;font:italic 400 30px Georgia,serif}.c span{font-size:13px;color:#a3a7b8}
@@ -40,7 +40,7 @@ td:last-child,th:last-child{text-align:right}.bar{height:6px;border-radius:3px;b
 <h1 style="margin-top:34px">Problems</h1><div style="color:#a3a7b8">a sudden jump after an update means something broke</div>
 <div class="cards"><div class="c"><i>📵 Stations that wouldn’t play</i><b id="fpe">…</b><span id="fpel">this month</span></div><div class="c"><i>⚠️ App errors</i><b id="fer">…</b><span id="ferl">this month</span></div></div>
 <table><thead><tr><th>Day</th><th>Wouldn’t play</th><th>Errors</th></tr></thead><tbody id="prows"></tbody></table>
-<h2 style="margin:22px 0 6px;font-size:17px">What the errors were</h2><div style="color:#a3a7b8;font-size:13px">last 30 days, most common first — paste these to Claude to fix them</div>
+<h2 style="margin:22px 0 6px;font-size:17px">What the errors were</h2><div style="color:#a3a7b8;font-size:13px">last 30 days, most common first — paste these to Claude to fix them · crossed out = fixed</div>
 <table><thead><tr><th>Error</th><th>Times</th><th>Days</th><th>Last seen</th></tr></thead><tbody id="erows"><tr><td colspan="4">…</td></tr></tbody></table>
 <h2 style="margin:22px 0 6px;font-size:17px">Which stations wouldn’t play</h2><div style="color:#a3a7b8;font-size:13px">last 30 days, most people first · 🚫 = hidden from lists, the globe and the dial (failed for 3+ app users on 2+ days this week; comes back by itself once it works again) · 🌐 = only in a browser (often a browser-blocked stream, fine in the app)</div>
 <table><thead><tr><th>Station</th><th>People</th><th>Times</th><th>Days</th><th>Last seen</th></tr></thead><tbody id="drows"><tr><td colspan="5">…</td></tr></tbody></table>
@@ -116,10 +116,14 @@ async function listening(){try{const R=await fetch('https://stats.churr.co.uk/da
   drows.innerHTML=ms.length?ms.map(m=>{const dl=DM[m],nu=NA[m]||0;return`<tr><td>${mn(m)}</td><td>${dl==null?'—':fmt(dl)}</td><td>${fmt(nu)}</td><td>${dl==null?'—':fmt(Math.max(0,dl-nu))}</td></tr>`}).join(''):'<tr><td colspan=4>Starts filling in from tomorrow.</td></tr>'}catch{}
  lrows.innerHTML=ks.map(k=>{const y=M[k];return`<tr><td>${mn(k)}</td><td>${hm(y.min)}</td><td>${hm(y.u)}</td><td>${fmt(y.o)}</td><td>${fmt(Math.round(y.n/Math.max(1,y.days.size)))}</td></tr>`}).join('')}
  catch(e){lhrs.textContent='—';lhrsl.textContent='not switched on yet';lrows.innerHTML='<tr><td colspan=5>No listening totals yet — they start the day after it’s switched on.</td></tr>'}}
-async function errs(){const t=document.getElementById('erows');try{const R=await fetch('https://stats.churr.co.uk/errs',{cache:'no-store'}).then(x=>x.json());
+async function errs(){const t=document.getElementById('erows');try{const [R,F]=await Promise.all([fetch('https://stats.churr.co.uk/errs',{cache:'no-store'}).then(x=>x.json()),
+    fetch('../stats/fixed-errors.json',{cache:'no-store'}).then(x=>x.json()).then(j=>j.errors||[]).catch(()=>[])]);const FX={};for(const f of F)FX[f.msg]=f;
   const g={};for(const x of R){const k=x.msg;g[k]=g[k]||{n:0,d:new Set(),last:''};g[k].n+=x.n;g[k].d.add(x.d);if(x.d>g[k].last)g[k].last=x.d}
-  const rows=Object.entries(g).sort((a,b)=>b[1].n-a[1].n).slice(0,25);const e=v=>String(v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  t.innerHTML=rows.length?rows.map(([m,v])=>`<tr><td style="font-family:ui-monospace,monospace;font-size:12px;word-break:break-word">${e(m)}</td><td>${v.n}</td><td>${v.d.size}</td><td>${e(v.last)}</td></tr>`).join(''):'<tr><td colspan="4">No errors recorded yet 🎉</td></tr>'}
+  /* fixed = listed in stats/fixed-errors.json and not seen on any day after the fix → crossed out, sorted to the bottom */
+  const st=m=>{const f=FX[m];if(!f)return 0;return g[m].last>f.fixed?2:1};
+  const rows=Object.entries(g).sort((a,b)=>(st(a[0])===1)-(st(b[0])===1)||b[1].n-a[1].n).slice(0,25);const e=v=>String(v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const fd=d=>new Date(d+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+  t.innerHTML=rows.length?rows.map(([m,v])=>{const s=st(m),f=FX[m];return`<tr${s===1?' class="fixed"':''}><td style="font-family:ui-monospace,monospace;font-size:12px;word-break:break-word"><span class="em">${e(m)}</span>${s===1?`<div class="fx">✅ Fixed ${fd(f.fixed)}${f.what?' · '+e(f.what):''}</div>`:s===2?`<div class="fx again">⚠️ Fixed ${fd(f.fixed)} but seen again after — tell Claude</div>`:''}</td><td>${v.n}</td><td>${v.d.size}</td><td>${e(v.last)}</td></tr>`}).join(''):'<tr><td colspan="4">No errors recorded yet 🎉</td></tr>'}
   catch{t.innerHTML='<tr><td colspan="4">Error details will show once the new stats Worker is pasted in.</td></tr>'}}
 async function deads(){const t=document.getElementById('drows');try{const [R,L]=await Promise.all([fetch('https://stats.churr.co.uk/dead',{cache:'no-store'}).then(x=>x.json()),fetch('https://stats.churr.co.uk/deadlist',{cache:'no-store'}).then(x=>x.json()).catch(()=>[])]);
   const hid=new Set(L),g={};for(const x of R){const v=g[x.u]=g[x.u]||{name:'',p:0,n:0,d:new Set(),last:'',app:false};if(x.name)v.name=x.name;v.p+=x.people;v.n+=x.times;v.d.add(x.d);if(x.d>v.last)v.last=x.d;if(x.k==='app')v.app=true}
