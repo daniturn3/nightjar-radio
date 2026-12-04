@@ -1016,7 +1016,7 @@ function play(st,from){if(!st)return;if(sanctioned(st)){toast('This station isn�
 function play0(st,from){if(!st)return;if(miniHidden){miniHidden=false;LS.set('miniHidden',false)}if(cur?.u!==st.u)logEnd();cur=st;S.last=st;save('last');if(from){list=from.list||list;listName=from.name||listName}
   S.recent=[st,...S.recent.filter(x=>x.u!==st.u)].slice(0,30);save('recent');
   deadU=null;clearTimeout(startT);if(!(from&&from.step)){skipDir=0;skipN=0}if(!NAT)startT=setTimeout(()=>{if(cur?.u===st.u&&buffering&&!playing&&webPlayed!==st.u){logErr('no answer: '+st.n);try{au.pause()}catch{}if(!onDead(st))toast(webFail(st),7000)}},20000);
-  buffering=true;playing=false;setState();staticOn();song='';applyVol(stVol(st));wantPlay=true;reconnN=0;if(NAT&&cast.on){NAT.castPlay(JSON.stringify(slim(st)))}else if(NAT){let L=(from?.list||(list.length?list:S.presets.filter(Boolean))).filter(Boolean),i=L.findIndex(x=>x.u===st.u);if(i<0){L=[st];i=0}else if(st.lite){L=[...L];L[i]=st}natList=L;natLoaded=true;natErr='';NAT.playList(JSON.stringify(L.map(slim)),i)}else{auPrime=false;au.src=webUrl(st.url);au.play().catch(e=>{buffering=false;staticOff();setState();if(e.name==='NotAllowedError')toast('Tap play to start');else if(e.name!=='AbortError'&&!onDead(st))toast('That station isn’t answering — try another')})}
+  buffering=true;playing=false;setState();staticOn('load');song='';applyVol(stVol(st));wantPlay=true;reconnN=0;if(NAT&&cast.on){NAT.castPlay(JSON.stringify(slim(st)))}else if(NAT){let L=(from?.list||(list.length?list:S.presets.filter(Boolean))).filter(Boolean),i=L.findIndex(x=>x.u===st.u);if(i<0){L=[st];i=0}else if(st.lite){L=[...L];L[i]=st}natList=L;natLoaded=true;natErr='';NAT.playList(JSON.stringify(L.map(slim)),i)}else{auPrime=false;au.src=webUrl(st.url);au.play().catch(e=>{buffering=false;staticOff();setState();if(e.name==='NotAllowedError')toast('Tap play to start');else if(e.name!=='AbortError'&&!onDead(st))toast('That station isn’t answering — try another')})}
   click(st);meta();renderAll();firstFly()}
 /* A station that isn't answering: say so (not "Live"), and when it came from Next / the dial, quietly try the next one (up to 4). */
 let deadU=null,skipDir=0,skipN=0,startT=0;
@@ -1033,7 +1033,7 @@ window.njrCast=e=>{const was=cast.on,wasPlay=cast.s==='playing';cast={on:!!e.on,
   if(!buffering)staticOff();setState();if(npOpen)renderNP()};
 const stVol=st=>st&&S.svol[st.u]!=null?S.svol[st.u]:S.vol;
 function applyVol(v){au.volume=v;if(NAT)NAT.setVolume(v);const r=$('#volr');if(r)r.value=v}
-function toggle(){if(!cur)return;if(NAT&&cast.on){NAT.castToggle();return}wantPlay=!(playing||buffering);if(NAT){if(playing||buffering){NAT.pause()}else if(natLoaded){buffering=true;setState();staticOn();NAT.resume()}else play(cur);return}if(playing){au.pause()}else if(au.src&&au.src===cur.url&&au.readyState>1){au.play().catch(()=>play(cur))}else play(cur)}
+function toggle(){if(!cur)return;if(NAT&&cast.on){NAT.castToggle();return}wantPlay=!(playing||buffering);if(NAT){if(playing||buffering){NAT.pause()}else if(natLoaded){buffering=true;setState();NAT.resume()}else play(cur);return}if(playing){au.pause()}else if(au.src&&au.src===cur.url&&au.readyState>1){au.play().catch(()=>play(cur))}else play(cur)}
 function step(d){if(!cur)return;let L=list.length?list:S.presets.filter(Boolean);if(!L.length)L=S.recent;let i=L.findIndex(x=>x.u===cur.u);i=(i+d+L.length)%L.length;if(L[i].u===cur.u&&deadU===cur.u){skipDir=0;return}skipDir=d;play(L[i],{step:1});if(window.knobTurn)knobTurn(d)}
 window.njrNative=e=>{if(cast.on)return;const was=playing;if(e.n>0)natLoaded=true;
   if(e.u&&e.u!==cur?.u){const st=[...natList,...S.presets.filter(Boolean),...S.favs,...S.recent].find(x=>x.u===e.u);if(st){logEnd();cur=st;S.last=st;save('last');S.recent=[st,...S.recent.filter(x=>x.u!==st.u)].slice(0,30);save('recent');renderAll();if(carOn)carTick()}}
@@ -1157,7 +1157,8 @@ let actx,noise,ng;
 let tuneBuf=null,tuneBusy=0,tuneT=0;
 function tuneLoad(){if(tuneBuf||tuneBusy||Date.now()-tuneT<6e4)return;tuneBusy=1;tuneT=Date.now();try{const OC=window.OfflineAudioContext||window.webkitOfflineAudioContext;const oc=new OC(1,1,44100);
   fetch('snd/tuning.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>new Promise((ok,no)=>oc.decodeAudioData(b,ok,no))).then(b=>{tuneBuf=b}).catch(()=>{}).finally(()=>{tuneBusy=0})}catch{tuneBusy=0}}
-function staticOn(){if(!S.staticfx)return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();tuneLoad();if(noise)return;
+/* Daniel 4 Dec: tuning sound only on the Dial when tuning — a station started anywhere else loads silently */
+function staticOn(why){if(!S.staticfx)return;if(why==='load'&&!$('#dial'))return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();tuneLoad();if(noise)return;
   const real=tuneBuf;ng=actx.createGain();ng.gain.value=0;noise=actx.createBufferSource();noise.loop=true;
   if(real){noise.buffer=real;noise.loopStart=.05;noise.loopEnd=real.duration-.05;noise.connect(ng);noise.start(0,.05+Math.random()*(real.duration-3))}
   else{const b=actx.createBuffer(1,actx.sampleRate*2,actx.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(Math.random()<.002?3:1);
