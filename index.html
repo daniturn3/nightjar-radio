@@ -668,6 +668,10 @@ html.a-big .mi{padding:19px 6px;min-height:58px}
 html.a-big .npx button{padding:15px 4px;min-height:64px}
 html.a-big .hsw{width:56px;height:32px}html.a-big .hsw i::after{width:26px;height:26px}html.a-big .hsw input:checked+i::after{left:27px}
 html.a-big .drow+.drow{margin-top:16px}html.a-big .btnrow{gap:14px}
+/* Round buttons stay round with Bigger buttons (the 48px minimum height was stretching them into ovals) */
+html.a-big .sgb{width:48px;height:48px;min-height:0;font-size:14px}html.a-big .sx{width:40px;height:40px;min-height:0;font-size:14px}
+html.a-big #a11ybtn.fl{width:52px;height:52px;min-height:0}html.a-big #foolx{width:44px;height:44px;min-height:0}
+html.a-big .sotdplay{width:58px;height:58px;min-height:0}
 /* The player sits in its own band at the bottom, never on top of the page: soft frosted strip with a warm hairline on top */
 body.hasmini::after{content:'';position:fixed;left:0;right:0;bottom:0;height:calc(164px + env(safe-area-inset-bottom));z-index:29;pointer-events:none;
   background:linear-gradient(90deg,transparent 4%,rgba(255,179,107,.38) 30%,rgba(255,122,89,.38) 70%,transparent 96%) top/100% 1px no-repeat,linear-gradient(180deg,rgba(22,25,40,.9),rgba(12,14,22,.97) 55%);
