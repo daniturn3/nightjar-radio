@@ -1440,12 +1440,14 @@ VIEWS.dial=async(el,tok)=>{window.dialSpin=null;el.innerHTML=`<div class="hero">
   turn();d.addEventListener('scroll',()=>{turn();const j=at();show(j,false);clearTimeout(settle);if(d.dataset.spin)return;if(j%2&&S.staticfx)staticOn();settle=setTimeout(()=>{const k=at();show(k,true);if(!buffering&&dialList[k/2]?.u===cur?.u)staticOff()},420)},{passive:true});
   window.dialSpin=()=>{if(d.dataset.spin)return;auUnlock();stF('dl');const from=d.scrollLeft,cj=at();const heard=new Set(S.recent.slice(0,15).map(x=>x.u));let j,g=0;do{j=rnd(N)*2;g++}while(g<60&&N>4&&(Math.abs(j-cj)<8||heard.has(dialList[j/2].u)));
     const to=j*60,dur=playful()?6000:0,t0=performance.now();d.dataset.spin=1;d.style.scrollSnapType='none';staticOn();
-    /* Daniel 4 Dec: while the dial spins, the station fades out and only the tuning sound plays; the new station comes in when found
-       (play() sets its volume back). Not when casting (that's the TV's volume) or with no spin animation. */
-    const hush=dur&&(playing||buffering)&&!(NAT&&cast.on);let fd=0;if(hush){spinHold=true;const v0=stVol(cur);let n=0;fd=setInterval(()=>{n++;const v=v0*Math.max(0,1-n/8);try{au.volume=v;if(NAT)NAT.setVolume(v)}catch{}if(n>=8)clearInterval(fd)},45)}
+    /* Daniel 4 Dec: while the dial spins only the tuning sound plays (the station is muted, not the slider). The station it will land on
+       starts loading straight away, silently, so it plays as soon as the dial stops. Not when casting (TV volume) or with no spin animation. */
+    const tgt=dialList[j/2],hush=dur&&!(NAT&&cast.on);let fd=0;
+    if(hush){spinHold=true;const v0=(playing||buffering)&&cur?stVol(cur):0;let n=0;fd=setInterval(()=>{n++;const v=v0*Math.max(0,1-n/8);try{au.volume=v;if(NAT)NAT.setVolume(v)}catch{}},45);
+      if(tgt&&tgt.u!==cur?.u)setTimeout(()=>{if(!spinHold||!d.isConnected)return;lastI=j/2;play(tgt,{list:dialList,name:'The dial · '+dialTag,step:true});skipDir=1;skipN=0},400)}
     const done=()=>{clearInterval(fd);spinHold=false;d.style.scrollSnapType='';delete d.dataset.spin};
-    const f=t=>{if(!d.isConnected){done();staticOff();if(hush&&cur)applyVol(stVol(cur));return}/* left the Dial mid-spin: put the sound back */
-      const k=dur?Math.min(1,(t-t0)/dur):1,e=1-Math.pow(1-k,4);d.scrollLeft=from+(to-from)*e;if(k<1)requestAnimationFrame(f);else{done();show(j,'spin');if(dialList[j/2]?.u===cur?.u&&!buffering){staticOff();if(hush)applyVol(stVol(cur))}}};requestAnimationFrame(f)}};
+    const f=t=>{if(!d.isConnected){done();if(!buffering)staticOff();if(hush&&cur)applyVol(stVol(cur));return}/* left the Dial mid-spin: put the sound back */
+      const k=dur?Math.min(1,(t-t0)/dur):1,e=1-Math.pow(1-k,4);d.scrollLeft=from+(to-from)*e;if(k<1)requestAnimationFrame(f);else{done();show(j,'spin');if(hush&&cur)applyVol(stVol(cur));if(!buffering)staticOff()}};requestAnimationFrame(f)}};
 let sq=LS.get('sq',''),scc=LS.get('scc','');
 const SSUG={GB:['BBC Radio 2','Kerrang!','Classic FM','Radio X','Heart','Jazz FM','Absolute 80s','talkSPORT','Capital','Smooth'],IE:['RTÉ Radio 1','Today FM','Newstalk','2FM','Classic Hits'],
  US:['NPR','KEXP','Classic rock','Smooth jazz','Country hits','Hip hop'],AU:['triple j','ABC Classic','Smooth FM','KIIS'],_:['Jazz','Lo-fi','Classic rock','80s hits','Chillout','News','Classical','Reggae']};
