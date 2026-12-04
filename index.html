@@ -668,6 +668,12 @@ html.a-big .mi{padding:19px 6px;min-height:58px}
 html.a-big .npx button{padding:15px 4px;min-height:64px}
 html.a-big .hsw{width:56px;height:32px}html.a-big .hsw i::after{width:26px;height:26px}html.a-big .hsw input:checked+i::after{left:27px}
 html.a-big .drow+.drow{margin-top:16px}html.a-big .btnrow{gap:14px}
+/* Big buttons: the player is a little bigger and sits in its own band at the bottom, never on top of the page */
+html.a-big #mini .lg{width:58px;height:58px}html.a-big #mini b{font-size:17px}html.a-big #mini span{font-size:13.5px}
+html.a-big body.hasmini::after{content:'';position:fixed;left:0;right:0;bottom:0;height:calc(192px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line);box-shadow:0 -10px 24px -8px #000;z-index:29;pointer-events:none}
+html.a-big body.hasmini #app{padding-bottom:calc(214px + env(safe-area-inset-bottom))}
+@media (min-width:1024px) and (orientation:landscape){html.a-big #mini{bottom:calc(14px + env(safe-area-inset-bottom))}html.a-big body.hasmini::after{height:calc(114px + env(safe-area-inset-bottom))}html.a-big body.hasmini #app{padding-bottom:calc(134px + env(safe-area-inset-bottom))}}
+@media (orientation:landscape) and (max-height:500px){html.a-big #mini{bottom:calc(8px + env(safe-area-inset-bottom))}html.a-big body.hasmini::after{height:calc(106px + env(safe-area-inset-bottom))}html.a-big body.hasmini #app{padding-bottom:calc(120px + env(safe-area-inset-bottom))}}
 html.a-plain{--serif:'Space Grotesk',system-ui,sans-serif}
 .srlive{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 #a11ybtn.fl{position:fixed;top:calc(env(safe-area-inset-top) + 10px);right:14px;z-index:40;width:44px;height:44px;background:rgba(23,26,40,.94);border:1px solid rgba(234,242,255,.18);border-radius:50%;box-shadow:0 6px 18px rgba(0,0,0,.5)}
