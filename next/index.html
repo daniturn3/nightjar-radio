@@ -1197,7 +1197,8 @@ function staticOn(){if(!S.staticfx)return;try{actx=actx||new (window.AudioContex
   else{const b=actx.createBuffer(1,actx.sampleRate*2,actx.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(Math.random()<.002?3:1);
     noise.buffer=b;const f=actx.createBiquadFilter();f.type='bandpass';f.frequency.value=2200;f.Q.value=.6;noise.connect(f).connect(ng);noise.start()}
   ng.connect(actx.destination);ng.gain.linearRampToValueAtTime((real?.18:.05)*S.vol,actx.currentTime+.15)}catch{}}
-function staticOff(){if(!noise)return;try{ng.gain.linearRampToValueAtTime(0,actx.currentTime+.4);const n=noise;setTimeout(()=>{try{n.stop()}catch{}},450)}catch{}noise=null}
+let spinHold=false;/* the dial is spinning: keep the tuning sound on even if the muted station reports a change */
+function staticOff(){if(!noise||spinHold)return;try{ng.gain.linearRampToValueAtTime(0,actx.currentTime+.4);const n=noise;setTimeout(()=>{try{n.stop()}catch{}},450)}catch{}noise=null}
 /* listening log */
 function logStart(){if(!cur)return;if(sess&&sess.u===cur.u)return;sess={u:cur.u,n:cur.n,tg:cur.tags[0]||'',cc:cur.cc||'',t:Date.now(),s:0,b:cur.br||0,m:metered()?1:0};S.log.push(sess);if(S.log.length>4000)S.log=S.log.slice(-4000)}
 function logEnd(){sess=null;save('log')}
@@ -1492,7 +1493,7 @@ VIEWS.dial=async(el,tok)=>{window.dialSpin=null;el.innerHTML=`<div class="hero">
   const d=$('#dial');let lastI=-1,settle;{let dg=null;d.style.cursor='grab';d.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||d.dataset.spin)return;dg={x:e.clientX,l:d.scrollLeft};d.style.scrollSnapType='none';d.style.cursor='grabbing';e.preventDefault()});addEventListener('pointermove',e=>{if(dg)d.scrollLeft=dg.l-(e.clientX-dg.x)});addEventListener('pointerup',()=>{if(!dg)return;dg=null;d.style.cursor='grab';d.style.scrollSnapType='';d.dispatchEvent(new Event('scroll'))})}const pad=()=>{const sc=$('#scale');if(!sc||!d.isConnected){removeEventListener('resize',pad);return}sc.style.padding='0 '+Math.max(0,d.clientWidth/2-30)+'px'};/* resize after leaving the Dial tab (e.g. keyboard opening in Search) used to throw */pad();addEventListener('resize',pad);
   const knob=$('#knob'),turn=()=>{if(knob)knob.style.transform=`rotate(${d.scrollLeft*.75}deg)`};
   const at=()=>Math.max(0,Math.min(N*2-2,Math.round(d.scrollLeft/60)));
-  const show=(j,live)=>{const i=j/2,onSt=Number.isInteger(i),st=onSt?dialList[i]:null;$('#freq').innerHTML=`${(88+(j/2)*(20/Math.max(1,N-1))).toFixed(1)}<small>MHz</small>`;
+  const show=(j,live)=>{if(!$('#freq')||!$('#dialcard'))return;/* Dial tab already gone */const i=j/2,onSt=Number.isInteger(i),st=onSt?dialList[i]:null;$('#freq').innerHTML=`${(88+(j/2)*(20/Math.max(1,N-1))).toFixed(1)}<small>MHz</small>`;
     $('#dialcard').classList.toggle('lock',!!st);$('#dialcard').innerHTML=st?`${lgo(st)}<div style="min-width:0;flex:1"><b>${esc(st.n)}</b><span>${flag(st.cc)} ${esc([st.c,...st.tags.slice(0,2)].filter(Boolean).join(' · '))}</span></div><button class="ib st${isFav(st)?' on':''}" data-dfav="${i}" aria-label="${isFav(st)?'Remove '+esc(st.n)+' from favourites':'Add '+esc(st.n)+' to favourites'}">${isFav(st)?icf('star'):ic('star')}</button>`:'<div class="dim">· · · static · · ·</div>';
     if(onSt&&live&&i!==lastI){lastI=i;play(st,{list:dialList,name:'The dial · '+dialTag,step:live==='spin'});if(live==='spin'){skipDir=1;skipN=0}}
     /* passing between stations: tuning sound while swiping (see the scroll handler) */};
@@ -1501,7 +1502,12 @@ VIEWS.dial=async(el,tok)=>{window.dialSpin=null;el.innerHTML=`<div class="hero">
   turn();d.addEventListener('scroll',()=>{turn();const j=at();show(j,false);clearTimeout(settle);if(d.dataset.spin)return;if(j%2&&S.staticfx)staticOn();settle=setTimeout(()=>{const k=at();show(k,true);if(!buffering&&dialList[k/2]?.u===cur?.u)staticOff()},420)},{passive:true});
   window.dialSpin=()=>{if(d.dataset.spin)return;auUnlock();stF('dl');const from=d.scrollLeft,cj=at();const heard=new Set(S.recent.slice(0,15).map(x=>x.u));let j,g=0;do{j=rnd(N)*2;g++}while(g<60&&N>4&&(Math.abs(j-cj)<8||heard.has(dialList[j/2].u)));
     const to=j*60,dur=playful()?6000:0,t0=performance.now();d.dataset.spin=1;d.style.scrollSnapType='none';staticOn();
-    const f=t=>{const k=dur?Math.min(1,(t-t0)/dur):1,e=1-Math.pow(1-k,4);d.scrollLeft=from+(to-from)*e;if(k<1)requestAnimationFrame(f);else{d.style.scrollSnapType='';delete d.dataset.spin;show(j,'spin');if(dialList[j/2]?.u===cur?.u&&!buffering)staticOff()}};requestAnimationFrame(f)}};
+    /* Daniel 4 Dec: while the dial spins, the station fades out and only the tuning sound plays; the new station comes in when found
+       (play() sets its volume back). Not when casting (that's the TV's volume) or with no spin animation. */
+    const hush=dur&&(playing||buffering)&&!(NAT&&cast.on);let fd=0;if(hush){spinHold=true;const v0=stVol(cur);let n=0;fd=setInterval(()=>{n++;const v=v0*Math.max(0,1-n/8);try{au.volume=v;if(NAT)NAT.setVolume(v)}catch{}if(n>=8)clearInterval(fd)},45)}
+    const done=()=>{clearInterval(fd);spinHold=false;d.style.scrollSnapType='';delete d.dataset.spin};
+    const f=t=>{if(!d.isConnected){done();staticOff();if(hush&&cur)applyVol(stVol(cur));return}/* left the Dial mid-spin: put the sound back */
+      const k=dur?Math.min(1,(t-t0)/dur):1,e=1-Math.pow(1-k,4);d.scrollLeft=from+(to-from)*e;if(k<1)requestAnimationFrame(f);else{done();show(j,'spin');if(dialList[j/2]?.u===cur?.u&&!buffering){staticOff();if(hush)applyVol(stVol(cur))}}};requestAnimationFrame(f)}};
 let sq=LS.get('sq',''),scc=LS.get('scc','');
 const SSUG={GB:['BBC Radio 2','Kerrang!','Classic FM','Radio X','Heart','Jazz FM','Absolute 80s','talkSPORT','Capital','Smooth'],IE:['RTÉ Radio 1','Today FM','Newstalk','2FM','Classic Hits'],
  US:['NPR','KEXP','Classic rock','Smooth jazz','Country hits','Hip hop'],AU:['triple j','ABC Classic','Smooth FM','KIIS'],_:['Jazz','Lo-fi','Classic rock','80s hits','Chillout','News','Classical','Reggae']};
