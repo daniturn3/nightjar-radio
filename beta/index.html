@@ -670,6 +670,19 @@ html.a-hc{--mut:#dcdfea;--dim:#b9bdcc;--line:rgba(234,242,255,.32)}html.a-hc .ca
 html.a-hc a{text-decoration:underline}
 html.a-rm *,html.a-rm *::before,html.a-rm *::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important;scroll-behavior:auto!important}
 html.a-big button,html.a-big .pill,html.a-big .mi,html.a-big select,html.a-big .chip{min-height:48px}html.a-big .pill,html.a-big .chip{padding-left:16px;padding-right:16px}
+/* Bigger buttons, properly: larger tap targets everywhere, not just a taller minimum */
+html.a-big .ib{width:52px;height:52px}html.a-big .ib .i{width:26px;height:26px}
+html.a-big .ctrls .ib{width:68px;height:68px}html.a-big .ctrls .ib .i{width:34px;height:34px}
+html.a-big .bigplay{width:84px;height:84px}html.a-big .bigplay .i{width:40px;height:40px}
+html.a-big #tabs button{padding:10px 0 8px}html.a-big #tabs button .i{width:28px;height:28px}html.a-big #tabs .tl{font-size:12px}
+html.a-big #mini{bottom:calc(96px + env(safe-area-inset-bottom));padding:11px 12px}html.a-big #mini .lg{width:54px;height:54px}
+html.a-big .pill{padding:15px 24px;min-height:54px;font-size:1.05em}
+html.a-big .chip{padding:13px 19px;min-height:50px;font-size:15px}
+html.a-big .row{padding:13px 8px}html.a-big .row .lg{width:60px;height:60px}
+html.a-big .mi{padding:19px 6px;min-height:58px}
+html.a-big .npx button{padding:15px 4px;min-height:64px}
+html.a-big .hsw{width:56px;height:32px}html.a-big .hsw i::after{width:26px;height:26px}html.a-big .hsw input:checked+i::after{left:27px}
+html.a-big .drow+.drow{margin-top:16px}html.a-big .btnrow{gap:14px}
 html.a-plain{--serif:'Space Grotesk',system-ui,sans-serif}
 .srlive{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 #a11ybtn.fl{position:fixed;top:calc(env(safe-area-inset-top) + 10px);right:14px;z-index:40;width:44px;height:44px;background:rgba(23,26,40,.94);border:1px solid rgba(234,242,255,.18);border-radius:50%;box-shadow:0 6px 18px rgba(0,0,0,.5)}
