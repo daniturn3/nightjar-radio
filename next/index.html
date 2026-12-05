@@ -894,7 +894,7 @@ function sanctioned(x){try{if(RM_U.size&&RM_U.has(x.stationuuid||x.u))return tru
   if(SANC_X.size&&hs.some(h=>{h=h.toLowerCase().replace(/^www\./,'');for(const x of SANC_X)if(h===x||h.endsWith('.'+x))return true;return false}))return true;
   if(RM_H.size&&hs.some(h=>{h=h.toLowerCase().replace(/^www\./,'');for(const x of RM_H)if(h===x||h.endsWith('.'+x))return true;return false}))return true;
   if(hs.some(h=>/vgtrk\.cdnvideo\.ru$/i.test(h))&&!/moscowfm|capitalfm|moscowtalk/i.test(x.url_resolved||x.url||''))return true;
-  const n=x.name||x.n||'',cc=x.countrycode||x.cc||'';return (cc==='RU'||cc==='KZ'||!cc)&&SANC_N.test(n)}catch{return false}}
+  const n=x.name||x.n||'',cc=x.countrycode||x.cc||'';return (cc==='RU'||cc==='KZ'||!cc)&&SANC_N.test(n)}catch(e){if(!sanctioned.told){sanctioned.told=1;try{errNote('Blocked-station check failed: '+(e&&e.message||e))}catch{}}return false}}
 /* plus the website addresses the weekly sanctions check finds (sanctions/hosts.json, from the official UK Sanctions List) */
 let SANC_X=new Set(LS.get('sancH',[]));fetch('sanctions/hosts.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&Array.isArray(j.hosts)){SANC_X=new Set(j.hosts);LS.set('sancH',j.hosts)}}).catch(()=>{});
 /* stations that wouldn't play for several people on more than one day this week (stats.churr.co.uk/deadlist, app reports only)
