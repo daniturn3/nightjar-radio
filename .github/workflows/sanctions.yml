@@ -17,5 +17,6 @@ jobs:
         env: { GH_TOKEN: '${{ github.token }}' }
         run: python3 .github/scripts/sanctions.py
       - name: Watch the banned groups lists (terrorism + state threats)
+        if: ${{ !cancelled() }}
         env: { GH_TOKEN: '${{ github.token }}' }
         run: python3 .github/scripts/banned_watch.py

@@ -33,20 +33,27 @@ for r in rows:
 p = pathlib.Path("sanctions/hosts.json"); old = json.loads(p.read_text()) if p.exists() else {}
 new_media = {u: n for u, n in names.items() if u not in (old.get("media") or {})}
 data = {"updated": datetime.date.today().isoformat(), "source": URL, "hosts": sorted(H), "media": names}
-changed = sorted(H) != old.get("hosts") or names != old.get("media")
-if changed:
-    p.parent.mkdir(exist_ok=True); p.write_text(json.dumps(data, ensure_ascii=False, indent=0) + "\n")
-    print("updated:", len(H), "hosts,", len(names), "media-like entities")
-else:
-    print("no change")
+failed = []
 if old and new_media:
     body = ("New entities on the UK Sanctions List that look like broadcasters or media:\n\n" +
             "\n".join(f"- {n} ({u})" for u, n in sorted(new_media.items())) +
             "\n\nTheir websites (if any) are already hidden automatically. Ask Claude to check whether any of their radio stations need blocking too.")
-    subprocess.run(["gh", "api", f"repos/{REPO}/issues", "-f", "title=Sanctions list: new media entities to check", "-f", f"body={body}"], check=False)
+    if subprocess.run(["gh", "api", f"repos/{REPO}/issues", "-f", "title=Sanctions list: new media entities to check", "-f", f"body={body}"]).returncode != 0:
+        # Alert not sent: keep the hosts update (it protects people) but don't mark these names as seen, so next week alerts again.
+        failed.append("could not open the GitHub issue")
+        data["media"] = {u: n for u, n in names.items() if u not in new_media}
+changed = sorted(H) != old.get("hosts") or data["media"] != old.get("media")
+if changed:
+    p.parent.mkdir(exist_ok=True); p.write_text(json.dumps(data, ensure_ascii=False, indent=0) + "\n")
+    print("updated:", len(H), "hosts,", len(data["media"]), "media-like entities")
+else:
+    print("no change")
 if changed:
     for c in (["git", "config", "user.name", "github-actions"], ["git", "config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com"],
               ["git", "add", str(p)], ["git", "commit", "-qm", "Sanctions list update"]): subprocess.run(c)
     for _ in range(3):
         subprocess.run(["git", "pull", "-q", "--rebase", "origin", "main"])
         if subprocess.run(["git", "push", "-q", "origin", "HEAD:main"]).returncode == 0: break
+    else:
+        failed.append("could not save sanctions/hosts.json")
+if failed: raise SystemExit("FAILED: " + "; ".join(failed))

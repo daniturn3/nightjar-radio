@@ -72,6 +72,15 @@ if old:
         if link not in (old.get("news") or {}):
             changes.append(f"- News: [{n['title']}](https://www.gov.uk{link}) ({n['date']})")
 
+if changes:
+    body = ("The UK's lists of banned groups (terrorist groups or state-threat bodies) may have changed:\n\n" + "\n".join(changes) +
+            "\n\nThese lists only give group names, so nothing was blocked automatically. Ask Claude to check whether any newly "
+            "listed group runs radio stations in the directory, and add them to removed/removed.json.")
+    if subprocess.run(["gh", "api", f"repos/{REPO}/issues", "-f", "title=Banned groups list changed: check for stations",
+                       "-f", f"body={body}"]).returncode != 0:
+        # Alert not sent: don't save the new state, so next week spots the change again.
+        raise SystemExit("FAILED: could not open the GitHub issue (watch state not saved)")
+
 data = {"pages": pages, "news": items}
 if data != {"pages": old.get("pages"), "news": old.get("news")}:
     p.parent.mkdir(exist_ok=True); p.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n")
@@ -80,16 +89,11 @@ else:
     print("no change")
 if errors: print("errors:", *errors, sep="\n  ")
 
-if changes:
-    body = ("The UK's lists of banned groups (terrorist groups or state-threat bodies) may have changed:\n\n" + "\n".join(changes) +
-            "\n\nThese lists only give group names, so nothing was blocked automatically. Ask Claude to check whether any newly "
-            "listed group runs radio stations in the directory, and add them to removed/removed.json.")
-    subprocess.run(["gh", "api", f"repos/{REPO}/issues", "-f", "title=Banned groups list changed: check for stations",
-                    "-f", f"body={body}"], check=False)
-
 if subprocess.run(["git", "status", "--porcelain", "--", str(p)], capture_output=True, text=True).stdout.strip():
     for c in (["git", "config", "user.name", "github-actions"], ["git", "config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com"],
               ["git", "add", str(p)], ["git", "commit", "-qm", "Banned groups watch update"]): subprocess.run(c)
     for _ in range(3):
         subprocess.run(["git", "pull", "-q", "--rebase", "origin", "main"])
         if subprocess.run(["git", "push", "-q", "origin", "HEAD:main"]).returncode == 0: break
+    else:
+        raise SystemExit("FAILED: could not save sanctions/watch.json")
