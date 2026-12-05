@@ -1014,7 +1014,9 @@ async function lighter(st){const base=st.n.replace(/\(?\b\d{2,3}\s?k(bps)?\b\)?/
   return c?{...st,url:c.url,br:c.br,lite:1}:null}
 function play(st,from){if(!st)return;if(sanctioned(st)){toast('This station isn’t available in Nightjar Radio');return}if(LS.get('saver',false)&&!st.lite&&!(from&&from.sv)&&(st.br||0)>96&&metered()){
     lighter(st).then(a=>{play0(a||st,{...(from||{}),sv:1});if(a)toast(`📉 Data saver: lighter ${a.br}k stream`)});return}play0(st,from)}
-function play0(st,from){if(!st)return;if(miniHidden){miniHidden=false;LS.set('miniHidden',false)}if(cur?.u!==st.u)logEnd();cur=st;S.last=st;save('last');if(from){list=from.list||list;listName=from.name||listName}
+/* review 5 Dec: compare like with like (the browser plays the https-upgraded, normalised address) */
+function auHref(u){try{return new URL(webUrl(u),location.href).href}catch{return u}}
+function play0(st,from){if(!st)return;sleepStop();if(miniHidden){miniHidden=false;LS.set('miniHidden',false)}if(cur?.u!==st.u)logEnd();cur=st;S.last=st;save('last');if(from){list=from.list||list;listName=from.name||listName}
   S.recent=[st,...S.recent.filter(x=>x.u!==st.u)].slice(0,30);save('recent');
   deadU=null;clearTimeout(startT);if(!(from&&from.step)){skipDir=0;skipN=0}if(!NAT)startT=setTimeout(()=>{if(cur?.u===st.u&&buffering&&!playing&&webPlayed!==st.u){logErr('no answer: '+st.n);try{au.pause()}catch{}if(!onDead(st))toast(webFail(st),7000)}},20000);
   buffering=true;playing=false;setState();staticOn('load');song='';applyVol(stVol(st));wantPlay=true;reconnN=0;if(NAT&&cast.on){NAT.castPlay(JSON.stringify(slim(st)))}else if(NAT){let L=(from?.list||(list.length?list:S.presets.filter(Boolean))).filter(Boolean),i=L.findIndex(x=>x.u===st.u);if(i<0){L=[st];i=0}else if(st.lite){L=[...L];L[i]=st}natList=L;natLoaded=true;natErr='';NAT.playList(JSON.stringify(L.map(slim)),i)}else{auPrime=false;au.src=webUrl(st.url);au.play().catch(e=>{buffering=false;staticOff();setState();if(e.name==='NotAllowedError')toast('Tap play to start');else if(e.name!=='AbortError'&&!onDead(st))toast('That station isn’t answering — try another')})}
@@ -1025,7 +1027,7 @@ function onDead(st){stF('pe');deadNote(st);if(!st)return false;deadU=st.u;buffer
   if(skipDir&&skipN<4&&cur?.u===st.u){skipN++;toast('⏭ '+st.n+' isn’t answering — trying the next one',3500);const d=skipDir;setTimeout(()=>{if(cur?.u===st.u&&!playing)step(d)},900);return true}
   skipN=0;skipDir=0;return false}
 let wantPlay=false,reconn=false,reconnN=0,reconnT=0,webPlayed=null,cast={on:false,dev:'',s:'off'};
-function webRetry(){if(!cur||!wantPlay||NAT)return;try{au.src=cur.url;au.load();au.play().catch(()=>{})}catch{}}
+function webRetry(){if(!cur||!wantPlay||NAT)return;try{au.src=webUrl(cur.url);/* review 5 Dec: keep the https upgrade on reconnect */au.load();au.play().catch(()=>{})}catch{}}
 addEventListener('online',()=>{if(reconn&&!NAT){clearTimeout(reconnT);setTimeout(webRetry,800)}});
 window.njrCast=e=>{const was=cast.on,wasPlay=cast.s==='playing';cast={on:!!e.on,dev:e.dev||'',s:e.s||'off'};
   if(e.start){toast('📺 Casting to '+(cast.dev||'your device'));if(cur)NAT.castPlay(JSON.stringify(slim(cur)))}
@@ -1034,7 +1036,7 @@ window.njrCast=e=>{const was=cast.on,wasPlay=cast.s==='playing';cast={on:!!e.on,
   if(!buffering)staticOff();setState();if(npOpen)renderNP()};
 const stVol=st=>st&&S.svol[st.u]!=null?S.svol[st.u]:S.vol;
 function applyVol(v){au.volume=v;if(NAT)NAT.setVolume(v);const r=$('#volr');if(r)r.value=v}
-function toggle(){if(!cur)return;if(NAT&&cast.on){NAT.castToggle();return}wantPlay=!(playing||buffering);if(NAT){if(playing||buffering){NAT.pause()}else if(natLoaded){buffering=true;setState();NAT.resume()}else play(cur);return}if(playing){au.pause()}else if(au.src&&au.src===cur.url&&au.readyState>1){au.play().catch(()=>play(cur))}else play(cur)}
+function toggle(){if(!cur)return;if(NAT&&cast.on){NAT.castToggle();return}wantPlay=!(playing||buffering);if(NAT){if(playing||buffering){NAT.pause()}else if(natLoaded){buffering=true;setState();NAT.resume()}else play(cur);return}if(playing){au.pause()}else if(au.src&&au.src===auHref(cur.url)&&au.readyState>1){au.play().catch(()=>play(cur))}else play(cur)}
 function step(d){if(!cur)return;let L=list.length?list:S.presets.filter(Boolean);if(!L.length)L=S.recent;let i=L.findIndex(x=>x.u===cur.u);i=(i+d+L.length)%L.length;if(L[i].u===cur.u&&deadU===cur.u){skipDir=0;return}skipDir=d;play(L[i],{step:1});if(window.knobTurn)knobTurn(d)}
 window.njrNative=e=>{if(cast.on)return;const was=playing;if(e.n>0)natLoaded=true;
   if(e.u&&e.u!==cur?.u){const st=[...natList,...S.presets.filter(Boolean),...S.favs,...S.recent].find(x=>x.u===e.u);if(st){logEnd();cur=st;S.last=st;save('last');S.recent=[st,...S.recent.filter(x=>x.u!==st.u)].slice(0,30);save('recent');renderAll();if(carOn)carTick()}}
@@ -1194,7 +1196,9 @@ setTimeout(statsSend,8000);setInterval(statsSend,3*36e5);
 {let lt=Date.now(),ls=0;setInterval(()=>{const n=Date.now(),g=Math.min(90,(n-lt)/1e3);lt=n;if(!playing||!sess)return;
   sess.s=Math.round(sess.s+g);if(n-ls>6e4){ls=n;save('log')}},5000)}
 /* sleep timer */
-let sleepAt=0,sleepFade=false;setInterval(()=>{if(!sleepAt)return;const left=sleepAt-Date.now();if(left<=0){sleepAt=0;if(NAT){renderNPctl();return}let v=au.volume;sleepFade=true;const f=setInterval(()=>{v-=.05;if(v<=0){clearInterval(f);au.pause();au.volume=stVol(cur);sleepFade=false;toast('Sleep timer — goodnight 🌙')}else au.volume=v},300)}renderNPctl()},1000);
+let sleepAt=0,sleepFade=false,sleepF=0;setInterval(()=>{if(!sleepAt)return;const left=sleepAt-Date.now();if(left<=0){sleepAt=0;if(NAT){renderNPctl();return}let v=au.volume;sleepFade=true;clearInterval(sleepF);sleepF=setInterval(()=>{v-=.05;if(v<=0){clearInterval(sleepF);sleepF=0;au.pause();au.volume=stVol(cur);sleepFade=false;toast('Sleep timer — goodnight 🌙')}else au.volume=v},300)}renderNPctl()},1000);
+/* review 5 Dec: picking a station during the sleep fade cancels the fade (it used to pause the new station) */
+function sleepStop(){if(sleepF){clearInterval(sleepF);sleepF=0}if(sleepFade){sleepFade=false;try{au.volume=stVol(cur)}catch{}}}
 
 /* ---------- views ---------- */
 const TABS=[['home','home'],['dial','dial'],['sport','ball'],['search','search'],['library','lib']];
