@@ -1,4 +1,15 @@
-{"note":"Errors already fixed. The stats page crosses these out (exact message match). If one shows up again on a day after 'fixed', it isn't crossed out.",
- "errors":[
-  {"msg":"TypeError: Cannot read properties of null (reading 'style') (line 1333)","fixed":"2026-12-03","what":"The Dial kept resizing after you left it (e.g. keyboard opening in Search)"}
- ]}
+{
+ "note": "Errors already fixed. The stats page crosses these out (exact message match). If one shows up again on a day after 'fixed', it isn't crossed out.",
+ "errors": [
+  {
+   "msg": "TypeError: Cannot read properties of null (reading 'style') (line 1333)",
+   "fixed": "2026-12-03",
+   "what": "The Dial kept resizing after you left it (e.g. keyboard opening in Search)"
+  },
+  {
+   "msg": "TypeError: Cannot read properties of null (reading 'style') (line 1361)",
+   "fixed": "2026-12-03",
+   "what": "Same Dial bug, from the Beta version"
+  }
+ ]
+}
