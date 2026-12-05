@@ -1631,7 +1631,7 @@ async function fxLoad(force){const sp=fxSport,key=sp==='soccer'?'fx':'fx_'+sp,k=
   if(c&&!stale&&(!miss.length||SOLOP[sp]))return c;if(fxBusy[sp])return fxBusy[sp];const get=stale?need:miss;
   fxBusy[sp]=(async()=>{let ev,src='ESPN';try{ev=sp==='soccer'?await fxEspn(S.country,get):await fxOther(sp,SOLOP[sp]?[0,1]:get)}catch{try{ev=sp==='soccer'?await fxDb(S.country,get):null;src='TheSportsDB'}catch{ev=null}}
     fxBusy[sp]=null;if(!ev)return c?Object.assign({},c,{stale:1}):null;
-    if(c&&!stale&&!SOLOP[sp])ev=c.ev.concat(ev);const seen=new Set();ev=ev.filter(e=>e.t&&!seen.has(e.id)&&seen.add(e.id));
+    if(c&&!stale&&!SOLOP[sp])ev=ev.concat(c.ev);const seen=new Set();ev=ev.filter(e=>e.t&&!seen.has(e.id)&&seen.add(e.id));
     const o={k,at:stale||!c?Date.now():c.at,days:SOLOP[sp]?[0,1]:stale||!c?get:[...new Set(have.concat(get))],src,ev};LS.set(key,o);return o})();return fxBusy[sp]}
 const dayRange=n=>{const a=dOff(n);a.setHours(0,0,0,0);return[a.getTime(),a.getTime()+864e5]};
 const fxOn=(e,n)=>{if(e.k==='board'||e.te&&!e.k){const[a,b]=dayRange(n);return e.s==='in'?n===0:e.t<b&&e.te>a}return ymd(new Date(e.t))===ymd(dOff(n))};
