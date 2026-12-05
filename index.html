@@ -1663,12 +1663,14 @@ function libStats(){const wk=Date.now()-7*864e5,secs=S.log.filter(e=>e.t>wk).red
 VIEWS.library=(el)=>{setTimeout(alarmWire,0);const rc=recapH();el.innerHTML=`<div class="hero"><div class="mono">Your stations</div><h1>Library<b>.</b></h1></div>
   ${libStats()}
   ${scard(sec('Wake-up radio',alarmH(),NAT?'Wake up to a station, fading in gently':'','⏰'),'⏰','#ffb36b','#ff7a59')}
-  ${rc}${rc?'':(wrapBtn()?scard(sec('Radio Wrapped',wrapBtn(),'Your year on the radio so far','✦'),'✦','#ff9ccc','#c56cf0'):'')}
+  ${rc}${rc?'':(wrapBtn()?scard(sec('Radio Wrapped',wrapBtn(),(wrapYear()<new Date().getFullYear()?'Your '+wrapYear()+' on the radio':'Your year on the radio so far'),'✦'),'✦','#ff9ccc','#c56cf0'):'')}
   ${scard(sec('Favourites',S.favs.length?rows(S.favs,'Favourites'):'<div class="lempty"><span>⭐</span><b>No favourites yet</b>Tap the ☆ next to any station to keep it here.</div>','','01'),'⭐','#ffd166','#ff9f43')}
   ${songsH()}
   ${scard(sec('Recently played',S.recent.length?rows(S.recent.slice(0,20),'Recently played'):'<div class="lempty"><span>📻</span><b>Nothing yet</b>Go tune in — stations you play will show up here.</div>','','02'),'↺','#b8a2ff','#7b5cff')}
   ${scard(sec('Presets',presetsH(),'Long-press a preset to clear or replace it','03'),'🎛️','#86d9a8','#2fb38a')}`};
-function wrapBtn(){const y=new Date().getFullYear(),secs=S.log.filter(e=>new Date(e.t).getFullYear()===y).reduce((a,e)=>a+e.s,0);return secs>=60?`<button class="pill amb wide" data-act="wrap" style="margin-top:12px">${icf('play')}Play your ${y} Radio Wrapped</button>`:''}
+/* Wrapped: the year just finished stays until 10 January. */
+const wrapYear=()=>{const d=new Date();return d.getMonth()===0&&d.getDate()<=10?d.getFullYear()-1:d.getFullYear()};
+function wrapBtn(){const y=wrapYear(),secs=S.log.filter(e=>new Date(e.t).getFullYear()===y).reduce((a,e)=>a+e.s,0);return secs>=60?`<button class="pill amb wide" data-act="wrap" style="margin-top:12px">${icf('play')}Play your ${y} Radio Wrapped</button>`:''}
 function recapH(){const wk=Date.now()-7*864e5,L7=S.log.filter(e=>e.t>wk),secs=L7.reduce((a,e)=>a+e.s,0);if(secs<60)return'';
   const by={};L7.forEach(e=>{by[e.n]=(by[e.n]||0)+e.s});const top=Object.entries(by).sort((a,b)=>b[1]-a[1]);
   const tg={};L7.forEach(e=>{if(e.tg)tg[e.tg]=(tg[e.tg]||0)+e.s});const ttag=Object.entries(tg).sort((a,b)=>b[1]-a[1])[0]?.[0]||'—';
@@ -2364,7 +2366,7 @@ async function bedtime(){let st=isCalm(cur)?cur:[...S.favs,...S.presets.filter(B
   toast(`🌙 Bedtime: ${st.n}, quieter, fading out in ${S.bedMin} min — night-light clock next`,6000);if(npOpen)closeNP();
   setTimeout(()=>{nlEnter();fsOn()},2600)}
 /* ---------- Radio Wrapped ---------- */
-function wrapData(){const y=new Date().getFullYear(),L=S.log.filter(e=>new Date(e.t).getFullYear()===y&&e.s>0),secs=L.reduce((a,e)=>a+e.s,0);
+function wrapData(){const y=wrapYear(),L=S.log.filter(e=>new Date(e.t).getFullYear()===y&&e.s>0),secs=L.reduce((a,e)=>a+e.s,0);
   const all=[...S.favs,...S.recent,...S.presets.filter(Boolean),...natList],look=u=>all.find(x=>x.u===u);
   const by={},meta={};L.forEach(e=>{by[e.u]=(by[e.u]||0)+e.s;meta[e.u]=e});
   const top=Object.entries(by).sort((a,b)=>b[1]-a[1]).map(([u,sx])=>{const st=look(u);return{u,s:sx,n:meta[u].n,st,cc:meta[u].cc||st?.cc||''}});
@@ -2424,7 +2426,7 @@ go('home');renderMini();if(cur)meta();poke();setTimeout(onboard,700);
    has started playing yet, quietly load the new one; otherwise the next open gets it (this check also refreshes the saved copy). */
 (function pageFresh(){if(!NAT)return;let nav=null;try{nav=performance.getEntriesByType('navigation')[0]}catch{}const cached=!!nav&&nav.transferSize===0,t0=Date.now(),key='pgH_'+WEBCH;
   setTimeout(()=>fetch(location.pathname,{cache:'no-cache'}).then(r=>r.ok?r.text():null).then(tx=>{if(!tx)return;let h=0;for(let i=0;i<tx.length;i++)h=(h*31+tx.charCodeAt(i))|0;
-    const prev=LS.get(key,null);LS.set(key,h);if(cached&&prev!==null&&prev!==h&&Date.now()-t0<20e3&&!playing&&!buffering&&!wantPlay)location.replace(location.pathname+'?t='+Date.now())}).catch(()=>{}),400)})();
+    const prev=LS.get(key,null);LS.set(key,h);if(cached&&prev!==null&&prev!==h&&Date.now()-t0<20e3&&!playing&&!buffering&&!wantPlay&&!$('#sheet.on')&&!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName||''))location.replace(location.pathname+'?t='+Date.now())}).catch(()=>{}),400)})();
 /* Fresh copy after a long time away: back on screen after 6+ hours in the background with nothing playing → quietly load the newest version. */
 let hidAt=0;document.addEventListener('visibilitychange',()=>{if(document.hidden){hidAt=Date.now();return}const away=hidAt?Date.now()-hidAt:0;hidAt=0;if(away<6*36e5||playing||buffering||wantPlay||carOn||nlOn||!navigator.onLine||/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName||''))return;
   try{const u=new URL(location.href);if(NAT)u.searchParams.set('t',Date.now());u.hash='';location.replace(u.href)}catch{location.reload()}});
