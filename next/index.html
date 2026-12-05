@@ -947,7 +947,7 @@ const tagOrder=a=>{const g=a.filter(t=>TAGGOOD.test(t)),o=a.filter(t=>!TAGGOOD.t
 const mk=x=>({u:x.stationuuid,n:stName(x.name),url:x.url_resolved||x.url,fav:/^https:/.test(x.favicon||'')?x.favicon:'',fav2:/^http:\/\//i.test(x.favicon||'')?x.favicon.replace(/^http:/i,'https:'):'',tags:tagOrder([...new Set((x.tags||'').split(',').map(t=>t.trim().replace(/^#/,'').toLowerCase()).filter(Boolean))]).slice(0,4),cc:x.countrycode||'',c:ccName(x.countrycode,x.country||''),br:x.bitrate||0,cd:(x.codec||'').toUpperCase().slice(0,8),hls:!!x.hls,home:x.homepage||'',la:x.geo_lat,lo:x.geo_long,rg:x.state||''});
 const good=x=>(NAT?/^https?:/i:/^https:/i).test(x.url_resolved||'')&&x.lastcheckok!==0&&x.name;
 async function stations(q={},n=60,ttl){const p=new URLSearchParams({hidebroken:'true',order:'clickcount',reverse:'true',limit:String(n*2),...q});
-  const d=await rb('/json/stations/search?'+p,ttl);const seen=new Set();return d.filter(good).map(mk).filter(s=>NAT||!/^http:/i.test(s.url)).filter(s=>{const k=s.n.toLowerCase();if(seen.has(k))return false;seen.add(k);return true}).slice(0,n)}
+  const d=await rb('/json/stations/search?'+p,ttl);const seen=new Set();return d.filter(good).map(mk).filter(s=>NAT||!/^http:/i.test(s.url)).filter(s=>{const k=s.n.toLowerCase()+'|'+(s.cc||'');if(seen.has(k))return false;seen.add(k);return true}).slice(0,n)}/* review 5 Dec: same name in another country is a different station */
 /* Forgiving station search: ignores punctuation ("kerrang radio" finds "Kerrang! Radio"), word order and filler words. */
 const sNorm=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/&/g,' and ').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
 const SSTOP=new Set('radio fm am the station online live uk digital dab and of'.split(' '));
@@ -1166,10 +1166,10 @@ async function wsgTry([k,url],st){try{const c=new AbortController(),to=setTimeou
       const one=x.find(v=>{try{return new URL(v.listenurl).pathname===p}catch{return false}})||(x.length===1?x[0]:null);if(!one)return null;
       return one.title?at(one.artist,one.title):String(one.yp_currently_playing||'')}
     if(k==='sc2')return j&&typeof j.songtitle==='string'?j.songtitle:null}catch{}return null}
-async function wsgPoll(){clearTimeout(wsgT);if(NAT||!cur||!playing)return;const st=cur,c=WSG[st.u]||(WSG[st.u]={src:null,off:0});
-  if(c.off&&Date.now()-c.off<6e5)return wsgNext();
+async function wsgPoll(){clearTimeout(wsgT);if(NAT||!cur||!playing)return;const st=cur,c=WSG[st.u]||(WSG[st.u]={src:null,off:0,miss:0});
+  if(c.off&&Date.now()-c.off<(c.miss>1?6e5:9e4))return wsgNext();/* review 5 Dec: one miss = retry in 90 s; misses in a row = 10 min */
   let t=null;for(const s of c.src?[c.src]:wsgSources(st)){t=await wsgTry(s,st);if(t!==null){c.src=s;break}}
-  if(cur?.u!==st.u)return;if(t===null){c.src=null;c.off=Date.now()}
+  if(cur?.u!==st.u)return;if(t===null){c.src=null;c.off=Date.now();c.miss=(c.miss||0)+1}else c.miss=0;if(t===null){}
   else{t=tidySong(String(t).replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#0?39;|&apos;/g,"'").replace(/'\\''/g,"'").replace(/\s+/g,' ').trim());if(/^(unknown|-|n\/a|untitled|live|on air)$/i.test(t)||sNorm(t)===sNorm(st.n))t='';if(t!==song){song=t;showSong()}}
   wsgNext()}
 function wsgNext(){clearTimeout(wsgT);wsgT=setTimeout(wsgPoll,20000)}
@@ -2190,11 +2190,13 @@ setTimeout(pullCarFavs,1500);setTimeout(()=>{try{betaBadge()}catch{}},300);docum
 let sheetOpen=false;function sheet(h){$('#sheet').innerHTML=h;$('#sheet').classList.add('on');$('#sheetbg').classList.add('on');if(!sheetOpen){sheetOpen=true;history.pushState({sh:1},'')}}
 function closeSheet(pop){if(!sheetOpen)return;sheetOpen=false;$('#sheet').classList.remove('on');$('#sheetbg').classList.remove('on');if(!pop){skipPop++;history.back()}}
 $('#sheetbg').onclick=()=>{if(Date.now()-lpDone>900)closeSheet()};
+/* review 5 Dec: never save a station that isn't answering (now, or on the shared dead list) */
+function stDead(st){try{return !!st&&(deadU===st.u||DEAD_U.has(st.u))}catch{return false}}
 function presetPicker(st){sheet(`<h3>Save to a preset</h3><p class="dim" style="margin-top:-6px">${esc(st.n)}</p>${S.presets.map((p,i)=>`<button class="mi" data-setpre="${i}"><b style="font:600 13px var(--mono);width:22px;color:var(--acc)">${i+1}</b>${p?esc(p.n):'<span class="dim">Empty</span>'}</button>`).join('')}`);
-  $$('[data-setpre]').forEach(b=>b.onclick=()=>{const i=+b.dataset.setpre;S.presets[i]={...st};save('presets');closeSheet();toast(`Saved to preset ${i+1}`);burst(innerWidth/2,innerHeight/2,['✦','♪'],['#ffd08a','#86b4ff'],10);renderAll()})}
+  $$('[data-setpre]').forEach(b=>b.onclick=()=>{const i=+b.dataset.setpre;if(stDead(st)){closeSheet();toast(st.n+' isn’t answering, so it wasn’t saved — play another station first');return}S.presets[i]={...st};save('presets');closeSheet();toast(`Saved to preset ${i+1}`);burst(innerWidth/2,innerHeight/2,['✦','♪'],['#ffd08a','#86b4ff'],10);renderAll()})}
 function presetMenu(i){const p=S.presets[i];sheet(`<h3>Preset ${i+1}</h3><p class="dim" style="margin-top:-6px">${p?esc(p.n):'Empty'}</p>
   ${cur?`<button class="mi" data-pm="set">${ic('plus')}Save “${esc(cur.n)}” here</button>`:''}${p?`<button class="mi" data-pm="clear">${ic('x')}Clear this preset</button>`:''}`);
-  $$('[data-pm]').forEach(b=>b.onclick=()=>{if(b.dataset.pm==='set'){S.presets[i]={...cur};toast(`Saved to preset ${i+1}`)}else{S.presets[i]=null;toast('Preset cleared')}save('presets');closeSheet();renderAll()})}
+  $$('[data-pm]').forEach(b=>b.onclick=()=>{if(b.dataset.pm==='set'){if(stDead(cur)){closeSheet();toast(cur.n+' isn’t answering, so it wasn’t saved — play another station first');return}S.presets[i]={...cur};toast(`Saved to preset ${i+1}`)}else{S.presets[i]=null;toast('Preset cleared')}save('presets');closeSheet();renderAll()})}
 function settings(){const ago=S.lastBackup?Math.floor((Date.now()-S.lastBackup)/864e5):null;
   sheet(`<h3>Settings</h3>
   <button class="mi" id="s_a11y" style="margin:0 0 6px">♿ <span style="flex:1;text-align:left">Accessibility <span class="dim" style="font-size:12px;display:block">Text size, contrast, bigger buttons, less motion</span></span><span class="dim">›</span></button>
