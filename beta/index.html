@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script>/* Accessibility settings, applied before anything draws */try{const a=JSON.parse(localStorage.getItem('njr_a11y')||'{}'),c=document.documentElement.classList;if(a.ts==='l')c.add('a-l');if(a.ts==='xl')c.add('a-xl');if(a.hc)c.add('a-hc');if(a.rm)c.add('a-rm');if(a.big)c.add('a-big');if(a.plain)c.add('a-plain')}catch(e){}</script>
+<script>/* Accessibility settings, applied before anything draws */try{const a=JSON.parse(localStorage.getItem('njr_a11y')||'{}'),c=document.documentElement.classList;if(a.ts==='l')c.add('a-l');if(a.ts==='xl')c.add('a-xl');if(a.hc)c.add('a-hc');if(a.rm||(a.rm===undefined&&matchMedia('(prefers-reduced-motion: reduce)').matches))c.add('a-rm');if(a.big)c.add('a-big');if(a.plain)c.add('a-plain')}catch(e){}</script>
 
 <meta charset="utf-8">
 <base href="/nightjar-radio/">
@@ -1986,7 +1986,7 @@ setInterval(nlTick,60000);
 $('#nl').addEventListener('click',()=>{const t=Date.now();if(t-nlTap<450)return nlExit();nlTap=t;$('#nl').classList.add('hint');setTimeout(()=>$('#nl').classList.remove('hint'),1500)});
 
 /* ---------- dim, playful ---------- */
-const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;const A11Y=()=>LS.get('a11y',{});const playful=()=>!A11Y().rm&&(S.playful===true||(S.playful!==false&&!RM));
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;const A11Y=()=>{const a=LS.get('a11y',{});if(a.rm===undefined)a.rm=RM;return a};const playful=()=>!A11Y().rm&&(S.playful===true||(S.playful!==false&&!RM));
 function applyDim(){const h=new Date().getHours(),on=S.ldim==='on'||(S.ldim==='auto'&&(h>=20||h<5));document.body.classList.toggle('ldim',on)}
 /* ---------- seasonal themes (UK calendar) ---------- */
 function easter(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1;return new Date(y,mo-1,da)}
@@ -2532,7 +2532,7 @@ async function refreshSaved(force){try{if(!force&&Date.now()-(LS.get('urlChk',0)
 setTimeout(()=>refreshSaved(),9000);
 
 /* Accessibility menu (Settings → Accessibility): text size, contrast, bigger buttons, plain font, less motion, song announcements. */
-function a11ySet(k,v){const a={...A11Y(),[k]:v};LS.set('a11y',a);const c=document.documentElement.classList;c.toggle('a-l',a.ts==='l');c.toggle('a-xl',a.ts==='xl');['hc','rm','big','plain'].forEach(x=>c.toggle('a-'+x,!!a[x]));document.body.classList.toggle('calm',!playful())}
+function a11ySet(k,v){const a={...LS.get('a11y',{}),[k]:v};LS.set('a11y',a);if(a.rm===undefined)a.rm=RM;const c=document.documentElement.classList;c.toggle('a-l',a.ts==='l');c.toggle('a-xl',a.ts==='xl');['hc','rm','big','plain'].forEach(x=>c.toggle('a-'+x,!!a[x]));document.body.classList.toggle('calm',!playful())}
 function a11ySheet(){const A=A11Y();
   sheet(`<h3>♿ Accessibility</h3><p class="dim" style="font-size:14px;margin:0 0 14px">Make Nightjar Radio easier to see, read and use. Changes happen straight away.</p>
   <label class="mono" style="display:block;margin:0 0 6px">Text size</label>
