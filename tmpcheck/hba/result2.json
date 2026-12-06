@@ -1,0 +1,521 @@
+{
+ "pages": [
+  [
+   "https://www.rhbonline.org.uk",
+   [
+    "http://www.rhbonline.org.uk/stream.html"
+   ]
+  ],
+  [
+   "https://www.hrreading.org.uk",
+   [
+    "https://samson.streamerr.co/AudioPlayer/readinghospital",
+    "https://samson.streamerr.co/stream/readinghospital",
+    "https://samson.streamerr.co/json/stream/readinghospital",
+    "https://samson.streamerr.co/stream/readinghospital/"
+   ]
+  ],
+  [
+   "https://www.hrreading.org.uk/listen",
+   [
+    "https://samson.streamerr.co/AudioPlayer/readinghospital",
+    "https://samson.streamerr.co/stream/readinghospital",
+    "https://samson.streamerr.co/json/stream/readinghospital",
+    "https://samson.streamerr.co/stream/readinghospital/"
+   ]
+  ],
+  [
+   "https://www.hrreading.org.uk/listen-live",
+   [
+    "https://samson.streamerr.co/AudioPlayer/readinghospital",
+    "https://samson.streamerr.co/stream/readinghospital",
+    "https://samson.streamerr.co/json/stream/readinghospital",
+    "https://samson.streamerr.co/stream/readinghospital/"
+   ]
+  ],
+  [
+   "https://www.hrreading.org.uk/listen/",
+   [
+    "https://samson.streamerr.co/AudioPlayer/readinghospital",
+    "https://samson.streamerr.co/stream/readinghospital",
+    "https://samson.streamerr.co/json/stream/readinghospital",
+    "https://samson.streamerr.co/stream/readinghospital/"
+   ]
+  ],
+  [
+   "http://www.mdr.org.uk",
+   [
+    "https://localhost:8443/wix/w"
+   ]
+  ],
+  [
+   "https://winchester.radio",
+   [
+    "https://shoutca.st/"
+   ]
+  ],
+  [
+   "https://www.hbs.org.uk",
+   [
+    "https://listen.hbs.org.uk/?live=true&amp;stream=hbs"
+   ]
+  ],
+  [
+   "https://www.hbs.org.uk/listen",
+   [
+    "https://listen.hbs.org.uk/?live=true&amp;stream=hbs",
+    "https://listen.hbs.org.uk/?live=true&stream=hbs"
+   ]
+  ],
+  [
+   "https://www.hbs.org.uk/listen-live",
+   [
+    "https://listen.hbs.org.uk/?live=true&amp;stream=hbs"
+   ]
+  ],
+  [
+   "https://www.hbs.org.uk/listen-live/",
+   [
+    "https://listen.hbs.org.uk/?live=true&amp;stream=hbs"
+   ]
+  ],
+  [
+   "https://www.hbs.org.uk/listen/",
+   [
+    "https://listen.hbs.org.uk/?live=true&amp;stream=hbs",
+    "https://listen.hbs.org.uk/?live=true&stream=hbs"
+   ]
+  ],
+  [
+   "https://radiobrockley.org",
+   [
+    "http://172.20.4.200:9000/stream.mp3"
+   ]
+  ],
+  [
+   "https://radiobrockley.org/listen",
+   [
+    "http://172.20.4.200:9000/stream.mp3"
+   ]
+  ],
+  [
+   "https://radiobrockley.org/listen/",
+   [
+    "http://172.20.4.200:9000/stream.mp3"
+   ]
+  ],
+  [
+   "https://radiobroadgreen.com",
+   [
+    "https://player.streamerr.co/",
+    "https://streamerr.co/"
+   ]
+  ],
+  [
+   "https://radiobroadgreen.com/listen",
+   [
+    "https://lhbsradi.radioca.st/stream;",
+    "http://stream.zeno.fm/d2bgdzckauauv",
+    "https://lhbsradi.radioca.st/chill/;",
+    "https://lhbsradi.radioca.st/sport/;",
+    "http://stream.zeno.fm/hstynxx4n9qvv",
+    "https://stream.zeno.fm/jyrl4obdih4tv",
+    "https://stream.zeno.fm/gxyep0ogijptv",
+    "http://stream.zeno.fm/ztpj6zyvsk1vv"
+   ]
+  ],
+  [
+   "https://radiobroadgreen.com/listen-live/",
+   [
+    "https://lhbsradi.radioca.st/stream;",
+    "http://stream.zeno.fm/d2bgdzckauauv",
+    "https://lhbsradi.radioca.st/chill/;",
+    "https://lhbsradi.radioca.st/sport/;",
+    "http://stream.zeno.fm/hstynxx4n9qvv",
+    "https://stream.zeno.fm/jyrl4obdih4tv",
+    "https://stream.zeno.fm/gxyep0ogijptv",
+    "http://stream.zeno.fm/ztpj6zyvsk1vv"
+   ]
+  ],
+  [
+   "https://www.hospitalradioplymouth.org.uk",
+   [
+    "https://stream.rcs.revma.com/pur88ae43znwv"
+   ]
+  ],
+  [
+   "https://www.ankerradio.co.uk",
+   [
+    "http://ankerwebstream.dyndns.org/anker"
+   ]
+  ]
+ ],
+ "tests": [
+  [
+   "http://172.20.4.200:9000/stream.mp3",
+   "ERR <urlopen error timed out>",
+   0,
+   "http://172.20.4.200:9000/stream.mp3"
+  ],
+  [
+   "http://ankerwebstream.dyndns.org/anker",
+   "audio/aacp",
+   3000,
+   "http://ankerwebstream.dyndns.org/anker"
+  ],
+  [
+   "http://stream.zeno.fm/d2bgdzckauauv",
+   "ERR HTTP Error 404: Not Found",
+   0,
+   "http://stream.zeno.fm/d2bgdzckauauv"
+  ],
+  [
+   "http://stream.zeno.fm/hstynxx4n9qvv",
+   "ERR HTTP Error 404: Not Found",
+   0,
+   "http://stream.zeno.fm/hstynxx4n9qvv"
+  ],
+  [
+   "http://stream.zeno.fm/ztpj6zyvsk1vv",
+   "ERR HTTP Error 404: Not Found",
+   0,
+   "http://stream.zeno.fm/ztpj6zyvsk1vv"
+  ],
+  [
+   "http://www.rhbonline.org.uk/stream.html",
+   "text/html",
+   3000,
+   "http://www.rhbonline.org.uk/stream.html"
+  ],
+  [
+   "https://lhbsradi.radioca.st/chill/;",
+   "audio/aacp",
+   3000,
+   "https://lhbsradi.radioca.st/chill/;"
+  ],
+  [
+   "https://lhbsradi.radioca.st/sport/;",
+   "audio/aacp",
+   3000,
+   "https://lhbsradi.radioca.st/sport/;"
+  ],
+  [
+   "https://lhbsradi.radioca.st/stream;",
+   "audio/mpeg",
+   3000,
+   "https://lhbsradi.radioca.st/stream;"
+  ],
+  [
+   "https://listen.hbs.org.uk/?live=true&amp;stream=hbs",
+   "text/html; charset=utf-8",
+   2070,
+   "https://listen.hbs.org.uk/?live=true&amp;stream=hbs"
+  ],
+  [
+   "https://listen.hbs.org.uk/?live=true&stream=hbs",
+   "text/html; charset=utf-8",
+   2062,
+   "https://listen.hbs.org.uk/?live=true&stream=hbs"
+  ],
+  [
+   "https://localhost:8443/wix/w",
+   "ERR <urlopen error [Errno 111] Connection refused>",
+   0,
+   "https://localhost:8443/wix/w"
+  ],
+  [
+   "https://player.streamerr.co/",
+   "text/html; charset=UTF-8",
+   2479,
+   "https://player.streamerr.co/"
+  ],
+  [
+   "https://samson.streamerr.co/AudioPlayer/readinghospital",
+   "text/html; charset=UTF-8",
+   887,
+   "https://samson.streamerr.co/AudioPlayer/readinghospital"
+  ],
+  [
+   "https://samson.streamerr.co/json/stream/readinghospital",
+   "application/json",
+   1025,
+   "https://samson.streamerr.co/json/stream/readinghospital"
+  ],
+  [
+   "https://samson.streamerr.co/stream/readinghospital",
+   "ERR HTTP Error 403: Country Not Allowed",
+   0,
+   "https://samson.streamerr.co/stream/readinghospital"
+  ],
+  [
+   "https://samson.streamerr.co/stream/readinghospital/",
+   "ERR HTTP Error 403: Country Not Allowed",
+   0,
+   "https://samson.streamerr.co/stream/readinghospital/"
+  ],
+  [
+   "https://shoutca.st/",
+   "text/html; charset=UTF-8",
+   3000,
+   "https://create.radio/"
+  ],
+  [
+   "https://stream.rcs.revma.com/pur88ae43znwv",
+   "audio/aac",
+   3000,
+   "https://n06-us2.rcs.revma.com/pur88ae43znwv?rj-ttl=5&rj-tok=AAABok0RzV4Av2NKf1CRZHbMPA"
+  ],
+  [
+   "https://stream.zeno.fm/gxyep0ogijptv",
+   "ERR HTTP Error 404: Not Found",
+   0,
+   "https://stream.zeno.fm/gxyep0ogijptv"
+  ],
+  [
+   "https://stream.zeno.fm/jyrl4obdih4tv",
+   "ERR HTTP Error 404: Not Found",
+   0,
+   "https://stream.zeno.fm/jyrl4obdih4tv"
+  ],
+  [
+   "https://streamerr.co/",
+   "text/html; charset=UTF-8",
+   3000,
+   "https://streamerr.co/"
+  ],
+  [
+   "https://streaming.broadcast.radio/valleyparkradio",
+   "audio/mpeg",
+   3000,
+   "https://uksoutha.streaming.broadcast.radio/valleyparkradio"
+  ],
+  [
+   "https://uksoutha.streaming.broadcast.radio/valleyparkradio",
+   "audio/mpeg",
+   3000,
+   "https://uksoutha.streaming.broadcast.radio/valleyparkradio"
+  ],
+  [
+   "https://uknortha.streaming.broadcast.radio/valleyparkradio",
+   "ERR <urlopen error [Errno -2] Name or service not know",
+   0,
+   "https://uknortha.streaming.broadcast.radio/valleyparkradio"
+  ],
+  [
+   "https://streaming.broadcast.radio/radio-clatterbridge",
+   "audio/mpeg",
+   3000,
+   "https://uksoutha.streaming.broadcast.radio/radio-clatterbridge"
+  ],
+  [
+   "https://uksoutha.streaming.broadcast.radio/radio-clatterbridge",
+   "audio/mpeg",
+   3000,
+   "https://uksoutha.streaming.broadcast.radio/radio-clatterbridge"
+  ],
+  [
+   "https://uknortha.streaming.broadcast.radio/radio-clatterbridge",
+   "ERR <urlopen error [Errno -2] Name or service not know",
+   0,
+   "https://uknortha.streaming.broadcast.radio/radio-clatterbridge"
+  ],
+  [
+   "https://streaming.broadcast.radio/radioclatterbridge",
+   "ERR HTTP Error 404: Not Found",
+   0,
+   "https://streaming.broadcast.radio/radioclatterbridge"
+  ],
+  [
+   "https://uksoutha.streaming.broadcast.radio/radioclatterbridge",
+   "ERR HTTP Error 404: Not Found",
+   0,
+   "https://uksoutha.streaming.broadcast.radio/radioclatterbridge"
+  ],
+  [
+   "https://uknortha.streaming.broadcast.radio/radioclatterbridge",
+   "ERR <urlopen error [Errno -2] Name or service not know",
+   0,
+   "https://uknortha.streaming.broadcast.radio/radioclatterbridge"
+  ],
+  [
+   "https://streaming.broadcast.radio/radio-bgm",
+   "ERR HTTP Error 404: Not Found",
+   0,
+   "https://streaming.broadcast.radio/radio-bgm"
+  ],
+  [
+   "https://uksoutha.streaming.broadcast.radio/radio-bgm",
+   "ERR HTTP Error 404: Not Found",
+   0,
+   "https://uksoutha.streaming.broadcast.radio/radio-bgm"
+  ],
+  [
+   "https://uknortha.streaming.broadcast.radio/radio-bgm",
+   "ERR <urlopen error [Errno -2] Name or service not know",
+   0,
+   "https://uknortha.streaming.broadcast.radio/radio-bgm"
+  ],
+  [
+   "https://streaming.broadcast.radio/radiobgm",
+   "ERR HTTP Error 404: Not Found",
+   0,
+   "https://streaming.broadcast.radio/radiobgm"
+  ],
+  [
+   "https://uksoutha.streaming.broadcast.radio/radiobgm",
+   "ERR HTTP Error 404: Not Found",
+   0,
+   "https://uksoutha.streaming.broadcast.radio/radiobgm"
+  ],
+  [
+   "https://uknortha.streaming.broadcast.radio/radiobgm",
+   "ERR <urlopen error [Errno -2] Name or service not know",
+   0,
+   "https://uknortha.streaming.broadcast.radio/radiobgm"
+  ],
+  [
+   "https://streaming.broadcast.radio/northumberland",
+   "audio/mpeg",
+   3000,
+   "https://uksoutha.streaming.broadcast.radio/northumberland"
+  ],
+  [
+   "https://uksoutha.streaming.broadcast.radio/northumberland",
+   "audio/mpeg",
+   3000,
+   "https://uksoutha.streaming.broadcast.radio/northumberland"
+  ],
+  [
+   "https://uknortha.streaming.broadcast.radio/northumberland",
+   "ERR <urlopen error [Errno -2] Name or service not know",
+   0,
+   "https://uknortha.streaming.broadcast.radio/northumberland"
+  ],
+  [
+   "https://streaming.broadcast.radio/nhr",
+   "ERR HTTP Error 404: Not Found",
+   0,
+   "https://streaming.broadcast.radio/nhr"
+  ],
+  [
+   "https://uksoutha.streaming.broadcast.radio/nhr",
+   "ERR HTTP Error 404: Not Found",
+   0,
+   "https://uksoutha.streaming.broadcast.radio/nhr"
+  ],
+  [
+   "https://uknortha.streaming.broadcast.radio/nhr",
+   "ERR <urlopen error [Errno -2] Name or service not know",
+   0,
+   "https://uknortha.streaming.broadcast.radio/nhr"
+  ],
+  [
+   "https://streaming.broadcast.radio/hrperth",
+   "ERR HTTP Error 404: Not Found",
+   0,
+   "https://streaming.broadcast.radio/hrperth"
+  ],
+  [
+   "https://uksoutha.streaming.broadcast.radio/hrperth",
+   "ERR HTTP Error 404: Not Found",
+   0,
+   "https://uksoutha.streaming.broadcast.radio/hrperth"
+  ],
+  [
+   "https://uknortha.streaming.broadcast.radio/hrperth",
+   "ERR <urlopen error [Errno -2] Name or service not know",
+   0,
+   "https://uknortha.streaming.broadcast.radio/hrperth"
+  ],
+  [
+   "https://streaming.broadcast.radio/caresound",
+   "ERR HTTP Error 404: Not Found",
+   0,
+   "https://streaming.broadcast.radio/caresound"
+  ],
+  [
+   "https://uksoutha.streaming.broadcast.radio/caresound",
+   "ERR HTTP Error 404: Not Found",
+   0,
+   "https://uksoutha.streaming.broadcast.radio/caresound"
+  ],
+  [
+   "https://uknortha.streaming.broadcast.radio/caresound",
+   "ERR <urlopen error [Errno -2] Name or service not know",
+   0,
+   "https://uknortha.streaming.broadcast.radio/caresound"
+  ],
+  [
+   "https://streaming.broadcast.radio/harrogate",
+   "ERR HTTP Error 404: Not Found",
+   0,
+   "https://streaming.broadcast.radio/harrogate"
+  ],
+  [
+   "https://uksoutha.streaming.broadcast.radio/harrogate",
+   "ERR HTTP Error 404: Not Found",
+   0,
+   "https://uksoutha.streaming.broadcast.radio/harrogate"
+  ],
+  [
+   "https://uknortha.streaming.broadcast.radio/harrogate",
+   "ERR <urlopen error [Errno -2] Name or service not know",
+   0,
+   "https://uknortha.streaming.broadcast.radio/harrogate"
+  ],
+  [
+   "https://streaming.broadcast.radio/baytrust",
+   "ERR HTTP Error 404: Not Found",
+   0,
+   "https://streaming.broadcast.radio/baytrust"
+  ],
+  [
+   "https://uksoutha.streaming.broadcast.radio/baytrust",
+   "ERR HTTP Error 404: Not Found",
+   0,
+   "https://uksoutha.streaming.broadcast.radio/baytrust"
+  ],
+  [
+   "https://uknortha.streaming.broadcast.radio/baytrust",
+   "ERR <urlopen error [Errno -2] Name or service not know",
+   0,
+   "https://uknortha.streaming.broadcast.radio/baytrust"
+  ],
+  [
+   "https://streaming.broadcast.radio/grampian",
+   "ERR HTTP Error 404: Not Found",
+   0,
+   "https://streaming.broadcast.radio/grampian"
+  ],
+  [
+   "https://uksoutha.streaming.broadcast.radio/grampian",
+   "ERR HTTP Error 404: Not Found",
+   0,
+   "https://uksoutha.streaming.broadcast.radio/grampian"
+  ],
+  [
+   "https://uknortha.streaming.broadcast.radio/grampian",
+   "ERR <urlopen error [Errno -2] Name or service not know",
+   0,
+   "https://uknortha.streaming.broadcast.radio/grampian"
+  ],
+  [
+   "https://streaming.broadcast.radio/ayr",
+   "ERR HTTP Error 404: Not Found",
+   0,
+   "https://streaming.broadcast.radio/ayr"
+  ],
+  [
+   "https://uksoutha.streaming.broadcast.radio/ayr",
+   "ERR HTTP Error 404: Not Found",
+   0,
+   "https://uksoutha.streaming.broadcast.radio/ayr"
+  ],
+  [
+   "https://uknortha.streaming.broadcast.radio/ayr",
+   "ERR <urlopen error [Errno -2] Name or service not know",
+   0,
+   "https://uknortha.streaming.broadcast.radio/ayr"
+  ]
+ ]
+}
