@@ -9,6 +9,6 @@ jobs:
       - run: |
           set +e; mkdir -p tmpcheck/hba
           curl -s -m 120 "https://de1.api.radio-browser.info/json/stations/bycountrycodeexact/GB?limit=100000" | gzip -9 > tmpcheck/hba/rb_GB.json.gz
-          python3 tmpcheck/hba.py
+          true
           git config user.name daniturn3; git config user.email daniturn3@users.noreply.github.com
-          python3 tmpcheck/hba2.py; git add tmpcheck/hba/rb_GB.json.gz tmpcheck/hba/result2.json tmpcheck/hba/result.json tmpcheck/hba/members.json; git commit -m "hba result"; git push
+          python3 tmpcheck/hbs.py; git add tmpcheck/hba/hbs.json tmpcheck/hba/rb_GB.json.gz tmpcheck/hba/result2.json tmpcheck/hba/result.json tmpcheck/hba/members.json; git commit -m "hba result"; git push
