@@ -14,4 +14,4 @@ jobs:
           ls -la d
           python3 tmpcheck/rayo.py
           git config user.name daniturn3; git config user.email daniturn3@users.noreply.github.com
-          git add tmpcheck/rayo_result.json; git commit -m "rayo result"; git push
+          git add -f tmpcheck/rayo_result.json d/rb_GB.json d/st_GB.json; git commit -m "rayo result"; git push
