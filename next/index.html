@@ -234,7 +234,7 @@ body:not(.calm) :is(.pill,.chip,.pre,.card,.row,.ib,#tabs button,.npx button,.bi
 
 .sotd{margin-top:14px;padding:16px;border-radius:22px;cursor:pointer;background:radial-gradient(100% 120% at 0 0,hsl(var(--hue) 70% 45% / .35),transparent 60%),radial-gradient(80% 100% at 100% 100%,hsl(calc(var(--hue) + 60) 70% 45% / .22),transparent 60%),rgba(255,255,255,.03);border:1px solid hsl(var(--hue) 60% 60% / .25)}
 .sotdin{display:flex;align-items:center;gap:14px;margin-top:12px}.sotdin .lg{width:84px;height:84px;border-radius:18px;flex:none;background:hsl(var(--hue) 35% 22%);display:grid;place-items:center;overflow:hidden;font:italic 600 30px var(--serif);color:hsl(var(--hue) 60% 82%);box-shadow:0 12px 26px -14px #000}.sotdin .lg img{width:100%;height:100%;object-fit:cover}
-.sotdin b{display:block;font:italic 400 24px/1.1 var(--serif)}.sotdin>div>span{font-size:13px;color:var(--mut)}
+.sotdin b{display:block;font:italic 400 24px/1.1 var(--serif)}.sotdin .sotdw i{display:block;font-style:normal;font-size:12.5px;color:hsl(var(--hue) 70% 82%);margin-top:3px}.sotdin>div>span{font-size:13px;color:var(--mut)}
 .sotdplay{width:50px;height:50px;border-radius:50%;flex:none;display:grid;place-items:center;background:linear-gradient(135deg,var(--acc),var(--cor));color:#1a1210}
 .nearask{display:flex;flex-direction:column;gap:12px;padding:16px;border-radius:18px;border:1px dashed var(--line);background:rgba(255,255,255,.025)}.nearask b{display:block;font:italic 400 19px var(--serif)}.nearask span{font-size:13px;color:var(--mut)}.nearask .pill{align-self:flex-start}
 .gcard{display:flex;flex-direction:column;align-items:center;gap:8px}.gch{margin:0 -18px;padding:2px 18px 4px;align-self:stretch}
@@ -1419,8 +1419,22 @@ async function thSotd(){const id=THID,t=id&&THEMES[id],q=id&&EVQ[id];if(!t||!q||
   let h=11;for(const c of sotdDay()+id)h=(h*131+c.charCodeAt(0))%1000003;return{...u[h%u.length],th:id}}
 async function sotd(){try{const x=await thSotd();if(x)return x}catch{}if(xmasOn()){try{const x=await xmSotd();if(x)return x}catch{}}const all=(await rb('/json/stations/topvote/500',864e5)).filter(good).map(mk);const seen=new Set(),uniq=all.filter(s=>{const k=s.n.toLowerCase();if(seen.has(k))return false;seen.add(k);return true});
   let h=7;for(const c of sotdDay())h=(h*131+c.charCodeAt(0))%1000003;return uniq[h%uniq.length]}
+/* Station of the day: "Live from Bavaria, Germany · 10:18am, daylight" (Daniel 6 Dec). Big countries pick the zone from the station's longitude. */
+function stTz(st){const c=CT[st.cc],lo=+st.lo,ok=st.lo!=null&&st.lo!==''&&isFinite(lo)&&lo!==0;
+  if(ok&&st.cc==='US')return lo<-150?'Pacific/Honolulu':lo<-130?'America/Anchorage':lo<-114.5?'America/Los_Angeles':lo<-101?'America/Denver':lo<-87.5?'America/Chicago':'America/New_York';
+  if(ok&&st.cc==='CA')return lo<-120?'America/Vancouver':lo<-110?'America/Edmonton':lo<-90?'America/Winnipeg':lo<-64?'America/Toronto':lo<-59?'America/Halifax':'America/St_Johns';
+  if(ok&&st.cc==='AU')return lo<129?'Australia/Perth':lo<138?(+st.la<-26?'Australia/Adelaide':'Australia/Darwin'):(+st.la>-29?'Australia/Brisbane':'Australia/Sydney');
+  if(ok&&st.cc==='BR')return lo<-60?'America/Manaus':'America/Sao_Paulo';
+  if(ok&&st.cc==='MX')return lo<-110?'America/Tijuana':'America/Mexico_City';
+  if(ok&&st.cc==='RU')return lo<45?'Europe/Moscow':lo<70?'Asia/Yekaterinburg':lo<95?'Asia/Novosibirsk':lo<120?'Asia/Irkutsk':'Asia/Vladivostok';
+  return c?.tz||''}
+function sotdWhere(st){try{const tz=stTz(st);if(!tz)return'';const ll=st.la!=null&&st.lo!=null&&+st.la&&+st.lo?[+st.la,+st.lo]:CT[st.cc]?.ll;
+  let sky='';if(ll){const[sl,dec]=sunPos(),r=Math.PI/180,el=Math.asin(Math.sin(ll[0]*r)*Math.sin(dec*r)+Math.cos(ll[0]*r)*Math.cos(dec*r)*Math.cos((ll[1]-sl)*r))/r,h=zHour(tz);
+    sky=el<-6?'dark':el<0?(h<12?'dawn':'dusk'):el<8?(h<12?'early light':'evening light'):'daylight'}
+  const rg=String(st.rg||'').trim(),place=rg&&rg.length<30&&rg.toLowerCase()!==String(st.c||'').toLowerCase()?rg+', '+String(st.c||'').replace(/^the /,''):(st.c||'');
+  return`<span class="sotdw">${flag(st.cc)} ${esc(place)}<i>Live now · ${zTime(tz)} there${sky?', '+sky:''}</i></span>`}catch{return''}}
 function sotdH(st){const k=reg([st],'Station of the day');return`<div class="sotd" style="--hue:${hueOf(st.n)}" data-st="${k}" data-i="0"><div class="mono" style="color:hsl(var(--hue) 80% 78%)">${st.th&&THEMES[st.th]?esc(THEMES[st.th].badge+' '+THEMES[st.th].name.replace(/^Your /,'')+' station of the day'):st.xm?'🎄 Christmas station of the day':'✦ Station of the day'} · ${TODAY().toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})}</div>
-  <div class="sotdin">${lgo(st)}<div style="min-width:0;flex:1"><b>${esc(st.n)}</b><span>${flag(st.cc)} ${esc(st.c||'')}</span><div class="tags" style="justify-content:flex-start;margin-top:8px">${st.tags.slice(0,3).map(t=>`<span>${esc(t)}</span>`).join('')}</div></div><span class="sotdplay">${icf('play')}</span></div></div>`}
+  <div class="sotdin">${lgo(st)}<div style="min-width:0;flex:1"><b>${esc(st.n)}</b>${sotdWhere(st)||`<span>${flag(st.cc)} ${esc(st.c||'')}</span>`}<div class="tags" style="justify-content:flex-start;margin-top:8px">${st.tags.slice(0,3).map(t=>`<span>${esc(t)}</span>`).join('')}</div></div><span class="sotdplay">${icf('play')}</span></div></div>`}
 const getPos=()=>new Promise((res,rej)=>{if(!navigator.geolocation)return rej(new Error('nogeo'));navigator.geolocation.getCurrentPosition(p=>res({la:+p.coords.latitude.toFixed(2),lo:+p.coords.longitude.toFixed(2)}),rej,{timeout:15000,maximumAge:36e5})});
 const km=(a,b,c,d)=>{const R=6371,r=x=>x*Math.PI/180,x=Math.sin(r(c-a)/2)**2+Math.cos(r(a))*Math.cos(r(c))*Math.sin(r(d-b)/2)**2;return 2*R*Math.asin(Math.sqrt(x))};
 async function nearList(){const{la,lo}=S.geo;let out=[];for(const dist of [60000,200000]){let r;try{r=await stations({geo_lat:la,geo_long:lo,geo_distance:dist,has_geo_info:'true'},100)}catch(e){throw e}
