@@ -514,7 +514,7 @@ body.playing .onair i{background:#fff;box-shadow:0 0 8px #fff;animation:oap 1.6s
 .eqsvg polyline{fill:none;stroke:#86b4ff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.eqc.on .eqsvg polyline{stroke:#ffb36b}
 .sgl{display:flex;flex-direction:column}.sgr{display:flex;align-items:center;gap:8px;padding:9px 0;border-top:1px solid var(--line)}.sgl .sgr:first-child,.sgd+.sgr{border-top:0}
 .sgt{flex:1;min-width:0}.sgt b{display:block;font-weight:500;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sgt span{display:block;font-size:11.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sgb{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.04);font-size:12px;color:var(--cream)}.sgb.yt{color:#ff5a5a;border-color:rgba(255,90,90,.35)}.sgb.sp{color:#1ed760;border-color:rgba(30,215,96,.35);font-size:15px}
+.sgb{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.04);font-size:12px;color:var(--cream)}.sgb.ym{background:#ff0033;border-color:#ff0033;color:#fff;font-size:15px}.sgb.yt{color:#ff5a5a;border-color:rgba(255,90,90,.35)}.sgb.sp{color:#1ed760;border-color:rgba(30,215,96,.35);font-size:15px}
 .sgd{font:600 10.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#ff9ccc;margin:14px 0 4px}.lsong{cursor:pointer}
 .alfix{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;color:var(--cream);padding:11px 12px;margin-top:8px;border-radius:16px;border:1px solid rgba(255,179,107,.35);background:rgba(255,179,107,.08)}
 .alfix span{font-size:20px}.alfix div{flex:1}.alfix b{display:block;font-weight:600;font-size:14px}.alfix small{display:block;font-size:11.5px;color:var(--mut);line-height:1.35;margin-top:2px}.alfix i{font-style:normal;color:#ffb36b;font-size:20px}
@@ -2271,19 +2271,19 @@ function pullSongs(){if(!(NAT&&NAT.takeSongs))return false;let q;try{q=JSON.pars
 function logSong(){if(pullSongs())return;if(!song||!cur)return;const h=LS.get('songs',[]);if(addSong(song,cur,Date.now(),h))saveSongs(h)}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)pullSongs()});setTimeout(pullSongs,1500);
 const sOpen=u=>{if(NAT&&NAT.openUrl)NAT.openUrl(u);else window.open(u,'_blank','noopener')};
-const sYT=q=>'https://www.youtube.com/results?search_query='+encodeURIComponent(q),sSP=q=>'https://open.spotify.com/search/'+encodeURIComponent(q);
+const sYT=q=>'https://www.youtube.com/results?search_query='+encodeURIComponent(q),sYM=q=>'https://music.youtube.com/search?q='+encodeURIComponent(q),sSP=q=>'https://open.spotify.com/search/'+encodeURIComponent(q);
 function sWhen(t){const d=new Date(t),now=new Date(),tm=d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});const day=Math.round((new Date(now.toDateString())-new Date(d.toDateString()))/864e5);
   return day===0?tm:day===1?'Yesterday '+tm:d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})+' '+tm}
-function songRow(x,i){return`<div class="sgr"><div class="sgt"><b>${esc(x.s)}</b><span>${esc(x.n)} · ${sWhen(x.t)}</span></div><button class="sgb yt" data-sy="${i}" aria-label="Find on YouTube">▶</button><button class="sgb sp" data-ss="${i}" aria-label="Find on Spotify">●</button></div>`}
+function songRow(x,i){return`<div class="sgr"><div class="sgt"><b>${esc(x.s)}</b><span>${esc(x.n)} · ${sWhen(x.t)}</span></div><button class="sgb ym" data-sm="${i}" aria-label="Play on YouTube Music">♫</button><button class="sgb yt" data-sy="${i}" aria-label="Find on YouTube">▶</button><button class="sgb sp" data-ss="${i}" aria-label="Find on Spotify">●</button></div>`}
 function songsH(){const h=LS.get('songs',[]);return`<div id="songsec">${scard(sec('What was that song?',h.length?`<div class="sgl">${h.slice(0,6).map(songRow).join('')}</div>${h.length>6?`<button class="pill" data-act="songs" style="margin-top:10px">See all ${h.length} songs</button>`:''}`
   :'<div class="lempty"><span>🎵</span><b>No songs yet</b>Songs you hear on stations that show titles will be listed here, so you can find them later.'+(NAT?'':' In a web browser only some stations can share song names — the Android app reads them from far more.')+'</div>',h.length?'Tap ▶ for YouTube or ● for Spotify':'','♪'),'🎵','#ff9ccc','#c56cf0')}</div>`}
 function songsSheet(){const h=LS.get('songs',[]);let day='';sheet(`<h3>What was that song?</h3><p class="dim" style="font-size:13px;margin:0 0 6px">${h.length} song${h.length===1?'':'s'} heard · newest first</p>
   <div class="sgl">${h.map((x,i)=>{const d=new Date(x.t).toDateString(),hd=d!==day?(day=d,`<div class="sgd">${sWhen(x.t).replace(/ \d\d:\d\d$/,'').replace(/^\d\d:\d\d$/,'Today')}</div>`):'';return hd+songRow(x,i)}).join('')}</div>
   ${h.length?'<div class="btnrow" style="margin-top:14px"><button class="pill" id="sgclr">Clear history</button></div>':''}`);
   if($('#sgclr'))$('#sgclr').onclick=()=>{if(confirm('Clear your song history?')){LS.set('songs',[]);natSongs();closeSheet();if(view==='library')render()}}}
-function songFind(t){sheet(`<h3>♪ ${esc(t)}</h3><p class="dim" style="font-size:13px;margin:0 0 12px">Find this song:</p><div class="btnrow"><button class="pill" id="sfy">▶ YouTube</button><button class="pill" id="sfs">● Spotify</button></div>`);
-  $('#sfy').onclick=()=>sOpen(sYT(t));$('#sfs').onclick=()=>sOpen(sSP(t))}
-document.addEventListener('click',e=>{const y=e.target.closest('[data-sy]'),p=e.target.closest('[data-ss]');if(!y&&!p)return;e.stopPropagation();const x=LS.get('songs',[])[+(y||p).dataset[y?'sy':'ss']];if(x)sOpen(y?sYT(x.s):sSP(x.s))},true);
+function songFind(t){sheet(`<h3>♪ ${esc(t)}</h3><p class="dim" style="font-size:13px;margin:0 0 12px">Find this song:</p><div class="btnrow"><button class="pill" id="sfm">♫ YouTube Music</button><button class="pill" id="sfy">▶ YouTube</button><button class="pill" id="sfs">● Spotify</button></div>`);
+  $('#sfm').onclick=()=>sOpen(sYM(t));$('#sfy').onclick=()=>sOpen(sYT(t));$('#sfs').onclick=()=>sOpen(sSP(t))}
+document.addEventListener('click',e=>{const m=e.target.closest('[data-sm]'),y=e.target.closest('[data-sy]'),p=e.target.closest('[data-ss]'),b=m||y||p;if(!b)return;e.stopPropagation();const x=LS.get('songs',[])[+(m?b.dataset.sm:y?b.dataset.sy:b.dataset.ss)];if(x)sOpen(m?sYM(x.s):y?sYT(x.s):sSP(x.s))},true);
 document.addEventListener('click',e=>{const l=e.target.closest('.lsong,#rsong');if(l&&song&&cur){e.stopPropagation();songFind(song)}},true);
 /* ---------- Help & FAQ ---------- */
 const FAQ=[
@@ -2666,7 +2666,7 @@ function syncAsk(){sheet(`<h3>📥 Receive from another device</h3><p class="dim
    (inside whatever is open on top), OK presses it, Back closes it. A bright ring shows where you are. ---- */
 const isTV=(()=>{try{return!!(NAT&&NAT.isTv&&NAT.isTv())}catch{return false}})();
 if(isTV){document.documentElement.classList.add('tv');try{$('meta[name=viewport]').setAttribute('content','width=1280')}catch{}
-  const PICK='[data-st],[data-act],[data-pre],[data-mood],[data-gper],[data-dtag],[data-sgo],[data-ss],[data-sy],[data-w],[data-m],[data-bigfx],[data-gotab],[data-eq],[data-sl],[data-setpre]';
+  const PICK='[data-st],[data-act],[data-pre],[data-mood],[data-gper],[data-dtag],[data-sgo],[data-ss],[data-sy],[data-sm],[data-w],[data-m],[data-bigfx],[data-gotab],[data-eq],[data-sl],[data-setpre]';
   const FOC='a[href],button:not([disabled]),input:not([type=hidden]),select,textarea,[tabindex]:not([tabindex="-1"])';
   const tabify=()=>$$(PICK).forEach(x=>{if(!/^(BUTTON|A|INPUT|SELECT|TEXTAREA)$/.test(x.tagName)&&!x.hasAttribute('tabindex'))x.tabIndex=0});
   new MutationObserver(tabify).observe(document.body,{childList:true,subtree:true});tabify();
