@@ -1938,10 +1938,13 @@ async function fxEspn(cc,days){const L0=fxLeagues(cc),ds=espnDates(days);let ok=
     const r=await fetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/${lg}/scoreboard?dates=${d}`,{signal:ctl.signal});clearTimeout(tm);
     if(r.status===400){ok++;return[]}if(!r.ok)return[];const j=await r.json();ok++;const ln=fxTidy(j.leagues?.[0]?.name||j.leagues?.[0]?.abbreviation||lg);
     return(j.events||[]).map(e=>{const c=e.competitions?.[0]||{},cs=c.competitors||[],h=cs.find(x=>x.homeAway==='home')||cs[0]||{},a=cs.find(x=>x.homeAway==='away')||cs[1]||{},st=e.status?.type||{};
-      return{id:e.id,t:Date.parse(e.date),h:h.team?.shortDisplayName||h.team?.displayName||'?',a:a.team?.shortDisplayName||a.team?.displayName||'?',hs:h.score??'',as:a.score??'',hl:h.team?.logo||'',al:a.team?.logo||'',hc:h.team?.color||'',ac:a.team?.color||'',hb:h.team?.abbreviation||'',ab:a.team?.abbreviation||'',
+      return{id:e.id,t:Date.parse(e.date),h:h.team?.shortDisplayName||h.team?.displayName||'?',a:a.team?.shortDisplayName||a.team?.displayName||'?',hn:h.team?.displayName||'',an:a.team?.displayName||'',hi:h.team?.id||'',ai:a.team?.id||'',hs:h.score??'',as:a.score??'',hl:h.team?.logo||'',al:a.team?.logo||'',hc:h.team?.color||'',ac:a.team?.color||'',hb:h.team?.abbreviation||'',ab:a.team?.abbreviation||'',
         s:/POSTPONED|CANCELED|CANCELLED|SUSPENDED/.test(st.name||'')?'off':st.state||'pre',clk:st.state==='in'?(/HALF/.test(st.name||'')?'HT':e.status?.displayClock||''):'',lg:ln,o:li}})}catch{return[]}};
   const res=await Promise.all(L0.flatMap((lg,li)=>ds.map(d=>one(lg,li,d))));
-  if(!ok)throw new Error('espn');return res.flat()}
+  if(!ok)throw new Error('espn');const all=res.flat(),ids={};
+  /* Two different clubs with the same short name (Plymouth Argyle + Plymouth Parkway): show their full names. */
+  all.forEach(e=>{[[e.h,e.hi],[e.a,e.ai]].forEach(([n,i])=>{(ids[n]=ids[n]||new Set).add(i)})});
+  all.forEach(e=>{if(e.hn&&ids[e.h]?.size>1)e.h=e.hn;if(e.an&&ids[e.a]?.size>1)e.a=e.an});return all}
 async function fxDb(cc,days){const cn=cName(cc),uk={GB:['England','Scotland','Wales','Northern Ireland']}[cc]||[cn];let all=[];
   for(const n of days){const r=await fetch(`https://www.thesportsdb.com/api/v1/json/3/eventsday.php?d=${ymd(dOff(n),'-')}&s=Soccer`);if(!r.ok)throw new Error('tsdb');const j=await r.json();all=all.concat(j.events||[])}
   const mine=all.filter(e=>uk.includes(e.strCountry)),use=mine.length?mine:all;
