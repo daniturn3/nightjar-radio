@@ -1,24 +1,6 @@
-{
- "ct": "audio/mpeg",
- "n": 8000,
- "h": {
-  "Server": "cc-web/1.6.3",
-  "Date": "Sun, 06 Dec 2026 20:39:47 GMT",
-  "Content-Type": "audio/mpeg",
-  "Transfer-Encoding": "chunked",
-  "Connection": "close",
-  "icy-notice1": "<BR>This stream requires <a href=\"http://www.winamp.com\">Winamp</a><BR>",
-  "icy-notice2": "Shoutcast DNAS/posix(linux x64) v2.6.1.777<BR>",
-  "Accept-Ranges": "none",
-  "Access-Control-Allow-Origin": "*",
-  "Cache-Control": "no-cache,no-store,must-revalidate,max-age=0",
-  "icy-name": "HBS - Hospital Broadcasting Service",
-  "icy-genre": "Misc",
-  "icy-br": "256",
-  "icy-sr": "44100",
-  "icy-url": "",
-  "icy-pub": "1",
-  "icy-metaint": "8192",
-  "X-Clacks-Overhead": "GNU Terry Pratchett"
- }
-}
+[
+ "",
+ "",
+ "",
+ ""
+]
