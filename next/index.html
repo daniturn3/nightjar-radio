@@ -769,6 +769,10 @@ html.a-xl .mono,html.a-xl .sh h2 i,html.a-xl .sh p,html.a-xl .pre b,html.a-xl .r
 body.calm .sbk .sbsn,html.a-rm .sbk .sbsn{display:none}body.calm .sbk .sbtw,body.calm .sbk .sbfl,body.calm .sbk .sbsw,html.a-rm .sbk .sbtw,html.a-rm .sbk .sbfl,html.a-rm .sbk .sbsw{animation:none}
 #a11ybtn:not(.fl){color:#fff;background:radial-gradient(circle,#2f63d6 0 17px,transparent 17.5px)}#a11ybtn:not(.fl):hover{background:radial-gradient(circle,#3a72ec 0 17px,transparent 17.5px)}#a11ybtn:focus-visible{outline:3px solid #9cc0ff;outline-offset:1px}
 .a11yi{display:inline-grid!important;place-items:center;width:26px!important;height:26px!important;border-radius:50%;background:#2f63d6;color:#fff;vertical-align:-5px;flex:none;margin-right:4px}.a11yi svg{width:18px!important;height:18px!important}
+span.hsw{display:inline-block}.hsw input:focus-visible+i{outline:3px solid #9cc0ff;outline-offset:2px}
+.a11yrows .drow{min-height:48px;cursor:pointer;-webkit-tap-highlight-color:transparent}.a11yrows .drow span[id]{font-size:13px}.a11yrows .hsw{width:52px;height:30px}
+.a11yrows .hsw i{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.45)}.a11yrows .hsw i::after{width:24px;height:24px}.a11yrows .hsw input:checked+i::after{left:25px}
+html.a-big .a11yrows .hsw i::after{width:26px;height:26px}html.a-big .a11yrows .hsw input:checked+i::after{left:27px}
 </style>
 </head>
 <body>
@@ -2556,8 +2560,13 @@ setTimeout(pullPlays,1700);document.addEventListener('visibilitychange',()=>{if(
 if(LS.get('country',null)==null&&S.country)save('country');
 setTimeout(pullCarFavs,1500);setTimeout(()=>{pullCarSearches();natSongs()},1600);setTimeout(()=>{try{betaBadge()}catch{}},300);document.addEventListener('visibilitychange',()=>{if(!document.hidden){pullCarFavs();pullCarPresets();pullCarSearches()}});setInterval(()=>{if(!document.hidden){pullCarFavs();pullCarPresets()}},8000);
 /* ---------- sheet ---------- */
-let sheetOpen=false;function sheet(h){$('#sheet').innerHTML=h;$('#sheet').classList.add('on');$('#sheet').inert=false;$('#sheetbg').classList.add('on');if(!sheetOpen){sheetOpen=true;history.pushState({sh:1},'')}}
-function closeSheet(pop){if(!sheetOpen)return;sheetOpen=false;$('#sheet').classList.remove('on');$('#sheet').inert=true;$('#sheetbg').classList.remove('on');if(!pop){skipPop++;history.back()}}
+/* Pop-up sheets behave as dialogs: screen readers hear the title, focus moves in, Escape closes, focus goes back where it was. */
+let sheetOpen=false,sheetRet=null;function sheet(h){const sh=$('#sheet'),had=sheetOpen&&sh.contains(document.activeElement),ak=had&&document.activeElement.dataset?JSON.stringify(Object.assign({},document.activeElement.dataset)):'';sh.innerHTML=h;sh.classList.add('on');sh.inert=false;$('#sheetbg').classList.add('on');
+  sh.setAttribute('role','dialog');sh.setAttribute('aria-modal','true');const h3=sh.querySelector('h3');if(h3){h3.id='sheetTitle';h3.tabIndex=-1;sh.setAttribute('aria-labelledby','sheetTitle')}else sh.removeAttribute('aria-labelledby');
+  if(!sheetOpen){sheetOpen=true;sheetRet=document.activeElement;history.pushState({sh:1},'');setTimeout(()=>{if(sheetOpen&&!sh.contains(document.activeElement))(h3||sh).focus({preventScroll:true})},60)}
+  else if(had){const same=ak&&[...sh.querySelectorAll('button,input')].find(x=>JSON.stringify(Object.assign({},x.dataset))===ak);(same||h3||sh).focus({preventScroll:true})}}
+addEventListener('keydown',e=>{if(e.key==='Escape'&&sheetOpen){e.preventDefault();closeSheet()}});
+function closeSheet(pop){if(!sheetOpen)return;sheetOpen=false;$('#sheet').classList.remove('on');$('#sheet').inert=true;$('#sheetbg').classList.remove('on');try{if(sheetRet&&sheetRet.isConnected&&sheetRet!==document.body)sheetRet.focus({preventScroll:true})}catch{}sheetRet=null;if(!pop){skipPop++;history.back()}}
 $('#sheetbg').onclick=()=>{if(Date.now()-lpDone>900)closeSheet()};
 /* review 5 Dec: never save a station that isn't answering (now, or on the shared dead list) */
 function stDead(st){try{return !!st&&(deadU===st.u||DEAD_U.has(st.u))}catch{return false}}
@@ -3320,8 +3329,8 @@ function a11ySheet(){const A=A11Y();
   sheet(`<h3><span class="a11yi" aria-hidden="true"><svg viewBox='0 0 24 24' width='70%' height='70%' fill='none' stroke='currentColor' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='4.5' r='1.6'/><path d='M5 8.5l7 1.5 7-1.5'/><path d='M12 10v5'/><path d='M8.5 21l3.5-6 3.5 6'/></svg></span> Accessibility</h3><p class="dim" style="font-size:14px;margin:0 0 14px">Make Nightjar Radio easier to see, read and use. Changes happen straight away.</p>
   <label class="mono" style="display:block;margin:0 0 6px">Text size</label>
   <div class="btnrow" role="group" aria-label="Text size" style="margin:0 0 14px">${[['n','Normal','15px'],['l','Large','17px'],['xl','Extra large','19px']].map(([v,l,f])=>`<button class="pill${(A.ts||'n')===v?' on':''}" data-ats="${v}" aria-pressed="${(A.ts||'n')===v}" style="font-size:${f};${(A.ts||'n')===v?'background:var(--acc);color:#1a1210':''}">${l}</button>`).join('')}</div>
-  <div class="dbox">${[['hc','High contrast','Brighter text and clearer outlines'],['big','Bigger buttons','Easier to tap'],['plain','Plain font','Swaps the fancy headings for simple, easy-to-read letters'],['rm','Reduce motion','Stops animations, sparkles, snow and spinning'],['sr','Announce songs','Screen readers like TalkBack read out each new song']].map(([k,t,d])=>`<div class="drow"><div><b>${t}</b><span>${d}</span></div><label class="hsw" style="--a:#86b4ff;--b:#5b7fe0"><input type="checkbox" class="a11y" data-k="${k}" ${A[k]?'checked':''} aria-label="${t}"><i></i></label></div>`).join('')}</div>
-  <p class="dim" style="font-size:12px;margin:12px 0 0">Your phone’s own settings (font size, TalkBack, remove animations) work with Nightjar Radio too.</p>
+  <div class="dbox a11yrows">${[['hc','High contrast','Brighter text and clearer outlines'],['big','Bigger buttons','Easier to tap'],['plain','Plain font','Swaps the fancy headings for simple, easy-to-read letters'],['rm','Reduce motion','Stops animations, sparkles, snow and spinning'],['sr','Announce songs','Screen readers like TalkBack read out each new song']].map(([k,t,d])=>`<label class="drow"><div aria-hidden="true"><b id="a_${k}">${t}</b><span id="a_${k}d">${d}</span></div><span class="hsw" style="--a:#86b4ff;--b:#5b7fe0"><input type="checkbox" role="switch" class="a11y" data-k="${k}" ${A[k]?'checked':''} aria-labelledby="a_${k}" aria-describedby="a_${k}d"><i></i></span></label>`).join('')}</div>
+  <p class="dim" style="font-size:13px;margin:12px 0 0">Your phone’s own settings (font size, TalkBack, remove animations) work with Nightjar Radio too.</p>
   <div class="btnrow" style="margin-top:14px"><button class="pill" id="a_back">‹ Settings</button><button class="pill" id="a_done" style="background:var(--acc);color:#1a1210">Done</button></div>`);
   $$('[data-ats]').forEach(b=>b.onclick=()=>{a11ySet('ts',b.dataset.ats);a11ySheet()});
   $$('.a11y').forEach(x=>x.onchange=()=>a11ySet(x.dataset.k,x.checked));
