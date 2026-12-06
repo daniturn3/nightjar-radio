@@ -1,0 +1,2204 @@
+{
+ "total": 277,
+ "missing": [
+  {
+   "code": "it1",
+   "name": "100 Greatest Irish Songs",
+   "prem": 0,
+   "streams": [
+    "https://live-bauerie.sharp-stream.com/TDSEASONS?aw_0_1st.playerId=BMIE_HelixBeta"
+   ]
+  },
+  {
+   "code": "98D",
+   "name": "98FM Dance",
+   "prem": 0,
+   "streams": [
+    "https://live-bauerie.sharp-stream.com/98DANCE?aw_0_1st.playerId=BMIE_HelixBeta",
+    "https://live-bauerie.sharp-stream.com/98DANCE?aw_0_1st.playerId=BMIE_HelixBeta"
+   ]
+  },
+  {
+   "code": "98R",
+   "name": "98FM OldSkool",
+   "prem": 0,
+   "streams": [
+    "https://live-bauerie.sharp-stream.com/98RNB?aw_0_1st.playerId=BMIE_HelixBeta"
+   ]
+  },
+  {
+   "code": "ab2",
+   "name": "Absolute Radio 20s",
+   "prem": 1,
+   "streams": [
+    "https://stream-ar.hellorayo.co.uk/absolute20s.aac?direct=true",
+    "https://stream-ar.hellorayo.co.uk/absolute20s.aac?direct=true&aw_0_1st.d_a=true"
+   ]
+  },
+  {
+   "code": "ab5",
+   "name": "Absolute Radio 50s",
+   "prem": 1,
+   "streams": [
+    "https://hls-prem.hellorayo.co.uk/ar_webcast9.aac/playlist.m3u8?direct=true",
+    "https://hls-prem.hellorayo.co.uk/ar_webcast9low.aac/playlist.m3u8?direct=true"
+   ]
+  },
+  {
+   "code": "ab6",
+   "name": "Absolute Radio 60s",
+   "prem": 1,
+   "streams": [
+    "https://hls-prem.hellorayo.co.uk/jz_webcast3.aac/playlist.m3u8?direct=true",
+    "https://hls-prem.hellorayo.co.uk/jz_webcast3low.aac/playlist.m3u8?direct=true"
+   ]
+  },
+  {
+   "code": "ab7",
+   "name": "Absolute Radio 70s",
+   "prem": 0,
+   "streams": [
+    "https://stream-ar.hellorayo.co.uk/absolute70shigh.aac?direct=true",
+    "https://stream-ar.hellorayo.co.uk/absolute70s_premhigh.aac?direct=false&aw_0_1st.d_a=true"
+   ]
+  },
+  {
+   "code": "aba",
+   "name": "Absolute Radio Acoustic",
+   "prem": 1,
+   "streams": [
+    "https://hls-prem.hellorayo.co.uk/ar_webcast3.aac/playlist.m3u8?direct=true",
+    "https://hls-prem.hellorayo.co.uk/ar_webcast3low.aac/playlist.m3u8?direct=true"
+   ]
+  },
+  {
+   "code": "apo",
+   "name": "Absolute Radio Britpop",
+   "prem": 1,
+   "streams": [
+    "https://hls-prem.hellorayo.co.uk/sc_webcast8.aac/playlist.m3u8?direct=true",
+    "https://hls-prem.hellorayo.co.uk/sc_webcast8low.aac/playlist.m3u8?direct=true"
+   ]
+  },
+  {
+   "code": "abg",
+   "name": "Absolute Radio Calm",
+   "prem": 1,
+   "streams": [
+    "https://hls-prem.hellorayo.co.uk/sc_webcast19.aac/playlist.m3u8?direct=true",
+    "https://hls-prem.hellorayo.co.uk/sc_webcast19.aac/playlist.m3u8?direct=true"
+   ]
+  },
+  {
+   "code": "aci",
+   "name": "Absolute Radio Chilled",
+   "prem": 1,
+   "streams": [
+    "https://hls-prem.hellorayo.co.uk/jz_webcast17.aac/playlist.m3u8?direct=true",
+    "https://hls-prem.hellorayo.co.uk/jz_webcast17.aac/playlist.m3u8?direct=true"
+   ]
+  },
+  {
+   "code": "arp",
+   "name": "Absolute Radio Christmas Party",
+   "prem": 1,
+   "streams": [
+    "https://hls-prem.hellorayo.co.uk/ki_webcast15.aac/playlist.m3u8?direct=true",
+    "https://hls-prem.hellorayo.co.uk/ki_webcast15low.aac/playlist.m3u8?direct=true"
+   ]
+  },
+  {
+   "code": "abl",
+   "name": "Absolute Radio Classic Country",
+   "prem": 1,
+   "streams": [
+    "https://hls-prem.hellorayo.co.uk/ar_webcast1.aac/playlist.m3u8?direct=true",
+    "https://hls-prem.hellorayo.co.uk/ar_webcast1low.aac/playlist.m3u8?direct=true"
+   ]
+  },
+  {
+   "code": "abm",
+   "name": "Absolute Radio Movies",
+   "prem": 1,
+   "streams": [
+    "https://hls-prem.hellorayo.co.uk/ar_webcast7.aac/playlist.m3u8?direct=true",
+    "https://hls-prem.hellorayo.co.uk/ar_webcast7low.aac/playlist.m3u8?direct=true"
+   ]
+  },
+  {
+   "code": "rnr",
+   "name": "Absolute Radio Rock 'N' Roll Football 24/7",
+   "prem": 1,
+   "streams": [
+    "https://hls-prem.hellorayo.co.uk/ar_webcast8.aac/playlist.m3u8?direct=true",
+    "https://hls-prem.hellorayo.co.uk/ar_webcast8low.aac/playlist.m3u8?direct=true"
+   ]
+  },
+  {
+   "code": "awc",
+   "name": "Absolute Radio Women of Country",
+   "prem": 1,
+   "streams": [
+    "https://hls-prem.hellorayo.co.uk/sc_webcast3.aac/playlist.m3u8?direct=true",
+    "https://hls-prem.hellorayo.co.uk/sc_webcast3low.aac/playlist.m3u8?direct=true"
+   ]
+  },
+  {
+   "code": "awr",
+   "name": "Absolute Radio Women of Rock",
+   "prem": 1,
+   "streams": [
+    "https://hls-prem.hellorayo.co.uk/jz_webcast6.aac/playlist.m3u8?direct=true",
+    "https://hls-prem.hellorayo.co.uk/jz_webcast6low.aac/playlist.m3u8?direct=true"
+   ]
+  },
+  {
+   "code": "arw",
+   "name": "Absolute Radio Workout",
+   "prem": 1,
+   "streams": [
+    "https://hls-prem.hellorayo.co.uk/kr_webcast8.aac/playlist.m3u8?direct=true",
+    "https://hls-prem.hellorayo.co.uk/kr_webcast8low.aac/playlist.m3u8?direct=true"
+   ]
+  },
+  {
+   "code": "prn",
+   "name": "Acoustic Amps Off",
+   "prem": 1,
+   "streams": [
+    "https://hls-prem.hellorayo.co.uk/pr_webcast14.aac/playlist.m3u8?direct=true",
+    "https://hls-prem.hellorayo.co.uk/pr_webcast14low.aac/playlist.m3u8?direct=true"
+   ]
+  },
+  {
+   "code": "tfa",
+   "name": "All Irish",
+   "prem": 0,
+   "streams": [
+    "https://edge.audioxi.ie/TDIRISH?aw_0_1st.playerId=BMIE_Rayo"
+   ]
+  },
+  {
+   "code": "krc",
+   "name": "Alt Rock 00s",
+   "prem": 1,
+   "streams": [
+    "https://hls-prem.hellorayo.co.uk/kr_webcast3.aac/playlist.m3u8?direct=true",
+    "https://hls-prem.hellorayo.co.uk/kr_webcast3low.aac/playlist.m3u8?direct=true"
+   ]
+  },
+  {
+   "code": "krd",
+   "name": "Alt Rock 10s",
+   "prem": 1,
+   "streams": [
+    "https://hls-prem.hellorayo.co.uk/kr_webcast4.aac/playlist.m3u8?direct=true",
+    "https://hls-prem.hellorayo.co.uk/kr_webcast4low.aac/playlist.m3u8?direct=true"
+   ]
+  },
+  {
+   "code": "kra",
+   "name": "Alt Rock 80s",
+   "prem": 1,
+   "streams": [
+    "https://hls-prem.hellorayo.co.uk/kr_webcast1.aac/playlist.m3u8?direct=true",
+    "https://hls-prem.hellorayo.co.uk/kr_webcast1low.aac/playlist.m3u8?direct=true"
+   ]
+  },
+  {
+   "code": "krb",
+   "name": "Alt Rock 90s",
+   "prem": 1,
+   "streams": [
+    "https://hls-prem.hellorayo.co.uk/kr_webcast2.aac/playlist.m3u8?direct=true",
+    "https://hls-prem.hellorayo.co.uk/kr_webcast2low.aac/playlist.m3u8?direct=true"
+   ]
+  },
+  {
+   "code": "krt",
+   "name": "Alt Rock Workday",
+   "prem": 1,
+   "streams": [
+    "https://hls-prem.hellorayo.co.uk/kr_webcast18.aac/playlist.m3u8?direct=true",
+    "https://hls-prem.hellorayo.co.uk/kr_webcast18low.aac/playlist.m3u8?direct=true"
+   ]
+  },
+  {
+   "code": "abb",
+   "name": "Andy Bush's Indie Disco 24/7",
+   "prem": 1,
+   "streams": [
+    "https://hls-prem.hellorayo.co.uk/ar_webcast2.aac/playlist.m3u8?direct=true",
+    "https://hls-prem.hellorayo.co.uk/ar_webcast2low.aac/playlist.m3u8?direct=true"
+   ]
+  },
+  {
+   "code": "b00",
+   "name": "Beat 00s",
+   "prem": 0,
+   "streams": [
+    "https://live-bauerie.sharp-stream.com/NBEATS?aw_0_1st.playerId=BMIE_HelixBeta"
+   ]
+  },
+  {
+   "code": "prv",
+   "name": "Bloodstock Radio (18+)",
+   "prem": 1,
+   "streams": [
+    "https://hls-prem.hellorayo.co.uk/pr_webcast20.aac/playlist.m3u8?direct=true",
+    "https://hls-prem.hellorayo.co.uk/pr_webcast20low.aac/playlist.m3u8?direct=true"
+   ]
+  },
+  {
+   "code": "prf",
+   "name": "Blues Power",
+   "prem": 1,
+   "streams": [
+    "https://hls-prem.hellorayo.co.uk/pr_webcast6.aac/playlist.m3u8?direct=true",
+    "https://hls-prem.hellorayo.co.uk/pr_webcast6low.aac/playlist.m3u8?direct=true"
+   ]
+  },
+  {
+   "code": "prl",
+   "name": "Chilled Rock",
+   "prem": 1,
+   "streams": [
+    "https://hls-prem.hellorayo.co.uk/pr_webcast12.aac/playlist.m3u8?direct=true",
+    "https://hls-prem.hellorayo.co.uk/pr_webcast12low.aac/playlist.m3u8?direct=true"
+   ]
+  },
+  {
+   "code": "pra",
+   "name": "Classic 70s Rock",
+   "prem": 1,
+   "streams": [
+    "https://hls-prem.hellorayo.co.uk/pr_webcast1.aac/playlist.m3u8?direct=true",
+    "https://hls-prem.hellorayo.co.uk/pr_webcast1low.aac/playlist.m3u8?direct=true"
+   ]
+  },
+  {
+   "code": "prb",
+   "name": "Classic 80s Rock",
+   "prem": 1,
+   "streams": [
+    "https://hls-prem.hellorayo.co.uk/pr_webcast2.aac/playlist.m3u8?direct=true",
+    "https://hls-prem.hellorayo.co.uk/pr_webcast2low.aac/playlist.m3u8?direct=true"
+   ]
+  },
+  {
+   "code": "prc",
+   "name": "Classic 90s Rock",
+   "prem": 1,
+   "streams": [
+    "https://hls-prem.hellorayo.co.uk/pr_webcast3.aac/playlist.m3u8?direct=true",
+    "https://hls-prem.hellorayo.co.uk/pr_webcast3low.aac/playlist.m3u8?direct=true"
+   ]
+  },
+  {
+   "code": "cwf",
+   "name": "Cool Old Skool",
+   "prem": 0,
+   "streams": [
+    "https://stream-mz.hellorayo.co.uk/webcast4high.aac?direct=true",
+    "https://stream-mz.hellorayo.co.uk/webcast4.aac?direct=true"
+   ]
+  },
+  {
+   "code": "jkp",
+   "name": "Dinner Jazz",
+   "prem": 1,
+   "streams": [
+    "https://hls-prem.hellorayo.co.uk/jz_webcast16.aac/playlist.m3u8?direct=true",
+    "https://hls-prem.hellorayo.co.uk/jz_webcast16low.aac/playlist.m3u8?direct=true"
+   ]
+  },
+  {
+   "code": "kdo",
+   "name": "Doomed!",
+   "prem": 1,
+   "streams": [
+    "https://hls-prem.hellorayo.co.uk/kr_webcast11.aac/playlist.m3u8?direct=true",
+    "https://hls-prem.hellorayo.co.uk/kr_webcast11low.aac/playlist.m3u8?direct=true"
+   ]
+  },
+  {
+   "code": "d2b",
+   "name": "Download Anthems",
+   "prem": 1,
+   "streams": [
+    "https://hls-prem.hellorayo.co.uk/kr_webcast14.aac/playlist.m3u8?direct=true",
+    "https://hls-prem.hellorayo.co.uk/kr_webcast14low.aac/playlist.m3u8?direct=true"
+   ]
+  },
+  {
+   "code": "dco",
+   "name": "Downtown Country",
+   "prem": 0,
+   "streams": [
+    "https://stream-al.hellorayo.co.uk/downtowncountry.aac?direct=true",
+    "https://stream-al.hellorayo.co.uk/downtowncountry.mp3?direct=true"
+   ]
+  },
+  {
+   "code": "dra",
+   "name": "Downtown Radio",
+   "prem": 0,
+   "streams": [
+    "https://stream-al.hellorayo.co.uk/downtown.aac?direct=true",
+    "https://stream-al.hellorayo.co.uk/downtown.mp3?direct=true"
+   ]
+  },
+  {
+   "code": "kri",
+   "name": "Everything Emo",
+   "prem": 1,
+   "streams": [
+    "https://hls-prem.hellorayo.co.uk/kr_webcast9.aac/playlist.m3u8?direct=true",
+    "https://hls-prem.hellorayo.co.uk/kr_webcast9low.aac/playlist.m3u8?direct=true"
+   ]
+  },
+  {
+   "code": "krf",
+   "name": "Full Metal Racket",
+   "prem": 1,
+   "streams": [
+    "https://hls-prem.hellorayo.co.uk/kr_webcast6.aac/playlist.m3u8?direct=true",
+    "https://hls-prem.hellorayo.co.uk/kr_webcast6low.aac/playlist.m3u8?direct=true"
+   ]
+  },
+  {
+   "code": "igh",
+   "name": "GHR",
+   "prem": 0,
+   "streams": [
+    "https://live-bauerie.sharp-stream.com/GHRLIVE"
+   ]
+  },
+  {
+   "code": "spf",
+   "name": "GREENLIGHT | Music Without Limits",
+   "prem": 0,
+   "streams": [
+    "https://edge.audioxi.ie/XTRAAAC?aw_0_1st.playerId=BMIE_HelixBeta"
+   ]
+  },
+  {
+   "code": "gl7",
+   "name": "GoLoud 70s",
+   "prem": 0,
+   "streams": [
+    "https://edge.audioxi.ie/GL70AAC?aw_0_1st.playerId=BMIE_HelixBeta"
+   ]
+  },
+  {
+   "code": "ich",
+   "name": "GoLoud Christmas Hits",
+   "prem": 0,
+   "streams": [
+    "https://live-bauerie.sharp-stream.com/GLRAAC",
+    "https://live-bauerie.sharp-stream.com/GLRAAC"
+   ]
+  },
+  {
+   "code": "glc",
+   "name": "GoLoud Classical",
+   "prem": 0,
+   "streams": [
+    "https://edge.audioxi.ie/GLCLASSICAL?aw_0_1st.playerId=BMIE_HelixBeta"
+   ]
+  },
+  {
+   "code": "gls",
+   "name": "GoLoud Soul",
+   "prem": 0,
+   "streams": [
+    "https://edge.audioxi.ie/GLSOULAAC?aw_0_1st.playerId=BMIE_HelixBeta"
+   ]
+  },
+  {
+   "code": "gta",
+   "name": "Good Times Anthems",
+   "prem": 1,
+   "streams": [
+    "https://hls-prem.hellorayo.co.uk/sc_webcast18.aac/playlist.m3u8?direct=true",
+    "https://hls-prem.hellorayo.co.uk/sc_webcast18low.aac/playlist.m3u8?direct=true"
+   ]
+  },
+  {
+   "code": "prp",
+   "name": "Greatest Guitar Solos",
+   "prem": 1,
+   "streams": [
+    "https://hls-prem.hellorayo.co.uk/pr_webcast15.aac/playlist.m3u8?direct=true",
+    "https://hls-prem.hellorayo.co.uk/pr_webcast15low.aac/playlist.m3u8?direct=true"
+   ]
+  },
+  {
+   "code": "gro",
+   "name": "Greatest Hits Grooves",
+   "prem": 1,
+   "streams": [
+    "https://hls-prem.hellorayo.co.uk/jz_webcast14.aac/playlist.m3u8?direct=true",
+    "https://hls-prem.hellorayo.co.uk/jz_webcast14low.aac/playlist.m3u8?direct=true"
+   ]
+  },
+  {
+   "code": "gh0",
+   "name": "Greatest Hits Radio",
+   "prem": 0,
+   "streams": [
+    "https://stream.apollo.audio/gh0/hi/aac/?direct=true",
+    "https://stream-mz.hellorayo.co.uk/net2premhigh.aac?direct=false&aw_0_1st.d_a=true"
+   ]
+  },
+  {
+   "code": "gha",
+   "name": "Greatest Hits Radio",
+   "prem": 0,
+   "streams": [
+    "https://stream-mz.hellorayo.co.uk/net2worcester.aac?direct=true",
+    "https://stream-mz.hellorayo.co.uk/net2premhigh.aac?direct=false&aw_0_1st.d_a=true"
+   ]
+  },
+  {
+   "code": "gay",
+   "name": "Greatest Hits Radio (Ayrshire)",
+   "prem": 0,
+   "streams": [
+    "https://stream-mz.hellorayo.co.uk/westsound.aac?direct=true",
+    "https://stream-mz.hellorayo.co.uk/net2premhigh.aac?direct=false&aw_0_1st.d_a=true"
+   ]
+  },
+  {
+   "code": "gav",
+   "name": "Greatest Hits Radio (Berkshire & North Hampshire)",
+   "prem": 0,
+   "streams": [
+    "https://stream-mz.hellorayo.co.uk/net2berkshire.aac?direct=true",
+    "https://stream-mz.hellorayo.co.uk/net2premhigh.aac?direct=false&aw_0_1st.d_a=true"
+   ]
+  },
+  {
+   "code": "gak",
+   "name": "Greatest Hits Radio (Black Country & Shropshire)",
+   "prem": 0,
+   "streams": [
+    "https://stream-mz.hellorayo.co.uk/net2wolverhampton.aac?direct=true",
+    "https://stream-mz.hellorayo.co.uk/net2premhigh.aac?direct=false&aw_0_1st.d_a=true"
+   ]
+  },
+  {
+   "code": "gaw",
+   "name": "Greatest Hits Radio (Bristol & The South West)",
+   "prem": 0,
+   "streams": [
+    "https://stream-mz.hellorayo.co.uk/net2bristol.aac?direct=true",
+    "https://stream-mz.hellorayo.co.uk/net2premhigh.aac?direct=false&aw_0_1st.d_a=true"
+   ]
+  },
+  {
+   "code": "ghz",
+   "name": "Greatest Hits Radio (Bucks, Beds & Herts)",
+   "prem": 0,
+   "streams": [
+    "https://stream-mz.hellorayo.co.uk/net2aylesbury.aac?direct=true",
+    "https://stream-mz.hellorayo.co.uk/net2premhigh.aac?direct=false&aw_0_1st.d_a=true"
+   ]
+  },
+  {
+   "code": "ghk",
+   "name": "Greatest Hits Radio (Cambridge)",
+   "prem": 0,
+   "streams": [
+    "https://stream-mz.hellorayo.co.uk/net2cambridge.aac?direct=true",
+    "https://stream-mz.hellorayo.co.uk/net2premhigh.aac?direct=false&aw_0_1st.d_a=true"
+   ]
+  },
+  {
+   "code": "ghi",
+   "name": "Greatest Hits Radio (Cornwall)",
+   "prem": 0,
+   "streams": [
+    "https://stream-mz.hellorayo.co.uk/net2cornwall.aac?direct=true",
+    "https://stream-mz.hellorayo.co.uk/net2premhigh.aac?direct=false&aw_0_1st.d_a=true"
+   ]
+  },
+  {
+   "code": "gh9",
+   "name": "Greatest Hits Radio (Coventry & Warwickshire)",
+   "prem": 0,
+   "streams": [
+    "https://stream-mz.hellorayo.co.uk/net2coventry.aac?direct=true",
+    "https://stream-mz.hellorayo.co.uk/net2premhigh.aac?direct=false&aw_0_1st.d_a=true"
+   ]
+  },
+  {
+   "code": "ghn",
+   "name": "Greatest Hits Radio (Cumbria & South West Scotland)",
+   "prem": 0,
+   "streams": [
+    "https://stream-al.hellorayo.co.uk/cfm.aac?direct=true",
+    "https://stream-mz.hellorayo.co.uk/net2premhigh.aac?direct=false&aw_0_1st.d_a=true"
+   ]
+  },
+  {
+   "code": "gwd",
+   "name": "Greatest Hits Radio (Dorset)",
+   "prem": 0,
+   "streams": [
+    "https://stream-mz.hellorayo.co.uk/net2dorset.aac?direct=true",
+    "https://stream-mz.hellorayo.co.uk/net2premhigh.aac?direct=false&aw_0_1st.d_a=true"
+   ]
+  },
+  {
+   "code": "ghd",
+   "name": "Greatest Hits Radio (Dumfries & Galloway)",
+   "prem": 0,
+   "streams": [
+    "https://stream-mz.hellorayo.co.uk/westsoundfm.aac?direct=true",
+    "https://stream-mz.hellorayo.co.uk/net2premhigh.aac?direct=false&aw_0_1st.d_a=true"
+   ]
+  },
+  {
+   "code": "gde",
+   "name": "Greatest Hits Radio (East Dorset)",
+   "prem": 0,
+   "streams": [
+    "https://stream-mz.hellorayo.co.uk/net2bournemouth.aac?direct=true",
+    "https://stream-mz.hellorayo.co.uk/net2premhigh.aac?direct=false&aw_0_1st.d_a=true"
+   ]
+  },
+  {
+   "code": "ghj",
+   "name": "Greatest Hits Radio (East Midlands)",
+   "prem": 0,
+   "streams": [
+    "https://stream-mz.hellorayo.co.uk/net2eastmidlands.aac?direct=true",
+    "https://stream-mz.hellorayo.co.uk/net2premhigh.aac?direct=false&aw_0_1st.d_a=true"
+   ]
+  },
+  {
+   "code": "ghl",
+   "name": "Greatest Hits Radio (Edinburgh, the Lothians, Fife & Falkirk)",
+   "prem": 0,
+   "streams": [
+    "https://stream-al.hellorayo.co.uk/forth2.aac?direct=true",
+    "https://stream-mz.hellorayo.co.uk/net2premhigh.aac?direct=false&aw_0_1st.d_a=true"
+   ]
+  },
+  {
+   "code": "ghe",
+   "name": "Greatest Hits Radio (Essex)",
+   "prem": 0,
+   "streams": [
+    "https://stream-mz.hellorayo.co.uk/net2essex.aac?direct=true",
+    "https://stream-mz.hellorayo.co.uk/net2premhigh.aac?direct=false&aw_0_1st.d_a=true"
+   ]
+  },
+  {
+   "code": "ghg",
+   "name": "Greatest Hits Radio (Glasgow & the West)",
+   "prem": 0,
+   "streams": [
+    "https://stream-al.hellorayo.co.uk/clyde2.aac?direct=true",
+    "https://stream-mz.hellorayo.co.uk/net2premhigh.aac?direct=false&aw_0_1st.d_a=true"
+   ]
+  },
+  {
+   "code": "gar",
+   "name": "Greatest Hits Radio (Gloucestershire)",
+   "prem": 0,
+   "streams": [
+    "https://stream-mz.hellorayo.co.uk/net2gloucester.aac?direct=true",
+    "https://stream-mz.hellorayo.co.uk/net2premhigh.aac?direct=false&aw_0_1st.d_a=true"
+   ]
+  },
+  {
+   "code": "gao",
+   "name": "Greatest Hits Radio (Harrogate & The Yorkshire Dales)",
+   "prem": 0,
+   "streams": [
+    "https://stream-mz.hellorayo.co.uk/net2harrogate.aac?direct=true",
+    "https://stream-mz.hellorayo.co.uk/net2premhigh.aac?direct=false&aw_0_1st.d_a=true"
+   ]
+  },
+  {
+   "code": "gba",
+   "name": "Greatest Hits Radio (Ipswich & Suffolk)",
+   "prem": 0,
+   "streams": [
+    "https://stream-mz.hellorayo.co.uk/net2suffolk.aac?direct=true",
+    "https://stream-mz.hellorayo.co.uk/net2premhigh.aac?direct=false&aw_0_1st.d_a=true"
+   ]
+  },
+  {
+   "code": "ghm",
+   "name": "Greatest Hits Radio (Kent)",
+   "prem": 0,
+   "streams": [
+    "https://stream-mz.hellorayo.co.uk/net2kent.aac?direct=true",
+    "https://stream-mz.hellorayo.co.uk/net2premhigh.aac?direct=false&aw_0_1st.d_a=true"
+   ]
+  },
+  {
+   "code": "gh6",
+   "name": "Greatest Hits Radio (Lancashire)",
+   "prem": 0,
+   "streams": [
+    "https://stream-mz.hellorayo.co.uk/magic999.aac?direct=true",
+    "https://stream-mz.hellorayo.co.uk/net2premhigh.aac?direct=false&aw_0_1st.d_a=true"
+   ]
+  },
+  {
+   "code": "ghu",
+   "name": "Greatest Hits Radio (Lincolnshire)",
+   "prem": 0,
+   "streams": [
+    "https://stream-mz.hellorayo.co.uk/net2lincoln.aac?direct=true",
+    "https://stream-mz.hellorayo.co.uk/net2premhigh.aac?direct=false&aw_0_1st.d_a=true"
+   ]
+  },
+  {
+   "code": "gh3",
+   "name": "Greatest Hits Radio (Liverpool & the North West)",
+   "prem": 0,
+   "streams": [
+    "https://stream-mz.hellorayo.co.uk/magic1548.aac?direct=true",
+    "https://stream-mz.hellorayo.co.uk/net2premhigh.aac?direct=false&aw_0_1st.d_a=true"
+   ]
+  },
+  {
+   "code": "gho",
+   "name": "Greatest Hits Radio (London)",
+   "prem": 0,
+   "streams": [
+    "https://stream-mz.hellorayo.co.uk/net2london.aac?direct=true",
+    "https://stream-mz.hellorayo.co.uk/net2premhigh.aac?direct=false&aw_0_1st.d_a=true"
+   ]
+  },
+  {
+   "code": "gh1",
+   "name": "Greatest Hits Radio (Manchester and the North West)",
+   "prem": 0,
+   "streams": [
+    "https://stream-mz.hellorayo.co.uk/magic1152m.aac?direct=true",
+    "https://stream-mz.hellorayo.co.uk/net2premhigh.aac?direct=false&aw_0_1st.d_a=true"
+   ]
+  },
+  {
+   "code": "gaa",
+   "name": "Greatest Hits Radio (Norfolk and North Suffolk)",
+   "prem": 0,
+   "streams": [
+    "https://stream-mz.hellorayo.co.uk/net2norfolk.aac?direct=true",
+    "https://stream-mz.hellorayo.co.uk/net2premhigh.aac?direct=false&aw_0_1st.d_a=true"
+   ]
+  },
+  {
+   "code": "gab",
+   "name": "Greatest Hits Radio (North Derbyshire)",
+   "prem": 0,
+   "streams": [
+    "https://stream-mz.hellorayo.co.uk/net2chesterfield.aac?direct=true",
+    "https://stream-mz.hellorayo.co.uk/net2premhigh.aac?direct=false&aw_0_1st.d_a=true"
+   ]
+  },
+  {
+   "code": "ghh",
+   "name": "Greatest Hits Radio (North East Scotland)",
+   "prem": 0,
+   "streams": [
+    "https://stream-mz.hellorayo.co.uk/northsound2.aac?direct=true",
+    "https://stream-mz.hellorayo.co.uk/net2premhigh.aac?direct=false&aw_0_1st.d_a=true"
+   ]
+  },
+  {
+   "code": "gh5",
+   "name": "Greatest Hits Radio (North East)",
+   "prem": 0,
+   "streams": [
+    "https://stream-mz.hellorayo.co.uk/magic1152n.aac?direct=true",
+    "https://stream-mz.hellorayo.co.uk/net2premhigh.aac?direct=false&aw_0_1st.d_a=true"
+   ]
+  },
+  {
+   "code": "gnw",
+   "name": "Greatest Hits Radio (North Wales)",
+   "prem": 0,
+   "streams": [
+    "https://stream-mz.hellorayo.co.uk/net2northwestwales.aac?direct=true",
+    "https://stream-mz.hellorayo.co.uk/net2premhigh.aac?direct=false&aw_0_1st.d_a=true"
+   ]
+  },
+  {
+   "code": "gns",
+   "name": "Greatest Hits Radio (Northamptonshire)",
+   "prem": 0,
+   "streams": [
+    "https://stream-mz.hellorayo.co.uk/net2northants.aac?direct=true",
+    "https://stream-mz.hellorayo.co.uk/net2premhigh.aac?direct=false&aw_0_1st.d_a=true"
+   ]
+  },
+  {
+   "code": "gni",
+   "name": "Greatest Hits Radio (Northern Ireland)",
+   "prem": 0,
+   "streams": [
+    "https://stream-mz.hellorayo.co.uk/net2ni.aac?direct=true",
+    "https://stream-mz.hellorayo.co.uk/net2premhigh.aac?direct=false&aw_0_1st.d_a=true"
+   ]
+  },
+  {
+   "code": "ghq",
+   "name": "Greatest Hits Radio (Oxfordshire)",
+   "prem": 0,
+   "streams": [
+    "https://stream-mz.hellorayo.co.uk/net2oxford.aac?direct=true",
+    "https://stream-mz.hellorayo.co.uk/net2premhigh.aac?direct=false&aw_0_1st.d_a=true"
+   ]
+  },
+  {
+   "code": "gag",
+   "name": "Greatest Hits Radio (Peterborough, Stamford & Rutland)",
+   "prem": 0,
+   "streams": [
+    "https://stream-mz.hellorayo.co.uk/net2rutland.aac?direct=true",
+    "https://stream-mz.hellorayo.co.uk/net2premhigh.aac?direct=false&aw_0_1st.d_a=true"
+   ]
+  },
+  {
+   "code": "ghp",
+   "name": "Greatest Hits Radio (Plymouth)",
+   "prem": 0,
+   "streams": [
+    "https://stream-mz.hellorayo.co.uk/net2plymouth.aac?direct=true",
+    "https://stream-mz.hellorayo.co.uk/net2premhigh.aac?direct=false&aw_0_1st.d_a=true"
+   ]
+  },
+  {
+   "code": "ght",
+   "name": "Greatest Hits Radio (Salisbury)",
+   "prem": 0,
+   "streams": [
+    "https://stream-mz.hellorayo.co.uk/net2salisbury.aac?direct=true",
+    "https://stream-mz.hellorayo.co.uk/net2premhigh.aac?direct=false&aw_0_1st.d_a=true"
+   ]
+  },
+  {
+   "code": "gat",
+   "name": "Greatest Hits Radio (Somerset)",
+   "prem": 0,
+   "streams": [
+    "https://stream-mz.hellorayo.co.uk/net2somerset.aac?direct=true",
+    "https://stream-mz.hellorayo.co.uk/net2premhigh.aac?direct=false&aw_0_1st.d_a=true"
+   ]
+  },
+  {
+   "code": "gah",
+   "name": "Greatest Hits Radio (South Coast)",
+   "prem": 0,
+   "streams": [
+    "https://stream-mz.hellorayo.co.uk/wave105.aac?direct=true",
+    "https://stream-mz.hellorayo.co.uk/net2premhigh.aac?direct=false&aw_0_1st.d_a=true"
+   ]
+  },
+  {
+   "code": "gap",
+   "name": "Greatest Hits Radio (South Wales)",
+   "prem": 0,
+   "streams": [
+    "https://stream-mz.hellorayo.co.uk/net2southwales.aac?direct=true",
+    "https://stream-mz.hellorayo.co.uk/net2premhigh.aac?direct=false&aw_0_1st.d_a=true"
+   ]
+  },
+  {
+   "code": "gh4",
+   "name": "Greatest Hits Radio (South Yorkshire)",
+   "prem": 0,
+   "streams": [
+    "https://stream-mz.hellorayo.co.uk/magicam.aac?direct=true",
+    "https://stream-mz.hellorayo.co.uk/net2premhigh.aac?direct=false&aw_0_1st.d_a=true"
+   ]
+  },
+  {
+   "code": "gal",
+   "name": "Greatest Hits Radio (Staffordshire & Cheshire)",
+   "prem": 0,
+   "streams": [
+    "https://stream-mz.hellorayo.co.uk/net2stoke.aac?direct=true",
+    "https://stream-mz.hellorayo.co.uk/net2premhigh.aac?direct=false&aw_0_1st.d_a=true"
+   ]
+  },
+  {
+   "code": "gas",
+   "name": "Greatest Hits Radio (Surrey & East Hampshire)",
+   "prem": 0,
+   "streams": [
+    "https://stream-mz.hellorayo.co.uk/net2surrey.aac?direct=true",
+    "https://stream-mz.hellorayo.co.uk/net2premhigh.aac?direct=false&aw_0_1st.d_a=true"
+   ]
+  },
+  {
+   "code": "gan",
+   "name": "Greatest Hits Radio (Sussex)",
+   "prem": 0,
+   "streams": [
+    "https://stream-mz.hellorayo.co.uk/net2sussex.aac?direct=true",
+    "https://stream-mz.hellorayo.co.uk/net2premhigh.aac?direct=false&aw_0_1st.d_a=true"
+   ]
+  },
+  {
+   "code": "gai",
+   "name": "Greatest Hits Radio (Swindon)",
+   "prem": 0,
+   "streams": [
+    "https://stream-mz.hellorayo.co.uk/net2swindon.aac?direct=true",
+    "https://stream-mz.hellorayo.co.uk/net2premhigh.aac?direct=false&aw_0_1st.d_a=true"
+   ]
+  },
+  {
+   "code": "ghf",
+   "name": "Greatest Hits Radio (Tayside & Fife)",
+   "prem": 0,
+   "streams": [
+    "https://stream-mz.hellorayo.co.uk/tayam.aac?direct=true",
+    "https://stream-mz.hellorayo.co.uk/net2premhigh.aac?direct=false&aw_0_1st.d_a=true"
+   ]
+  },
+  {
+   "code": "gh7",
+   "name": "Greatest Hits Radio (Teesside)",
+   "prem": 0,
+   "streams": [
+    "https://stream-mz.hellorayo.co.uk/magic1170.aac?direct=true",
+    "https://stream-mz.hellorayo.co.uk/net2premhigh.aac?direct=false&aw_0_1st.d_a=true"
+   ]
+  },
+  {
+   "code": "ghs",
+   "name": "Greatest Hits Radio (The North of Scotland)",
+   "prem": 0,
+   "streams": [
+    "https://stream-mz.hellorayo.co.uk/mfram.aac?direct=true",
+    "https://stream-mz.hellorayo.co.uk/net2premhigh.aac?direct=false&aw_0_1st.d_a=true"
+   ]
+  },
+  {
+   "code": "gnn",
+   "name": "Greatest Hits Radio (The Scottish Borders & North Northumberland)",
+   "prem": 0,
+   "streams": [
+    "https://stream-al.hellorayo.co.uk/borders.aac?direct=true",
+    "https://stream-mz.hellorayo.co.uk/net2premhigh.aac?direct=false&aw_0_1st.d_a=true"
+   ]
+  },
+  {
+   "code": "ghx",
+   "name": "Greatest Hits Radio (West Norfolk)",
+   "prem": 0,
+   "streams": [
+    "https://stream-mz.hellorayo.co.uk/net2westnorfolk.aac?direct=true",
+    "https://stream-mz.hellorayo.co.uk/net2premhigh.aac?direct=false&aw_0_1st.d_a=true"
+   ]
+  },
+  {
+   "code": "gh2",
+   "name": "Greatest Hits Radio (West Yorkshire)",
+   "prem": 0,
+   "streams": [
+    "https://stream-mz.hellorayo.co.uk/magic828.aac?direct=true",
+    "https://stream-mz.hellorayo.co.uk/net2premhigh.aac?direct=false&aw_0_1st.d_a=true"
+   ]
+  },
+  {
+   "code": "gax",
+   "name": "Greatest Hits Radio (Wiltshire)",
+   "prem": 0,
+   "streams": [
+    "https://stream-mz.hellorayo.co.uk/net2bath.aac?direct=true",
+    "https://stream-mz.hellorayo.co.uk/net2premhigh.aac?direct=false&aw_0_1st.d_a=true"
+   ]
+  },
+  {
+   "code": "ghy",
+   "name": "Greatest Hits Radio (York and North Yorkshire)",
+   "prem": 0,
+   "streams": [
+    "https://stream-mz.hellorayo.co.uk/net2york.aac?direct=true",
+    "https://stream-mz.hellorayo.co.uk/net2premhigh.aac?direct=false&aw_0_1st.d_a=true"
+   ]
+  },
+  {
+   "code": "ghv",
+   "name": "Greatest Hits Radio (Yorkshire Coast)",
+   "prem": 0,
+   "streams": [
+    "https://stream-mz.hellorayo.co.uk/net2yorkshirecoast.aac?direct=true",
+    "https://stream-mz.hellorayo.co.uk/net2premhigh.aac?direct=false&aw_0_1st.d_a=true"
+   ]
+  },
+  {
+   "code": "gch",
+   "name": "Greatest Hits Radio Christmas",
+   "prem": 1,
+   "streams": [
+    "https://hls-prem.hellorayo.co.uk/pr_webcast4.aac/playlist.m3u8?direct=true",
+    "https://hls-prem.hellorayo.co.uk/pr_webcast4low.aac/playlist.m3u8?direct=true"
+   ]
+  },
+  {
+   "code": "grl",
+   "name": "Greatest Hits Radio Love",
+   "prem": 1,
+   "streams": [
+    "https://hls-prem.hellorayo.co.uk/sc_webcast10.aac/playlist.m3u8?direct=true",
+    "https://hls-prem.hellorayo.co.uk/sc_webcast10low.aac/playlist.m3u8?direct=true"
+   ]
+  },
+  {
+   "code": "t5h",
+   "name": "Greatest Hits Radio's Top 500",
+   "prem": 1,
+   "streams": [
+    "https://hls-prem.hellorayo.co.uk/sc_webcast1.aac/playlist.m3u8?direct=true",
+    "https://hls-prem.hellorayo.co.uk/sc_webcast1low.aac/playlist.m3u8?direct=true"
+   ]
+  },
+  {
+   "code": "g90",
+   "name": "Greatest Hits of the 90s",
+   "prem": 1,
+   "streams": [
+    "https://hls-prem.hellorayo.co.uk/ki_webcast10.aac/playlist.m3u8?direct=true",
+    "https://hls-prem.hellorayo.co.uk/ki_webcast10low.aac/playlist.m3u8?direct=true"
+   ]
+  },
+  {
+   "code": "prh",
+   "name": "Hair Metal Heroes",
+   "prem": 1,
+   "streams": [
+    "https://hls-prem.hellorayo.co.uk/pr_webcast8.aac/playlist.m3u8?direct=true",
+    "https://hls-prem.hellorayo.co.uk/pr_webcast8low.aac/playlist.m3u8?direct=true"
+   ]
+  },
+  {
+   "code": "abh",
+   "name": "Haven't Heard It For Ages",
+   "prem": 1,
+   "streams": [
+    "https://hls-prem.hellorayo.co.uk/ar_webcast5.aac/playlist.m3u8?direct=true",
+    "https://hls-prem.hellorayo.co.uk/ar_webcast5low.aac/playlist.m3u8?direct=true"
+   ]
+  },
+  {
+   "code": "hit",
+   "name": "Hits Radio",
+   "prem": 0,
+   "streams": [
+    "https://stream.apollo.audio/hit/hi/aac/?direct=true",
+    "https://stream-mz.hellorayo.co.uk/net1premhigh.aac?direct=false&aw_0_1st.d_a=true"
+   ]
+  },
+  {
+   "code": "hay",
+   "name": "Hits Radio (Ayrshire)",
+   "prem": 0,
+   "streams": [
+    "https://stream-mz.hellorayo.co.uk/net1ayrshire.aac?direct=true",
+    "https://stream-mz.hellorayo.co.uk/net1premhigh.aac?direct=false&aw_0_1st.d_a=true"
+   ]
+  },
+  {
+   "code": "hbn",
+   "name": "Hits Radio (Berkshire & North Hampshire)",
+   "prem": 0,
+   "streams": [
+    "https://stream-mz.hellorayo.co.uk/net1berkshire.aac?direct=true",
+    "https://stream-mz.hellorayo.co.uk/net1premhigh.aac?direct=false&aw_0_1st.d_a=true"
+   ]
+  },
+  {
+   "code": "hri",
+   "name": "Hits Radio (Birmingham)",
+   "prem": 0,
+   "streams": [
+    "https://stream-al.hellorayo.co.uk/freebirmingham.aac?direct=true",
+    "https://stream-mz.hellorayo.co.uk/net1premhigh.aac?direct=false&aw_0_1st.d_a=true"
+   ]
+  },
+  {
+   "code": "hrx",
+   "name": "Hits Radio (Black Country & Shropshire)",
+   "prem": 0,
+   "streams": [
+    "https://stream-al.hellorayo.co.uk/freeblackcountry.aac?direct=true",
+    "https://stream-mz.hellorayo.co.uk/net1premhigh.aac?direct=false&aw_0_1st.d_a=true"
+   ]
+  },
+  {
+   "code": "hbb",
+   "name": "Hits Radio (Bucks, Beds & Herts)",
+   "prem": 0,
+   "streams": [
+    "https://stream-mz.hellorayo.co.uk/net1bbh.aac?direct=true",
+    "https://stream-mz.hellorayo.co.uk/net1premhigh.aac?direct=false&aw_0_1st.d_a=true"
+   ]
+  },
+  {
+   "code": "hcb",
+   "name": "Hits Radio (Cambridgeshire)",
+   "prem": 0,
+   "streams": [
+    "https://stream-mz.hellorayo.co.uk/net1cambridgeshire.aac?direct=true",
+    "https://stream-mz.hellorayo.co.uk/net1premhigh.aac?direct=false&aw_0_1st.d_a=true"
+   ]
+  },
+  {
+   "code": "hcw",
+   "name": "Hits Radio (Cornwall)",
+   "prem": 0,
+   "streams": [
+    "https://stream-mz.hellorayo.co.uk/net1cornwall.aac?direct=true",
+    "https://stream-mz.hellorayo.co.uk/net1premhigh.aac?direct=false&aw_0_1st.d_a=true"
+   ]
+  },
+  {
+   "code": "hrc",
+   "name": "Hits Radio (Cumbria)",
+   "prem": 0,
+   "streams": [
+    "https://stream-mz.hellorayo.co.uk/net1carlisle.aac?direct=true",
+    "https://stream-mz.hellorayo.co.uk/net1premhigh.aac?direct=false&aw_0_1st.d_a=true"
+   ]
+  },
+  {
+   "code": "hdv",
+   "name": "Hits Radio (Devon)",
+   "prem": 0,
+   "streams": [
+    "https://stream-mz.hellorayo.co.uk/net1devon.aac?direct=true",
+    "https://stream-mz.hellorayo.co.uk/net1premhigh.aac?direct=false&aw_0_1st.d_a=true"
+   ]
+  },
+  {
+   "code": "hdo",
+   "name": "Hits Radio (Dorset)",
+   "prem": 0,
+   "streams": [
+    "https://stream-mz.hellorayo.co.uk/net1bournemouth.aac?direct=true",
+    "https://stream-mz.hellorayo.co.uk/net1premhigh.aac?direct=false&aw_0_1st.d_a=true"
+   ]
+  },
+  {
+   "code": "hru",
+   "name": "Hits Radio (East Midlands)",
+   "prem": 0,
+   "streams": [
+    "https://stream-al.hellorayo.co.uk/gem106.aac?direct=true",
+    "https://stream-mz.hellorayo.co.uk/net1premhigh.aac?direct=false&aw_0_1st.d_a=true"
+   ]
+  },
+  {
+   "code": "hrk",
+   "name": "Hits Radio (East Yorkshire and Northern Lincolnshire)",
+   "prem": 0,
+   "streams": [
+    "https://stream-mz.hellorayo.co.uk/viking.aac?direct=true",
+    "https://stream-mz.hellorayo.co.uk/net1premhigh.aac?direct=false&aw_0_1st.d_a=true"
+   ]
+  },
+  {
+   "code": "hed",
+   "name": "Hits Radio (Edinburgh)",
+   "prem": 0,
+   "streams": [
+    "https://stream-mz.hellorayo.co.uk/net1edinburgh.aac?direct=true",
+    "https://stream-mz.hellorayo.co.uk/net1premhigh.aac?direct=false&aw_0_1st.d_a=true"
+   ]
+  },
+  {
+   "code": "hex",
+   "name": "Hits Radio (Essex)",
+   "prem": 0,
+   "streams": [
+    "https://stream-mz.hellorayo.co.uk/net1essex.aac?direct=true",
+    "https://stream-mz.hellorayo.co.uk/net1premhigh.aac?direct=false&aw_0_1st.d_a=true"
+   ]
+  },
+  {
+   "code": "hgg",
+   "name": "Hits Radio (Glasgow)",
+   "prem": 0,
+   "streams": [
+    "https://stream-mz.hellorayo.co.uk/net1glasgow.aac?direct=true",
+    "https://stream-mz.hellorayo.co.uk/net1premhigh.aac?direct=false&aw_0_1st.d_a=true"
+   ]
+  },
+  {
+   "code": "hgl",
+   "name": "Hits Radio (Gloucestershire)",
+   "prem": 0,
+   "streams": [
+    "https://stream-mz.hellorayo.co.uk/net1gloucestershire.aac?direct=true",
+    "https://stream-mz.hellorayo.co.uk/net1premhigh.aac?direct=false&aw_0_1st.d_a=true"
+   ]
+  },
+  {
+   "code": "hrr",
+   "name": "Hits Radio (Herefordshire and Worcestershire)",
+   "prem": 0,
+   "streams": [
+    "https://stream-al.hellorayo.co.uk/freehereford.aac?direct=true",
+    "https://stream-mz.hellorayo.co.uk/net1premhigh.aac?direct=false&aw_0_1st.d_a=true"
+   ]
+  },
+  {
+   "code": "hkt",
+   "name": "Hits Radio (Kent)",
+   "prem": 0,
+   "streams": [
+    "https://stream-mz.hellorayo.co.uk/net1kent.aac?direct=true",
+    "https://stream-mz.hellorayo.co.uk/net1premhigh.aac?direct=false&aw_0_1st.d_a=true"
+   ]
+  },
+  {
+   "code": "hrg",
+   "name": "Hits Radio (Lancashire)",
+   "prem": 0,
+   "streams": [
+    "https://stream-mz.hellorayo.co.uk/rock.aac?direct=true",
+    "https://stream-mz.hellorayo.co.uk/net1premhigh.aac?direct=false&aw_0_1st.d_a=true"
+   ]
+  },
+  {
+   "code": "hli",
+   "name": "Hits Radio (Lincolnshire)",
+   "prem": 0,
+   "streams": [
+    "https://stream-mz.hellorayo.co.uk/net1lincoln.aac?direct=true",
+    "https://stream-mz.hellorayo.co.uk/net1premhigh.aac?direct=false&aw_0_1st.d_a=true"
+   ]
+  },
+  {
+   "code": "hrf",
+   "name": "Hits Radio (Liverpool)",
+   "prem": 0,
+   "streams": [
+    "https://stream-al.hellorayo.co.uk/city.aac?direct=true",
+    "https://stream-mz.hellorayo.co.uk/net1premhigh.aac?direct=false&aw_0_1st.d_a=true"
+   ]
+  },
+  {
+   "code": "hro",
+   "name": "Hits Radio (Norfolk)",
+   "prem": 0,
+   "streams": [
+    "https://stream-mz.hellorayo.co.uk/net1norfolk.aac?direct=true",
+    "https://stream-mz.hellorayo.co.uk/net1premhigh.aac?direct=false&aw_0_1st.d_a=true"
+   ]
+  },
+  {
+   "code": "hab",
+   "name": "Hits Radio (North East Scotland)",
+   "prem": 0,
+   "streams": [
+    "https://stream-mz.hellorayo.co.uk/net1northeastscotland.aac?direct=true",
+    "https://stream-mz.hellorayo.co.uk/net1premhigh.aac?direct=false&aw_0_1st.d_a=true"
+   ]
+  },
+  {
+   "code": "hrn",
+   "name": "Hits Radio (North East)",
+   "prem": 0,
+   "streams": [
+    "https://stream-mz.hellorayo.co.uk/metro.aac?direct=true",
+    "https://stream-mz.hellorayo.co.uk/net1premhigh.aac?direct=false&aw_0_1st.d_a=true"
+   ]
+  },
+  {
+   "code": "hin",
+   "name": "Hits Radio (North Scotland)",
+   "prem": 0,
+   "streams": [
+    "https://stream-mz.hellorayo.co.uk/net1northofscotland.aac?direct=true",
+    "https://stream-mz.hellorayo.co.uk/net1premhigh.aac?direct=false&aw_0_1st.d_a=true"
+   ]
+  },
+  {
+   "code": "hrd",
+   "name": "Hits Radio (North Wales)",
+   "prem": 0,
+   "streams": [
+    "https://stream-mz.hellorayo.co.uk/net1northwestwales.aac?direct=true",
+    "https://stream-mz.hellorayo.co.uk/net1premhigh.aac?direct=false&aw_0_1st.d_a=true"
+   ]
+  },
+  {
+   "code": "hry",
+   "name": "Hits Radio (North Yorkshire)",
+   "prem": 0,
+   "streams": [
+    "https://stream-mz.hellorayo.co.uk/net1northyorkshire.aac?direct=true",
+    "https://stream-mz.hellorayo.co.uk/net1premhigh.aac?direct=false&aw_0_1st.d_a=true"
+   ]
+  },
+  {
+   "code": "hnp",
+   "name": "Hits Radio (Northamptonshire)",
+   "prem": 0,
+   "streams": [
+    "https://stream-mz.hellorayo.co.uk/net1northamptonshire.aac?direct=true",
+    "https://stream-mz.hellorayo.co.uk/net1premhigh.aac?direct=false&aw_0_1st.d_a=true"
+   ]
+  },
+  {
+   "code": "hni",
+   "name": "Hits Radio (Northern Ireland)",
+   "prem": 0,
+   "streams": [
+    "https://stream-mz.hellorayo.co.uk/net1ni.aac?direct=true",
+    "https://stream-mz.hellorayo.co.uk/net1premhigh.aac?direct=false&aw_0_1st.d_a=true"
+   ]
+  },
+  {
+   "code": "hrq",
+   "name": "Hits Radio (Oxfordshire)",
+   "prem": 0,
+   "streams": [
+    "https://stream-mz.hellorayo.co.uk/net1oxford.aac?direct=true",
+    "https://stream-mz.hellorayo.co.uk/net1premhigh.aac?direct=false&aw_0_1st.d_a=true"
+   ]
+  },
+  {
+   "code": "hps",
+   "name": "Hits Radio (Peterborough, Stamford & Rutland)",
+   "prem": 0,
+   "streams": [
+    "https://stream-mz.hellorayo.co.uk/net1peterborough.aac?direct=true",
+    "https://stream-mz.hellorayo.co.uk/net1premhigh.aac?direct=false&aw_0_1st.d_a=true"
+   ]
+  },
+  {
+   "code": "hi3",
+   "name": "Hits Radio (South Coast)",
+   "prem": 0,
+   "streams": [
+    "https://stream-mz.hellorayo.co.uk/net1southcoast.aac?direct=true",
+    "https://stream-mz.hellorayo.co.uk/net1premhigh.aac?direct=false&aw_0_1st.d_a=true"
+   ]
+  },
+  {
+   "code": "hrv",
+   "name": "Hits Radio (South Wales)",
+   "prem": 0,
+   "streams": [
+    "https://stream-mz.hellorayo.co.uk/net1swansea.aac?direct=true",
+    "https://stream-mz.hellorayo.co.uk/net1premhigh.aac?direct=false&aw_0_1st.d_a=true"
+   ]
+  },
+  {
+   "code": "hra",
+   "name": "Hits Radio (South Yorkshire)",
+   "prem": 0,
+   "streams": [
+    "https://stream-al.hellorayo.co.uk/hallam.aac?direct=true",
+    "https://stream-mz.hellorayo.co.uk/net1premhigh.aac?direct=false&aw_0_1st.d_a=true"
+   ]
+  },
+  {
+   "code": "hrs",
+   "name": "Hits Radio (Staffordshire & Cheshire)",
+   "prem": 0,
+   "streams": [
+    "https://stream-mz.hellorayo.co.uk/net1stoke.aac?direct=true",
+    "https://stream-mz.hellorayo.co.uk/net1stoke.mp3?direct=true"
+   ]
+  },
+  {
+   "code": "hi5",
+   "name": "Hits Radio (Suffolk)",
+   "prem": 0,
+   "streams": [
+    "https://stream-mz.hellorayo.co.uk/net1suffolk.aac?direct=true",
+    "https://stream-mz.hellorayo.co.uk/net1premhigh.aac?direct=false&aw_0_1st.d_a=true"
+   ]
+  },
+  {
+   "code": "hse",
+   "name": "Hits Radio (Surrey & East Hampshire)",
+   "prem": 0,
+   "streams": [
+    "https://stream-mz.hellorayo.co.uk/net1surrey.aac?direct=true",
+    "https://stream-mz.hellorayo.co.uk/net1premhigh.aac?direct=false&aw_0_1st.d_a=true"
+   ]
+  },
+  {
+   "code": "hsx",
+   "name": "Hits Radio (Sussex)",
+   "prem": 0,
+   "streams": [
+    "https://stream-mz.hellorayo.co.uk/net1sussex.aac?direct=true",
+    "https://stream-mz.hellorayo.co.uk/net1premhigh.aac?direct=false&aw_0_1st.d_a=true"
+   ]
+  },
+  {
+   "code": "hsd",
+   "name": "Hits Radio (Swindon)",
+   "prem": 0,
+   "streams": [
+    "https://stream-mz.hellorayo.co.uk/net1swindon.aac?direct=true",
+    "https://stream-mz.hellorayo.co.uk/net1premhigh.aac?direct=false&aw_0_1st.d_a=true"
+   ]
+  },
+  {
+   "code": "hty",
+   "name": "Hits Radio (Tayside)",
+   "prem": 0,
+   "streams": [
+    "https://stream-mz.hellorayo.co.uk/net1tayside.aac?direct=true",
+    "https://stream-mz.hellorayo.co.uk/net1premhigh.aac?direct=false&aw_0_1st.d_a=true"
+   ]
+  },
+  {
+   "code": "hrt",
+   "name": "Hits Radio (Teesside)",
+   "prem": 0,
+   "streams": [
+    "https://stream-mz.hellorayo.co.uk/tfm.aac?direct=true",
+    "https://stream-mz.hellorayo.co.uk/net1premhigh.aac?direct=false&aw_0_1st.d_a=true"
+   ]
+  },
+  {
+   "code": "hrh",
+   "name": "Hits Radio (West Yorkshire)",
+   "prem": 0,
+   "streams": [
+    "https://stream-mz.hellorayo.co.uk/net1bradford.aac?direct=true",
+    "https://stream-mz.hellorayo.co.uk/net1premhigh.aac?direct=false&aw_0_1st.d_a=true"
+   ]
+  },
+  {
+   "code": "hrb",
+   "name": "Hits Radio (West of England)",
+   "prem": 0,
+   "streams": [
+    "https://stream-mz.hellorayo.co.uk/net1bristol.aac?direct=true",
+    "https://stream-mz.hellorayo.co.uk/net1premhigh.aac?direct=false&aw_0_1st.d_a=true"
+   ]
+  },
+  {
+   "code": "h00",
+   "name": "Hits Radio 00s",
+   "prem": 0,
+   "streams": [
+    "https://stream-al.hellorayo.co.uk/hitsradio00s.aac?direct=true",
+    "https://stream-al.hellorayo.co.uk/hitsradio00s_premhigh.aac?direct=false&aw_0_1st.d_a=true"
+   ]
+  },
+  {
+   "code": "h10",
+   "name": "Hits Radio 10s",
+   "prem": 1,
+   "streams": [
+    "https://hls-prem.hellorayo.co.uk/sc_webcast5.aac/playlist.m3u8?direct=true",
+    "https://hls-prem.hellorayo.co.uk/sc_webcast5.aac/playlist.m3u8?direct=true"
+   ]
+  },
+  {
+   "code": "h90",
+   "name": "Hits Radio 90s",
+   "prem": 0,
+   "streams": [
+    "https://stream-al.hellorayo.co.uk/hitsradio90s.aac?direct=true",
+    "https://stream-al.hellorayo.co.uk/hitsradio90s_premhigh.aac?direct=false&aw_0_1st.d_a=true"
+   ]
+  },
+  {
+   "code": "hch",
+   "name": "Hits Radio Chilled",
+   "prem": 0,
+   "streams": [
+    "https://stream-mz.hellorayo.co.uk/magicchilled.aac?direct=true",
+    "https://stream-mz.hellorayo.co.uk/magicchilled_premhigh.aac?direct=false&aw_0_1st.d_a=true"
+   ]
+  },
+  {
+   "code": "htt",
+   "name": "Hits Radio Country",
+   "prem": 1,
+   "streams": [
+    "https://hls-prem.hellorayo.co.uk/jz_webcast19.aac/playlist.m3u8?direct=true",
+    "https://hls-prem.hellorayo.co.uk/jz_webcast19.aac/playlist.m3u8?direct=true"
+   ]
+  },
+  {
+   "code": "hda",
+   "name": "Hits Radio Dance",
+   "prem": 1,
+   "streams": [
+    "https://hls-prem.hellorayo.co.uk/kr_webcast13.aac/playlist.m3u8?direct=true",
+    "https://hls-prem.hellorayo.co.uk/kr_webcast13.aac/playlist.m3u8?direct=true"
+   ]
+  },
+  {
+   "code": "hi4",
+   "name": "Hits Radio Pride",
+   "prem": 0,
+   "streams": [
+    "https://stream-al.hellorayo.co.uk/hitsradiopride.aac?direct=true",
+    "https://stream-al.hellorayo.co.uk/hitsradiopride_premhigh.aac?direct=false&aw_0_1st.d_a=true"
+   ]
+  },
+  {
+   "code": "prt",
+   "name": "In Concert",
+   "prem": 1,
+   "streams": [
+    "https://hls-prem.hellorayo.co.uk/pr_webcast18.aac/playlist.m3u8?direct=true",
+    "https://hls-prem.hellorayo.co.uk/pr_webcast18low.aac/playlist.m3u8?direct=true"
+   ]
+  },
+  {
+   "code": "scm",
+   "name": "In The Park - Classical",
+   "prem": 1,
+   "streams": [
+    "https://hls-prem.hellorayo.co.uk/sc_webcast12.aac/playlist.m3u8?direct=true",
+    "https://hls-prem.hellorayo.co.uk/sc_webcast12low.aac/playlist.m3u8?direct=true"
+   ]
+  },
+  {
+   "code": "jaz",
+   "name": "Jazz FM",
+   "prem": 0,
+   "streams": [
+    "https://stream-al.hellorayo.co.uk/jazzhigh.aac?direct=true",
+    "https://stream-al.hellorayo.co.uk/jazz_premhigh.aac?direct=false&aw_0_1st.d_a=true"
+   ]
+  },
+  {
+   "code": "jfc",
+   "name": "Jazz FM Christmas",
+   "prem": 1,
+   "streams": [
+    "https://hls-prem.hellorayo.co.uk/jz_webcast12.aac/playlist.m3u8?direct=true",
+    "https://hls-prem.hellorayo.co.uk/jz_webcast12low.aac/playlist.m3u8?direct=true"
+   ]
+  },
+  {
+   "code": "jps",
+   "name": "Jazz FM Presents Soul",
+   "prem": 1,
+   "streams": [
+    "https://hls-prem.hellorayo.co.uk/jz_webcast11.aac/playlist.m3u8?direct=true",
+    "https://hls-prem.hellorayo.co.uk/jz_webcast11low.aac/playlist.m3u8?direct=true"
+   ]
+  },
+  {
+   "code": "jpb",
+   "name": "Jazz FM Presents the Blues",
+   "prem": 1,
+   "streams": [
+    "https://hls-prem.hellorayo.co.uk/jz_webcast7.aac/playlist.m3u8?direct=true",
+    "https://hls-prem.hellorayo.co.uk/jz_webcast7low.aac/playlist.m3u8?direct=true"
+   ]
+  },
+  {
+   "code": "jfg",
+   "name": "Jazz FM's Greatest",
+   "prem": 1,
+   "streams": [
+    "https://hls-prem.hellorayo.co.uk/jz_webcast4.aac/playlist.m3u8?direct=true",
+    "https://hls-prem.hellorayo.co.uk/jz_webcast4low.aac/playlist.m3u8?direct=true"
+   ]
+  },
+  {
+   "code": "jzs",
+   "name": "Jazz Funk Party",
+   "prem": 1,
+   "streams": [
+    "https://hls-prem.hellorayo.co.uk/jz_webcast18.aac/playlist.m3u8?direct=true",
+    "https://hls-prem.hellorayo.co.uk/jz_webcast18low.aac/playlist.m3u8?direct=true"
+   ]
+  },
+  {
+   "code": "thr",
+   "name": "Joe Elliott - This Is How I Roll",
+   "prem": 1,
+   "streams": [
+    "https://hls-prem.hellorayo.co.uk/pr_webcast16.aac/playlist.m3u8?direct=true",
+    "https://hls-prem.hellorayo.co.uk/pr_webcast16low.aac/playlist.m3u8?direct=true"
+   ]
+  },
+  {
+   "code": "kab",
+   "name": "KISS Afrobeats",
+   "prem": 1,
+   "streams": [
+    "https://hls-prem.hellorayo.co.uk/jz_webcast9.aac/playlist.m3u8?direct=true",
+    "https://hls-prem.hellorayo.co.uk/jz_webcast9low.aac/playlist.m3u8?direct=true"
+   ]
+  },
+  {
+   "code": "kbs",
+   "name": "KISS BLISS",
+   "prem": 1,
+   "streams": [
+    "https://hls-prem.hellorayo.co.uk/ki_webcast4.aac/playlist.m3u8?direct=true",
+    "https://hls-prem.hellorayo.co.uk/ki_webcast4low.aac/playlist.m3u8?direct=true"
+   ]
+  },
+  {
+   "code": "ki5",
+   "name": "KISS DANCE",
+   "prem": 0,
+   "streams": [
+    "https://live-bauerkiss.sharp-stream.com/kissdance.aac?direct=true",
+    "https://live-bauerkiss.sharp-stream.com/kissdance_premhigh.aac?direct=false"
+   ]
+  },
+  {
+   "code": "kdb",
+   "name": "KISS Drum and Bass",
+   "prem": 1,
+   "streams": [
+    "https://hls-prem.hellorayo.co.uk/kr_webcast16.aac/playlist.m3u8?direct=true",
+    "https://hls-prem.hellorayo.co.uk/kr_webcast16low.aac/playlist.m3u8?direct=true"
+   ]
+  },
+  {
+   "code": "ki4",
+   "name": "KISS GARAGE",
+   "prem": 1,
+   "streams": [
+    "https://hls-prem.hellorayo.co.uk/sc_webcast6.aac/playlist.m3u8?direct=true",
+    "https://hls-prem.hellorayo.co.uk/sc_webcast6low.aac/playlist.m3u8?direct=true"
+   ]
+  },
+  {
+   "code": "kii",
+   "name": "KISS Ibiza 30",
+   "prem": 1,
+   "streams": [
+    "https://hls-prem.hellorayo.co.uk/ki_webcast3.aac/playlist.m3u8?direct=true",
+    "https://hls-prem.hellorayo.co.uk/ki_webcast3low.aac/playlist.m3u8?direct=true"
+   ]
+  },
+  {
+   "code": "kkp",
+   "name": "KISS K Pop",
+   "prem": 1,
+   "streams": [
+    "https://hls-prem.hellorayo.co.uk/sc_webcast13.aac/playlist.m3u8?direct=true",
+    "https://hls-prem.hellorayo.co.uk/sc_webcast13.aac/playlist.m3u8?direct=true"
+   ]
+  },
+  {
+   "code": "kil",
+   "name": "KISS Latin (18+)",
+   "prem": 1,
+   "streams": [
+    "https://hls-prem.hellorayo.co.uk/sc_webcast14.aac/playlist.m3u8?direct=true",
+    "https://hls-prem.hellorayo.co.uk/sc_webcast14low.aac/playlist.m3u8?direct=true"
+   ]
+  },
+  {
+   "code": "kir",
+   "name": "KISS R&B",
+   "prem": 1,
+   "streams": [
+    "https://hls-prem.hellorayo.co.uk/kr_webcast19.aac/playlist.m3u8?direct=true",
+    "https://hls-prem.hellorayo.co.uk/kr_webcast19low.aac/playlist.m3u8?direct=true"
+   ]
+  },
+  {
+   "code": "ki3",
+   "name": "KISS XTRA",
+   "prem": 0,
+   "streams": [
+    "https://live-bauerkiss.sharp-stream.com/kissfresh.aac?direct=true",
+    "https://live-bauerkiss.sharp-stream.com/kissfresh_premhigh.aac?direct=false"
+   ]
+  },
+  {
+   "code": "kim",
+   "name": "KISS in the Mix",
+   "prem": 1,
+   "streams": [
+    "https://hls-prem.hellorayo.co.uk/ki_webcast8.aac/playlist.m3u8?direct=true",
+    "https://hls-prem.hellorayo.co.uk/ki_webcast8low.aac/playlist.m3u8?direct=true"
+   ]
+  },
+  {
+   "code": "ksm",
+   "name": "KISSMAS Office Party",
+   "prem": 1,
+   "streams": [
+    "https://hls-prem.hellorayo.co.uk/ki_webcast14.aac/playlist.m3u8?direct=true",
+    "https://hls-prem.hellorayo.co.uk/ki_webcast14low.aac/playlist.m3u8?direct=true"
+   ]
+  },
+  {
+   "code": "ki2",
+   "name": "KISSTORY",
+   "prem": 0,
+   "streams": [
+    "https://live-bauerkiss.sharp-stream.com/kisstory.aac?direct=true",
+    "https://live-bauerkiss.sharp-stream.com/kisstory_premhigh.aac?direct=false"
+   ]
+  },
+  {
+   "code": "kt0",
+   "name": "KISSTORY 00s",
+   "prem": 1,
+   "streams": [
+    "https://hls-prem.hellorayo.co.uk/ki_webcast2.aac/playlist.m3u8?direct=true",
+    "https://hls-prem.hellorayo.co.uk/ki_webcast2low.aac/playlist.m3u8?direct=true"
+   ]
+  },
+  {
+   "code": "ki8",
+   "name": "KISSTORY 80s",
+   "prem": 1,
+   "streams": [
+    "https://hls-prem.hellorayo.co.uk/ki_webcast6.aac/playlist.m3u8?direct=true",
+    "https://hls-prem.hellorayo.co.uk/ki_webcast6low.aac/playlist.m3u8?direct=true"
+   ]
+  },
+  {
+   "code": "kt9",
+   "name": "KISSTORY 90s",
+   "prem": 1,
+   "streams": [
+    "https://hls-prem.hellorayo.co.uk/ki_webcast1.aac/playlist.m3u8?direct=true",
+    "https://hls-prem.hellorayo.co.uk/ki_webcast1low.aac/playlist.m3u8?direct=true"
+   ]
+  },
+  {
+   "code": "kth",
+   "name": "KISSTORY Hip Hop",
+   "prem": 1,
+   "streams": [
+    "https://hls-prem.hellorayo.co.uk/ki_webcast7.aac/playlist.m3u8?direct=true",
+    "https://hls-prem.hellorayo.co.uk/ki_webcast7low.aac/playlist.m3u8?direct=true"
+   ]
+  },
+  {
+   "code": "ktb",
+   "name": "KISSTORY R&B",
+   "prem": 0,
+   "streams": [
+    "https://live-bauerkiss.sharp-stream.com/kisstoryrb.aac?direct=true",
+    "https://live-bauerkiss.sharp-stream.com/kisstoryrb_premhigh.aac?direct=false"
+   ]
+  },
+  {
+   "code": "kts",
+   "name": "KISSTORY Slow Jams",
+   "prem": 1,
+   "streams": [
+    "https://hls-prem.hellorayo.co.uk/ki_webcast5.aac/playlist.m3u8?direct=true",
+    "https://hls-prem.hellorayo.co.uk/ki_webcast5low.aac/playlist.m3u8?direct=true"
+   ]
+  },
+  {
+   "code": "ktt",
+   "name": "KISSTORY Trance",
+   "prem": 1,
+   "streams": [
+    "https://hls-prem.hellorayo.co.uk/ki_webcast9.aac/playlist.m3u8?direct=true",
+    "https://hls-prem.hellorayo.co.uk/ki_webcast9low.aac/playlist.m3u8?direct=true"
+   ]
+  },
+  {
+   "code": "ker",
+   "name": "Kerrang! Radio",
+   "prem": 0,
+   "streams": [
+    "https://stream-al.hellorayo.co.uk/kerrang.aac?direct=true",
+    "https://stream-al.hellorayo.co.uk/kerrang_premhigh.aac?direct=false&aw_0_1st.d_a=true"
+   ]
+  },
+  {
+   "code": "krq",
+   "name": "Kerrang! Radio Unleashed",
+   "prem": 1,
+   "streams": [
+    "https://hls-prem.hellorayo.co.uk/kr_webcast15.aac/playlist.m3u8?direct=true",
+    "https://hls-prem.hellorayo.co.uk/kr_webcast15low.aac/playlist.m3u8?direct=true"
+   ]
+  },
+  {
+   "code": "krg",
+   "name": "Klassic Kerrang! Radio",
+   "prem": 1,
+   "streams": [
+    "https://hls-prem.hellorayo.co.uk/kr_webcast7.aac/playlist.m3u8?direct=true",
+    "https://hls-prem.hellorayo.co.uk/kr_webcast7low.aac/playlist.m3u8?direct=true"
+   ]
+  },
+  {
+   "code": "mf1",
+   "name": "MFR",
+   "prem": 0,
+   "streams": [
+    "https://stream-mz.hellorayo.co.uk/mfrfm.aac?direct=true",
+    "https://stream-mz.hellorayo.co.uk/mfrfm.mp3?direct=true"
+   ]
+  },
+  {
+   "code": "mbb",
+   "name": "Magic Boybands",
+   "prem": 1,
+   "streams": [
+    "https://hls-prem.hellorayo.co.uk/jz_webcast10.aac/playlist.m3u8?direct=true",
+    "https://hls-prem.hellorayo.co.uk/jz_webcast10low.aac/playlist.m3u8?direct=true"
+   ]
+  },
+  {
+   "code": "mca",
+   "name": "Magic Christmas",
+   "prem": 0,
+   "streams": [
+    "https://stream-mz.hellorayo.co.uk/magicchristmas.aac?direct=true",
+    "https://stream-mz.hellorayo.co.uk/magicchristmas_premhigh.aac?direct=true&aw_0_1st.d_a=true"
+   ]
+  },
+  {
+   "code": "mrs",
+   "name": "Magic Classical",
+   "prem": 0,
+   "streams": [
+    "https://stream-mz.hellorayo.co.uk/scalahigh.aac?direct=true",
+    "https://stream-mz.hellorayo.co.uk/scala_premhigh.aac?direct=true&aw_0_1st.d_a=true"
+   ]
+  },
+  {
+   "code": "mcl",
+   "name": "Magic Classical Carols",
+   "prem": 1,
+   "streams": [
+    "https://hls-prem.hellorayo.co.uk/jz_webcast1.aac/playlist.m3u8?direct=true",
+    "https://hls-prem.hellorayo.co.uk/jz_webcast1low.aac/playlist.m3u8?direct=true"
+   ]
+  },
+  {
+   "code": "mas",
+   "name": "Magic Classical Christmas",
+   "prem": 1,
+   "streams": [
+    "https://hls-prem.hellorayo.co.uk/ki_webcast11.aac/playlist.m3u8?direct=true",
+    "https://hls-prem.hellorayo.co.uk/ki_webcast11low.aac/playlist.m3u8?direct=true"
+   ]
+  },
+  {
+   "code": "mgp",
+   "name": "Magic Girl Power",
+   "prem": 1,
+   "streams": [
+    "https://hls-prem.hellorayo.co.uk/sc_webcast4.aac/playlist.m3u8?direct=true",
+    "https://hls-prem.hellorayo.co.uk/sc_webcast4low.aac/playlist.m3u8?direct=true"
+   ]
+  },
+  {
+   "code": "mmu",
+   "name": "Magic Musicals",
+   "prem": 0,
+   "streams": [
+    "https://stream-mz.hellorayo.co.uk/magicmusicalshigh.aac?direct=true",
+    "https://stream-mz.hellorayo.co.uk/magicatthemusicals_premhigh.aac?direct=true&aw_0_1st.d_a=true"
+   ]
+  },
+  {
+   "code": "mpb",
+   "name": "Magic Power Ballads",
+   "prem": 1,
+   "streams": [
+    "https://hls-prem.hellorayo.co.uk/jz_webcast2.aac/playlist.m3u8?direct=true",
+    "https://hls-prem.hellorayo.co.uk/jz_webcast2low.aac/playlist.m3u8?direct=true"
+   ]
+  },
+  {
+   "code": "mag",
+   "name": "Magic Radio",
+   "prem": 0,
+   "streams": [
+    "https://stream.apollo.audio/mag/hi/aac/?direct=true",
+    "https://stream-mz.hellorayo.co.uk/magicradio_premhigh.aac?direct=true&aw_0_1st.d_a=true"
+   ]
+  },
+  {
+   "code": "mgt",
+   "name": "Magic Radio Glowtime",
+   "prem": 1,
+   "streams": [
+    "https://hls-prem.hellorayo.co.uk/sc_webcast20.aac/playlist.m3u8?direct=true",
+    "https://hls-prem.hellorayo.co.uk/sc_webcast20low.aac/playlist.m3u8?direct=true"
+   ]
+  },
+  {
+   "code": "mre",
+   "name": "Magic Radio's Best Song Ever",
+   "prem": 1,
+   "streams": [
+    "https://hls-prem.hellorayo.co.uk/kr_webcast5.aac/playlist.m3u8?direct=true",
+    "https://hls-prem.hellorayo.co.uk/kr_webcast5low.aac/playlist.m3u8?direct=true"
+   ]
+  },
+  {
+   "code": "msd",
+   "name": "Magic Slow Dance",
+   "prem": 1,
+   "streams": [
+    "https://hls-prem.hellorayo.co.uk/jz_webcast20.aac/playlist.m3u8?direct=true",
+    "https://hls-prem.hellorayo.co.uk/jz_webcast20low.aac/playlist.m3u8?direct=true"
+   ]
+  },
+  {
+   "code": "mso",
+   "name": "Magic Soul",
+   "prem": 0,
+   "streams": [
+    "https://stream-mz.hellorayo.co.uk/magicsoul.aac?direct=true",
+    "https://stream-mz.hellorayo.co.uk/magicsoul_premhigh.aac?direct=true&aw_0_1st.d_a=true"
+   ]
+  },
+  {
+   "code": "msf",
+   "name": "Magic Soul Floor Fillers",
+   "prem": 1,
+   "streams": [
+    "https://hls-prem.hellorayo.co.uk/jz_webcast8.aac/playlist.m3u8?direct=true",
+    "https://hls-prem.hellorayo.co.uk/jz_webcast8low.aac/playlist.m3u8?direct=true"
+   ]
+  },
+  {
+   "code": "mov",
+   "name": "Magic at the Movies",
+   "prem": 1,
+   "streams": [
+    "https://hls-prem.hellorayo.co.uk/sc_webcast17.aac/playlist.m3u8?direct=true",
+    "https://hls-prem.hellorayo.co.uk/sc_webcast17low.aac/playlist.m3u8?direct=true"
+   ]
+  },
+  {
+   "code": "mel",
+   "name": "Mellow Magic",
+   "prem": 0,
+   "streams": [
+    "https://stream-mz.hellorayo.co.uk/magicmellow.aac?direct=true",
+    "https://stream-mz.hellorayo.co.uk/magicmellow_premhigh.aac?direct=true&aw_0_1st.d_a=true"
+   ]
+  },
+  {
+   "code": "scl",
+   "name": "Mindfulness Music",
+   "prem": 1,
+   "streams": [
+    "https://hls-prem.hellorayo.co.uk/sc_webcast11.aac/playlist.m3u8?direct=true",
+    "https://hls-prem.hellorayo.co.uk/sc_webcast11low.aac/playlist.m3u8?direct=true"
+   ]
+  },
+  {
+   "code": "sch",
+   "name": "Movie Blockbusters",
+   "prem": 1,
+   "streams": [
+    "https://hls-prem.hellorayo.co.uk/sc_webcast7.aac/playlist.m3u8?direct=true",
+    "https://hls-prem.hellorayo.co.uk/sc_webcast7low.aac/playlist.m3u8?direct=true"
+   ]
+  },
+  {
+   "code": "no1",
+   "name": "Northsound 1",
+   "prem": 0,
+   "streams": [
+    "https://stream-mz.hellorayo.co.uk/northsound1.aac?direct=true",
+    "https://stream-mz.hellorayo.co.uk/northsound1.mp3?direct=true"
+   ]
+  },
+  {
+   "code": "nmk",
+   "name": "Nu Metal",
+   "prem": 1,
+   "streams": [
+    "https://hls-prem.hellorayo.co.uk/kr_webcast10.aac/playlist.m3u8?direct=true",
+    "https://hls-prem.hellorayo.co.uk/kr_webcast10low.aac/playlist.m3u8?direct=true"
+   ]
+  },
+  {
+   "code": "iot",
+   "name": "Off The Ball",
+   "prem": 0,
+   "streams": [
+    "https://live-bauerie.sharp-stream.com/OTB",
+    "https://live-bauerie.sharp-stream.com/OTB"
+   ]
+  },
+  {
+   "code": "scj",
+   "name": "Peaceful Piano",
+   "prem": 1,
+   "streams": [
+    "https://hls-prem.hellorayo.co.uk/sc_webcast9.aac/playlist.m3u8?direct=true",
+    "https://hls-prem.hellorayo.co.uk/sc_webcast9low.aac/playlist.m3u8?direct=true"
+   ]
+  },
+  {
+   "code": "prs",
+   "name": "Planet Rockstock 10",
+   "prem": 1,
+   "streams": [
+    "https://hls-prem.hellorayo.co.uk/pr_webcast17.aac/playlist.m3u8?direct=true",
+    "https://hls-prem.hellorayo.co.uk/pr_webcast17low.aac/playlist.m3u8?direct=true"
+   ]
+  },
+  {
+   "code": "ppa",
+   "name": "Pop Punk Anthems",
+   "prem": 1,
+   "streams": [
+    "https://hls-prem.hellorayo.co.uk/kr_webcast17.aac/playlist.m3u8?direct=true",
+    "https://hls-prem.hellorayo.co.uk/kr_webcast17low.aac/playlist.m3u8?direct=true"
+   ]
+  },
+  {
+   "code": "prm",
+   "name": "Power Anthems",
+   "prem": 1,
+   "streams": [
+    "https://hls-prem.hellorayo.co.uk/pr_webcast13.aac/playlist.m3u8?direct=true",
+    "https://hls-prem.hellorayo.co.uk/pr_webcast13low.aac/playlist.m3u8?direct=true"
+   ]
+  },
+  {
+   "code": "rmd",
+   "name": "Red FM Dance",
+   "prem": 0,
+   "streams": [
+    "https://live-bauerie.sharp-stream.com/DNCCRK?aw_0_1st.playerId=BMIE_Rayo"
+   ]
+  },
+  {
+   "code": "rfo",
+   "name": "Red FM OldSkool",
+   "prem": 0,
+   "streams": [
+    "https://live-bauerie.sharp-stream.com/RNBCRK?aw_0_1st.playerId=BMIE_Rayo"
+   ]
+  },
+  {
+   "code": "jzm",
+   "name": "Relax with Jazz",
+   "prem": 1,
+   "streams": [
+    "https://hls-prem.hellorayo.co.uk/jz_webcast13.aac/playlist.m3u8?direct=true",
+    "https://hls-prem.hellorayo.co.uk/jz_webcast13low.aac/playlist.m3u8?direct=true"
+   ]
+  },
+  {
+   "code": "jzo",
+   "name": "Robbie Vincent's Music Garden Party",
+   "prem": 1,
+   "streams": [
+    "https://hls-prem.hellorayo.co.uk/jz_webcast15.aac/playlist.m3u8?direct=true",
+    "https://hls-prem.hellorayo.co.uk/jz_webcast15low.aac/playlist.m3u8?direct=true"
+   ]
+  },
+  {
+   "code": "prk",
+   "name": "Rock Ballads",
+   "prem": 1,
+   "streams": [
+    "https://hls-prem.hellorayo.co.uk/pr_webcast11.aac/playlist.m3u8?direct=true",
+    "https://hls-prem.hellorayo.co.uk/pr_webcast11low.aac/playlist.m3u8?direct=true"
+   ]
+  },
+  {
+   "code": "sp0",
+   "name": "SPIN 00s",
+   "prem": 0,
+   "streams": [
+    "https://live-bauerie.sharp-stream.com/00SDUB?aw_0_1st.playerId=BMIE_HelixBeta"
+   ]
+  },
+  {
+   "code": "ikp",
+   "name": "SPIN K-Pop",
+   "prem": 0,
+   "streams": [
+    "https://live-bauerie-asus4.sharp-stream.com/KPOPAAC?aw_0_1st.playerId=BMIE_Rayo",
+    "https://live-bauerie-asus4.sharp-stream.com/KPOPAAC?aw_0_1st.playerId=BMIE_Rayo"
+   ]
+  },
+  {
+   "code": "sma",
+   "name": "Simon Mayo's Album Tracks",
+   "prem": 1,
+   "streams": [
+    "https://hls-prem.hellorayo.co.uk/sc_webcast2.aac/playlist.m3u8?direct=true",
+    "https://hls-prem.hellorayo.co.uk/sc_webcast2low.aac/playlist.m3u8?direct=true"
+   ]
+  },
+  {
+   "code": "krv",
+   "name": "Skate Rock",
+   "prem": 1,
+   "streams": [
+    "https://hls-prem.hellorayo.co.uk/kr_webcast20.aac/playlist.m3u8?direct=true",
+    "https://hls-prem.hellorayo.co.uk/kr_webcast20low.aac/playlist.m3u8?direct=true"
+   ]
+  },
+  {
+   "code": "pri",
+   "name": "Stateside",
+   "prem": 1,
+   "streams": [
+    "https://hls-prem.hellorayo.co.uk/pr_webcast9.aac/playlist.m3u8?direct=true",
+    "https://hls-prem.hellorayo.co.uk/pr_webcast9low.aac/playlist.m3u8?direct=true"
+   ]
+  },
+  {
+   "code": "ta1",
+   "name": "Tay FM",
+   "prem": 0,
+   "streams": [
+    "https://stream-mz.hellorayo.co.uk/tayfm.aac?direct=true",
+    "https://stream-mz.hellorayo.co.uk/tayfm.mp3?direct=true"
+   ]
+  },
+  {
+   "code": "scp",
+   "name": "The Jukebox",
+   "prem": 1,
+   "streams": [
+    "https://hls-prem.hellorayo.co.uk/sc_webcast15.aac/playlist.m3u8?direct=true",
+    "https://hls-prem.hellorayo.co.uk/sc_webcast15low.aac/playlist.m3u8?direct=true"
+   ]
+  },
+  {
+   "code": "krl",
+   "name": "The Moshpit",
+   "prem": 1,
+   "streams": [
+    "https://hls-prem.hellorayo.co.uk/kr_webcast12.aac/playlist.m3u8?direct=true",
+    "https://hls-prem.hellorayo.co.uk/kr_webcast12low.aac/playlist.m3u8?direct=true"
+   ]
+  },
+  {
+   "code": "prg",
+   "name": "The Prog Lab",
+   "prem": 1,
+   "streams": [
+    "https://hls-prem.hellorayo.co.uk/pr_webcast7.aac/playlist.m3u8?direct=true",
+    "https://hls-prem.hellorayo.co.uk/pr_webcast7low.aac/playlist.m3u8?direct=true"
+   ]
+  },
+  {
+   "code": "scq",
+   "name": "The Study Space",
+   "prem": 1,
+   "streams": [
+    "https://hls-prem.hellorayo.co.uk/sc_webcast16.aac/playlist.m3u8?direct=true",
+    "https://hls-prem.hellorayo.co.uk/sc_webcast16low.aac/playlist.m3u8?direct=true"
+   ]
+  },
+  {
+   "code": "2yd",
+   "name": "This Is Download",
+   "prem": 1,
+   "streams": [
+    "https://hls-prem.hellorayo.co.uk/pr_webcast5.aac/playlist.m3u8?direct=true",
+    "https://hls-prem.hellorayo.co.uk/pr_webcast5low.aac/playlist.m3u8?direct=true"
+   ]
+  },
+  {
+   "code": "abt",
+   "name": "Through The Decades",
+   "prem": 1,
+   "streams": [
+    "https://hls-prem.hellorayo.co.uk/ar_webcast4.aac/playlist.m3u8?direct=true",
+    "https://hls-prem.hellorayo.co.uk/ar_webcast4low.aac/playlist.m3u8?direct=true"
+   ]
+  },
+  {
+   "code": "tf0",
+   "name": "Today FM 00s",
+   "prem": 0,
+   "streams": [
+    "https://live-bauerie-ie.sharp-stream.com/TD00?aw_0_1st.playerId=BMIE_Rayo&direct=true"
+   ]
+  },
+  {
+   "code": "tfb",
+   "name": "Today FM Block Rockin Beats",
+   "prem": 0,
+   "streams": [
+    "https://live-bauerie.sharp-stream.com/TDBLOCK?aw_0_1st.playerId=BMIE_HelixBeta&direct=true"
+   ]
+  },
+  {
+   "code": "tfc",
+   "name": "Today FM Country Hits",
+   "prem": 0,
+   "streams": [
+    "https://live-bauerie-ie.sharp-stream.com/GLCOUNTRYAAC?aw_0_1st.playerId=BMIE_Rayo"
+   ]
+  },
+  {
+   "code": "tfr",
+   "name": "Today FM Rocks",
+   "prem": 0,
+   "streams": [
+    "https://live-bauerie-ie.sharp-stream.com/TDROCK?aw_0_1st.playerId=BMIE_HelixBeta&direct=true"
+   ]
+  },
+  {
+   "code": "prj",
+   "name": "UK Rocks",
+   "prem": 1,
+   "streams": [
+    "https://hls-prem.hellorayo.co.uk/pr_webcast10.aac/playlist.m3u8?direct=true",
+    "https://hls-prem.hellorayo.co.uk/pr_webcast10low.aac/playlist.m3u8?direct=true"
+   ]
+  },
+  {
+   "code": "pru",
+   "name": "Workday Rocks",
+   "prem": 1,
+   "streams": [
+    "https://hls-prem.hellorayo.co.uk/pr_webcast19.aac/playlist.m3u8?direct=true",
+    "https://hls-prem.hellorayo.co.uk/pr_webcast19low.aac/playlist.m3u8?direct=true"
+   ]
+  },
+  {
+   "code": "htr",
+   "name": "heat Radio",
+   "prem": 0,
+   "streams": [
+    "https://stream-al.hellorayo.co.uk/heat.aac?direct=true",
+    "https://stream-al.hellorayo.co.uk/heat_premhigh.aac?direct=false&aw_0_1st.d_a=true"
+   ]
+  },
+  {
+   "code": "ir0",
+   "name": "iRadio 00s",
+   "prem": 0,
+   "streams": [
+    "https://live-bauerie-ie.sharp-stream.com/00SATH?aw_0_1st.playerId=BMIE_HelixBeta"
+   ]
+  }
+ ],
+ "broken_only": [
+  {
+   "code": "hrj",
+   "name": "Hits Radio (Coventry & Warwickshire)",
+   "prem": 0,
+   "streams": [
+    "https://stream-al.hellorayo.co.uk/freecoventry.aac?direct=true",
+    "https://stream-mz.hellorayo.co.uk/net1premhigh.aac?direct=false&aw_0_1st.d_a=true"
+   ]
+  }
+ ]
+}
