@@ -1,11 +1,1804 @@
 [
  {
-  "name": "",
-  "site": "http://schema.org/WebPage",
-  "host": "schema.org",
+  "name": "Long Service Award",
+  "site": "",
+  "host": "",
   "hba": "https://www.hbauk.com/hbamemberstation/kingston-hospital-radio-2/",
   "found": [],
   "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "",
+  "host": "",
+  "hba": "https://www.hbauk.com/hbamemberstation/hba-associate-membership/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "",
+  "host": "",
+  "hba": "https://www.hbauk.com/hbamemberstation/royal-hospital-chelsea/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "http://www.radiohillingdon.com",
+  "host": "radiohillingdon.com",
+  "hba": "https://www.hbauk.com/hbamemberstation/radio-hillingdon/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": true,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "https://www.rhbonline.org.uk/",
+  "host": "rhbonline.org.uk",
+  "hba": "https://www.hbauk.com/hbamemberstation/radio-hospitals-blackburn/",
+  "found": [
+   "http://www.rhbonline.org.uk/stream",
+   "https://www.rhbonline.org.uk/stream",
+   "https://apollo.shoutca.st/tunein/rhb.pls",
+   "https://apollo.shoutca.st/system/images/tunein-pls.png",
+   "https://apollo.shoutca.st/tunein/rhb.asx",
+   "https://apollo.shoutca.st/system/images/tunein-asx.png"
+  ],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": true,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "",
+  "host": "",
+  "hba": "https://www.hbauk.com/hbamemberstation/trustam-hospital-radio-for-doncaster-and-bassetlaw/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "",
+  "host": "",
+  "hba": "https://www.hbauk.com/hbamemberstation/dudley-hospital-radio-2/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "https://www.hrreading.org.uk",
+  "host": "hrreading.org.uk",
+  "hba": "https://www.hbauk.com/hbamemberstation/hospital-radio-reading/",
+  "found": [
+   "https://samson.streamerr.co/stream",
+   "https://samson.streamerr.co/json/stream"
+  ],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "http://www.mdr.org.uk",
+  "host": "mdr.org.uk",
+  "hba": "https://www.hbauk.com/hbamemberstation/mid-downs-radio/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": true,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "https://arrowesound.co.uk",
+  "host": "arrowesound.co.uk",
+  "hba": "https://www.hbauk.com/hbamemberstation/arrowesound-hospital-radio/",
+  "found": [
+   "https://arrowestream.radioca.st/;",
+   "https://www.arrowesound.co.uk/wp-content/plugins/stream"
+  ],
+  "ok": [
+   [
+    "https://arrowestream.radioca.st/;",
+    "audio/mpeg",
+    "https://arrowestream.radioca.st/;"
+   ]
+  ],
+  "in_dir_name": false,
+  "in_dir_host": true,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "",
+  "host": "",
+  "hba": "https://www.hbauk.com/hbamemberstation/southampton-hospital-broadcasting-assocation/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "",
+  "host": "",
+  "hba": "https://www.hbauk.com/hbamemberstation/york-hospital-radio/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "",
+  "host": "",
+  "hba": "https://www.hbauk.com/hbamemberstation/wwl-radio/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "https://winchester.radio",
+  "host": "winchester.radio",
+  "hba": "https://www.hbauk.com/hbamemberstation/winchester-radio/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": true,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "",
+  "host": "",
+  "hba": "https://www.hbauk.com/hbamemberstation/wave-radio/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "",
+  "host": "",
+  "hba": "https://www.hbauk.com/hbamemberstation/victoria-radio-network/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "https://www.valleyparkradio.org.uk",
+  "host": "valleyparkradio.org.uk",
+  "hba": "https://www.hbauk.com/hbamemberstation/valley-park-radio/",
+  "found": [
+   "https://player.broadcast.radio/valleyparkradio?"
+  ],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "https://www.torbayhospitalradio.com",
+  "host": "torbayhospitalradio.com",
+  "hba": "https://www.hbauk.com/hbamemberstation/torbay-hospital-radio/",
+  "found": [
+   "https://torbayhospitalradio.com/listen",
+   "https://s29.myradiostream.com/15188/listen.mp3"
+  ],
+  "ok": [
+   [
+    "https://s29.myradiostream.com/15188/listen.mp3",
+    "audio/mpeg",
+    "https://s29.myradiostream.com:15188/listen.mp3?nocache=1796588571"
+   ]
+  ],
+  "in_dir_name": false,
+  "in_dir_host": true,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "https://www.hbs.org.uk",
+  "host": "hbs.org.uk",
+  "hba": "https://www.hbauk.com/hbamemberstation/the-hospital-broadcasting-service/",
+  "found": [
+   "https://www.hbs.org.uk/listen",
+   "http://radio.garden/listen"
+  ],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "",
+  "host": "",
+  "hba": "https://www.hbauk.com/hbamemberstation/tarka-radio/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "",
+  "host": "",
+  "hba": "https://www.hbauk.com/hbamemberstation/weston-hospital-broadcasting-society-sunshine-radio/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "",
+  "host": "",
+  "hba": "https://www.hbauk.com/hbamemberstation/stoke-mandeville-hospital-radio/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "",
+  "host": "",
+  "hba": "https://www.hbauk.com/hbamemberstation/st-lukes-sound/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "",
+  "host": "",
+  "hba": "https://www.hbauk.com/hbamemberstation/southside-broadcasting/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "https://www.southernsound.org.uk/",
+  "host": "southernsound.org.uk",
+  "hba": "https://www.hbauk.com/hbamemberstation/southern-sound/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "",
+  "host": "",
+  "hba": "https://www.hbauk.com/hbamemberstation/southend-hospital-radio/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "",
+  "host": "",
+  "hba": "https://www.hbauk.com/hbamemberstation/sheffield-hospital-radio/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "",
+  "host": "",
+  "hba": "https://www.hbauk.com/hbamemberstation/seaside-hospital-radio/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "",
+  "host": "",
+  "hba": "https://www.hbauk.com/hbamemberstation/scunthorpe-hospital-radio/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "",
+  "host": "",
+  "hba": "https://www.hbauk.com/hbamemberstation/rugby-hospital-radio/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "",
+  "host": "",
+  "hba": "https://www.hbauk.com/hbamemberstation/royal-free-radio/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "",
+  "host": "",
+  "hba": "https://www.hbauk.com/hbamemberstation/rookwood-sound-radio/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "",
+  "host": "",
+  "hba": "https://www.hbauk.com/hbamemberstation/red-dot-radio/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "",
+  "host": "",
+  "hba": "https://www.hbauk.com/hbamemberstation/radio-ysbyty-gwynedd/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "https://www.radiowishingwell.com",
+  "host": "radiowishingwell.com",
+  "hba": "https://www.hbauk.com/hbamemberstation/radio-wishing-well/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "",
+  "host": "",
+  "hba": "https://www.hbauk.com/hbamemberstation/radio-wey/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "",
+  "host": "",
+  "hba": "https://www.hbauk.com/hbamemberstation/radio-west-middlesex/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "https://www.radiowarneford.com",
+  "host": "radiowarneford.com",
+  "hba": "https://www.hbauk.com/hbamemberstation/radio-warneford-south-warwickshire-hospital-broadcasting-association/",
+  "found": [
+   "https://www.radiowarneford.com/wp-content/uploads/2024/02/listen"
+  ],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "",
+  "host": "",
+  "hba": "https://www.hbauk.com/hbamemberstation/radio-tyneside/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "",
+  "host": "",
+  "hba": "https://www.hbauk.com/hbamemberstation/radio-sunderland-for-hospitals/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "",
+  "host": "",
+  "hba": "https://www.hbauk.com/hbamemberstation/radio-stitch/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "https://radiostarlion.uk/",
+  "host": "radiostarlion.uk",
+  "hba": "https://www.hbauk.com/hbamemberstation/radio-starlion/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "",
+  "host": "",
+  "hba": "https://www.hbauk.com/hbamemberstation/radio-st-helier/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "",
+  "host": "",
+  "hba": "https://www.hbauk.com/hbamemberstation/radio-south-tyneside/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "",
+  "host": "",
+  "hba": "https://www.hbauk.com/hbamemberstation/radio-royal-bradford/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "",
+  "host": "",
+  "hba": "https://www.hbauk.com/hbamemberstation/radio-royal/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "",
+  "host": "",
+  "hba": "https://www.hbauk.com/hbamemberstation/radio-redhill/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "",
+  "host": "",
+  "hba": "https://www.hbauk.com/hbamemberstation/radio-odstock/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "http://www.radionenevalley.co.uk",
+  "host": "radionenevalley.co.uk",
+  "hba": "https://www.hbauk.com/hbamemberstation/radio-nene-valley/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "",
+  "host": "",
+  "hba": "https://www.hbauk.com/hbamemberstation/radio-mount-vernon/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "",
+  "host": "",
+  "hba": "https://www.hbauk.com/hbamemberstation/radio-marsden/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "http://radio-lonsdale.co.uk",
+  "host": "radio-lonsdale.co.uk",
+  "hba": "https://www.hbauk.com/hbamemberstation/radio-lonsdale/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "",
+  "host": "",
+  "hba": "https://www.hbauk.com/hbamemberstation/radio-lollipop-southampton/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "",
+  "host": "",
+  "hba": "https://www.hbauk.com/hbamemberstation/radio-lollipop-newcastle/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "",
+  "host": "",
+  "hba": "https://www.hbauk.com/hbamemberstation/radio-lollipop-manchester/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "",
+  "host": "",
+  "hba": "https://www.hbauk.com/hbamemberstation/radio-lollipop-gosh-london/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "",
+  "host": "",
+  "hba": "https://www.hbauk.com/hbamemberstation/radio-lollipop-glasgow/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "",
+  "host": "",
+  "hba": "https://www.hbauk.com/hbamemberstation/radio-lollipop-evelina-london/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "",
+  "host": "",
+  "hba": "https://www.hbauk.com/hbamemberstation/radio-lollipop-edinburgh/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "",
+  "host": "",
+  "hba": "https://www.hbauk.com/hbamemberstation/radio-lollipop-bristol/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "",
+  "host": "",
+  "hba": "https://www.hbauk.com/hbamemberstation/radio-lollipop-birmingham/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "https://www.radiohorton.co.uk",
+  "host": "radiohorton.co.uk",
+  "hba": "https://www.hbauk.com/hbamemberstation/radio-horton/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": true,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "",
+  "host": "",
+  "hba": "https://www.hbauk.com/hbamemberstation/radio-heartbeat/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "",
+  "host": "",
+  "hba": "https://www.hbauk.com/hbamemberstation/radio-harrow/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "",
+  "host": "",
+  "hba": "https://www.hbauk.com/hbamemberstation/radio-halton/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "",
+  "host": "",
+  "hba": "https://www.hbauk.com/hbamemberstation/radio-grapevine/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "",
+  "host": "",
+  "hba": "https://www.hbauk.com/hbamemberstation/radio-glan-clwyd/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "",
+  "host": "",
+  "hba": "https://www.hbauk.com/hbamemberstation/hospital-radio-glamorgan/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "",
+  "host": "",
+  "hba": "https://www.hbauk.com/hbamemberstation/radio-general/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "",
+  "host": "",
+  "hba": "https://www.hbauk.com/hbamemberstation/radio-frimley-park/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "",
+  "host": "",
+  "hba": "https://www.hbauk.com/hbamemberstation/radio-dgh-eastbourne-hospital-radio/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "https://www.radioclatterbridge.co.uk",
+  "host": "radioclatterbridge.co.uk",
+  "hba": "https://www.hbauk.com/hbamemberstation/radio-clatterbridge/",
+  "found": [
+   "https://player.broadcast.radio/radio-clatterbridge?",
+   "https://www.radioclatterbridge.co.uk/listen",
+   "https://embedded.autopod.xyz/inline/stream"
+  ],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "",
+  "host": "",
+  "hba": "https://www.hbauk.com/hbamemberstation/radio-city-1386am/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "",
+  "host": "",
+  "hba": "https://www.hbauk.com/hbamemberstation/radio-cherwell/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "https://www.radiocavell1350.org.uk",
+  "host": "radiocavell1350.org.uk",
+  "hba": "https://www.hbauk.com/hbamemberstation/radio-cavell/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "",
+  "host": "",
+  "hba": "https://www.hbauk.com/hbamemberstation/calderdale-hospitals-broadcasting-association/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "",
+  "host": "",
+  "hba": "https://www.hbauk.com/hbamemberstation/radio-bronglais/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "https://radiobrockley.org",
+  "host": "radiobrockley.org",
+  "hba": "https://www.hbauk.com/hbamemberstation/radio-brockley/",
+  "found": [
+   "http://172.20.4.200:9000/stream"
+  ],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "https://radiobroadgreen.com/",
+  "host": "radiobroadgreen.com",
+  "hba": "https://www.hbauk.com/hbamemberstation/radio-broadgreen/",
+  "found": [
+   "https://radiobroadgreen.com/listen",
+   "https://www.willyweather.co.uk/nw/merseyside/live",
+   "https://www.blackhistorymonth.org.uk/listings/region/live",
+   "https://radiobroadgreen.com/wp-content/uploads/2026/01/stream",
+   "https://radiobroadgreen.com/2026/01/30/stream"
+  ],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "https://www.radiobgm.org.uk",
+  "host": "radiobgm.org.uk",
+  "hba": "https://www.hbauk.com/hbamemberstation/radio-b-g-m/",
+  "found": [
+   "https://player.broadcast.radio/radio-bgm?mode=tabbed&amp;autoplay=1"
+  ],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "",
+  "host": "",
+  "hba": "https://www.hbauk.com/hbamemberstation/radio-addenbrookes/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "",
+  "host": "",
+  "hba": "https://www.hbauk.com/hbamemberstation/quality-radio/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "https://www.qahospitalradio.com",
+  "host": "qahospitalradio.com",
+  "hba": "https://www.hbauk.com/hbamemberstation/qa-radio/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "https://www.pbhr.org.uk",
+  "host": "pbhr.org.uk",
+  "hba": "https://www.hbauk.com/hbamemberstation/prince-bishops-hospital-radio/",
+  "found": [
+   "https://pbhr.radioca.st/stream",
+   "https://www.pbhr.org.uk/listen",
+   "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview116/v4/7c/56/8d/7c568d79-3d04-9558-73fb-60c13f12278c/mzaf_2985332452043261966.plus.aac",
+   "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/e6/3b/bc/e63bbc92-b0ad-626e-5662-16af4b7072da/mzaf_5563469830392199442.plus.aac",
+   "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/0c/82/29/0c8229b1-d9ae-9406-e18a-3fe30956492c/mzaf_5372640519302792649.plus.aac",
+   "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview112/v4/ae/ac/e7/aeace7b3-74d8-7025-0770-37508d58896c/mzaf_833665627772330896.plus.aac"
+  ],
+  "ok": [
+   [
+    "https://pbhr.radioca.st/stream",
+    "audio/mpeg",
+    "https://pbhr.radioca.st/stream"
+   ]
+  ],
+  "in_dir_name": false,
+  "in_dir_host": true,
+  "in_dir_stream": true
+ },
+ {
+  "name": "Long Service Award",
+  "site": "",
+  "host": "",
+  "hba": "https://www.hbauk.com/hbamemberstation/preston-hospital-radio/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "https://www.pilgrimhospitalradio.org.uk",
+  "host": "pilgrimhospitalradio.org.uk",
+  "hba": "https://www.hbauk.com/hbamemberstation/pilgrim-hospital-radio/",
+  "found": [
+   "https://www.lincshospitalradio.org.uk/listen"
+  ],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "",
+  "host": "",
+  "hba": "https://www.hbauk.com/hbamemberstation/oakwell-hospital-commentaries/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "",
+  "host": "",
+  "hba": "https://www.hbauk.com/hbamemberstation/nottingham-hospitals-radio/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "https://www.nhr.org.uk/",
+  "host": "nhr.org.uk",
+  "hba": "https://www.hbauk.com/hbamemberstation/northumberland-hospital-radio-nhr/",
+  "found": [
+   "https://player.broadcast.radio/northumberland",
+   "https://www.nhr.org.uk/wp-content/uploads/2024/10/listen"
+  ],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "https://www.northernair.org.uk",
+  "host": "northernair.org.uk",
+  "hba": "https://www.hbauk.com/hbamemberstation/northern-air-hospital-radio/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "https://nfhradio.org.uk",
+  "host": "nfhradio.org.uk",
+  "hba": "https://www.hbauk.com/hbamemberstation/new-forest-hospital-radio/",
+  "found": [
+   "https://uksoutha.streaming.broadcast.radio/NewForesthr"
+  ],
+  "ok": [
+   [
+    "https://uksoutha.streaming.broadcast.radio/NewForesthr",
+    "audio/mpeg",
+    "https://uksoutha.streaming.broadcast.radio/NewForesthr"
+   ]
+  ],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "",
+  "host": "",
+  "hba": "https://www.hbauk.com/hbamemberstation/pontefract-castleford-featherstone-commentaries-association/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "",
+  "host": "",
+  "hba": "https://www.hbauk.com/hbamemberstation/milton-keynes-hospital-radio/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "",
+  "host": "",
+  "hba": "https://www.hbauk.com/hbamemberstation/millside-hospital-radio/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "",
+  "host": "",
+  "hba": "https://www.hbauk.com/hbamemberstation/merthyr-hospital-radio/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "",
+  "host": "",
+  "hba": "https://www.hbauk.com/hbamemberstation/mayfield-radio/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "https://www.lifecareradio.org",
+  "host": "lifecareradio.org",
+  "hba": "https://www.hbauk.com/hbamemberstation/life-care-radio/",
+  "found": [
+   "https://streaming.broadcast.radio/lifecare"
+  ],
+  "ok": [
+   [
+    "https://streaming.broadcast.radio/lifecare",
+    "audio/mpeg",
+    "https://uksoutha.streaming.broadcast.radio/lifecare"
+   ]
+  ],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "",
+  "host": "",
+  "hba": "https://www.hbauk.com/hbamemberstation/leeds-hospital-radio/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "",
+  "host": "",
+  "hba": "https://www.hbauk.com/hbamemberstation/kettering-hospital-radio/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "",
+  "host": "",
+  "hba": "https://www.hbauk.com/hbamemberstation/jubilee-hospital-radio/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "",
+  "host": "",
+  "hba": "https://www.hbauk.com/hbamemberstation/isle-of-wight-hba/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "",
+  "host": "",
+  "hba": "https://www.hbauk.com/hbamemberstation/inverness-hospital-radio/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "",
+  "host": "",
+  "hba": "https://www.hbauk.com/hbamemberstation/hwd-hospital-radio/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "",
+  "host": "",
+  "hba": "https://www.hbauk.com/hbamemberstation/huddersfield-hospital-radio/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "",
+  "host": "",
+  "hba": "https://www.hbauk.com/hbamemberstation/hospital-radio-swindon/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "",
+  "host": "",
+  "hba": "https://www.hbauk.com/hbamemberstation/hospital-radio-stafford/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "https://www.hospitalradioplymouth.org.uk",
+  "host": "hospitalradioplymouth.org.uk",
+  "hba": "https://www.hbauk.com/hbamemberstation/hospital-radio-plymouth/",
+  "found": [
+   "https://demo.pro.radio/wp1-import2/wp-content/uploads/2020/06/pro-radio-wordpress-theme-sample-1.mp3",
+   "https://hospitalradioplymouth.org.uk/wp-content/uploads/2026/09/live",
+   "https://hospitalradioplymouth.org.uk/shows/live"
+  ],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": true,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "https://www.hospitalradionorwich.co.uk",
+  "host": "hospitalradionorwich.co.uk",
+  "hba": "https://www.hbauk.com/hbamemberstation/hospital-radio-norwich/",
+  "found": [
+   "https://hospitalradionorwich.co.uk/listen",
+   "https://hospita1.radioca.st/;",
+   "https://chandra.shoutca.st/tunein/hospita1.pls",
+   "https://chandra.shoutca.st/system/images/tunein-pls.png",
+   "https://chandra.shoutca.st/tunein/hospita1.asx",
+   "https://chandra.shoutca.st/system/images/tunein-asx.png"
+  ],
+  "ok": [
+   [
+    "https://hospita1.radioca.st/;",
+    "audio/mpeg",
+    "https://hospita1.radioca.st/;"
+   ]
+  ],
+  "in_dir_name": false,
+  "in_dir_host": true,
+  "in_dir_stream": true
+ },
+ {
+  "name": "Long Service Award",
+  "site": "",
+  "host": "",
+  "hba": "https://www.hbauk.com/hbamemberstation/hospital-radio-medway/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "",
+  "host": "",
+  "hba": "https://www.hbauk.com/hbamemberstation/hospital-radio-maidstone/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "http://www.hospitalradiolynn.org.uk",
+  "host": "hospitalradiolynn.org.uk",
+  "hba": "https://www.hbauk.com/hbamemberstation/hospital-radio-lynn/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "",
+  "host": "",
+  "hba": "https://www.hbauk.com/hbamemberstation/hospital-radio-ipswich/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "https://www.hospitalradioexeter.com",
+  "host": "hospitalradioexeter.com",
+  "hba": "https://www.hbauk.com/hbamemberstation/hospital-radio-exeter/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": true,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "",
+  "host": "",
+  "hba": "https://www.hbauk.com/hbamemberstation/hospital-radio-colchester/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "",
+  "host": "",
+  "hba": "https://www.hbauk.com/hbamemberstation/hospital-radio-chelmsford/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "",
+  "host": "",
+  "hba": "https://www.hbauk.com/hbamemberstation/hospital-radio-basingstoke/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "",
+  "host": "",
+  "hba": "https://www.hbauk.com/hbamemberstation/hereford-hospital-radio/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "",
+  "host": "",
+  "hba": "https://www.hbauk.com/hbamemberstation/hbsa-radio/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "http://www.harrogatehospitalradio.org.uk",
+  "host": "harrogatehospitalradio.org.uk",
+  "hba": "https://www.hbauk.com/hbamemberstation/harrogate-hospital-radio/",
+  "found": [
+   "https://api.broadcast.radio/api/image/66c0de7f-e2df-40e8-bdb7-84a1cef8ede6.png?g=center&amp;w=1200&amp;h=630&amp;c=true",
+   "https://brstatic.broadcast.radio/api/art/image/20171116/images/discogs/14022648/1567444090-5440?w=400&amp;h=400&amp;g=northwest&amp;c=true",
+   "https://brstatic.broadcast.radio/api/art/image/20171116/images/discogs/22593707/1647885951-1299?c=true&amp;w=100&amp;h=100&amp;g=center",
+   "https://brstatic.broadcast.radio/api/art/image/20171116/images/discogs/7534661/1443467227-4636?c=true&amp;w=100&amp;h=100&amp;g=center",
+   "https://brstatic.broadcast.radio/api/art/image/20171116/images/caa/b2c48a32-292c-44e7-bbd1-f551e5bda540/30766240214?c=true&amp;w=100&amp;h=100&amp;g=center"
+  ],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": true,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "",
+  "host": "",
+  "hba": "https://www.hbauk.com/hbamemberstation/harlow-hospital-radio/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "https://carewavesradio.co.uk/",
+  "host": "carewavesradio.co.uk",
+  "hba": "https://www.hbauk.com/hbamemberstation/grimsby-hospital-radio/",
+  "found": [
+   "https://carewavesradio.radioca.st/stream"
+  ],
+  "ok": [
+   [
+    "https://carewavesradio.radioca.st/stream",
+    "audio/mpeg",
+    "https://carewavesradio.radioca.st/stream"
+   ]
+  ],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "https://www.grampianhospitalradio.org",
+  "host": "grampianhospitalradio.org",
+  "hba": "https://www.hbauk.com/hbamemberstation/grampian-hospital-radio/",
+  "found": [
+   "https://api.broadcast.radio/api/image/ef05c1a9-86d7-4c28-8db2-292470191555.webp?g=center&amp;w=1200&amp;h=630&amp;c=true",
+   "https://brstatic.broadcast.radio/api/image/e163c85a-04b0-4bb0-b7db-2d6d65ec8e38.png?g=center&amp;w=400&amp;h=400&amp;c=true",
+   "https://api.broadcast.radio/api/image/ffdc9163-a857-46a4-a0ae-f20bfd72f860.jpg?g=center&amp;w=800&amp;h=500",
+   "https://api.broadcast.radio/api/image/ffdc9163-a857-46a4-a0ae-f20bfd72f860.jpg?g=center&amp;w=480&amp;h=300",
+   "https://api.broadcast.radio/api/image/ffdc9163-a857-46a4-a0ae-f20bfd72f860.jpg?g=center&amp;w=1200&amp;h=750",
+   "https://api.broadcast.radio/api/image/97dcc8fd-8f45-4742-9232-86c09733442b.jpg?g=center&amp;w=800&amp;h=500"
+  ],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": true,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "",
+  "host": "",
+  "hba": "https://www.hbauk.com/hbamemberstation/gosport-hospital-radio/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "",
+  "host": "",
+  "hba": "https://www.hbauk.com/hbamemberstation/forest-one-classic-hits-forest-radio/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "",
+  "host": "",
+  "hba": "https://www.hbauk.com/hbamemberstation/epsom-hospital-radio/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "https://dhradio.org.uk",
+  "host": "dhradio.org.uk",
+  "hba": "https://www.hbauk.com/hbamemberstation/durham-hospitals-radio/",
+  "found": [
+   "https://dhradio.org.uk/wordpress/wp-content/plugins/stream",
+   "https://dhradio.org.uk/wordpress/listen",
+   "https://uk2.internet-radio.com/proxy/durhamhospital?mp=/stream"
+  ],
+  "ok": [
+   [
+    "https://uk2.internet-radio.com/proxy/durhamhospital?mp=/stream",
+    "audio/mpeg",
+    "https://uk2.internet-radio.com/proxy/durhamhospital?mp=/stream"
+   ]
+  ],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "https://coventryhospitalradio.org",
+  "host": "coventryhospitalradio.org",
+  "hba": "https://www.hbauk.com/hbamemberstation/university-hospitals-coventry-and-warwickshire-charity/",
+  "found": [
+   "https://coventryhospitalradio.org/wp-content/uploads/2026/08/Live",
+   "https://coventryhospitalradio.org/wp-json/h5ap/v1/listen"
+  ],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": true,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "https://www.patientstation.org.uk/",
+  "host": "patientstation.org.uk",
+  "hba": "https://www.hbauk.com/hbamemberstation/cotswold-hospital-radio/",
+  "found": [
+   "https://www.patientstation.org.uk/listen",
+   "https://chrcheltenham.radioca.st/stream"
+  ],
+  "ok": [
+   [
+    "https://chrcheltenham.radioca.st/stream",
+    "audio/mpeg",
+    "https://chrcheltenham.radioca.st/stream"
+   ]
+  ],
+  "in_dir_name": false,
+  "in_dir_host": true,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "",
+  "host": "",
+  "hba": "https://www.hbauk.com/hbamemberstation/conquest-hospital-community-radio/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "https://cirenradio.org.uk",
+  "host": "cirenradio.org.uk",
+  "hba": "https://www.hbauk.com/hbamemberstation/cirencester-hospital-radio/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "",
+  "host": "",
+  "hba": "https://www.hbauk.com/hbamemberstation/chorley-hospital-radio/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "",
+  "host": "",
+  "hba": "https://www.hbauk.com/hbamemberstation/chippenham-hospital-radio/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "https://www.chr1431.org.uk/",
+  "host": "chr1431.org.uk",
+  "hba": "https://www.hbauk.com/hbamemberstation/chichester-hospital-radio/",
+  "found": [
+   "https://www.chr1431.org.uk/Listen",
+   "https://sites.google.com/chr1431.org.uk/chichesterhospitalradio/Listen"
+  ],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "",
+  "host": "",
+  "hba": "https://www.hbauk.com/hbamemberstation/chbn/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "",
+  "host": "",
+  "hba": "https://www.hbauk.com/hbamemberstation/causeway-hospital-radio/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "",
+  "host": "",
+  "hba": "https://www.hbauk.com/hbamemberstation/castle-mead-radio/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "https://caresound.radio/",
+  "host": "caresound.radio",
+  "hba": "https://www.hbauk.com/hbamemberstation/caresound-radio/",
+  "found": [
+   "https://player.broadcast.radio/hrperth?mode=tabbed&amp;autoplay=1&amp;c=player.contact.enable%3A0%2Cplayer.artwork.enable%3A1%2Cplayer.nowplaying.enable%3A1%2Cplayer.nowplaying.show_fact%3A%5Bobject%20Object%5D%2Cplayer.defaults.autoplay%3A1%2Cplayer.background_colour%3A%233F4788%2Cplayer.secondary_colour%3A%23ffffff%2Cplayer.menu_text_colour%3A%23FFFFFF%2Cplayer.menu_background_colour%3A%231A1A1A"
+  ],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": true,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "",
+  "host": "",
+  "hba": "https://www.hbauk.com/hbamemberstation/bridgends-hospital-radio/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "",
+  "host": "",
+  "hba": "https://www.hbauk.com/hbamemberstation/bridge-fm/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "",
+  "host": "",
+  "hba": "https://www.hbauk.com/hbamemberstation/borders-hospital-radio-service/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "https://www.basildonhospitalradio.com",
+  "host": "basildonhospitalradio.com",
+  "hba": "https://www.hbauk.com/hbamemberstation/bhr87-7/",
+  "found": [
+   "https://www.basildonhospitalradio.com/listen"
+  ],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "",
+  "host": "",
+  "hba": "https://www.hbauk.com/hbamemberstation/bhbs-hospital-radio-for-bristol/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "",
+  "host": "",
+  "hba": "https://www.hbauk.com/hbamemberstation/bhbn-radio/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "https://www.hospitalradiobedford.org.uk",
+  "host": "hospitalradiobedford.org.uk",
+  "hba": "https://www.hbauk.com/hbamemberstation/bedfordshire-health-radio/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": true,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "https://www.baytrustradio.org.uk",
+  "host": "baytrustradio.org.uk",
+  "hba": "https://www.hbauk.com/hbamemberstation/bay-trust-radio/",
+  "found": [
+   "https://api.broadcast.radio/api/image/d01c7b8c-e723-419a-991f-524752b25d24.jpg?g=center&amp;w=1200&amp;h=630&amp;c=true",
+   "https://brstatic.broadcast.radio/api/art/image/20171116/images/discogs/5040055/1382875742-8628?w=400&amp;h=400&amp;g=northwest&amp;c=true",
+   "https://brstatic.broadcast.radio/api/art/image/20171116/images/discogs/6330589/1416648743-1917?c=true&amp;w=100&amp;h=100&amp;g=center",
+   "https://brstatic.broadcast.radio/api/art/image/20171116/images/discogs/15868345/1734580549-9645?c=true&amp;w=100&amp;h=100&amp;g=center",
+   "https://api.broadcast.radio/api/image/bf4ee625-7093-443e-81e7-779a0e3bb73f.jpg?g=center&amp;w=800&amp;h=500",
+   "https://api.broadcast.radio/api/image/bf4ee625-7093-443e-81e7-779a0e3bb73f.jpg?g=center&amp;w=480&amp;h=300"
+  ],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": true,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "https://www.ayrhospitalradio.co.uk",
+  "host": "ayrhospitalradio.co.uk",
+  "hba": "https://www.hbauk.com/hbamemberstation/ayr-hospital-radio/",
+  "found": [
+   "https://api.broadcast.radio/api/image/00dd1e8a-3be3-4c48-8868-2397330e2279.png?g=center&amp;w=1200&amp;h=630&amp;c=true",
+   "https://brstatic.broadcast.radio/api/image/2ae88fd8-5118-4664-a2af-fdd0c10fe4da.png?g=center&amp;w=400&amp;h=400&amp;c=true",
+   "https://brstatic.broadcast.radio/api/art/image/20171116/images/discogs/12903318/1544210775-5751?c=true&amp;w=100&amp;h=100&amp;g=center",
+   "https://brstatic.broadcast.radio/api/art/image/20171116/images/asin/B0012PYFSA.null?c=true&amp;w=100&amp;h=100&amp;g=center",
+   "https://brstatic.broadcast.radio/api/art/image/20171116/images/caa/83faa1fe-851a-4adf-b0b8-d3bf6b6ff478/33137993984?c=true&amp;w=100&amp;h=100&amp;g=center",
+   "https://ayrhospitalradio.broadcast.radio/api/image/37eef443-fc1c-480d-85fc-aef4e2fff709.png?g=center&amp;w=1280"
+  ],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": true,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "",
+  "host": "",
+  "hba": "https://www.hbauk.com/hbamemberstation/antrim-hospital-radio/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": false,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "https://www.ankerradio.co.uk",
+  "host": "ankerradio.co.uk",
+  "hba": "https://www.hbauk.com/hbamemberstation/anker-radio/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
+  "in_dir_host": true,
+  "in_dir_stream": false
+ },
+ {
+  "name": "Long Service Award",
+  "site": "",
+  "host": "",
+  "hba": "https://www.hbauk.com/hbamemberstation/hospital-broadcasting-association-uk/",
+  "found": [],
+  "ok": [],
+  "in_dir_name": false,
   "in_dir_host": false,
   "in_dir_stream": false
  }
