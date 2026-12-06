@@ -1589,7 +1589,10 @@ let sq=LS.get('sq',''),scc=LS.get('scc','');
 const SSUG={GB:['BBC Radio 2','Kerrang!','Classic FM','Radio X','Heart','Jazz FM','Absolute 80s','talkSPORT','Capital','Smooth'],IE:['RTÉ Radio 1','Today FM','Newstalk','2FM','Classic Hits'],
  US:['NPR','KEXP','Classic rock','Smooth jazz','Country hits','Hip hop'],AU:['triple j','ABC Classic','Smooth FM','KIIS'],_:['Jazz','Lo-fi','Classic rock','80s hits','Chillout','News','Classical','Reggae']};
 let shist=LS.get('shist',[]);
-const sDo=q=>{stF('q');sq=q.trim();LS.set('sq',sq);if(sq){shist=[sq,...shist.filter(x=>x.toLowerCase()!==sq.toLowerCase())].slice(0,6);LS.set('shist',shist)}render()};
+const natShist=()=>{try{if(NAT&&NAT.carSearches)NAT.sync('shist',JSON.stringify(shist))}catch{}};
+/* Searches made in Android Auto join the Recent list (newest first), and the list is shared back with the car. */
+function pullCarSearches(){try{if(!(NAT&&NAT.carSearches))return;const a=JSON.parse(NAT.carSearches()||'[]');a.forEach(q=>{q=String(q||'').trim().slice(0,60);if(q)shist=[q,...shist.filter(x=>x.toLowerCase()!==q.toLowerCase())].slice(0,6)});if(a.length){LS.set('shist',shist);if(view==='search'&&!$('#sq')?.value)render()}natShist()}catch{}}
+const sDo=q=>{stF('q');sq=q.trim();LS.set('sq',sq);if(sq){shist=[sq,...shist.filter(x=>x.toLowerCase()!==sq.toLowerCase())].slice(0,6);LS.set('shist',shist);natShist()}render()};
 VIEWS.search=async(el,tok)=>{const sug=SSUG[S.country]||SSUG._;el.innerHTML=`<div class="hero"><div class="mono">Find a station</div><h1>Search<b>.</b></h1></div>
   <div class="sbox"><div class="sglow"></div>
     <form class="sbar" id="sform">${ic('search')}<input id="sq" placeholder="Station, style or country — e.g. jazz in France" value="${esc(sq)}" autocomplete="off" enterkeyhint="search">${sq?'<button type="button" class="sx" id="sx" aria-label="Clear">✕</button>':''}</form>
@@ -2257,7 +2260,9 @@ function addSong(t,st,when,h){t=String(t||'').trim();if(t.length<3||SJUNK.test(t
   const k=sKey(t);if(!k)return false;
   const i=h.findIndex(x=>sKey(x.s)===k&&Math.abs(when-x.t)<3*36e5);if(i>=0){if(h[i].t>=when)return false;h.splice(i,1)}
   h.push({s:t,n:st.n||'',u:st.u||'',f:st.fav||'',t:when});return true}
-function saveSongs(h){h.sort((a,b)=>b.t-a.t);LS.set('songs',h.slice(0,300));if(view==='library'&&$('#songsec'))$('#songsec').outerHTML=songsH()}
+/* Android Auto's Songs tab shows the newest 50 (with each station's address so the car can play it). */
+function natSongs(){if(!(NAT&&NAT.carSearches))return;try{const h=LS.get('songs',[]),known=[...S.presets.filter(Boolean),...S.favs,...S.recent];NAT.sync('songs',JSON.stringify(h.slice(0,50).map(x=>{const st=known.find(y=>y.u===x.u);return{s:x.s,n:x.n,u:x.u,f:x.f||'',t:x.t,url:st?st.url:'',hls:!!(st&&st.hls)}})))}catch{}}
+function saveSongs(h){h.sort((a,b)=>b.t-a.t);LS.set('songs',h.slice(0,300));natSongs();if(view==='library'&&$('#songsec'))$('#songsec').outerHTML=songsH()}
 /* The app (build 137+) notes every song itself, even with the screen off or the app closed — collect those. */
 function pullSongs(){if(!(NAT&&NAT.takeSongs))return false;let q;try{q=JSON.parse(NAT.takeSongs()||'[]')}catch{return true}if(!q.length)return true;
   const h=LS.get('songs',[]),known=[...S.presets.filter(Boolean),...S.favs,...S.recent];let ch=false,top=0;
@@ -2275,7 +2280,7 @@ function songsH(){const h=LS.get('songs',[]);return`<div id="songsec">${scard(se
 function songsSheet(){const h=LS.get('songs',[]);let day='';sheet(`<h3>What was that song?</h3><p class="dim" style="font-size:13px;margin:0 0 6px">${h.length} song${h.length===1?'':'s'} heard · newest first</p>
   <div class="sgl">${h.map((x,i)=>{const d=new Date(x.t).toDateString(),hd=d!==day?(day=d,`<div class="sgd">${sWhen(x.t).replace(/ \d\d:\d\d$/,'').replace(/^\d\d:\d\d$/,'Today')}</div>`):'';return hd+songRow(x,i)}).join('')}</div>
   ${h.length?'<div class="btnrow" style="margin-top:14px"><button class="pill" id="sgclr">Clear history</button></div>':''}`);
-  if($('#sgclr'))$('#sgclr').onclick=()=>{if(confirm('Clear your song history?')){LS.set('songs',[]);closeSheet();if(view==='library')render()}}}
+  if($('#sgclr'))$('#sgclr').onclick=()=>{if(confirm('Clear your song history?')){LS.set('songs',[]);natSongs();closeSheet();if(view==='library')render()}}}
 function songFind(t){sheet(`<h3>♪ ${esc(t)}</h3><p class="dim" style="font-size:13px;margin:0 0 12px">Find this song:</p><div class="btnrow"><button class="pill" id="sfy">▶ YouTube</button><button class="pill" id="sfs">● Spotify</button></div>`);
   $('#sfy').onclick=()=>sOpen(sYT(t));$('#sfs').onclick=()=>sOpen(sSP(t))}
 document.addEventListener('click',e=>{const y=e.target.closest('[data-sy]'),p=e.target.closest('[data-ss]');if(!y&&!p)return;e.stopPropagation();const x=LS.get('songs',[])[+(y||p).dataset[y?'sy':'ss']];if(x)sOpen(y?sYT(x.s):sSP(x.s))},true);
@@ -2544,7 +2549,7 @@ function pullPlays(){try{if(!NAT||!NAT.plays)return;const a=JSON.parse(NAT.plays
   S.log.sort((x,y)=>x.t-y.t);if(S.log.length>4000)S.log=S.log.slice(-4000);save('log');if(rec){save('recent');if(view==='library'||view==='home')render()}}catch{}}
 setTimeout(pullPlays,1700);document.addEventListener('visibilitychange',()=>{if(!document.hidden)pullPlays()});
 if(LS.get('country',null)==null&&S.country)save('country');
-setTimeout(pullCarFavs,1500);setTimeout(()=>{try{betaBadge()}catch{}},300);document.addEventListener('visibilitychange',()=>{if(!document.hidden){pullCarFavs();pullCarPresets()}});setInterval(()=>{if(!document.hidden){pullCarFavs();pullCarPresets()}},8000);
+setTimeout(pullCarFavs,1500);setTimeout(()=>{pullCarSearches();natSongs()},1600);setTimeout(()=>{try{betaBadge()}catch{}},300);document.addEventListener('visibilitychange',()=>{if(!document.hidden){pullCarFavs();pullCarPresets();pullCarSearches()}});setInterval(()=>{if(!document.hidden){pullCarFavs();pullCarPresets()}},8000);
 /* ---------- sheet ---------- */
 let sheetOpen=false;function sheet(h){$('#sheet').innerHTML=h;$('#sheet').classList.add('on');$('#sheet').inert=false;$('#sheetbg').classList.add('on');if(!sheetOpen){sheetOpen=true;history.pushState({sh:1},'')}}
 function closeSheet(pop){if(!sheetOpen)return;sheetOpen=false;$('#sheet').classList.remove('on');$('#sheet').inert=true;$('#sheetbg').classList.remove('on');if(!pop){skipPop++;history.back()}}
