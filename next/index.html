@@ -726,6 +726,7 @@ html.a-xl .mono,html.a-xl .sh h2 i,html.a-xl .sh p,html.a-xl .pre b,html.a-xl .r
 .fxc{margin-top:18px}.fxch{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.fxch h2{margin:0;font:italic 400 26px/1.1 var(--serif)}.fxch .sp{flex:1}
 .fxlv{display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:999px;background:rgba(255,90,74,.16);color:#ffb3a6;font:600 11px var(--mono);text-transform:uppercase}.fxlv i,.fxpl.lv i{width:7px;height:7px;border-radius:50%;background:#ff5a4a;animation:fxp 1.4s infinite}@keyframes fxp{50%{opacity:.35}}
 .fxc .fxtabs{margin:0}.fxcs{margin:6px 0 0;font-size:13px;color:var(--mut)}
+.spnote.sm{margin:2px 2px 4px;padding:0;border:0;background:none;font-size:12px;line-height:1.4;color:var(--dim)}.fxc .fxtabs{padding:0}.fxc .fxtabs button{padding:5px 11px}
 .fxcar{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 18px;padding:12px 18px 14px;margin:0 -18px;scrollbar-width:none}.fxcar::-webkit-scrollbar{display:none}
 .fxcard{flex:none;scroll-snap-align:start;width:264px;min-height:176px;box-sizing:border-box;padding:14px 14px 12px;border-radius:22px;display:flex;flex-direction:column;gap:8px;background:linear-gradient(160deg,color-mix(in srgb,var(--sc) 38%,#141826),#121522 80%);border:1px solid rgba(234,242,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 14px 30px -16px rgba(0,0,0,.8)}
 .fxcard.in{border-color:rgba(255,90,74,.55)}
@@ -2029,7 +2030,7 @@ function fxCarPaint(){const b=$('#fxbody');if(!b)return;const ord=spOrder(),rank
   if(l){l.hidden=!lv;l.innerHTML=`<i></i>${lv} live`}
   if(!all.length){b.innerHTML=got<ord.length?'<div class="fxcard sk"></div>'.repeat(3):`<div class="fxnone">${fail===ord.length?'Couldn’t reach the scores service. Check your connection, or try again in a bit.':`No matches ${fxDay?'tomorrow':'today'} in the sports we follow.`}</div>`;}
   else b.innerHTML=all.slice(0,40).map(([e,sp])=>fxCard(e,sp)).join('');
-  $('#fxsub').textContent=all.length?`${all.length} ${all.length>1?'matches':'match'}${pre?` · ${pre} still to come`:''}${done&&!fxDay?` · ${done} finished`:''}${all.length>1?' · swipe for more':''}`:got<ord.length?'Checking the scores…':'';
+  $('#fxsub').textContent=all.length?`${all.length} ${fxDay?'tomorrow':'today'}${pre&&!fxDay?` · ${pre} to come`:''}${done&&!fxDay?` · ${done} finished`:''}`:got<ord.length?'Checking the scores…':'';
   $('#fxupd').textContent=at?`Your local times · updated ${new Date(at).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}`:''}
 function fxCarWire(tok){const d=$('#fx');if(!d)return;
   const go=()=>{spOrder().forEach(sp=>fxLoad(false,sp).catch(()=>null).then(o=>{if(tok!==renderTok)return;fxCar[sp]=o;fxCarPaint()}))};
@@ -2053,11 +2054,10 @@ const scard=(html,ic,a,b)=>html.replace('<section class="sec">',`<section class=
 const SPORT_TRIB=[];
 function spTrib(){const d=TODAY().toLocaleDateString('en-CA',{timeZone:'Europe/London'});return SPORT_TRIB.filter(x=>x.cc.includes(S.country)&&d>=x.from&&d<=x.to).map(x=>`<p class="mcaine">${esc(x.t)}</p>`).join('')}
 VIEWS.sport=async(el,tok)=>{const cn=(COUNTRIES.find(c=>c[0]===S.country)||[S.country,cName(S.country)])[1];
-  el.innerHTML=`<div class="hero"><div class="mono">Sports radio</div><h1>Sport<b>.</b></h1>${spTrib()}</div>${bigList().map(bigH).join('')}${sportTodayH()}
-  <div class="spban"><div class="spfl l"></div><div class="spfl r"></div><div class="spbt"><b>Live sport on the radio</b><span>Commentary, phone-ins and match-day shows from ${esc(cn)} ${flag(S.country)} and around the world</span></div>
-    <div class="spem">${['⚽','🏉','🏏','🎾','🏇','⛳','🏎️','🥊','🏀','🎯'].map((e,i)=>`<i style="--d:${i*.25}s">${e}</i>`).join('')}</div></div>
-  <div class="spnote">📻 Live commentary depends on each station’s broadcasting rights. Some stations play music instead of commentary online, or only stream it in their own country — so if a match isn’t on, try another station.</div>
+  el.innerHTML=`<div class="hero"><div class="mono">Sports radio</div><h1>Sport<b>.</b></h1>${spTrib()}</div>
   ${fxCarH()}
+  <p class="spnote sm">📻 Not every station can stream commentary online — if a match isn’t on, try another.</p>
+  ${bigList().map(bigH).join('')}${sportTodayH()}
   ${scard(sec(`Sports radio in ${esc(cn)} ${flag(S.country)}`,'<div id="spcc">'+skRows(5)+'</div>','','01'),'📻','#86d9a8','#2fb38a')}
   ${scard(sec(`Coming up ${flag(S.country)}`,'<div class="splist">'+upcomingSport().map(sportRowH).join('')+'</div>',`Big events for ${esc(cn)} and the world, with radio commentary`,'02'),'🗓️','#ffd166','#ff9f43')}
   ${scard(sec('Sports radio worldwide','<div id="spww">'+skCards()+'</div>','','03'),'🌍','#86b4ff','#4f6cff')}`;
