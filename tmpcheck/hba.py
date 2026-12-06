@@ -6,19 +6,34 @@ def get(u,n=600000,t=15):
         r=urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=t,context=ctx)
         return r.read(n).decode('utf-8','replace'),r.geturl()
     except Exception as e: return '',u
-page,_=get('https://www.hbauk.com/current-members/',3000000,30)
-open('tmpcheck/hba/members.html','w').write(page)
-# station entries: try to find external links with nearby names
-links=re.findall(r'<a[^>]+href="(https?://[^"]+)"[^>]*>(.*?)</a>',page,re.S)
-ext=[]
-for u,t in links:
-    if 'hbauk' in u or any(x in u for x in ['facebook','twitter','x.com','instagram','linkedin','youtube','captivate','typekit','browsehappy','google','wordpress.org','docandtee','tiktok','apple.com']): continue
-    ext.append((html.unescape(re.sub('<[^>]+>','',t)).strip(),u))
+items=[]
+for pg in range(1,6):
+    t,_=get(f'https://www.hbauk.com/wp-json/wp/v2/hbamemberstation?per_page=100&page={pg}',5000000,40)
+    try: d=json.loads(t)
+    except Exception: break
+    if not isinstance(d,list) or not d: break
+    items+=d
+json.dump(items,open('tmpcheck/hba/members.json','w'))
+print('members',len(items))
+BAD=['hbauk','facebook','twitter','x.com','instagram','linkedin','youtube','captivate','typekit','browsehappy','google','wordpress.org','docandtee','tiktok','apple.com','w.org','gravatar','fontawesome','maxcdn','cloudflare','jquery','civicrm','woocommerce','gstatic','bootstrapcdn','unpkg','jsdelivr','mailchimp','list-manage','eventbrite','justgiving','paypal','amazon','charitycommission','gov.uk','nhs.uk','hospedia']
+def site_of(it):
+    blob=json.dumps(it)
+    t,_=get(it.get('link') or '',800000,20)
+    blob+=t
+    for u in re.findall(r'https?://[^\s"\'<>\\]+',blob.replace('\\/','/')):
+        h=urllib.parse.urlparse(u).netloc.lower()
+        if not h or any(x in h for x in BAD): continue
+        if re.search(r'\.(png|jpe?g|gif|svg|webp|css|js)(\?|$)',u,re.I): continue
+        return u
+    return ''
+with cf.ThreadPoolExecutor(16) as ex: urls=list(ex.map(site_of,items))
 seen=set();sites=[]
-for t,u in ext:
+for it,u in zip(items,urls):
+    name=html.unescape((it.get('title') or {}).get('rendered',''))
+    if not u: sites.append({'name':name,'site':'','host':'','hba':it.get('link')});continue
     h=re.sub(r'^www\.','',urllib.parse.urlparse(u).netloc.lower())
     if h in seen: continue
-    seen.add(h);sites.append({'name':t,'site':u,'host':h})
+    seen.add(h);sites.append({'name':name,'site':u,'host':h,'hba':it.get('link')})
 print('sites',len(sites))
 SP=re.compile(r'''(https?://[^\s"'<>\\]+?(?:\.mp3|\.aac|\.m3u8?|\.pls|/stream|/listen|/live|/;|radio\.co/[a-z0-9]+/listen|broadcast\.radio/[^\s"'<>\\]+|streaming\.broadcastradio\.com[^\s"'<>\\]+|radioca\.st[^\s"'<>\\]*|streamupsolutions\.com/proxy/[^\s"'<>\\]+|autopo\.st/proxy/[^\s"'<>\\]+|stream\.aiir\.com/[a-z0-9]+|zeno\.fm/[a-z0-9]+|shoutca\.st[^\s"'<>\\]*|liveboxstream\.uk/proxy/[^\s"'<>\\]+|superstreaming\.co\.uk/proxy/[^\s"'<>\\]+|fastcast4u\.com/proxy/[^\s"'<>\\]+|myradiostream\.com[^\s"'<>\\]*)(?:\?[^\s"'<>\\]*)?)''',re.I)
 def streams_of(s):
@@ -41,7 +56,7 @@ def test(u):
         return ct, len(b), r.geturl()
     except Exception as e: return 'ERR '+str(e)[:60],0,u
 def work(s):
-    st=streams_of(s);ok=[]
+    st=streams_of(s) if s['site'] else [];ok=[]
     for u in st:
         ct,n,fin=test(u)
         if ('audio' in ct or 'mpegurl' in ct or 'octet' in ct or 'pls' in ct or 'flv' in ct) and n>500: ok.append([u,ct,fin])
