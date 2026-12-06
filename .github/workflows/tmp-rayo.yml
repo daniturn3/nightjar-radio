@@ -9,11 +9,7 @@ jobs:
       - run: |
           set +e; out=tmpcheck/us.txt; : > $out
           t(){ r=$(curl -s -m 6 -L -A "Mozilla/5.0" -r 0-4000 -o /dev/null -w "%{http_code} %{content_type} %{size_download} %{url_effective}" "$1" 2>&1); echo "$1 => $r" >> $out; }
-          for m in wipfm wfanfm wfanam wxytfm knxfm knxam kshefm wscrfm; do
-            t "https://stream.abacast.net/direct/audacy-${m}aac-imc"
-            t "https://live.amperwave.net/direct/audacy-${m}aac-imc"
-          done
-          for m in WMVPAM WMVPAMAAC WMVPAM_SC KFXNFM KFXNFMAAC KJRFM KJRFMAAC; do t "https://playerservices.streamtheworld.com/api/livestream-redirect/$m.mp3"; t "https://playerservices.streamtheworld.com/api/livestream-redirect/$m"; done
-          for c in KJR-FM KFXN-FM WMVP-AM; do echo "== iheart $c" >> $out; curl -s -m 10 "https://api.iheart.com/api/v2/content/liveStations?callLetters=$c" | head -c 3000 >> $out; echo >> $out; done
+          for u in https://stream.revma.ihrhls.com/zc2577 https://stream.revma.ihrhls.com/zc1209 https://live.amperwave.net/direct/goodkarma-wmvpamaac-ibc1 https://playerservices.streamtheworld.com/api/livestream-redirect/KSHEFM.mp3 https://playerservices.streamtheworld.com/api/livestream-redirect/KSHEFMAAC.aac https://playerservices.streamtheworld.com/api/livestream-redirect/KSHEFMAAC; do t "$u"; done
+          for c in KSHE-FM; do echo "== iheart $c" >> $out; curl -s -m 10 "https://api.iheart.com/api/v2/content/liveStations?callLetters=$c" | head -c 1500 >> $out; echo >> $out; done
           git config user.name daniturn3; git config user.email daniturn3@users.noreply.github.com
           git add tmpcheck/us.txt; git commit -m "us result"; git push
