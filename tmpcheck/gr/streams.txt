@@ -1,0 +1,6 @@
+https://stream.wriu.org/wriu-fm => 200 audio/aac 1013600 https://stream.wriu.org/wriu-fm
+https://playerservices.streamtheworld.com/api/livestream-redirect/KRUAFM.mp3 => 206 audio/mpeg 4001 https://15053.live.streamtheworld.com:443/KRUAFM.mp3
+https://das-edge14-live365-dal02.cdnstream.com/a87895 => 200 audio/mpeg 897024 https://das-edge14-live365-dal02.cdnstream.com/a87895
+https://s5.reliastream.com/proxy/peter1?mp=/stream => 000  0 https://s5.reliastream.com/proxy/peter1?mp=/stream
+https://us2.streamway.net/stream/kqal => 200 audio/aacp 279815 https://us2.streamway.net/stream/kqal
+https://s4.radio.co/s2c33c7adb/listen => 403 text/html 0 https://s4.radio.co/s2c33c7adb/listen
