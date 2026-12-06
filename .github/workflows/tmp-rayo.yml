@@ -7,8 +7,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          set +e; out=tmpcheck/gr/streams.txt; : > $out
-          t(){ r=$(curl -s -m 6 -L -A "Mozilla/5.0" -r 0-4000 -o /dev/null -w "%{http_code} %{content_type} %{size_download} %{url_effective}" "$1" 2>&1); echo "$1 => $r" >> $out; }
-          for u in https://stream.wriu.org/wriu-fm https://playerservices.streamtheworld.com/api/livestream-redirect/KRUAFM.mp3 https://das-edge14-live365-dal02.cdnstream.com/a87895 "https://s5.reliastream.com/proxy/peter1?mp=/stream" https://us2.streamway.net/stream/kqal https://s4.radio.co/s2c33c7adb/listen; do t "$u"; done
+          set +e; mkdir -p tmpcheck/hba
+          for u in https://www.hbauk.com/ https://www.hbauk.com/sitemap.xml https://www.hbauk.com/member-stations https://www.hbauk.co.uk/member-stations/north; do f=$(echo "$u" | sed 's#[^a-z0-9]#_#g'); curl -s -L -m 30 -A "Mozilla/5.0" "$u" -o "tmpcheck/hba/$f.html"; done
+          ls -la tmpcheck/hba
           git config user.name daniturn3; git config user.email daniturn3@users.noreply.github.com
-          git add tmpcheck/gr/streams.txt; git commit -m "gr streams"; git push
+          git add tmpcheck/hba; git commit -m "hba"; git push
