@@ -729,7 +729,7 @@ html.a-xl .mono,html.a-xl .sh h2 i,html.a-xl .sh p,html.a-xl .pre b,html.a-xl .r
 .fxcar{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 18px;padding:12px 18px 14px;margin:0 -18px;scrollbar-width:none}.fxcar::-webkit-scrollbar{display:none}
 .fxcard{flex:none;scroll-snap-align:start;width:264px;min-height:176px;box-sizing:border-box;padding:14px 14px 12px;border-radius:22px;display:flex;flex-direction:column;gap:8px;background:linear-gradient(160deg,color-mix(in srgb,var(--sc) 38%,#141826),#121522 80%);border:1px solid rgba(234,242,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 14px 30px -16px rgba(0,0,0,.8)}
 .fxcard.in{border-color:rgba(255,90,74,.55)}.fxcard.sk{background:rgba(255,255,255,.04);animation:fxp 1.6s infinite}.fxcard .sp{flex:1}
-.fxct{display:flex;align-items:center;gap:8px}.fxct .fxlg{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font:600 10.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#c9cede}
+.fxct{display:flex;align-items:flex-start;gap:8px}.fxct .fxcomp{flex:1;text-transform:none;letter-spacing:0;min-width:0;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:13px;font-weight:600;line-height:1.3;color:#dfe3ee}
 .fxpl{flex:none;display:inline-flex;align-items:center;gap:5px;padding:3px 8px;border-radius:999px;background:rgba(255,255,255,.08);color:#c9cede;font:600 11px var(--mono)}.fxpl.lv{background:rgba(255,90,74,.18);border:1px solid rgba(255,90,74,.5);color:#ffb3a6}
 .fxtm{display:flex;align-items:center;gap:10px;min-width:0}.fxtm span{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:15.5px}.fxtm span.w{font-weight:700}.fxtm.lo span,.fxtm.lo b{color:var(--mut)}.fxtm span.big{white-space:normal;font-weight:600}
 .fxtm b{font:600 22px/1 var(--serif);color:#fff6ea}.fxtm em{font:600 12px var(--mono);font-style:normal;color:var(--mut);width:22px}.fxres{font-size:12.5px;color:#c9cede;line-height:1.35}
@@ -1893,7 +1893,7 @@ function espnDates(days){const s=new Set();days.forEach(n=>{const a=dOff(n);a.se
 async function fxEspn(cc,days){const L0=fxLeagues(cc),ds=espnDates(days);let ok=0;
   const one=async(lg,li,d)=>{try{const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),9000);
     const r=await fetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/${lg}/scoreboard?dates=${d}`,{signal:ctl.signal});clearTimeout(tm);
-    if(r.status===400){ok++;return[]}if(!r.ok)return[];const j=await r.json();ok++;const ln=fxTidy(j.leagues?.[0]?.abbreviation||j.leagues?.[0]?.name||lg);
+    if(r.status===400){ok++;return[]}if(!r.ok)return[];const j=await r.json();ok++;const ln=fxTidy(j.leagues?.[0]?.name||j.leagues?.[0]?.abbreviation||lg);
     return(j.events||[]).map(e=>{const c=e.competitions?.[0]||{},cs=c.competitors||[],h=cs.find(x=>x.homeAway==='home')||cs[0]||{},a=cs.find(x=>x.homeAway==='away')||cs[1]||{},st=e.status?.type||{};
       return{id:e.id,t:Date.parse(e.date),h:h.team?.shortDisplayName||h.team?.displayName||'?',a:a.team?.shortDisplayName||a.team?.displayName||'?',hs:h.score??'',as:a.score??'',hl:h.team?.logo||'',al:a.team?.logo||'',hc:h.team?.color||'',ac:a.team?.color||'',hb:h.team?.abbreviation||'',ab:a.team?.abbreviation||'',
         s:/POSTPONED|CANCELED|CANCELLED|SUSPENDED/.test(st.name||'')?'off':st.state||'pre',clk:st.state==='in'?(/HALF/.test(st.name||'')?'HT':e.status?.displayClock||''):'',lg:ln,o:li}})}catch{return[]}};
@@ -1921,7 +1921,7 @@ const ckHome=()=>(CKHOME[S.country]||('JM TT BB GY AG KN LC VC GD DM'.includes(S
 async function fxCricket(){const home=ckHome();try{const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),9000);const r=await fetch('https://site.web.api.espn.com/apis/v2/scoreboard/header?sport=cricket&lang=en&region=gb',{signal:ctl.signal});clearTimeout(tm);if(!r.ok)return null;const j=await r.json();
   const sc=(x,lv)=>{x=String(x||'').replace(/&amp;/g,'&');const ov=lv&&(x.match(/\(([\d.]+)\s*ov/)||[])[1];return x.replace(/\s*\([^)]*\)/g,'').trim()+(ov?` (${ov})`:'')};
   return(j.sports?.[0]?.leagues||[]).flatMap(l=>(l.events||[]).filter(e=>{const intl=e.class&&e.class.internationalClassId&&e.class.internationalClassId!=='0';return intl||CKBIG.test(l.name||'')||(e.competitors||[]).some(c=>home.some(h=>String(c.location||'').toLowerCase().includes(h.toLowerCase())))}).map(e=>{const fs=e.fullStatus||{},ty=fs.type||{},st=ty.state||e.status||'pre',cs=e.competitors||[],h=cs.find(x=>x.homeAway==='home')||cs[0]||{},a=cs.find(x=>x.homeAway==='away')||cs[1]||{};
-    const intl=e.class&&e.class.internationalClassId&&e.class.internationalClassId!=='0',card=e.class?.generalClassCard||'',lgn=fxTidy(l.shortName||l.name||'Cricket')+(intl&&card&&!new RegExp(card,'i').test(l.name||'')?' · '+card:'');
+    const intl=e.class&&e.class.internationalClassId&&e.class.internationalClassId!=='0',card=e.class?.generalClassCard||'',lgn=fxTidy(l.name||l.shortName||'Cricket')+(intl&&card&&!new RegExp(card,'i').test(l.name||'')?' · '+card:'');
     const t=Date.parse(e.date),te=Date.parse(e.endDate||e.date),multi=te-t>30*36e5,sum=String(fs.summary||fs.longSummary||'').replace(/&amp;/g,'&');
     const clk=st==='in'?(ty.description&&!/^live$/i.test(ty.description)?ty.description:multi&&fs.session||'Live'):'';
     return{id:'ck'+e.id,t,te:multi?te:0,h:h.displayName||h.name||'TBC',a:a.displayName||a.name||'TBC',hs:sc(h.score,st==='in'),as:sc(a.score,st==='in'),s:/abandon|cancel/i.test(sum+ty.description)?'off':st,clk,res:st!=='pre'?sum:'',lg:lgn,o:intl?0:CKBIG.test(l.name||'')?1:2}}))}catch{return null}}
@@ -1929,7 +1929,7 @@ let fxBusy={},fxDay=0,fxSport=LS.get('fxSport','');
 async function espnGet(path,d){try{const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),9000);const r=await fetch(`https://site.api.espn.com/apis/site/v2/sports/${path}/scoreboard${d?'?dates='+d:''}`,{signal:ctl.signal});clearTimeout(tm);
   if(r.status===400)return{events:[]};return r.ok?await r.json():null}catch{return null}}
 const espnState=st=>/POSTPONED|CANCELED|CANCELLED|SUSPENDED|DELAYED/.test(st?.name||'')?'off':st?.state||'pre';
-function espnTeam(j,li,path){const ln=fxTidy(j.leagues?.[0]?.abbreviation||j.leagues?.[0]?.name||path);
+function espnTeam(j,li,path){const ln=fxTidy(j.leagues?.[0]?.name||j.leagues?.[0]?.abbreviation||path);
   return(j.events||[]).map(e=>{const c=e.competitions?.[0]||{},cs=c.competitors||[],h=cs.find(x=>x.homeAway==='home')||cs[0]||{},a=cs.find(x=>x.homeAway==='away')||cs[1]||{},st=e.status?.type||{};
     const nm=x=>x.team?.shortDisplayName||x.team?.displayName||x.athlete?.displayName||'?';
     const tl=x=>x.team?.logo||x.athlete?.flag?.href||'';
@@ -2003,7 +2003,7 @@ function fxCard(e,sp){const [ic,nm]=SPORTS[sp]||['🏅','Sport'],lv=e.s==='in';
     body=row(e.h,e.hs,e.hl,e.hc,e.hb,hw,aw)+row(e.a,e.as,e.al,e.ac,e.ab,aw,hw)+(e.res&&sp==='cricket'?`<div class="fxres">${esc(e.res)}</div>`:'')}
   const btn=lv?'Listen live':e.s==='pre'?'Find commentary':'Sports radio';
   return`<div class="fxcard${lv?' in':''}" style="--sc:${({soccer:'#2c8a52',rugby:'#3a5ab0',cricket:'#a87a2a',f1:'#c0392b',golf:'#4f9a45',tennis:'#7ab83a',ufc:'#8a3a3a',nfl:'#3a4a8a',nba:'#c86a2a',nhl:'#4a7ab8',mlb:'#2a5a9a'})[sp]||'#5a5f80'}">
-    <div class="fxct"><span class="fxlg">${ic} ${esc(e.lg||nm)}</span>${pill}</div>${body}<div class="sp"></div><button class="fxgo" data-fxgo><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/></svg>${btn}</button></div>`}
+    <div class="fxct"><span class="fxcomp">${ic} ${esc(e.lg||nm)}</span>${pill}</div>${body}<div class="sp"></div><button class="fxgo" data-fxgo><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/></svg>${btn}</button></div>`}
 function fxCarPaint(){const b=$('#fxbody');if(!b)return;const ord=spOrder(),rank={in:0,pre:1,post:2,off:3},all=[];let got=0,fail=0,at=0;
   ord.forEach(sp=>{const o=fxCar[sp];if(o===undefined)return;got++;if(!o){fail++;return}at=Math.max(at,o.at||0);o.ev.filter(e=>fxOn(e,fxDay)).forEach(e=>all.push([e,sp]))});
   all.sort((x,y)=>(rank[x[0].s]??1)-(rank[y[0].s]??1)||(x[0].s==='post'?y[0].t-x[0].t:x[0].t-y[0].t));
