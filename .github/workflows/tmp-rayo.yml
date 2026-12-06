@@ -7,15 +7,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          set +e; mkdir -p tmpcheck/gr
-          curl -s -m 60 -A "Mozilla/5.0" https://goodradio.org/xml.php -o tmpcheck/gr/xml.xml
-          curl -s -m 60 -A "Mozilla/5.0" https://goodradio.org/map/gps.php -o tmpcheck/gr/gps.xml
-          curl -s -m 30 -A "Mozilla/5.0" https://goodradio.org/details2/wfmu -o tmpcheck/gr/d2_wfmu.txt
-          curl -s -m 30 -A "Mozilla/5.0" https://goodradio.org/details/wfmu -o tmpcheck/gr/d_wfmu.txt
-          curl -s -m 60 -A "Mozilla/5.0" https://goodradio.org/all -o tmpcheck/gr/all.pls
-          curl -s -m 120 "https://de1.api.radio-browser.info/json/stations/bycountrycodeexact/US?limit=100000" -o tmpcheck/gr/rb_US.json
-          curl -s -m 60 "https://de1.api.radio-browser.info/json/stations/bycountrycodeexact/CA?limit=100000" -o tmpcheck/gr/rb_CA.json
-          ls -la tmpcheck/gr
-          gzip -9 tmpcheck/gr/rb_*.json
+          set +e; out=tmpcheck/gr/streams.txt; : > $out
+          t(){ r=$(curl -s -m 6 -L -A "Mozilla/5.0" -r 0-4000 -o /dev/null -w "%{http_code} %{content_type} %{size_download} %{url_effective}" "$1" 2>&1); echo "$1 => $r" >> $out; }
+          for u in https://stream.wriu.org/wriu-fm https://playerservices.streamtheworld.com/api/livestream-redirect/KRUAFM.mp3 https://das-edge14-live365-dal02.cdnstream.com/a87895 "https://s5.reliastream.com/proxy/peter1?mp=/stream" https://us2.streamway.net/stream/kqal https://s4.radio.co/s2c33c7adb/listen; do t "$u"; done
           git config user.name daniturn3; git config user.email daniturn3@users.noreply.github.com
-          git add tmpcheck/gr; git commit -m "gr data"; git push
+          git add tmpcheck/gr/streams.txt; git commit -m "gr streams"; git push
