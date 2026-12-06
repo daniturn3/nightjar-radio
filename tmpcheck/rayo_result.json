@@ -794,15 +794,6 @@
    ]
   },
   {
-   "code": "gah",
-   "name": "Greatest Hits Radio (South Coast)",
-   "prem": 0,
-   "streams": [
-    "https://stream-mz.hellorayo.co.uk/wave105.aac?direct=true",
-    "https://stream-mz.hellorayo.co.uk/net2premhigh.aac?direct=false&aw_0_1st.d_a=true"
-   ]
-  },
-  {
    "code": "gap",
    "name": "Greatest Hits Radio (South Wales)",
    "prem": 0,
@@ -1280,15 +1271,6 @@
    ]
   },
   {
-   "code": "hi3",
-   "name": "Hits Radio (South Coast)",
-   "prem": 0,
-   "streams": [
-    "https://stream-mz.hellorayo.co.uk/net1southcoast.aac?direct=true",
-    "https://stream-mz.hellorayo.co.uk/net1premhigh.aac?direct=false&aw_0_1st.d_a=true"
-   ]
-  },
-  {
    "code": "hrv",
    "name": "Hits Radio (South Wales)",
    "prem": 0,
@@ -1640,15 +1622,6 @@
    ]
   },
   {
-   "code": "ki2",
-   "name": "KISSTORY",
-   "prem": 0,
-   "streams": [
-    "https://live-bauerkiss.sharp-stream.com/kisstory.aac?direct=true",
-    "https://live-bauerkiss.sharp-stream.com/kisstory_premhigh.aac?direct=false"
-   ]
-  },
-  {
    "code": "kt0",
    "name": "KISSTORY 00s",
    "prem": 1,
@@ -1712,15 +1685,6 @@
    ]
   },
   {
-   "code": "ker",
-   "name": "Kerrang! Radio",
-   "prem": 0,
-   "streams": [
-    "https://stream-al.hellorayo.co.uk/kerrang.aac?direct=true",
-    "https://stream-al.hellorayo.co.uk/kerrang_premhigh.aac?direct=false&aw_0_1st.d_a=true"
-   ]
-  },
-  {
    "code": "krq",
    "name": "Kerrang! Radio Unleashed",
    "prem": 1,
@@ -1739,39 +1703,12 @@
    ]
   },
   {
-   "code": "mf1",
-   "name": "MFR",
-   "prem": 0,
-   "streams": [
-    "https://stream-mz.hellorayo.co.uk/mfrfm.aac?direct=true",
-    "https://stream-mz.hellorayo.co.uk/mfrfm.mp3?direct=true"
-   ]
-  },
-  {
    "code": "mbb",
    "name": "Magic Boybands",
    "prem": 1,
    "streams": [
     "https://hls-prem.hellorayo.co.uk/jz_webcast10.aac/playlist.m3u8?direct=true",
     "https://hls-prem.hellorayo.co.uk/jz_webcast10low.aac/playlist.m3u8?direct=true"
-   ]
-  },
-  {
-   "code": "mca",
-   "name": "Magic Christmas",
-   "prem": 0,
-   "streams": [
-    "https://stream-mz.hellorayo.co.uk/magicchristmas.aac?direct=true",
-    "https://stream-mz.hellorayo.co.uk/magicchristmas_premhigh.aac?direct=true&aw_0_1st.d_a=true"
-   ]
-  },
-  {
-   "code": "mrs",
-   "name": "Magic Classical",
-   "prem": 0,
-   "streams": [
-    "https://stream-mz.hellorayo.co.uk/scalahigh.aac?direct=true",
-    "https://stream-mz.hellorayo.co.uk/scala_premhigh.aac?direct=true&aw_0_1st.d_a=true"
    ]
   },
   {
@@ -1799,15 +1736,6 @@
    "streams": [
     "https://hls-prem.hellorayo.co.uk/sc_webcast4.aac/playlist.m3u8?direct=true",
     "https://hls-prem.hellorayo.co.uk/sc_webcast4low.aac/playlist.m3u8?direct=true"
-   ]
-  },
-  {
-   "code": "mmu",
-   "name": "Magic Musicals",
-   "prem": 0,
-   "streams": [
-    "https://stream-mz.hellorayo.co.uk/magicmusicalshigh.aac?direct=true",
-    "https://stream-mz.hellorayo.co.uk/magicatthemusicals_premhigh.aac?direct=true&aw_0_1st.d_a=true"
    ]
   },
   {
@@ -1853,15 +1781,6 @@
    "streams": [
     "https://hls-prem.hellorayo.co.uk/jz_webcast20.aac/playlist.m3u8?direct=true",
     "https://hls-prem.hellorayo.co.uk/jz_webcast20low.aac/playlist.m3u8?direct=true"
-   ]
-  },
-  {
-   "code": "mso",
-   "name": "Magic Soul",
-   "prem": 0,
-   "streams": [
-    "https://stream-mz.hellorayo.co.uk/magicsoul.aac?direct=true",
-    "https://stream-mz.hellorayo.co.uk/magicsoul_premhigh.aac?direct=true&aw_0_1st.d_a=true"
    ]
   },
   {
@@ -2198,6 +2117,15 @@
    "streams": [
     "https://stream-al.hellorayo.co.uk/freecoventry.aac?direct=true",
     "https://stream-mz.hellorayo.co.uk/net1premhigh.aac?direct=false&aw_0_1st.d_a=true"
+   ]
+  },
+  {
+   "code": "mso",
+   "name": "Magic Soul",
+   "prem": 0,
+   "streams": [
+    "https://stream-mz.hellorayo.co.uk/magicsoul.aac?direct=true",
+    "https://stream-mz.hellorayo.co.uk/magicsoul_premhigh.aac?direct=true&aw_0_1st.d_a=true"
    ]
   }
  ]
