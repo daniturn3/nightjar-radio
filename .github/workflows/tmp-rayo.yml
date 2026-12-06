@@ -7,9 +7,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          set +e; out=tmpcheck/us.txt; : > $out
-          t(){ r=$(curl -s -m 6 -L -A "Mozilla/5.0" -r 0-4000 -o /dev/null -w "%{http_code} %{content_type} %{size_download} %{url_effective}" "$1" 2>&1); echo "$1 => $r" >> $out; }
-          for u in https://stream.revma.ihrhls.com/zc2577 https://stream.revma.ihrhls.com/zc1209 https://live.amperwave.net/direct/goodkarma-wmvpamaac-ibc1 https://playerservices.streamtheworld.com/api/livestream-redirect/KSHEFM.mp3 https://playerservices.streamtheworld.com/api/livestream-redirect/KSHEFMAAC.aac https://playerservices.streamtheworld.com/api/livestream-redirect/KSHEFMAAC; do t "$u"; done
-          for c in KSHE-FM; do echo "== iheart $c" >> $out; curl -s -m 10 "https://api.iheart.com/api/v2/content/liveStations?callLetters=$c" | head -c 1500 >> $out; echo >> $out; done
+          set +e; mkdir -p tmpcheck/gr
+          curl -s -m 60 -A "Mozilla/5.0" https://goodradio.org/xml.php -o tmpcheck/gr/xml.xml
+          curl -s -m 60 -A "Mozilla/5.0" https://goodradio.org/map/gps.php -o tmpcheck/gr/gps.xml
+          curl -s -m 30 -A "Mozilla/5.0" https://goodradio.org/details2/wfmu -o tmpcheck/gr/d2_wfmu.txt
+          curl -s -m 30 -A "Mozilla/5.0" https://goodradio.org/details/wfmu -o tmpcheck/gr/d_wfmu.txt
+          curl -s -m 60 -A "Mozilla/5.0" https://goodradio.org/all -o tmpcheck/gr/all.pls
+          curl -s -m 120 "https://de1.api.radio-browser.info/json/stations/bycountrycodeexact/US?limit=100000" -o tmpcheck/gr/rb_US.json
+          curl -s -m 60 "https://de1.api.radio-browser.info/json/stations/bycountrycodeexact/CA?limit=100000" -o tmpcheck/gr/rb_CA.json
+          ls -la tmpcheck/gr
+          gzip -9 tmpcheck/gr/rb_*.json
           git config user.name daniturn3; git config user.email daniturn3@users.noreply.github.com
-          git add tmpcheck/us.txt; git commit -m "us result"; git push
+          git add tmpcheck/gr; git commit -m "gr data"; git push
