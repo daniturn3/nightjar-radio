@@ -2000,8 +2000,8 @@ let FXCC=null;const fxNatFlag=nm=>{const raw=String(nm||'').toLowerCase().trim()
   /* national age-group, women's and second XI sides: "India Women Under-19s", "South Africa A", "England Lions" → the country */
   const n=raw.replace(/\b(women'?s?|men'?s?|ladies|under[- ]?\d+s?|u-?\d+s?|lions|emerging|development|academy|xi|a)\b/g,' ').replace(/\s+/g,' ').trim();if(FXNAT[n])return FXNAT[n];
   if(!FXCC){FXCC={};COUNTRIES.forEach(([c,name])=>{FXCC[String(name).toLowerCase()]=c})}return FXCC[n]?flag(FXCC[n]):''};
-const fxBadge=(logo,col,ab,nm)=>{const nf=!logo&&fxNatFlag(nm);if(nf)return`<i class="fxbd nf">${nf}</i>`;const c=/^[0-9a-f]{6}$/i.test(col||'')?'#'+col:'#5a6070',t=esc((ab||nm||'?').replace(/[^\p{L}\p{N}]/gu,'').slice(0,3).toUpperCase());
-  return`<i class="fxbd" style="--bc:${c}">${t}${logo&&/^https:/.test(logo)?`<img${/\/countries\/|flag/i.test(logo)?' class="fl"':''} src="${esc(logo)}" alt="" loading="lazy" onerror="this.remove()">`:''}</i>`};
+const fxBadge=(logo,col,ab,nm)=>{const nf=fxNatFlag(nm);if(nf&&!logo)return`<i class="fxbd nf">${nf}</i>`;const c=/^[0-9a-f]{6}$/i.test(col||'')?'#'+col:'#5a6070',t=esc((ab||nm||'?').replace(/[^\p{L}\p{N}]/gu,'').slice(0,3).toUpperCase());
+  return`<i class="fxbd" style="--bc:${c}">${t}${logo&&/^https:/.test(logo)?`<img${/\/countries\/|flag/i.test(logo)?' class="fl"':''} src="${esc(logo)}" alt="" loading="lazy"${nf?` data-nf="${nf}"`:''} onerror="if(this.dataset.nf){const p=this.parentNode;p.className='fxbd nf';p.textContent=this.dataset.nf}else this.remove()">`:''}</i>`};
 const fxFl=u=>u&&/^https:/.test(u)?`<img class="fxfl" src="${esc(u)}" alt="" loading="lazy" onerror="this.remove()">`:'';
 function fxCard(e,sp){const [ic,nm]=SPORTS[sp]||['🏅','Sport'],lv=e.s==='in';
   const pill=lv?`<span class="fxpl lv"><i></i>${esc(e.clk||'Live')}</span>`:e.s==='post'?`<span class="fxpl">${sp==='soccer'||sp==='rugby'?'FT':sp==='cricket'?'Result':'Final'}</span>`:e.s==='off'?`<span class="fxpl">${sp==='cricket'?'Off':'Postponed'}</span>`:`<span class="fxpl">${fxTm(e.t)}</span>`;
