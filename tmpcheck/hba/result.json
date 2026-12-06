@@ -1,1 +1,12 @@
-[]
+[
+ {
+  "name": "",
+  "site": "http://schema.org/WebPage",
+  "host": "schema.org",
+  "hba": "https://www.hbauk.com/hbamemberstation/kingston-hospital-radio-2/",
+  "found": [],
+  "ok": [],
+  "in_dir_host": false,
+  "in_dir_stream": false
+ }
+]
