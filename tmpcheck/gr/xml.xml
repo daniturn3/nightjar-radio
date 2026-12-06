@@ -1,0 +1,3980 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<entries>
+	<entry>
+		<station_name>WWSU</station_name>
+		<details><![CDATA[Wright State University]]></details>
+		<slogan><![CDATA[The Wright Choice]]></slogan>
+		<frequency><![CDATA[106.9 in Dayton, OH]]></frequency>
+		<homepage><![CDATA[http://www.wright.edu/studentorgs/wwsu/]]></homepage>
+		<calendar><![CDATA[None]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>college</genre>
+		<stream_url><![CDATA[https://server.wwsu1069.org/stream/]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[937-775-5555]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[None]]></comments>
+		<submitted_by><![CDATA[wrybread]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>None</date_added>
+		<gps1>39.78277777777778</gps1>
+		<gps2>-84.06194444444445</gps2>
+		<category><![CDATA[college]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>1</tier>
+	</entry>
+	
+	<entry>
+		<station_name>CITR</station_name>
+		<details><![CDATA[University of British Columbia]]></details>
+		<slogan><![CDATA[Serve, Instruct and Inform]]></slogan>
+		<frequency><![CDATA[101.9 in Vancouver, Canada]]></frequency>
+		<homepage><![CDATA[http://citr.ca/]]></homepage>
+		<calendar><![CDATA[http://www.citr.ca/index.php/schedule/]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>college</genre>
+		<stream_url><![CDATA[http://live.citr.ca:8000/stream.mp3]]></stream_url>
+		<bitrate>128</bitrate>
+		<studio_phone><![CDATA[None]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[None]]></comments>
+		<submitted_by><![CDATA[None]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>December 16, 2006 9:37pm</date_added>
+		<gps1>None</gps1>
+		<gps2>None</gps2>
+		<category><![CDATA[college]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>1</tier>
+	</entry>
+	
+	<entry>
+		<station_name>KFJC</station_name>
+		<details><![CDATA[Foothill College]]></details>
+		<slogan><![CDATA[New and Interesting Audio Art and Information]]></slogan>
+		<frequency><![CDATA[89.7 in Los Altos, CA]]></frequency>
+		<homepage><![CDATA[http://www.kfjc.org/]]></homepage>
+		<calendar><![CDATA[http://www.kfjc.org/programming/index.php]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>college</genre>
+		<stream_url><![CDATA[https://netcast.kfjc.org/kfjc-128k-mp3]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[(650) 941-2500]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[http://www.kfjc.org/music/playlist.php]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[None]]></comments>
+		<submitted_by><![CDATA[wrybread]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>None</date_added>
+		<gps1>37.32055555555556</gps1>
+		<gps2>-122.14138888888888</gps2>
+		<category><![CDATA[college]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>1</tier>
+	</entry>
+	
+	<entry>
+		<station_name>KUSF</station_name>
+		<details><![CDATA[KUSF in Exile]]></details>
+		<slogan><![CDATA[None]]></slogan>
+		<frequency><![CDATA[The Mighty KUSF Lives On]]></frequency>
+		<homepage><![CDATA[https://dothebay.com/kusfinexile]]></homepage>
+		<calendar><![CDATA[None]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>internet</genre>
+		<stream_url><![CDATA[http://stream.kxsf.fm:8000/;]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[None]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[None]]></comments>
+		<submitted_by><![CDATA[wrybread]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>None</date_added>
+		<gps1>37.77611</gps1>
+		<gps2>-122.44833</gps2>
+		<category><![CDATA[internet]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>1</tier>
+	</entry>
+	
+	<entry>
+		<station_name>WARC</station_name>
+		<details><![CDATA[Allegheny College’s student-run radio]]></details>
+		<slogan><![CDATA[Providing Allegheny College and Meadville, PA with a listening alternative since 1963]]></slogan>
+		<frequency><![CDATA[90.3 in Meadville, PA ]]></frequency>
+		<homepage><![CDATA[https://www.warcmeadville.com/]]></homepage>
+		<calendar><![CDATA[None]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>college</genre>
+		<stream_url><![CDATA[https://s5.radio.co/s58cf99de6/listen]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[814-332-5275]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[None]]></comments>
+		<submitted_by><![CDATA[None]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>None</date_added>
+		<gps1>None</gps1>
+		<gps2>None</gps2>
+		<category><![CDATA[college]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>1</tier>
+	</entry>
+	
+	<entry>
+		<station_name>WWOZ</station_name>
+		<details><![CDATA[Best radio in New Orleans]]></details>
+		<slogan><![CDATA[New Orleans Roots Radio]]></slogan>
+		<frequency><![CDATA[90.7 in New Orleans, LA]]></frequency>
+		<homepage><![CDATA[http://www.wwoz.org/]]></homepage>
+		<calendar><![CDATA[http://www.wwoz.org/programs/schedule]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>community</genre>
+		<stream_url><![CDATA[http://wwoz-sc.streamguys.com:80/wwoz-hi.mp3]]></stream_url>
+		<bitrate>128</bitrate>
+		<studio_phone><![CDATA[(504) 568-1234]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[None]]></comments>
+		<submitted_by><![CDATA[wrybread]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>None</date_added>
+		<gps1>29.95667</gps1>
+		<gps2>-90.07528</gps2>
+		<category><![CDATA[community]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>1</tier>
+	</entry>
+	
+	<entry>
+		<station_name>WSUM</station_name>
+		<details><![CDATA[University of Wisconsin-Madison]]></details>
+		<slogan><![CDATA[Madison Student Radio]]></slogan>
+		<frequency><![CDATA[91.7 in Madison, WI]]></frequency>
+		<homepage><![CDATA[http://www.wsum.org/]]></homepage>
+		<calendar><![CDATA[http://www.wsum.org/shows/schedule/]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>college</genre>
+		<stream_url><![CDATA[https://ice23.securenetsystems.net/WSUMFM?playSessionID=B136D292-9E52-D106-187007FBAAF2C06B]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[608-265-9786]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[None]]></comments>
+		<submitted_by><![CDATA[wrybread]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>None</date_added>
+		<gps1>42.90444</gps1>
+		<gps2>-89.55556</gps2>
+		<category><![CDATA[college]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>1</tier>
+	</entry>
+	
+	<entry>
+		<station_name>KALX</station_name>
+		<details><![CDATA[UC Berkeley]]></details>
+		<slogan><![CDATA[UC Information Station]]></slogan>
+		<frequency><![CDATA[90.7 in Berkeley, CA]]></frequency>
+		<homepage><![CDATA[http://kalx.org]]></homepage>
+		<calendar><![CDATA[None]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>college</genre>
+		<stream_url><![CDATA[http://stream.kalx.berkeley.edu:8000/kalx-128.mp3]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[(510) 642-5259]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[Fantastic station.]]></comments>
+		<submitted_by><![CDATA[wrybread]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>None</date_added>
+		<gps1>37.87778</gps1>
+		<gps2>-122.24556</gps2>
+		<category><![CDATA[college]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>1</tier>
+	</entry>
+	
+	<entry>
+		<station_name>WFMU</station_name>
+		<details><![CDATA[Community radio in NY/NJ]]></details>
+		<slogan><![CDATA[Freeform Radio the Way It Outta Be]]></slogan>
+		<frequency><![CDATA[91.1 in Jersey City / NYC]]></frequency>
+		<homepage><![CDATA[http://wfmu.org]]></homepage>
+		<calendar><![CDATA[http://wfmu.org/sched.html]]></calendar>
+		<archives><![CDATA[http://wfmu.org/playlists]]></archives>
+		<genre>community</genre>
+		<stream_url><![CDATA[http://stream0.wfmu.org/freeform-128k]]></stream_url>
+		<bitrate>128</bitrate>
+		<studio_phone><![CDATA[(201) 209-9368]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[Fantastic station. Has a great blog too: http://blog.wfmu.org/]]></comments>
+		<submitted_by><![CDATA[wrybread]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>None</date_added>
+		<gps1>40.78861</gps1>
+		<gps2>-74.25556</gps2>
+		<category><![CDATA[community]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>1</tier>
+	</entry>
+	
+	<entry>
+		<station_name>WRFG</station_name>
+		<details><![CDATA[Radio Free Georgia]]></details>
+		<slogan><![CDATA[A voice for those who have been traditionally denied open access to radio]]></slogan>
+		<frequency><![CDATA[89.3 in Atlanta, Georgia]]></frequency>
+		<homepage><![CDATA[http://www.l5p.com/L5live.html]]></homepage>
+		<calendar><![CDATA[None]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>community</genre>
+		<stream_url><![CDATA[https://s2.radio.co/s2133c4bad/listen]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[None]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[None]]></comments>
+		<submitted_by><![CDATA[None]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>December 16, 2006 9:41pm</date_added>
+		<gps1>33.807222</gps1>
+		<gps2>-84.339444</gps2>
+		<category><![CDATA[community]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>1</tier>
+	</entry>
+	
+	<entry>
+		<station_name>KCOU</station_name>
+		<details><![CDATA[University of Missouri]]></details>
+		<slogan><![CDATA[Your Station Your Voice]]></slogan>
+		<frequency><![CDATA[88.1 in Missouri]]></frequency>
+		<homepage><![CDATA[http://kcou.fm/]]></homepage>
+		<calendar><![CDATA[None]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>college</genre>
+		<stream_url><![CDATA[https://audio-edge-2a8hd.sfo.he.radiomast.io/3237c6cc-e87d-480d-a261-33a35f2c44c0]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[None]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[None]]></comments>
+		<submitted_by><![CDATA[None]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>December 16, 2006 9:30pm</date_added>
+		<gps1>38.94</gps1>
+		<gps2>-92.321389</gps2>
+		<category><![CDATA[college]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>1</tier>
+	</entry>
+	
+	<entry>
+		<station_name>WVFS</station_name>
+		<details><![CDATA[Florida State Student Radio]]></details>
+		<slogan><![CDATA[The Voice of Florida State]]></slogan>
+		<frequency><![CDATA[89.7 in Talahasse]]></frequency>
+		<homepage><![CDATA[http://wvfs.fsu.edu/]]></homepage>
+		<calendar><![CDATA[http://wvfs.fsu.edu/programming-guide.php?menu_id=programming_guide]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>college</genre>
+		<stream_url><![CDATA[http://voice.wvfs.fsu.edu:8000/stream]]></stream_url>
+		<bitrate>160</bitrate>
+		<studio_phone><![CDATA[None]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[None]]></comments>
+		<submitted_by><![CDATA[wrybread]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>December 16, 2006 9:53pm</date_added>
+		<gps1>30.43944</gps1>
+		<gps2>-84.29139</gps2>
+		<category><![CDATA[college]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>1</tier>
+	</entry>
+	
+	<entry>
+		<station_name>UMFM</station_name>
+		<details><![CDATA[University of Manitoba]]></details>
+		<slogan><![CDATA[None]]></slogan>
+		<frequency><![CDATA[101.5 in Winnipeg]]></frequency>
+		<homepage><![CDATA[http://www.umfm.com/]]></homepage>
+		<calendar><![CDATA[None]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>college</genre>
+		<stream_url><![CDATA[https://live.umfm.com:8010/;stream/1]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[(204) 269-8636]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[http://www.umfm.com/music/display_logs.php]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[Great website.]]></comments>
+		<submitted_by><![CDATA[None]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>December 16, 2006 9:45pm</date_added>
+		<gps1>None</gps1>
+		<gps2>None</gps2>
+		<category><![CDATA[college]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>1</tier>
+	</entry>
+	
+	<entry>
+		<station_name>WREK</station_name>
+		<details><![CDATA[Georgia Tech]]></details>
+		<slogan><![CDATA[Georgia Tech Student Radio]]></slogan>
+		<frequency><![CDATA[91.1 in Atlanta, GA]]></frequency>
+		<homepage><![CDATA[http://www.wrek.org/]]></homepage>
+		<calendar><![CDATA[http://www.wrek.org/?q=schedule]]></calendar>
+		<archives><![CDATA[http://www.wrek.org/?q=schedule]]></archives>
+		<genre>college</genre>
+		<stream_url><![CDATA[https://streaming.wrek.org/main/128kb.mp3]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[(404) 894-2468]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[http://www.wrek.org/now_playing_song.txt]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[The &amp;quot;now playing link&amp;quot; (binoculars icon) works well. Also has a huge archive.]]></comments>
+		<submitted_by><![CDATA[wrybread]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>None</date_added>
+		<gps1>33.77806</gps1>
+		<gps2>-84.40611</gps2>
+		<category><![CDATA[college]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>1</tier>
+	</entry>
+	
+	<entry>
+		<station_name>WMSE</station_name>
+		<details><![CDATA[Milwaukee School of Engineering]]></details>
+		<slogan><![CDATA[Frontier Radio]]></slogan>
+		<frequency><![CDATA[91.7 in Milwaukee, WI]]></frequency>
+		<homepage><![CDATA[http://www.wmse.org]]></homepage>
+		<calendar><![CDATA[http://www.wmse.org/schedule.php]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>college</genre>
+		<stream_url><![CDATA[https://wmse.streamguys1.com/wmselivemp3]]></stream_url>
+		<bitrate>128</bitrate>
+		<studio_phone><![CDATA[(414) 799 - 1917]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[None]]></comments>
+		<submitted_by><![CDATA[None]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>None</date_added>
+		<gps1>43.04556</gps1>
+		<gps2>-87.90778</gps2>
+		<category><![CDATA[college]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>1</tier>
+	</entry>
+	
+	<entry>
+		<station_name>CJUM</station_name>
+		<details><![CDATA[University of Manitoba]]></details>
+		<slogan><![CDATA[None]]></slogan>
+		<frequency><![CDATA[101.5 in Winnipeg, Canada]]></frequency>
+		<homepage><![CDATA[http://www.umfm.com/]]></homepage>
+		<calendar><![CDATA[http://www.umfm.com/program_guide.shtml]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>college</genre>
+		<stream_url><![CDATA[https://live.umfm.com:8010/;stream/1]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[(204) 269-8636]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[None]]></comments>
+		<submitted_by><![CDATA[wrybread]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>None</date_added>
+		<gps1>49.968889</gps1>
+		<gps2>-97.141113</gps2>
+		<category><![CDATA[college]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>1</tier>
+	</entry>
+	
+	<entry>
+		<station_name>WRCT</station_name>
+		<details><![CDATA[Pittsburgh community radio]]></details>
+		<slogan><![CDATA[Music For the Deaf]]></slogan>
+		<frequency><![CDATA[88.3 in Pittsburgh, PA]]></frequency>
+		<homepage><![CDATA[http://www.wrct.org/]]></homepage>
+		<calendar><![CDATA[http://db.wrct.org/calendar/calendar.cgi?calendar=radio]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>community</genre>
+		<stream_url><![CDATA[http://stream.wrct.org:8000/wrct-hi.mp3]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[412-621-WRCT (9728)]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[Now playing: http://db.wrct.org/playlist.cgi?id=#bottom]]></comments>
+		<submitted_by><![CDATA[wrybread]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>None</date_added>
+		<gps1>40.44417</gps1>
+		<gps2>-79.94361</gps2>
+		<category><![CDATA[community]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>1</tier>
+	</entry>
+	
+	<entry>
+		<station_name>KZSU</station_name>
+		<details><![CDATA[Stanford University Radio]]></details>
+		<slogan><![CDATA[Absolute Annoyance]]></slogan>
+		<frequency><![CDATA[90.1 in Silicon Valley]]></frequency>
+		<homepage><![CDATA[http://kzsu.stanford.edu/]]></homepage>
+		<calendar><![CDATA[http://kzsu.stanford.edu/prosched/]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>college</genre>
+		<stream_url><![CDATA[http://171.66.118.51:80/kzsu-1-128.mp3]]></stream_url>
+		<bitrate>128</bitrate>
+		<studio_phone><![CDATA[(650) 723-9010]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[http://zookeeper.stanford.edu/]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[Good ol bona fide college radio.]]></comments>
+		<submitted_by><![CDATA[wrybread]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>November 17, 2007 1:51am</date_added>
+		<gps1>37.41167</gps1>
+		<gps2>-122.17806</gps2>
+		<category><![CDATA[college]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>1</tier>
+	</entry>
+	
+	<entry>
+		<station_name>KUCI</station_name>
+		<details><![CDATA[UC Irvine]]></details>
+		<slogan><![CDATA[Radio Free Orange County]]></slogan>
+		<frequency><![CDATA[89.9 in Orange County, CA]]></frequency>
+		<homepage><![CDATA[http://kuci.org]]></homepage>
+		<calendar><![CDATA[http://kuci.org/schedule.shtml]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>community</genre>
+		<stream_url><![CDATA[http://streamer.kuci.org:8000/high]]></stream_url>
+		<bitrate>128</bitrate>
+		<studio_phone><![CDATA[949-824-5824]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[None]]></comments>
+		<submitted_by><![CDATA[None]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>None</date_added>
+		<gps1>33.64472</gps1>
+		<gps2>-117.84333</gps2>
+		<category><![CDATA[community]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>1</tier>
+	</entry>
+	
+	<entry>
+		<station_name>KAOS</station_name>
+		<details><![CDATA[Evergreen State College]]></details>
+		<slogan><![CDATA[Community, Not Commercial]]></slogan>
+		<frequency><![CDATA[89.3 in Olympia, Washington]]></frequency>
+		<homepage><![CDATA[http://kaos.evergreen.edu/index.html]]></homepage>
+		<calendar><![CDATA[http://kaos.evergreen.edu/programs]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>college</genre>
+		<stream_url><![CDATA[http://205.134.192.90:8930/;?type=http&amp;nocache=212094]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[360-867-KAOS]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[Since 1973. Heavy emphasis on community radio.]]></comments>
+		<submitted_by><![CDATA[wrybread]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>November 17, 2007 2:51pm</date_added>
+		<gps1>47.01611</gps1>
+		<gps2>-122.91583</gps2>
+		<category><![CDATA[college]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>1</tier>
+	</entry>
+	
+	<entry>
+		<station_name>KCRW</station_name>
+		<details><![CDATA[Santa Monica College Radio]]></details>
+		<slogan><![CDATA[Public Radio for Southern California]]></slogan>
+		<frequency><![CDATA[89.9 in Orange County, California]]></frequency>
+		<homepage><![CDATA[http://www.kcrw.com/]]></homepage>
+		<calendar><![CDATA[http://www.kcrw.com/schedule]]></calendar>
+		<archives><![CDATA[http://www.kcrw.com/archive]]></archives>
+		<genre>college</genre>
+		<stream_url><![CDATA[https://streams.kcrw.com/kcrw_mp3?aw_0_1st.playerid=KCRW_Website]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[None]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[Their main simulcast. They also have news and music only shoutcasts.]]></comments>
+		<submitted_by><![CDATA[None]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>November 17, 2007 3:05pm</date_added>
+		<gps1>34.11889</gps1>
+		<gps2>-118.39167</gps2>
+		<category><![CDATA[college]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>1</tier>
+	</entry>
+	
+	<entry>
+		<station_name>KCRW2</station_name>
+		<details><![CDATA[Santa Monica College]]></details>
+		<slogan><![CDATA[None]]></slogan>
+		<frequency><![CDATA[Music only stream]]></frequency>
+		<homepage><![CDATA[http://www.kcrw.com/music]]></homepage>
+		<calendar><![CDATA[None]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>internet</genre>
+		<stream_url><![CDATA[https://streams.kcrw.com/e24_mp3?aw_0_1st.playerid=KCRW_Website]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[None]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[http://legacy.kcrw.com/online/playlists/NowPlayDayNew.html]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[This is a &amp;quot;music only&amp;quot; stream put out by Santa Monica Radio. Internet only.]]></comments>
+		<submitted_by><![CDATA[wrybread]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>November 17, 2007 3:35pm</date_added>
+		<gps1>None</gps1>
+		<gps2>None</gps2>
+		<category><![CDATA[internet]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>1</tier>
+	</entry>
+	
+	<entry>
+		<station_name>KCSN</station_name>
+		<details><![CDATA[CAL State University Northridge]]></details>
+		<slogan><![CDATA[The Best of LA]]></slogan>
+		<frequency><![CDATA[88.5 in Los Angeles]]></frequency>
+		<homepage><![CDATA[http://www.kcsn.org/]]></homepage>
+		<calendar><![CDATA[http://www.kcsn.org/programs.html]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>college</genre>
+		<stream_url><![CDATA[https://stream2.885fm.org/1]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[ 818-885-KCSN]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[None]]></comments>
+		<submitted_by><![CDATA[wrybread]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>November 17, 2007 3:49pm</date_added>
+		<gps1>34.31944</gps1>
+		<gps2>-118.55417</gps2>
+		<category><![CDATA[college]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>1</tier>
+	</entry>
+	
+	<entry>
+		<station_name>KDVS</station_name>
+		<details><![CDATA[UC Davis, California]]></details>
+		<slogan><![CDATA[Really Fun Freeform Radio]]></slogan>
+		<frequency><![CDATA[90.3 in Madison, Wisconsin]]></frequency>
+		<homepage><![CDATA[http://www.kdvs.org/]]></homepage>
+		<calendar><![CDATA[http://www.kdvs.org/schedule]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>college</genre>
+		<stream_url><![CDATA[https://listen.kdvs.org/stream]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[(530) 754-KDVS]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[http://www.kdvs.org/]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[&amp;quot;Really fun freeform fm radio&amp;quot;. Also has a 320k stream...]]></comments>
+		<submitted_by><![CDATA[wrybread]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>November 17, 2007 3:26pm</date_added>
+		<gps1>38.54139</gps1>
+		<gps2>-121.75083</gps2>
+		<category><![CDATA[college]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>1</tier>
+	</entry>
+	
+	<entry>
+		<station_name>KEXP</station_name>
+		<details><![CDATA[Seattle Community Radio]]></details>
+		<slogan><![CDATA[Where the Music Matters]]></slogan>
+		<frequency><![CDATA[90.3 in Seattle, Washington]]></frequency>
+		<homepage><![CDATA[http://kexp.org/home.asp]]></homepage>
+		<calendar><![CDATA[None]]></calendar>
+		<archives><![CDATA[http://kexp.org/streamarchive/streamarchive.asp]]></archives>
+		<genre>community</genre>
+		<stream_url><![CDATA[https://kexp-mp3-128.streamguys1.com/kexp128.mp3]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[None]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[http://kexp.org/home.asp]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[None]]></comments>
+		<submitted_by><![CDATA[wrybread]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>November 17, 2007 3:32pm</date_added>
+		<gps1>47.61611</gps1>
+		<gps2>-122.30778</gps2>
+		<category><![CDATA[community]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>1</tier>
+	</entry>
+	
+	<entry>
+		<station_name>KWCW</station_name>
+		<details><![CDATA[Whitman College Radio]]></details>
+		<slogan><![CDATA[None]]></slogan>
+		<frequency><![CDATA[90.5 in Walla Walla Washington]]></frequency>
+		<homepage><![CDATA[http://www.kwcw.net/]]></homepage>
+		<calendar><![CDATA[http://www.whitman.edu/kwcw/schedule.htm]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>college</genre>
+		<stream_url><![CDATA[http://shoutcast.whitman.edu:8000/;?esPlayer&amp;cb=965641.mp3]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[(509) 527-5283]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[http://www.kwcw.net/]]></studio_webcam>
+		<currently_playing_url><![CDATA[http://www.kwcw.net/]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[Good station, but having a problem with its stream. I emailed the GM, well see.]]></comments>
+		<submitted_by><![CDATA[wrybread]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>November 17, 2007 3:49pm</date_added>
+		<gps1>None</gps1>
+		<gps2>None</gps2>
+		<category><![CDATA[college]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>1</tier>
+	</entry>
+	
+	<entry>
+		<station_name>KXLU</station_name>
+		<details><![CDATA[Loyola Marymount University]]></details>
+		<slogan><![CDATA[Alternative Radio For LA]]></slogan>
+		<frequency><![CDATA[88.9 in Los Angeles]]></frequency>
+		<homepage><![CDATA[http://www.kxlu.com]]></homepage>
+		<calendar><![CDATA[http://www.kxlu.com/schedule.htm]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>college</genre>
+		<stream_url><![CDATA[http://www.ednixon.com:8120/stream]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[310-338-5958 ]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[Live365.]]></comments>
+		<submitted_by><![CDATA[wrybread]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>November 17, 2007 3:04pm</date_added>
+		<gps1>33.97111</gps1>
+		<gps2>-118.41556</gps2>
+		<category><![CDATA[college]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>1</tier>
+	</entry>
+	
+	<entry>
+		<station_name>KUOM</station_name>
+		<details><![CDATA[University of Minnesota]]></details>
+		<slogan><![CDATA[Radio K - Real College Radio]]></slogan>
+		<frequency><![CDATA[106.5 in Minneapolis]]></frequency>
+		<homepage><![CDATA[http://radiok.cce.umn.edu/]]></homepage>
+		<calendar><![CDATA[http://www.radiok.org/programming/]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>college</genre>
+		<stream_url><![CDATA[https://radiok.broadcasttool.stream/play_256]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[612-626-4770]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[Radio K. Also has a 256k stream... Im using their 256k stream now as default... Set up both?]]></comments>
+		<submitted_by><![CDATA[wrybread]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>November 17, 2007 8:21pm</date_added>
+		<gps1>44.94611</gps1>
+		<gps2>-93.32417</gps2>
+		<category><![CDATA[college]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>1</tier>
+	</entry>
+	
+	<entry>
+		<station_name>RESONANCE</station_name>
+		<details><![CDATA[London Musicians Collective]]></details>
+		<slogan><![CDATA[None]]></slogan>
+		<frequency><![CDATA[104.4 in London]]></frequency>
+		<homepage><![CDATA[http://resonancefm.com/]]></homepage>
+		<calendar><![CDATA[http://resonancefm.com/schedule]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>college</genre>
+		<stream_url><![CDATA[https://stream.resonance.fm/resonance]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[None]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[&amp;quot;The worlds first radio art station&amp;quot;]]></comments>
+		<submitted_by><![CDATA[wrybread]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>November 17, 2007 8:09pm</date_added>
+		<gps1>51.481677</gps1>
+		<gps2>-0.198612</gps2>
+		<category><![CDATA[college]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>1</tier>
+	</entry>
+	
+	<entry>
+		<station_name>WVUM</station_name>
+		<details><![CDATA[University of Miami]]></details>
+		<slogan><![CDATA[The Voice of University of Miami]]></slogan>
+		<frequency><![CDATA[90.5 in Miami, Florida]]></frequency>
+		<homepage><![CDATA[http://www.wvum.org/]]></homepage>
+		<calendar><![CDATA[https://www.google.com/calendar/hosted/wvum.org/embed?showTitle=0&amp;showPrint=0&amp;showTabs=0&amp;showCalendars=0&amp;showTz=0&amp;mode=AGENDA&amp;height=400&amp;wkst=2&amp;bgcolor=%23ffffff&amp;src=wvum.org_3o91456tqv0gsgdck42pve54r4%40group.calendar.google.com&amp;color=%23B1440E&amp;&amp;ctz=Amer]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>college</genre>
+		<stream_url><![CDATA[https://s7.voscast.com:8693/stream]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[305.284.5786]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[None]]></comments>
+		<submitted_by><![CDATA[wrybread]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>December 27, 2007 3:09am</date_added>
+		<gps1>25.71722</gps1>
+		<gps2>-80.28000</gps2>
+		<category><![CDATA[college]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>1</tier>
+	</entry>
+	
+	<entry>
+		<station_name>KRCC</station_name>
+		<details><![CDATA[Colorado College]]></details>
+		<slogan><![CDATA[Member Supported Radio]]></slogan>
+		<frequency><![CDATA[91.5 in Colorado Springs]]></frequency>
+		<homepage><![CDATA[http://www.krcc.org/]]></homepage>
+		<calendar><![CDATA[http://radiocoloradocollege.org/programs/]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>college</genre>
+		<stream_url><![CDATA[https://streams.krcc.org/krcc_mp3]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[719-473-4801]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[Most of the time I tune in its NPR]]></comments>
+		<submitted_by><![CDATA[wrybread]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>December 27, 2007 6:41pm</date_added>
+		<gps1>38.74528</gps1>
+		<gps2>-104.86167</gps2>
+		<category><![CDATA[college]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>1</tier>
+	</entry>
+	
+	<entry>
+		<station_name>WRIU</station_name>
+		<details><![CDATA[University of Rhode Island]]></details>
+		<slogan><![CDATA[Your Sound Alternative]]></slogan>
+		<frequency><![CDATA[90.3 in Kingston, Rhode Island]]></frequency>
+		<homepage><![CDATA[http://wriu.org/]]></homepage>
+		<calendar><![CDATA[http://wriu.org/programming.html]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>college</genre>
+		<stream_url><![CDATA[https://stream.wriu.org/wriu-fm]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[None]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[website says it has archives but I cant find it.]]></comments>
+		<submitted_by><![CDATA[None]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>December 28, 2007 1:00pm</date_added>
+		<gps1>41.49778</gps1>
+		<gps2>-71.52861</gps2>
+		<category><![CDATA[college]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>1</tier>
+	</entry>
+	
+	<entry>
+		<station_name>KTUH</station_name>
+		<details><![CDATA[University of Hawaii]]></details>
+		<slogan><![CDATA[Hawaiis Only Alternative]]></slogan>
+		<frequency><![CDATA[90.3 in Honolulu]]></frequency>
+		<homepage><![CDATA[http://www.ktuh.org/]]></homepage>
+		<calendar><![CDATA[http://ktuh.org/shows/]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>college</genre>
+		<stream_url><![CDATA[https://stream.ktuh.org:8001/stream]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[808-956-7261]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[None]]></comments>
+		<submitted_by><![CDATA[None]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>December 28, 2007 2:03pm</date_added>
+		<gps1>21.30389</gps1>
+		<gps2>-157.82278</gps2>
+		<category><![CDATA[college]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>1</tier>
+	</entry>
+	
+	<entry>
+		<station_name>KCSB</station_name>
+		<details><![CDATA[UC Santa Barbara]]></details>
+		<slogan><![CDATA[Bringing a revolution to your radio]]></slogan>
+		<frequency><![CDATA[91.9 in Santa Barbara]]></frequency>
+		<homepage><![CDATA[http://www.kcsb.org/]]></homepage>
+		<calendar><![CDATA[http://www.kcsb.org/schedule]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>college</genre>
+		<stream_url><![CDATA[https://kcsb.streamguys1.com/live?_=1]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[(805) 893-2424]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[None]]></comments>
+		<submitted_by><![CDATA[None]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>January 1, 2008 2:51pm</date_added>
+		<gps1>34.52528</gps1>
+		<gps2>-119.95806</gps2>
+		<category><![CDATA[college]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>1</tier>
+	</entry>
+	
+	<entry>
+		<station_name>WMCN</station_name>
+		<details><![CDATA[Macalester College]]></details>
+		<slogan><![CDATA[Macalester College Radio]]></slogan>
+		<frequency><![CDATA[91.7 in Saint Paul, MI]]></frequency>
+		<homepage><![CDATA[http://www.macalester.edu/wmcn/]]></homepage>
+		<calendar><![CDATA[http://www.macalester.edu/wmcn/guide/main.htm]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>college</genre>
+		<stream_url><![CDATA[https://audio-edge-4ev3b.lax.g.radiomast.io/0786c562-432d-4d2b-a4b6-fda1a2f60cf7]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[651-696-6312]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[None]]></comments>
+		<submitted_by><![CDATA[None]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>January 1, 2008 8:40pm</date_added>
+		<gps1>44.93861</gps1>
+		<gps2>-93.16778</gps2>
+		<category><![CDATA[college]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>1</tier>
+	</entry>
+	
+	<entry>
+		<station_name>WZBC</station_name>
+		<details><![CDATA[Boston College Radio]]></details>
+		<slogan><![CDATA[None]]></slogan>
+		<frequency><![CDATA[90.3 in Boston]]></frequency>
+		<homepage><![CDATA[http://www.wzbc.org/]]></homepage>
+		<calendar><![CDATA[http://spinitron.com/public/index.php?station=wzbc&amp;show=schedule]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>college</genre>
+		<stream_url><![CDATA[https://stream.wzbc.org/wzbc]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[617-552-4686]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[AIM wzbc dj]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[http://spinitron.com/public/index.php?station=wzbc]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[None]]></comments>
+		<submitted_by><![CDATA[None]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>January 1, 2008 8:54pm</date_added>
+		<gps1>42.33472</gps1>
+		<gps2>-71.17528</gps2>
+		<category><![CDATA[college]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>1</tier>
+	</entry>
+	
+	<entry>
+		<station_name>WBRS</station_name>
+		<details><![CDATA[Brandeis University]]></details>
+		<slogan><![CDATA[Something For Everybody  ]]></slogan>
+		<frequency><![CDATA[100.1 in Waltham, Massachusetts]]></frequency>
+		<homepage><![CDATA[http://www.wbrs.org/]]></homepage>
+		<calendar><![CDATA[http://www.wbrs.org/schedule.php]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>college</genre>
+		<stream_url><![CDATA[https://s6.yesstreaming.net:19016/stream]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[781-736-5277]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[AIM wbrsfm]]></studio_im>
+		<studio_webcam><![CDATA[http://www.wbrs.org/webcam.php]]></studio_webcam>
+		<currently_playing_url><![CDATA[http://www.spinitron.com/public/index.php?station=wbrs]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[None]]></comments>
+		<submitted_by><![CDATA[None]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>January 1, 2008 8:16pm</date_added>
+		<gps1>42.36917</gps1>
+		<gps2>-71.25778</gps2>
+		<category><![CDATA[college]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>1</tier>
+	</entry>
+	
+	<entry>
+		<station_name>WLOY</station_name>
+		<details><![CDATA[Loyola College Radio]]></details>
+		<slogan><![CDATA[None]]></slogan>
+		<frequency><![CDATA[660am in Rural Retreat, Virginia]]></frequency>
+		<homepage><![CDATA[http://www.wloy.org/]]></homepage>
+		<calendar><![CDATA[None]]></calendar>
+		<archives><![CDATA[http://www.wloy.org/old/index.php?page=archive]]></archives>
+		<genre>college</genre>
+		<stream_url><![CDATA[http://war.str3am.com:8130/live]]></stream_url>
+		<bitrate>128</bitrate>
+		<studio_phone><![CDATA[None]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[Website having trouble after new redesign, go back and fill in archive, schedule, etc.]]></comments>
+		<submitted_by><![CDATA[None]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>January 1, 2008 8:01pm</date_added>
+		<gps1>39.346744</gps1>
+		<gps2>-76.622064</gps2>
+		<category><![CDATA[college]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>1</tier>
+	</entry>
+	
+	<entry>
+		<station_name>KRUA</station_name>
+		<details><![CDATA[University of Alaska - Anchorage]]></details>
+		<slogan><![CDATA[The Edge]]></slogan>
+		<frequency><![CDATA[88.1 in Anchorage, Alaska]]></frequency>
+		<homepage><![CDATA[http://krua.uaa.alaska.edu/]]></homepage>
+		<calendar><![CDATA[http://www.kruaradio.org/shows/broadcast-schedule]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>college</genre>
+		<stream_url><![CDATA[https://playerservices.streamtheworld.com/api/livestream-redirect/KRUAFM.mp3]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[(907) 786-6805]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[None]]></comments>
+		<submitted_by><![CDATA[None]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>January 1, 2008 9:20pm</date_added>
+		<gps1>61.33639</gps1>
+		<gps2>-149.51334</gps2>
+		<category><![CDATA[college]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>1</tier>
+	</entry>
+	
+	<entry>
+		<station_name>WUSB</station_name>
+		<details><![CDATA[SUNY Stony Brook]]></details>
+		<slogan><![CDATA[Radio Free Long Island]]></slogan>
+		<frequency><![CDATA[90.1 in Stony Brook, NY]]></frequency>
+		<homepage><![CDATA[http://wusb.fm/]]></homepage>
+		<calendar><![CDATA[http://wusb.fm/station/schedule/week]]></calendar>
+		<archives><![CDATA[http://wusb.fm/website/thevault.shtml]]></archives>
+		<genre>college</genre>
+		<stream_url><![CDATA[http://stream.wusb.stonybrook.edu:8090/;]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[631-632-WUSB]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[Great archive.]]></comments>
+		<submitted_by><![CDATA[None]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>January 1, 2008 9:37pm</date_added>
+		<gps1>40.84222</gps1>
+		<gps2>-73.03972</gps2>
+		<category><![CDATA[college]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>1</tier>
+	</entry>
+	
+	<entry>
+		<station_name>WNYU</station_name>
+		<details><![CDATA[NYU College Radio]]></details>
+		<slogan><![CDATA[None]]></slogan>
+		<frequency><![CDATA[89.1 in NYC]]></frequency>
+		<homepage><![CDATA[http://wnyu.org/]]></homepage>
+		<calendar><![CDATA[http://wnyu.org/fm-schedule]]></calendar>
+		<archives><![CDATA[http://wnyu.org/archives]]></archives>
+		<genre>college</genre>
+		<stream_url><![CDATA[http://cinema.acs.its.nyu.edu:8000/wnyu128.mp3]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[212-998-1818]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[wnyuradio]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[None]]></comments>
+		<submitted_by><![CDATA[None]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>January 9, 2008 2:57am</date_added>
+		<gps1>40.85722</gps1>
+		<gps2>-73.91333</gps2>
+		<category><![CDATA[college]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>1</tier>
+	</entry>
+	
+	<entry>
+		<station_name>KDHX</station_name>
+		<details><![CDATA[St Louis Community Radio]]></details>
+		<slogan><![CDATA[None]]></slogan>
+		<frequency><![CDATA[88.1 in St. Louis]]></frequency>
+		<homepage><![CDATA[http://www.kdhx.org/index.php?option=com_content&amp;task=view&amp;id=1501&amp;Itemid=350]]></homepage>
+		<calendar><![CDATA[http://www.kdhx.org/index.php?option=com_kdhxradio&amp;Itemid=268]]></calendar>
+		<archives><![CDATA[http://www.kdhx.org/index.php?option=com_kdhxradio&amp;sort=name&amp;Itemid=268]]></archives>
+		<genre>community</genre>
+		<stream_url><![CDATA[https://community-radio-stl.radiocult.fm/stream]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[(314) 664-3688]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[None]]></comments>
+		<submitted_by><![CDATA[None]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>January 9, 2008 6:03pm</date_added>
+		<gps1>38.41694</gps1>
+		<gps2>-90.43306</gps2>
+		<category><![CDATA[community]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>1</tier>
+	</entry>
+	
+	<entry>
+		<station_name>WXPN</station_name>
+		<details><![CDATA[University of Pennsylvania]]></details>
+		<slogan><![CDATA[Member Supported 88.5]]></slogan>
+		<frequency><![CDATA[88.5 in Philladelphia]]></frequency>
+		<homepage><![CDATA[http://www.xpn.org]]></homepage>
+		<calendar><![CDATA[None]]></calendar>
+		<archives><![CDATA[http://www.xponentialmusic.org/archives/]]></archives>
+		<genre>college</genre>
+		<stream_url><![CDATA[http://wxpnhi.streamguys.com:80/xpnhi]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[215-573-9976]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[http://www.xpn.org/playlists/xpn_playlist.php]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[None]]></comments>
+		<submitted_by><![CDATA[None]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>January 9, 2008 6:46pm</date_added>
+		<gps1>40.04333</gps1>
+		<gps2>-75.24250</gps2>
+		<category><![CDATA[college]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>1</tier>
+	</entry>
+	
+	<entry>
+		<station_name>KCMP</station_name>
+		<details><![CDATA[Minnesota ]]></details>
+		<slogan><![CDATA[The Current]]></slogan>
+		<frequency><![CDATA[89.9 in Minnesota]]></frequency>
+		<homepage><![CDATA[http://minnesota.publicradio.org/radio/services/the_current/]]></homepage>
+		<calendar><![CDATA[http://minnesota.publicradio.org/radio/services/the_current/schedule/]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>community</genre>
+		<stream_url><![CDATA[https://localcurrent.stream.publicradio.org/localcurrent.aac]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[None]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[http://minnesota.publicradio.org/radio/services/the_current/songs_played/]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[None]]></comments>
+		<submitted_by><![CDATA[None]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>January 21, 2008 1:14pm</date_added>
+		<gps1>44.68917</gps1>
+		<gps2>-93.07250</gps2>
+		<category><![CDATA[community]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>1</tier>
+	</entry>
+	
+	<entry>
+		<station_name>KJHK</station_name>
+		<details><![CDATA[University of Kansas]]></details>
+		<slogan><![CDATA[The Sound Alternative]]></slogan>
+		<frequency><![CDATA[90.7 in Lawrence, Kansas]]></frequency>
+		<homepage><![CDATA[http://www.kjhk.org/]]></homepage>
+		<calendar><![CDATA[None]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>college</genre>
+		<stream_url><![CDATA[https://listen.mixlr.com/d016fc0dd05ce38707589327e7599dd4]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[(785) 864-4747]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[http://www.kjhk.org/programming/nowplaying.php]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[None]]></comments>
+		<submitted_by><![CDATA[None]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>January 21, 2008 1:28pm</date_added>
+		<gps1>38.95389</gps1>
+		<gps2>-95.26972</gps2>
+		<category><![CDATA[college]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>1</tier>
+	</entry>
+	
+	<entry>
+		<station_name>WFUV</station_name>
+		<details><![CDATA[Fordham University]]></details>
+		<slogan><![CDATA[NYCs Non Commercial Source]]></slogan>
+		<frequency><![CDATA[90.7 in NYC]]></frequency>
+		<homepage><![CDATA[http://www.wfuv.org/]]></homepage>
+		<calendar><![CDATA[http://www.wfuv.org/music/listings/index.html]]></calendar>
+		<archives><![CDATA[http://www.wfuv.org/audio/archive/index.html]]></archives>
+		<genre>college</genre>
+		<stream_url><![CDATA[https://onair.wfuv.org/onair-hi]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[718 817-4550]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[None]]></comments>
+		<submitted_by><![CDATA[None]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>January 21, 2008 1:38pm</date_added>
+		<gps1>40.88000</gps1>
+		<gps2>-73.87778</gps2>
+		<category><![CDATA[college]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>1</tier>
+	</entry>
+	
+	<entry>
+		<station_name>WPRB</station_name>
+		<details><![CDATA[Princeton University]]></details>
+		<slogan><![CDATA[Stereo 103.3]]></slogan>
+		<frequency><![CDATA[103.3 in Princeton, NJ]]></frequency>
+		<homepage><![CDATA[http://www.wprb.com/]]></homepage>
+		<calendar><![CDATA[http://www.wprb.com/wprb_schedule.php]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>college</genre>
+		<stream_url><![CDATA[http://wprb.streamguys1.com/live]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[None]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[None]]></comments>
+		<submitted_by><![CDATA[None]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>April 3, 2008 2:40am</date_added>
+		<gps1>40.28278</gps1>
+		<gps2>-74.68639</gps2>
+		<category><![CDATA[college]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>1</tier>
+	</entry>
+	
+	<entry>
+		<station_name>WMBR</station_name>
+		<details><![CDATA[MIT Campus Radio]]></details>
+		<slogan><![CDATA[From MIT, First on your FM Dial]]></slogan>
+		<frequency><![CDATA[88.1 on MIT Campus]]></frequency>
+		<homepage><![CDATA[http://wmbr.mit.edu/]]></homepage>
+		<calendar><![CDATA[http://wmbr.mit.edu/www/sched]]></calendar>
+		<archives><![CDATA[http://wmbr.org/cgi-bin/arch]]></archives>
+		<genre>college</genre>
+		<stream_url><![CDATA[http://stream.wmbr.org:8000/hi]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[617-253-8810]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[WMBRDJ]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[None]]></comments>
+		<submitted_by><![CDATA[None]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>April 4, 2008 10:26am</date_added>
+		<gps1>42.36167</gps1>
+		<gps2>-71.08417</gps2>
+		<category><![CDATA[college]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>1</tier>
+	</entry>
+	
+	<entry>
+		<station_name>WRUV</station_name>
+		<details><![CDATA[University of Vermont]]></details>
+		<slogan><![CDATA[The Better Alternative]]></slogan>
+		<frequency><![CDATA[90.1 in Burlington, VT]]></frequency>
+		<homepage><![CDATA[None]]></homepage>
+		<calendar><![CDATA[None]]></calendar>
+		<archives><![CDATA[http://www.uvm.edu/~wruv/?action=archives]]></archives>
+		<genre>college</genre>
+		<stream_url><![CDATA[http://icecast.uvm.edu:8005/wruv_fm_128]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[(802) 656-4399]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[All archives are downloadable...]]></comments>
+		<submitted_by><![CDATA[None]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>April 19, 2008 12:37pm</date_added>
+		<gps1>44.48028</gps1>
+		<gps2>-73.20194</gps2>
+		<category><![CDATA[college]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>1</tier>
+	</entry>
+	
+	<entry>
+		<station_name>WNUR</station_name>
+		<details><![CDATA[Northwestern University]]></details>
+		<slogan><![CDATA[Chicagos Sound Experiment]]></slogan>
+		<frequency><![CDATA[89.3 in Chicago]]></frequency>
+		<homepage><![CDATA[http://www.wnur.org/]]></homepage>
+		<calendar><![CDATA[http://www.wnur.org/?page_id=10]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>college</genre>
+		<stream_url><![CDATA[https://n09.rcs.revma.com/w4pmmfkdx4zuv?rj-ttl=5&amp;rj-tok=AAABfFzF5l0AEV1EwPxlCgmbWA]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[(847) 866-9687]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[AIM: WNURdj]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[None]]></comments>
+		<submitted_by><![CDATA[None]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>April 19, 2008 12:57pm</date_added>
+		<gps1>42.0533</gps1>
+		<gps2>-87.67583</gps2>
+		<category><![CDATA[college]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>1</tier>
+	</entry>
+	
+	<entry>
+		<station_name>DRONE</station_name>
+		<details><![CDATA[Drone Zone from SomaFM]]></details>
+		<slogan><![CDATA[All Drone All The Time]]></slogan>
+		<frequency><![CDATA[None]]></frequency>
+		<homepage><![CDATA[None]]></homepage>
+		<calendar><![CDATA[None]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>internet</genre>
+		<stream_url><![CDATA[http://ice1.somafm.com/dronezone-128-mp3]]></stream_url>
+		<bitrate>128</bitrate>
+		<studio_phone><![CDATA[None]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[None]]></comments>
+		<submitted_by><![CDATA[None]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>April 23, 2008 12:16am</date_added>
+		<gps1>None</gps1>
+		<gps2>None</gps2>
+		<category><![CDATA[internet]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>1</tier>
+	</entry>
+	
+	<entry>
+		<station_name>WUOM</station_name>
+		<details><![CDATA[Michigan Public Radio]]></details>
+		<slogan><![CDATA[A Service of Michigan Public Media]]></slogan>
+		<frequency><![CDATA[91.7 in Ann Arbor, Michigan]]></frequency>
+		<homepage><![CDATA[http://www.michiganradio.org/]]></homepage>
+		<calendar><![CDATA[None]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>npr</genre>
+		<stream_url><![CDATA[https://26233.live.streamtheworld.com/WUOMFM.mp3?uuid=by4h8nay&amp;dist=nprgrove]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[None]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[None]]></comments>
+		<submitted_by><![CDATA[None]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>April 24, 2008 9:10am</date_added>
+		<gps1>None</gps1>
+		<gps2>None</gps2>
+		<category><![CDATA[npr]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>1</tier>
+	</entry>
+	
+	<entry>
+		<station_name>KVRX</station_name>
+		<details><![CDATA[University of Texas, Austin ]]></details>
+		<slogan><![CDATA[None of the hits, all of the time.]]></slogan>
+		<frequency><![CDATA[91.7 in Austin, TX]]></frequency>
+		<homepage><![CDATA[http://www.kvrx.org/]]></homepage>
+		<calendar><![CDATA[http://kvrx.org/schedule]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>college</genre>
+		<stream_url><![CDATA[https://streams.kut.org/5020_192.mp3]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[(512) 495-KVRX]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[&amp;quot;Student radio at the University of Texas at Austin. Good college radio. Shares the 91.7 frequency with KOOP. (KOOP by day, KVRX by night.) Claims to play two Texas artists every hour! 495-KVRX.&amp;quot;]]></comments>
+		<submitted_by><![CDATA[None]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>August 13, 2009 1:20am</date_added>
+		<gps1>30.26667</gps1>
+		<gps2>-97.67417</gps2>
+		<category><![CDATA[college]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>1</tier>
+	</entry>
+	
+	<entry>
+		<station_name>PARADISE</station_name>
+		<details><![CDATA[Radio Paradise]]></details>
+		<slogan><![CDATA[Old Fashioned Radio for the 21st Century]]></slogan>
+		<frequency><![CDATA[None]]></frequency>
+		<homepage><![CDATA[http://www.radioparadise.com/]]></homepage>
+		<calendar><![CDATA[http://www.radioparadise.com/content.php?name=Playlist]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>internet</genre>
+		<stream_url><![CDATA[http://stream-dc1.radioparadise.com/mp3-192]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[None]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[http://www.radioparadise.com/webcam.php]]></studio_webcam>
+		<currently_playing_url><![CDATA[http://www.radioparadise.com/content.php?name=Playlist]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[None]]></comments>
+		<submitted_by><![CDATA[None]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>September 30, 2008 8:48pm</date_added>
+		<gps1>39.742306</gps1>
+		<gps2>-121.572304</gps2>
+		<category><![CDATA[internet]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>1</tier>
+	</entry>
+	
+	<entry>
+		<station_name>VALENCIA</station_name>
+		<details><![CDATA[Radio Valencia]]></details>
+		<slogan><![CDATA[Transmissions from the Mission]]></slogan>
+		<frequency><![CDATA[87.9 in San Francisco]]></frequency>
+		<homepage><![CDATA[http://radiovalencia.fm]]></homepage>
+		<calendar><![CDATA[http://radiovalencia.fm/shows/]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>community</genre>
+		<stream_url><![CDATA[https://das-edge14-live365-dal02.cdnstream.com/a87895]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[(415) 962-7979]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[None]]></comments>
+		<submitted_by><![CDATA[None]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>August 10, 2010 8:33pm</date_added>
+		<gps1>37.75526</gps1>
+		<gps2>-122.4215286</gps2>
+		<category><![CDATA[community]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>1</tier>
+	</entry>
+	
+	<entry>
+		<station_name>KOWS</station_name>
+		<details><![CDATA[Community in Occidental, CA]]></details>
+		<slogan><![CDATA[None]]></slogan>
+		<frequency><![CDATA[107.3 in Occidental, California]]></frequency>
+		<homepage><![CDATA[http://kows107-3.org/]]></homepage>
+		<calendar><![CDATA[http://kows107-3.org/schedule.html]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>community</genre>
+		<stream_url><![CDATA[https://kows.broadcasttool.stream/play]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[(707) 874-1073]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[None]]></comments>
+		<submitted_by><![CDATA[None]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>April 24, 2011 5:19pm</date_added>
+		<gps1>38.41208</gps1>
+		<gps2>-122.95685</gps2>
+		<category><![CDATA[community]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>1</tier>
+	</entry>
+	
+	<entry>
+		<station_name>KSVY</station_name>
+		<details><![CDATA[Sonoma Community Radio]]></details>
+		<slogan><![CDATA[Bringing Sonoma to the World]]></slogan>
+		<frequency><![CDATA[91.3 in Sonoma, California]]></frequency>
+		<homepage><![CDATA[http://www.ksvy.org/home.htm]]></homepage>
+		<calendar><![CDATA[None]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>community</genre>
+		<stream_url><![CDATA[https://ksvy.stream.creek.org/stream]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[(707) 933-9133]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[None]]></comments>
+		<submitted_by><![CDATA[wrybread]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>December 4, 2008 7:44pm</date_added>
+		<gps1>38.27972</gps1>
+		<gps2>-122.44639</gps2>
+		<category><![CDATA[community]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>1</tier>
+	</entry>
+	
+	<entry>
+		<station_name>KGLT</station_name>
+		<details><![CDATA[Montana State, Bozeman]]></details>
+		<slogan><![CDATA[Alternative Public Radio]]></slogan>
+		<frequency><![CDATA[91.9 Bozeman, Montana]]></frequency>
+		<homepage><![CDATA[http://www.kglt.net/]]></homepage>
+		<calendar><![CDATA[http://www.kglt.net/programming/schedule.html]]></calendar>
+		<archives><![CDATA[http://www.kglt.net/playlist/]]></archives>
+		<genre>college</genre>
+		<stream_url><![CDATA[https://live.kgltradio.com/256]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[406-994-HIYA]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[None]]></comments>
+		<submitted_by><![CDATA[wrybread]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>February 24, 2009 3:23pm</date_added>
+		<gps1>45.95694</gps1>
+		<gps2>-111.36972</gps2>
+		<category><![CDATA[college]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>1</tier>
+	</entry>
+	
+	<entry>
+		<station_name>WVUD</station_name>
+		<details><![CDATA[University of Delaware]]></details>
+		<slogan><![CDATA[Voice of the University of Delaware]]></slogan>
+		<frequency><![CDATA[91.3 in Delaware]]></frequency>
+		<homepage><![CDATA[http://www.wvud.org/]]></homepage>
+		<calendar><![CDATA[None]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>college</genre>
+		<stream_url><![CDATA[http://128.175.76.123:8000/WVUD-FM128.mp3]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[(302) 831-2701]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[None]]></comments>
+		<submitted_by><![CDATA[wrybread]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>February 24, 2009 4:24pm</date_added>
+		<gps1>39.69056</gps1>
+		<gps2>-75.75639</gps2>
+		<category><![CDATA[college]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>1</tier>
+	</entry>
+	
+	<entry>
+		<station_name>WTUL</station_name>
+		<details><![CDATA[Tulane University Radio]]></details>
+		<slogan><![CDATA[Progressive Stereo]]></slogan>
+		<frequency><![CDATA[91.5 in New Orleans]]></frequency>
+		<homepage><![CDATA[http://www.wtulneworleans.com/v08/]]></homepage>
+		<calendar><![CDATA[http://www.wtulneworleans.com/Schedule.aspx]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>college</genre>
+		<stream_url><![CDATA[https://stream.wtulneworleans.com/?=cb=1730782132621]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[(504) 865-5885]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[http://wtul.radioactivity.fm/feeds/last10.html]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[None]]></comments>
+		<submitted_by><![CDATA[None]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>February 26, 2009 6:18pm</date_added>
+		<gps1>29.93833</gps1>
+		<gps2>-90.11861</gps2>
+		<category><![CDATA[college]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>1</tier>
+	</entry>
+	
+	<entry>
+		<station_name>CFRU</station_name>
+		<details><![CDATA[University of Guelph]]></details>
+		<slogan><![CDATA[Raise Your Voice]]></slogan>
+		<frequency><![CDATA[93.3 in Ontario]]></frequency>
+		<homepage><![CDATA[http://www.cfru.ca]]></homepage>
+		<calendar><![CDATA[None]]></calendar>
+		<archives><![CDATA[http://www.cfru.ca/archive.php]]></archives>
+		<genre>college</genre>
+		<stream_url><![CDATA[https://listen.cfru.ca/]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[(519) 837-CFRU]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[None]]></comments>
+		<submitted_by><![CDATA[None]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>May 31, 2009 10:56pm</date_added>
+		<gps1>43.547982</gps1>
+		<gps2>-80.250765</gps2>
+		<category><![CDATA[college]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>1</tier>
+	</entry>
+	
+	<entry>
+		<station_name>WKNC</station_name>
+		<details><![CDATA[College radio in Raleigh, NC]]></details>
+		<slogan><![CDATA[The Revolution]]></slogan>
+		<frequency><![CDATA[88.1 in Raleigh, NC]]></frequency>
+		<homepage><![CDATA[http://wknc.org/]]></homepage>
+		<calendar><![CDATA[http://wknc.org/schedule]]></calendar>
+		<archives><![CDATA[http://wknc.org/playlist/]]></archives>
+		<genre>college</genre>
+		<stream_url><![CDATA[https://das-edge14-live365-dal02.cdnstream.com/a45877]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[919-860-0881]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[wkncrequests]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[http://wknc.org/playlist/]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[Do they have an expiring URL? Asking on 12/16/24]]></comments>
+		<submitted_by><![CDATA[Matthew K]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>July 14, 2010 11:01am</date_added>
+		<gps1>35.7874995</gps1>
+		<gps2>-78.670555</gps2>
+		<category><![CDATA[college]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>1</tier>
+	</entry>
+	
+	<entry>
+		<station_name>WITR</station_name>
+		<details><![CDATA[Rochester Institute of Technology]]></details>
+		<slogan><![CDATA[None]]></slogan>
+		<frequency><![CDATA[89.7 in Rochester, NY]]></frequency>
+		<homepage><![CDATA[http://witr.rit.edu/]]></homepage>
+		<calendar><![CDATA[None]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>college</genre>
+		<stream_url><![CDATA[https://streaming.witr.rit.edu/live-aac-96]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[585-475-2271]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[None]]></comments>
+		<submitted_by><![CDATA[wrybread]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>July 31, 2014 8:26pm</date_added>
+		<gps1>43.085556</gps1>
+		<gps2>-77.668056</gps2>
+		<category><![CDATA[college]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>1</tier>
+	</entry>
+	
+	<entry>
+		<station_name>WERS</station_name>
+		<details><![CDATA[Emerson College]]></details>
+		<slogan><![CDATA[Music for the Independent Mind]]></slogan>
+		<frequency><![CDATA[89.9 in Boston]]></frequency>
+		<homepage><![CDATA[http://wers.org]]></homepage>
+		<calendar><![CDATA[None]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>college</genre>
+		<stream_url><![CDATA[http://marconi.emerson.edu:8000/wers]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[(617) 482-8890 ]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[None]]></comments>
+		<submitted_by><![CDATA[None]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>August 13, 2009 11:01am</date_added>
+		<gps1>42.35222</gps1>
+		<gps2>-71.05694</gps2>
+		<category><![CDATA[college]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>1</tier>
+	</entry>
+	
+	<entry>
+		<station_name>WMUA</station_name>
+		<details><![CDATA[Amherst College]]></details>
+		<slogan><![CDATA[None]]></slogan>
+		<frequency><![CDATA[91.1 in Amherst]]></frequency>
+		<homepage><![CDATA[http://www.wmua.org]]></homepage>
+		<calendar><![CDATA[None]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>college</genre>
+		<stream_url><![CDATA[https://usa5.fastcast4u.com/proxy/qernhlca?mp=/1]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[(413) 545-FM91]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[None]]></comments>
+		<submitted_by><![CDATA[None]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>August 13, 2009 11:57am</date_added>
+		<gps1>42.39361</gps1>
+		<gps2>-72.52250</gps2>
+		<category><![CDATA[college]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>1</tier>
+	</entry>
+	
+	<entry>
+		<station_name>KWMR</station_name>
+		<details><![CDATA[Marin County Community Radio]]></details>
+		<slogan><![CDATA[Community Radio for Marin]]></slogan>
+		<frequency><![CDATA[90.5 in Point Reyes Station, California]]></frequency>
+		<homepage><![CDATA[http://kwmr.org/]]></homepage>
+		<calendar><![CDATA[None]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>community</genre>
+		<stream_url><![CDATA[http://listen.kwmr.org/live]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[415-663-8492]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[None]]></comments>
+		<submitted_by><![CDATA[None]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>September 13, 2009 8:24pm</date_added>
+		<gps1>38.08000</gps1>
+		<gps2>-122.86583</gps2>
+		<category><![CDATA[community]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>1</tier>
+	</entry>
+	
+	<entry>
+		<station_name>KPSU</station_name>
+		<details><![CDATA[Portland State University]]></details>
+		<slogan><![CDATA[Portlands College Radio]]></slogan>
+		<frequency><![CDATA[98.1 in Portland, Oregon]]></frequency>
+		<homepage><![CDATA[http://kpsu.org]]></homepage>
+		<calendar><![CDATA[http://kpsu.org/schedule]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>college</genre>
+		<stream_url><![CDATA[https://streamer.radio.co/scad0cc067/listen]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[503-725-5945]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[None]]></comments>
+		<submitted_by><![CDATA[None]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>December 31, 2009 1:35pm</date_added>
+		<gps1>45.38889</gps1>
+		<gps2>-122.59444</gps2>
+		<category><![CDATA[college]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>1</tier>
+	</entry>
+	
+	<entry>
+		<station_name>KBVR</station_name>
+		<details><![CDATA[Oregon State University]]></details>
+		<slogan><![CDATA[Rebel Radio]]></slogan>
+		<frequency><![CDATA[88.7 in Corvalis, OR]]></frequency>
+		<homepage><![CDATA[http://kbvr.com/]]></homepage>
+		<calendar><![CDATA[None]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>college</genre>
+		<stream_url><![CDATA[https://node-10.zeno.fm/9ympbz9nfa0uv?rj-ttl=5&amp;rj-tok=AAABdLxdNdAA_L-3Jgh1dA0xrA]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[541-737-4962]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[Is this a commercial station? I heard a Progressive commercial...]]></comments>
+		<submitted_by><![CDATA[None]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>January 5, 2010 1:06am</date_added>
+		<gps1>44.56389</gps1>
+		<gps2>-123.27500</gps2>
+		<category><![CDATA[college]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>1</tier>
+	</entry>
+	
+	<entry>
+		<station_name>KTRU</station_name>
+		<details><![CDATA[Rice University]]></details>
+		<slogan><![CDATA[Rice Radio]]></slogan>
+		<frequency><![CDATA[91.7 in Houston]]></frequency>
+		<homepage><![CDATA[http://www.ktru.org]]></homepage>
+		<calendar><![CDATA[http://www.ktru.org/schedule.shtml]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>college</genre>
+		<stream_url><![CDATA[https://n06.rcs.revma.com/uevdenv2ss8uv?rj-ttl=5&amp;rj-tok=AAABkvrp4l0AZZgG2j-Eozsokw]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[713-348-5878]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[http://www.ktru.org/]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[None]]></comments>
+		<submitted_by><![CDATA[None]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>January 6, 2010 6:59pm</date_added>
+		<gps1>30.06500</gps1>
+		<gps2>-95.26944</gps2>
+		<category><![CDATA[college]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>1</tier>
+	</entry>
+	
+	<entry>
+		<station_name>KTSW</station_name>
+		<details><![CDATA[Texas State University]]></details>
+		<slogan><![CDATA[The Other Side of Radio]]></slogan>
+		<frequency><![CDATA[89.9 in San Marcos, TX]]></frequency>
+		<homepage><![CDATA[http://ktsw.txstate.edu/]]></homepage>
+		<calendar><![CDATA[None]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>college</genre>
+		<stream_url><![CDATA[https://ktswlive.txstate.edu:8102/?1633643145077]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[None]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[None]]></comments>
+		<submitted_by><![CDATA[None]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>January 6, 2010 6:51pm</date_added>
+		<gps1>29.65556</gps1>
+		<gps2>-98.13306</gps2>
+		<category><![CDATA[college]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>1</tier>
+	</entry>
+	
+	<entry>
+		<station_name>CKCU</station_name>
+		<details><![CDATA[Carleton University]]></details>
+		<slogan><![CDATA[Ottowas Community Radio]]></slogan>
+		<frequency><![CDATA[93.1 in Ottowa]]></frequency>
+		<homepage><![CDATA[http://www.ckcufm.com/]]></homepage>
+		<calendar><![CDATA[http://www.ckcufm.com/schedule]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>college</genre>
+		<stream_url><![CDATA[https://stream2.statsradio.com:8124/stream]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[(613) 520-2528]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[None]]></comments>
+		<submitted_by><![CDATA[None]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>January 6, 2010 7:15pm</date_added>
+		<gps1>45.38381</gps1>
+		<gps2>-75.69841</gps2>
+		<category><![CDATA[college]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>1</tier>
+	</entry>
+	
+	<entry>
+		<station_name>CHUO</station_name>
+		<details><![CDATA[University of Ottawa]]></details>
+		<slogan><![CDATA[Radio Ottawa]]></slogan>
+		<frequency><![CDATA[89.1 in Ottowa]]></frequency>
+		<homepage><![CDATA[http://www.chuo.fm/en/home]]></homepage>
+		<calendar><![CDATA[http://chuo.fm/?page_id=4]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>college</genre>
+		<stream_url><![CDATA[https://stream.statsradio.com:8102/stream]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[(613) 562-5967]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[None]]></comments>
+		<submitted_by><![CDATA[None]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>January 6, 2010 7:06pm</date_added>
+		<gps1>45.42353</gps1>
+		<gps2>-75.68419</gps2>
+		<category><![CDATA[college]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>1</tier>
+	</entry>
+	
+	<entry>
+		<station_name>CFFF</station_name>
+		<details><![CDATA[Trent University, Canada]]></details>
+		<slogan><![CDATA[Trent Radio]]></slogan>
+		<frequency><![CDATA[92.7 in Peterborough, Canada]]></frequency>
+		<homepage><![CDATA[http://www.trentu.ca/org/trentradio/]]></homepage>
+		<calendar><![CDATA[None]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>college</genre>
+		<stream_url><![CDATA[http://trentradio.ca:8800/hi-fi]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[(705) 748 4761]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[None]]></comments>
+		<submitted_by><![CDATA[None]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>January 6, 2010 8:16pm</date_added>
+		<gps1>44.31575</gps1>
+		<gps2>-78.32072</gps2>
+		<category><![CDATA[college]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>1</tier>
+	</entry>
+	
+	<entry>
+		<station_name>CFUV</station_name>
+		<details><![CDATA[University of Victoria]]></details>
+		<slogan><![CDATA[Victorias Campus and Community Station]]></slogan>
+		<frequency><![CDATA[101.9 in Victoria, Canada]]></frequency>
+		<homepage><![CDATA[http://cfuv.uvic.ca/index.html]]></homepage>
+		<calendar><![CDATA[http://cfuv.uvic.ca/cms/?page_id=4]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>college</genre>
+		<stream_url><![CDATA[http://cfuv.streamon.fm:8000/CFUV-64k-m.mp3]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[250-721-8700]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[None]]></comments>
+		<submitted_by><![CDATA[None]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>January 6, 2010 8:46pm</date_added>
+		<gps1>48.4275</gps1>
+		<gps2>-123.367</gps2>
+		<category><![CDATA[college]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>1</tier>
+	</entry>
+	
+	<entry>
+		<station_name>KQED</station_name>
+		<details><![CDATA[NPR in San Francisco]]></details>
+		<slogan><![CDATA[None]]></slogan>
+		<frequency><![CDATA[88.5 in San Francisco]]></frequency>
+		<homepage><![CDATA[http://www.kqed.org]]></homepage>
+		<calendar><![CDATA[http://www.kqed.org/radio/schedules/weekly.jsp]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>npr</genre>
+		<stream_url><![CDATA[https://streams.kqed.org/kqedradio?onsite=false]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[None]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[None]]></comments>
+		<submitted_by><![CDATA[None]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>February 3, 2010 4:54pm</date_added>
+		<gps1>None</gps1>
+		<gps2>None</gps2>
+		<category><![CDATA[npr]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>1</tier>
+	</entry>
+	
+	<entry>
+		<station_name>KZSC</station_name>
+		<details><![CDATA[University of California, Santa Cruz]]></details>
+		<slogan><![CDATA[Commercial Radio Sucks]]></slogan>
+		<frequency><![CDATA[88.1 in Santa Cruz, CA]]></frequency>
+		<homepage><![CDATA[http://kzsc.org]]></homepage>
+		<calendar><![CDATA[http://kzsc.org/schedule/]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>college</genre>
+		<stream_url><![CDATA[https://kzscfms1-geckohost.radioca.st/kzschigh]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[831-459-4036]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[None]]></comments>
+		<submitted_by><![CDATA[None]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>June 7, 2010 12:12pm</date_added>
+		<gps1>37.00278</gps1>
+		<gps2>-122.05111</gps2>
+		<category><![CDATA[college]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>1</tier>
+	</entry>
+	
+	<entry>
+		<station_name>FIP</station_name>
+		<details><![CDATA[French Radio FIP]]></details>
+		<slogan><![CDATA[LAmour de la Musique]]></slogan>
+		<frequency><![CDATA[105.1 in Paris, France]]></frequency>
+		<homepage><![CDATA[https://fip.fr]]></homepage>
+		<calendar><![CDATA[None]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>community</genre>
+		<stream_url><![CDATA[https://icecast.radiofrance.fr/fip-hifi.aac]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[None]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[None]]></comments>
+		<submitted_by><![CDATA[wrybread]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>November 16, 2021 4:34pm</date_added>
+		<gps1>48.864716</gps1>
+		<gps2>2.349014</gps2>
+		<category><![CDATA[community]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>1</tier>
+	</entry>
+	
+	<entry>
+		<station_name>WQXR</station_name>
+		<details><![CDATA[Americas first classical station]]></details>
+		<slogan><![CDATA[None]]></slogan>
+		<frequency><![CDATA[105.9 in NYC]]></frequency>
+		<homepage><![CDATA[http://www.wqxr.org/]]></homepage>
+		<calendar><![CDATA[None]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>college</genre>
+		<stream_url><![CDATA[https://stream.wqxr.org/wqxr-web?nyprBrowserId=6281cc67aae8b000]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[None]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[None]]></comments>
+		<submitted_by><![CDATA[None]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>April 4, 2012 5:41pm</date_added>
+		<gps1>None</gps1>
+		<gps2>None</gps2>
+		<category><![CDATA[college]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>1</tier>
+	</entry>
+	
+	<entry>
+		<station_name>WRAS</station_name>
+		<details><![CDATA[Georgia State University]]></details>
+		<slogan><![CDATA[Left on the dial, right on the music]]></slogan>
+		<frequency><![CDATA[88.5 in Atlanta]]></frequency>
+		<homepage><![CDATA[http://www2.gsu.edu/~www885/index.html]]></homepage>
+		<calendar><![CDATA[http://www2.gsu.edu/~www885/programming.html]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>college</genre>
+		<stream_url><![CDATA[https://playerservices.streamtheworld.com/api/livestream-redirect/WRASFM.mp3]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[404-413-WRAS]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[None]]></comments>
+		<submitted_by><![CDATA[None]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>May 19, 2012 2:14pm</date_added>
+		<gps1>33.68444</gps1>
+		<gps2>-84.28972</gps2>
+		<category><![CDATA[college]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>1</tier>
+	</entry>
+	
+	<entry>
+		<station_name>WBOR</station_name>
+		<details><![CDATA[Bowdoin College]]></details>
+		<slogan><![CDATA[The Maine Alternative]]></slogan>
+		<frequency><![CDATA[None]]></frequency>
+		<homepage><![CDATA[http://www.wbor.org/]]></homepage>
+		<calendar><![CDATA[None]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>college</genre>
+		<stream_url><![CDATA[https://listen.wbor.org/]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[(207) 725-3250]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[None]]></comments>
+		<submitted_by><![CDATA[None]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>May 12, 2021 4:03pm</date_added>
+		<gps1>43.905833</gps1>
+		<gps2>-69.963056</gps2>
+		<category><![CDATA[college]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>1</tier>
+	</entry>
+	
+	<entry>
+		<station_name>WERU</station_name>
+		<details><![CDATA[Community Radio in Eastern and Central Maine]]></details>
+		<slogan><![CDATA[A Voice of Many Voices]]></slogan>
+		<frequency><![CDATA[None]]></frequency>
+		<homepage><![CDATA[https://weru.org/]]></homepage>
+		<calendar><![CDATA[None]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>college</genre>
+		<stream_url><![CDATA[https://stream.pacificaservice.org:9000/weru_128]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[(207) 469-0500]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[None]]></comments>
+		<submitted_by><![CDATA[None]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>May 12, 2021 4:02pm</date_added>
+		<gps1>44.434444</gps1>
+		<gps2>-68.589722</gps2>
+		<category><![CDATA[college]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>1</tier>
+	</entry>
+	
+	<entry>
+		<station_name>CFRC</station_name>
+		<details><![CDATA[Queens University]]></details>
+		<slogan><![CDATA[Campus Community Radio Broadcasting From Queens University Since 1922]]></slogan>
+		<frequency><![CDATA[101.9 in Kensington, Canada]]></frequency>
+		<homepage><![CDATA[https://www.cfrc.ca/]]></homepage>
+		<calendar><![CDATA[None]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>college</genre>
+		<stream_url><![CDATA[https://audio.cfrc.ca/stream]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[(613) 533-2372 ]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[None]]></comments>
+		<submitted_by><![CDATA[None]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>May 12, 2021 5:38pm</date_added>
+		<gps1>44.29</gps1>
+		<gps2>-76.431389</gps2>
+		<category><![CDATA[college]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>1</tier>
+	</entry>
+	
+	<entry>
+		<station_name>CKMS</station_name>
+		<details><![CDATA[University of Waterloo, Canada]]></details>
+		<slogan><![CDATA[Radio Waterloo]]></slogan>
+		<frequency><![CDATA[None]]></frequency>
+		<homepage><![CDATA[https://radiowaterloo.ca/]]></homepage>
+		<calendar><![CDATA[None]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>college</genre>
+		<stream_url><![CDATA[https://studio.radiowaterloo.ca:8443/radiowaterloo]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[519-884-2567]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[None]]></comments>
+		<submitted_by><![CDATA[None]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>May 12, 2021 5:09pm</date_added>
+		<gps1>43.482222</gps1>
+		<gps2>-80.538333</gps2>
+		<category><![CDATA[college]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>1</tier>
+	</entry>
+	
+	<entry>
+		<station_name>CKUT</station_name>
+		<details><![CDATA[McGill University]]></details>
+		<slogan><![CDATA[Campus Community Radio Since 1987]]></slogan>
+		<frequency><![CDATA[None]]></frequency>
+		<homepage><![CDATA[https://ckut.ca/en]]></homepage>
+		<calendar><![CDATA[None]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>college</genre>
+		<stream_url><![CDATA[https://ckut.out.airtime.pro/ckut_a]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[None]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[None]]></comments>
+		<submitted_by><![CDATA[None]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>May 14, 2021 3:00pm</date_added>
+		<gps1>45.505556</gps1>
+		<gps2>-73.591389</gps2>
+		<category><![CDATA[college]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>1</tier>
+	</entry>
+	
+	<entry>
+		<station_name>KSZN</station_name>
+		<details><![CDATA[LPFM in Flagstaff, Arizona]]></details>
+		<slogan><![CDATA[None]]></slogan>
+		<frequency><![CDATA[None]]></frequency>
+		<homepage><![CDATA[https://radiosunnyside.org]]></homepage>
+		<calendar><![CDATA[None]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>college</genre>
+		<stream_url><![CDATA[http://208.113.128.99:8000/stream]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[None]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[LPFM]]></comments>
+		<submitted_by><![CDATA[None]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>May 14, 2021 4:34pm</date_added>
+		<gps1>35.202778</gps1>
+		<gps2>-111.618889</gps2>
+		<category><![CDATA[college]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>1</tier>
+	</entry>
+	
+	<entry>
+		<station_name>KUTX</station_name>
+		<details><![CDATA[University of Texas, Austin]]></details>
+		<slogan><![CDATA[The Austin Music Experience]]></slogan>
+		<frequency><![CDATA[98.9 in Austin, TX]]></frequency>
+		<homepage><![CDATA[None]]></homepage>
+		<calendar><![CDATA[None]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>college</genre>
+		<stream_url><![CDATA[https://streams.kut.org/4428_56?aw_0_1st.playerid=kutx-web]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[512-471-2345]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[None]]></comments>
+		<submitted_by><![CDATA[wrybread]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>July 31, 2014 9:47pm</date_added>
+		<gps1>30.390556</gps1>
+		<gps2>-97.836945</gps2>
+		<category><![CDATA[college]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>1</tier>
+	</entry>
+	
+	<entry>
+		<station_name>WCSB</station_name>
+		<details><![CDATA[Cleveland State University]]></details>
+		<slogan><![CDATA[Clevelands FM Alternative]]></slogan>
+		<frequency><![CDATA[89.3 in Cleveland, Ohio]]></frequency>
+		<homepage><![CDATA[http://wcsb.org/]]></homepage>
+		<calendar><![CDATA[http://wcsb.org/programs/]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>college</genre>
+		<stream_url><![CDATA[https://or.mysonicserver.com/8030/stream]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[(216) 687-3515]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[None]]></comments>
+		<submitted_by><![CDATA[None]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>July 31, 2014 9:33pm</date_added>
+		<gps1>41.503333</gps1>
+		<gps2>-81.675000</gps2>
+		<category><![CDATA[college]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>1</tier>
+	</entry>
+	
+	<entry>
+		<station_name>WHPK</station_name>
+		<details><![CDATA[University of Chicago]]></details>
+		<slogan><![CDATA[The Pride of the South Side]]></slogan>
+		<frequency><![CDATA[88.5 in Chicago]]></frequency>
+		<homepage><![CDATA[http://whpk.org/]]></homepage>
+		<calendar><![CDATA[http://whpk.org/schedule/]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>college</genre>
+		<stream_url><![CDATA[https://whpk-stream.uchicago.edu/stream]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[773-702-8424 ]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[None]]></comments>
+		<submitted_by><![CDATA[wrybread]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>July 31, 2014 9:58pm</date_added>
+		<gps1>41.794444</gps1>
+		<gps2>-87.598611</gps2>
+		<category><![CDATA[college]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>1</tier>
+	</entry>
+	
+	<entry>
+		<station_name>WKCR</station_name>
+		<details><![CDATA[Columbia University]]></details>
+		<slogan><![CDATA[The Original FM]]></slogan>
+		<frequency><![CDATA[89.9 in NYC]]></frequency>
+		<homepage><![CDATA[http://www.studentaffairs.columbia.edu/wkcr/]]></homepage>
+		<calendar><![CDATA[http://www.studentaffairs.columbia.edu/wkcr/schedule]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>college</genre>
+		<stream_url><![CDATA[http://wkcr.streamguys1.com:80/live]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[(212) 854-9920]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[None]]></comments>
+		<submitted_by><![CDATA[wrybread]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>July 31, 2014 10:58pm</date_added>
+		<gps1>40.756111</gps1>
+		<gps2>-73.986667</gps2>
+		<category><![CDATA[college]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>1</tier>
+	</entry>
+	
+	<entry>
+		<station_name>CIUT</station_name>
+		<details><![CDATA[University of Toronto]]></details>
+		<slogan><![CDATA[The Sound of Your City]]></slogan>
+		<frequency><![CDATA[89.5 in Toronto]]></frequency>
+		<homepage><![CDATA[http://www.ciut.fm/]]></homepage>
+		<calendar><![CDATA[http://www.ciut.fm/schedule/]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>college</genre>
+		<stream_url><![CDATA[https://ice23.securenetsystems.net/CIUT?playSessionID=FA9EA8B3-321E-47CC-A438372824198A25]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[None]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[None]]></comments>
+		<submitted_by><![CDATA[None]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>July 31, 2014 10:29pm</date_added>
+		<gps1>None</gps1>
+		<gps2>None</gps2>
+		<category><![CDATA[college]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>1</tier>
+	</entry>
+	
+	<entry>
+		<station_name>WHRW</station_name>
+		<details><![CDATA[Binghamton University]]></details>
+		<slogan><![CDATA[Binghamtons Only Freeform Radio]]></slogan>
+		<frequency><![CDATA[90.5 in Binghamton, NY]]></frequency>
+		<homepage><![CDATA[http://www.whrwfm.org/]]></homepage>
+		<calendar><![CDATA[http://www.whrwfm.org/schedule/]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>college</genre>
+		<stream_url><![CDATA[https://stream.whrwfm.org:8443/new]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[(607) 777-2139]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[None]]></comments>
+		<submitted_by><![CDATA[wrybread]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>July 31, 2014 10:41pm</date_added>
+		<gps1>42.090000</gps1>
+		<gps2>-75.968056</gps2>
+		<category><![CDATA[college]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>1</tier>
+	</entry>
+	
+	<entry>
+		<station_name>KRBX</station_name>
+		<details><![CDATA[None]]></details>
+		<slogan><![CDATA[Community Radio for Boise and the World]]></slogan>
+		<frequency><![CDATA[89.9 in Boise, Idaho]]></frequency>
+		<homepage><![CDATA[https://radioboise.org/]]></homepage>
+		<calendar><![CDATA[None]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>community</genre>
+		<stream_url><![CDATA[http://radioboise-ice.streamguys1.com/live]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[208-258-2072]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[None]]></comments>
+		<submitted_by><![CDATA[None]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>May 11, 2021 12:05am</date_added>
+		<gps1>43.620833</gps1>
+		<gps2>-117.210833</gps2>
+		<category><![CDATA[community]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>1</tier>
+	</entry>
+	
+	<entry>
+		<station_name>KRCL</station_name>
+		<details><![CDATA[Northern Utah Community Radio]]></details>
+		<slogan><![CDATA[Community Radio 91fm]]></slogan>
+		<frequency><![CDATA[90.9 in Salt Lake City]]></frequency>
+		<homepage><![CDATA[http://www.krcl.org/]]></homepage>
+		<calendar><![CDATA[None]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>college</genre>
+		<stream_url><![CDATA[http://stream.xmission.com/krcl-high]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[(801) 359-9191 ]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[None]]></comments>
+		<submitted_by><![CDATA[wrybread]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>March 25, 2015 6:07pm</date_added>
+		<gps1>40.659444</gps1>
+		<gps2>-112.201389</gps2>
+		<category><![CDATA[college]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>1</tier>
+	</entry>
+	
+	<entry>
+		<station_name>KWVA</station_name>
+		<details><![CDATA[University of Oregon]]></details>
+		<slogan><![CDATA[Campus Radio]]></slogan>
+		<frequency><![CDATA[88.1 in Eugene, Oregon]]></frequency>
+		<homepage><![CDATA[http://kwva.uoregon.edu/]]></homepage>
+		<calendar><![CDATA[http://kwva.uoregon.edu/calendar/]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>college</genre>
+		<stream_url><![CDATA[http://128.223.206.71:8000/http://kwvaradio.uoregon.edu/stream/1/]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[None]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[None]]></comments>
+		<submitted_by><![CDATA[wrybread]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>August 18, 2015 4:05pm</date_added>
+		<gps1>44.081944</gps1>
+		<gps2>-123.109444</gps2>
+		<category><![CDATA[college]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>1</tier>
+	</entry>
+	
+	<entry>
+		<station_name>KPFK</station_name>
+		<details><![CDATA[Pacifica Station LA]]></details>
+		<slogan><![CDATA[Radio Powered by the People]]></slogan>
+		<frequency><![CDATA[90.7 in Los Angeles]]></frequency>
+		<homepage><![CDATA[http://www.kpfk.org/]]></homepage>
+		<calendar><![CDATA[http://www.kpfk.org/calendar/]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>community</genre>
+		<stream_url><![CDATA[https://streams.pacifica.org:9000/kpfk_128?_=198677]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[None]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[None]]></comments>
+		<submitted_by><![CDATA[None]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>June 28, 2018 5:18pm</date_added>
+		<gps1>34.229171</gps1>
+		<gps2>-118.068402</gps2>
+		<category><![CDATA[community]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>1</tier>
+	</entry>
+	
+	<entry>
+		<station_name>SFSCANNER1</station_name>
+		<details><![CDATA[SF Police Scannner]]></details>
+		<slogan><![CDATA[None]]></slogan>
+		<frequency><![CDATA[None]]></frequency>
+		<homepage><![CDATA[None]]></homepage>
+		<calendar><![CDATA[None]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>other</genre>
+		<stream_url><![CDATA[https://ice3.somafm.com/scanner-128-mp3]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[None]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[None]]></comments>
+		<submitted_by><![CDATA[None]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>September 26, 2018 10:37am</date_added>
+		<gps1>None</gps1>
+		<gps2>None</gps2>
+		<category><![CDATA[other]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>1</tier>
+	</entry>
+	
+	<entry>
+		<station_name>KGNU</station_name>
+		<details><![CDATA[Community Radio in Denver]]></details>
+		<slogan><![CDATA[Community Radio in Denver and Beyond]]></slogan>
+		<frequency><![CDATA[88.5 in Denver]]></frequency>
+		<homepage><![CDATA[https://kgnu.org/]]></homepage>
+		<calendar><![CDATA[None]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>community</genre>
+		<stream_url><![CDATA[https://kgnu.streamguys1.com/kgnu]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[303-449-4885]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[None]]></comments>
+		<submitted_by><![CDATA[None]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>August 6, 2019 12:06pm</date_added>
+		<gps1>39.9925</gps1>
+		<gps2>-105.155</gps2>
+		<category><![CDATA[community]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>1</tier>
+	</entry>
+	
+	<entry>
+		<station_name>KXSF</station_name>
+		<details><![CDATA[San Francisco LPFM Community Radio]]></details>
+		<slogan><![CDATA[None]]></slogan>
+		<frequency><![CDATA[102.5 in San Francisco]]></frequency>
+		<homepage><![CDATA[https://kxsf.fm/]]></homepage>
+		<calendar><![CDATA[None]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>community</genre>
+		<stream_url><![CDATA[http://stream.kxsf.fm:8000/;]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[None]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[None]]></comments>
+		<submitted_by><![CDATA[None]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>April 12, 2021 6:34pm</date_added>
+		<gps1>37.755278</gps1>
+		<gps2>-122.452778</gps2>
+		<category><![CDATA[community]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>1</tier>
+	</entry>
+	
+	<entry>
+		<station_name>KABF</station_name>
+		<details><![CDATA[Community radio in Central Arkansas]]></details>
+		<slogan><![CDATA[The Voice of the People]]></slogan>
+		<frequency><![CDATA[None]]></frequency>
+		<homepage><![CDATA[https://www.kabf.org/]]></homepage>
+		<calendar><![CDATA[None]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>college</genre>
+		<stream_url><![CDATA[https://cast.acornradio.org/kabf]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[None]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[None]]></comments>
+		<submitted_by><![CDATA[None]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>May 12, 2021 11:14am</date_added>
+		<gps1>34.791944</gps1>
+		<gps2>-92.4775</gps2>
+		<category><![CDATA[college]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>1</tier>
+	</entry>
+	
+	<entry>
+		<station_name>KVMR</station_name>
+		<details><![CDATA[Community radio in the Sierra Foothills]]></details>
+		<slogan><![CDATA[Voice of the Community]]></slogan>
+		<frequency><![CDATA[105.7 in Nevada City, California]]></frequency>
+		<homepage><![CDATA[None]]></homepage>
+		<calendar><![CDATA[None]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>community</genre>
+		<stream_url><![CDATA[https://sslstream.kvmr.org:9433/aac96]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[(530) 265-9555]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[None]]></comments>
+		<submitted_by><![CDATA[None]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>May 12, 2021 11:34am</date_added>
+		<gps1>39.246389</gps1>
+		<gps2>-120.964444</gps2>
+		<category><![CDATA[community]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>1</tier>
+	</entry>
+	
+	<entry>
+		<station_name>KIDE</station_name>
+		<details><![CDATA[Hoopa Valley Indian Reservation]]></details>
+		<slogan><![CDATA[Hoopa Tribal Radio]]></slogan>
+		<frequency><![CDATA[91.3 in Hoopa, California]]></frequency>
+		<homepage><![CDATA[https://kidefm.org/]]></homepage>
+		<calendar><![CDATA[None]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>community</genre>
+		<stream_url><![CDATA[http://peridot.streamguys.com:7470/live-mp3]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[None]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[None]]></comments>
+		<submitted_by><![CDATA[None]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>May 12, 2021 3:58pm</date_added>
+		<gps1>41.063889</gps1>
+		<gps2>-123.685833</gps2>
+		<category><![CDATA[community]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>1</tier>
+	</entry>
+	
+	<entry>
+		<station_name>KDRT</station_name>
+		<details><![CDATA[Davis Community Radio]]></details>
+		<slogan><![CDATA[None]]></slogan>
+		<frequency><![CDATA[95.7 in Davis, California]]></frequency>
+		<homepage><![CDATA[https://kdrt.org/]]></homepage>
+		<calendar><![CDATA[None]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>community</genre>
+		<stream_url><![CDATA[https://kdrt.org:8001/kdrt]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[530-792-1648]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[LPFM]]></comments>
+		<submitted_by><![CDATA[None]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>May 12, 2021 3:40pm</date_added>
+		<gps1>38.549167</gps1>
+		<gps2>-121.731667</gps2>
+		<category><![CDATA[community]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>1</tier>
+	</entry>
+	
+	<entry>
+		<station_name>KFCF</station_name>
+		<details><![CDATA[Pacifica Radio]]></details>
+		<slogan><![CDATA[News, Views, Art and Views]]></slogan>
+		<frequency><![CDATA[88.1 in  Fresno, California]]></frequency>
+		<homepage><![CDATA[https://www.kfcf.org/]]></homepage>
+		<calendar><![CDATA[None]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>community</genre>
+		<stream_url><![CDATA[https://stream.kfcf.org:8443/32?hash=1620858821963.mp3]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[None]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[Pacifica]]></comments>
+		<submitted_by><![CDATA[None]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>May 12, 2021 3:11pm</date_added>
+		<gps1>37.073056</gps1>
+		<gps2>-119.431667</gps2>
+		<category><![CDATA[community]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>1</tier>
+	</entry>
+	
+	<entry>
+		<station_name>KWNK</station_name>
+		<details><![CDATA[LPFM in Reno]]></details>
+		<slogan><![CDATA[Renos Freeform Community Radio]]></slogan>
+		<frequency><![CDATA[97.7 in Reno, Nevada]]></frequency>
+		<homepage><![CDATA[https://kwnkradio.org]]></homepage>
+		<calendar><![CDATA[None]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>college</genre>
+		<stream_url><![CDATA[http://s3.radio.co:80/sd2b4bf544/listen]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[None]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[None]]></comments>
+		<submitted_by><![CDATA[None]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>May 12, 2021 3:57pm</date_added>
+		<gps1>39.583889</gps1>
+		<gps2>-119.799722</gps2>
+		<category><![CDATA[college]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>1</tier>
+	</entry>
+	
+	<entry>
+		<station_name>KHOL</station_name>
+		<details><![CDATA[Jackson Hole Community Radio]]></details>
+		<slogan><![CDATA[Your community source for music and news]]></slogan>
+		<frequency><![CDATA[89.1 in Jackson, Wyoming]]></frequency>
+		<homepage><![CDATA[https://891khol.org/]]></homepage>
+		<calendar><![CDATA[None]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>college</genre>
+		<stream_url><![CDATA[http://peridot.streamguys.com:6010/live]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[307-733-5465]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[None]]></comments>
+		<submitted_by><![CDATA[wrybread]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>May 12, 2021 3:26pm</date_added>
+		<gps1>43.461111</gps1>
+		<gps2>-110.753333</gps2>
+		<category><![CDATA[college]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>1</tier>
+	</entry>
+	
+	<entry>
+		<station_name>WRKC</station_name>
+		<details><![CDATA[Radio Kings College]]></details>
+		<slogan><![CDATA[The most award-winning college radio station in Wilkes-Barre, PA]]></slogan>
+		<frequency><![CDATA[None]]></frequency>
+		<homepage><![CDATA[https://wrkc.kings.edu/]]></homepage>
+		<calendar><![CDATA[None]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>college</genre>
+		<stream_url><![CDATA[https://s5.reliastream.com/proxy/peter1?mp=/stream]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[570-208-5821]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[None]]></comments>
+		<submitted_by><![CDATA[None]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>May 12, 2021 4:24pm</date_added>
+		<gps1>41.248889</gps1>
+		<gps2>-75.878889</gps2>
+		<category><![CDATA[college]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>1</tier>
+	</entry>
+	
+	<entry>
+		<station_name>CFMU</station_name>
+		<details><![CDATA[McMaster University]]></details>
+		<slogan><![CDATA[Redefining Radio In Your Community]]></slogan>
+		<frequency><![CDATA[93.3 in Hamilton, Canada]]></frequency>
+		<homepage><![CDATA[https://cfmu.ca]]></homepage>
+		<calendar><![CDATA[None]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>college</genre>
+		<stream_url><![CDATA[https://stream.cfmu.ca/mount.128mp3]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[None]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[None]]></comments>
+		<submitted_by><![CDATA[None]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>May 12, 2021 5:56pm</date_added>
+		<gps1>43.236667</gps1>
+		<gps2>-79.886389</gps2>
+		<category><![CDATA[college]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>1</tier>
+	</entry>
+	
+	<entry>
+		<station_name>KRUX</station_name>
+		<details><![CDATA[New Mexico State University]]></details>
+		<slogan><![CDATA[Like Pirate Radio Without the Scurvy]]></slogan>
+		<frequency><![CDATA[None]]></frequency>
+		<homepage><![CDATA[http://kruxradio.com/]]></homepage>
+		<calendar><![CDATA[None]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>college</genre>
+		<stream_url><![CDATA[https://kruxstream.nmsu.edu/KRUX]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[(575) 646-9150]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[None]]></comments>
+		<submitted_by><![CDATA[None]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>May 13, 2021 3:14pm</date_added>
+		<gps1>32.283056</gps1>
+		<gps2>-106.747778</gps2>
+		<category><![CDATA[college]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>1</tier>
+	</entry>
+	
+	<entry>
+		<station_name>KSJE</station_name>
+		<details><![CDATA[San Juan College]]></details>
+		<slogan><![CDATA[4 Corners Cultural Beacon]]></slogan>
+		<frequency><![CDATA[None]]></frequency>
+		<homepage><![CDATA[http://www.ksje.com/]]></homepage>
+		<calendar><![CDATA[None]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>college</genre>
+		<stream_url><![CDATA[http://ksje.streamguys1.com/live]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[505-566-3517]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[None]]></comments>
+		<submitted_by><![CDATA[None]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>May 13, 2021 4:51pm</date_added>
+		<gps1>36.697778</gps1>
+		<gps2>-108.221111</gps2>
+		<category><![CDATA[college]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>1</tier>
+	</entry>
+	
+	<entry>
+		<station_name>KRUI</station_name>
+		<details><![CDATA[University of Iowa]]></details>
+		<slogan><![CDATA[Iowa Citys Sound Alternative]]></slogan>
+		<frequency><![CDATA[89.7 in Iowa City]]></frequency>
+		<homepage><![CDATA[https://krui.fm/]]></homepage>
+		<calendar><![CDATA[None]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>college</genre>
+		<stream_url><![CDATA[http://krui.student-services.uiowa.edu:8000/listen]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[319-335-8970]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[None]]></comments>
+		<submitted_by><![CDATA[None]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>May 19, 2021 11:15pm</date_added>
+		<gps1>41.658056</gps1>
+		<gps2>-91.544722</gps2>
+		<category><![CDATA[college]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>1</tier>
+	</entry>
+	
+	<entry>
+		<station_name>KXRY</station_name>
+		<details><![CDATA[Portland Community Radio]]></details>
+		<slogan><![CDATA[Radio is Yours]]></slogan>
+		<frequency><![CDATA[91.1 in Portland, Oregon]]></frequency>
+		<homepage><![CDATA[https://xray.fm]]></homepage>
+		<calendar><![CDATA[None]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>community</genre>
+		<stream_url><![CDATA[https://listen.xray.fm/stream]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[503-233-9729]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[None]]></comments>
+		<submitted_by><![CDATA[None]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>May 19, 2021 11:32pm</date_added>
+		<gps1>45.540556</gps1>
+		<gps2>-122.565278</gps2>
+		<category><![CDATA[community]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>1</tier>
+	</entry>
+	
+	<entry>
+		<station_name>KFOK</station_name>
+		<details><![CDATA[Community Radio in Georgetown CA]]></details>
+		<slogan><![CDATA[The Voice of the Divide]]></slogan>
+		<frequency><![CDATA[95.1 in Georgetown, CA]]></frequency>
+		<homepage><![CDATA[https://kfok.org/]]></homepage>
+		<calendar><![CDATA[None]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>community</genre>
+		<stream_url><![CDATA[https://kfok.streamguys1.com/live-mp3]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[530-333-4300]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[None]]></comments>
+		<submitted_by><![CDATA[wrybread]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>June 28, 2022 2:18pm</date_added>
+		<gps1>38.912772</gps1>
+		<gps2>-120.814717</gps2>
+		<category><![CDATA[community]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>1</tier>
+	</entry>
+	
+	<entry>
+		<station_name>DRONE2</station_name>
+		<details><![CDATA[SomaFM ambient with SF police scanner]]></details>
+		<slogan><![CDATA[None]]></slogan>
+		<frequency><![CDATA[None]]></frequency>
+		<homepage><![CDATA[https://somafm.com/sf1033/]]></homepage>
+		<calendar><![CDATA[None]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>internet</genre>
+		<stream_url><![CDATA[https://ice5.somafm.com/sf1033-128-mp3]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[None]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[None]]></comments>
+		<submitted_by><![CDATA[None]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>July 11, 2023 12:37am</date_added>
+		<gps1>None</gps1>
+		<gps2>None</gps2>
+		<category><![CDATA[internet]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>1</tier>
+	</entry>
+	
+	<entry>
+		<station_name>KZAP</station_name>
+		<details><![CDATA[Sacramentos K-ZAP]]></details>
+		<slogan><![CDATA[True Rock Radio]]></slogan>
+		<frequency><![CDATA[93.3 in Sacramento, California]]></frequency>
+		<homepage><![CDATA[https://k-zap.org/]]></homepage>
+		<calendar><![CDATA[None]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>community</genre>
+		<stream_url><![CDATA[https://ice9.securenetsystems.net/KZHP]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[None]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[Low fi, its 64k. But Kelly loves them and theyre iconic. I emailed their contact asking about why.]]></comments>
+		<submitted_by><![CDATA[None]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>October 18, 2026 8:08pm</date_added>
+		<gps1>38.595556</gps1>
+		<gps2>-121.488333</gps2>
+		<category><![CDATA[community]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>1</tier>
+	</entry>
+	
+	<entry>
+		<station_name>NEGRA</station_name>
+		<details><![CDATA[Radio Isla Negra]]></details>
+		<slogan><![CDATA[Streaming hand picked music since 1999]]></slogan>
+		<frequency><![CDATA[None]]></frequency>
+		<homepage><![CDATA[https://www.radioislanegra.com/]]></homepage>
+		<calendar><![CDATA[None]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>internet</genre>
+		<stream_url><![CDATA[https://radioislanegra.org/listen/rin/stream?_t=1792284576169]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[None]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[None]]></comments>
+		<submitted_by><![CDATA[wrybread]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>July 7, 2026 11:31am</date_added>
+		<gps1>None</gps1>
+		<gps2>None</gps2>
+		<category><![CDATA[internet]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>1</tier>
+	</entry>
+	
+	<entry>
+		<station_name>KOZT</station_name>
+		<details><![CDATA[Mendocino Community Radio]]></details>
+		<slogan><![CDATA[Real radio, locally owned and programmed by professionals who love music and community.]]></slogan>
+		<frequency><![CDATA[95.3 in Mendocino]]></frequency>
+		<homepage><![CDATA[https://kozt.com/]]></homepage>
+		<calendar><![CDATA[None]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>community</genre>
+		<stream_url><![CDATA[https://prod-52-55-242-202.amperwave.net/caradio-koztfmaac-hlsc3.m3u8/?source=v7player&amp;user-id=0910d12fdd35cd2aed8e4fc29421d9c3&amp;gpp=DBABLA%7EBVQqAAAACWA.QA&amp;z=4d226a6f74ff4b58a22f712bf385eb91&amp;p=1]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[707-964-7277]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[https://prod-52-55-242-202.amperwave.net/caradio-koztfmaac-hlsc3.m3u8
+
+https://prod-52-55-242-202.amperwave.net/caradio-koztfmaac-hlsc3.m3u8/?source=v7player&amp;user-id=0910d12fdd35cd2aed8e4fc29421d9c3&amp;gpp=DBABLA%7EBVQqAAAACWA.QA&amp;z=4d226a6f74ff4b58a22f712bf385eb91&amp;p=1]]></comments>
+		<submitted_by><![CDATA[wrybread]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>October 10, 2026 3:14pm</date_added>
+		<gps1>39.406667</gps1>
+		<gps2>-123.735556</gps2>
+		<category><![CDATA[community]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>1</tier>
+	</entry>
+	
+	<entry>
+		<station_name>KXJZ</station_name>
+		<details><![CDATA[CapRadio]]></details>
+		<slogan><![CDATA[A trusted source of information, music and entertainment for curious and thoughtful people]]></slogan>
+		<frequency><![CDATA[90.9 in Sacramento, California]]></frequency>
+		<homepage><![CDATA[https://www.capradio.org/]]></homepage>
+		<calendar><![CDATA[None]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>npr</genre>
+		<stream_url><![CDATA[https://18433.live.streamtheworld.com/KXJZAAC.aac?dist=triton-web-sdk-CapRadio&amp;tdsdk=js-2.9&amp;swm=false&amp;pname=TDSdk&amp;pversion=2.9&amp;banners=300x250&amp;burst-time=15&amp;sbmid=733f643c-865e-462c-cb5c-6b027cb7939c]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[(916) 278-8900]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[None]]></comments>
+		<submitted_by><![CDATA[None]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>October 11, 2026 11:39pm</date_added>
+		<gps1>38.710556</gps1>
+		<gps2>-121.482778</gps2>
+		<category><![CDATA[npr]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>1</tier>
+	</entry>
+	
+	<entry>
+		<station_name>WHRB</station_name>
+		<details><![CDATA[Harvard University]]></details>
+		<slogan><![CDATA[Harvard Radio]]></slogan>
+		<frequency><![CDATA[95.3 in Boston, MA]]></frequency>
+		<homepage><![CDATA[http://www.whrb.org/]]></homepage>
+		<calendar><![CDATA[None]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>college</genre>
+		<stream_url><![CDATA[http://stream.whrb.org:8000/whrb-mp3]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[617-495-9472]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[None]]></comments>
+		<submitted_by><![CDATA[None]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>April 19, 2008 12:48pm</date_added>
+		<gps1>42.35222</gps1>
+		<gps2>-71.05694</gps2>
+		<category><![CDATA[college]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>2</tier>
+	</entry>
+	
+	<entry>
+		<station_name>WMFO</station_name>
+		<details><![CDATA[Tufts University Student Radio]]></details>
+		<slogan><![CDATA[Freeform Radio]]></slogan>
+		<frequency><![CDATA[91.5 in Medford, MA]]></frequency>
+		<homepage><![CDATA[http://www.wmfo.org/]]></homepage>
+		<calendar><![CDATA[None]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>college</genre>
+		<stream_url><![CDATA[http://webstream.wmfo.org/;?type=http&amp;nocache=1224]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[(617) 627-3800]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[AIM: DJ WMFO]]></studio_im>
+		<studio_webcam><![CDATA[http://www.wmfo.org/djcam.html ]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[Like all these webcams, theirs appears to be down (as of 12/12/06)...]]></comments>
+		<submitted_by><![CDATA[wrybread]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>None</date_added>
+		<gps1>42.40750</gps1>
+		<gps2>-71.12083</gps2>
+		<category><![CDATA[college]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>2</tier>
+	</entry>
+	
+	<entry>
+		<station_name>WSPN</station_name>
+		<details><![CDATA[Skidmore College Radio]]></details>
+		<slogan><![CDATA[Listening Alternative]]></slogan>
+		<frequency><![CDATA[91.1 in Saratoga, NY]]></frequency>
+		<homepage><![CDATA[http://www.skidmore.edu/studentorgs/wspn/]]></homepage>
+		<calendar><![CDATA[http://www.skidmore.edu/studentorgs/wspn/programguide.html]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>college</genre>
+		<stream_url><![CDATA[https://audio.cloudrad.io/57123fcf/live]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[None]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[None]]></comments>
+		<submitted_by><![CDATA[wrybread]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>December 16, 2006 9:28pm</date_added>
+		<gps1>43.09861</gps1>
+		<gps2>-73.78611</gps2>
+		<category><![CDATA[college]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>2</tier>
+	</entry>
+	
+	<entry>
+		<station_name>SCAD</station_name>
+		<details><![CDATA[Savannah College of Art and Design]]></details>
+		<slogan><![CDATA[None]]></slogan>
+		<frequency><![CDATA[Savannah, GA]]></frequency>
+		<homepage><![CDATA[http://www.scadradio.org/]]></homepage>
+		<calendar><![CDATA[http://www.scadradio.org/?page_id=6]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>internet</genre>
+		<stream_url><![CDATA[http://scad-sav.stream.creek.fm:8000/listen]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[(912) 525-7101]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[online but possibly good?]]></comments>
+		<submitted_by><![CDATA[wrybread]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>None</date_added>
+		<gps1>None</gps1>
+		<gps2>None</gps2>
+		<category><![CDATA[internet]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>2</tier>
+	</entry>
+	
+	<entry>
+		<station_name>KANM</station_name>
+		<details><![CDATA[Texas A&amp;M University]]></details>
+		<slogan><![CDATA[The College Station of College Station]]></slogan>
+		<frequency><![CDATA[99.9 in New Mexico]]></frequency>
+		<homepage><![CDATA[http://kanm.tamu.edu/]]></homepage>
+		<calendar><![CDATA[None]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>college</genre>
+		<stream_url><![CDATA[https://icecast.kanm.org/listen]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[None]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[Everything they play is downloadable... Not sure what the RIAA would think, but I like it... http://kanm.tamu.edu/home.php?filetoinclude=showarchive.php]]></comments>
+		<submitted_by><![CDATA[wrybread]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>December 28, 2007 1:23pm</date_added>
+		<gps1>30.62279</gps1>
+		<gps2>-96.33276</gps2>
+		<category><![CDATA[college]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>2</tier>
+	</entry>
+	
+	<entry>
+		<station_name>WCFM</station_name>
+		<details><![CDATA[Williams College Radio]]></details>
+		<slogan><![CDATA[None]]></slogan>
+		<frequency><![CDATA[91.9 in Williamstown, MA]]></frequency>
+		<homepage><![CDATA[http://wcfm919.wordpress.com/]]></homepage>
+		<calendar><![CDATA[http://wcfm919.wordpress.com/schedule/]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>college</genre>
+		<stream_url><![CDATA[https://wcfm-streaming.williams.edu:8443/stream]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[(413) 597-2197]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[AIM: Requests4WCFM]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[None]]></comments>
+		<submitted_by><![CDATA[wrybread]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>December 28, 2007 1:28pm</date_added>
+		<gps1>42.71056</gps1>
+		<gps2>-73.20167</gps2>
+		<category><![CDATA[college]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>2</tier>
+	</entry>
+	
+	<entry>
+		<station_name>WRGW</station_name>
+		<details><![CDATA[George Washington University]]></details>
+		<slogan><![CDATA[The future of college radio, today]]></slogan>
+		<frequency><![CDATA[94.5 in Shawano, Wisconsin]]></frequency>
+		<homepage><![CDATA[http://gwradio.com]]></homepage>
+		<calendar><![CDATA[http://wrgw.radioactivity.fm/]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>college</genre>
+		<stream_url><![CDATA[http://stream.revma.ihrhls.com/zc7294]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[(202) 994-WRGW]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[aim: RGWradio]]></studio_im>
+		<studio_webcam><![CDATA[http://gwradio.com/Links/livecamera/]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[None]]></comments>
+		<submitted_by><![CDATA[None]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>January 1, 2008 9:56pm</date_added>
+		<gps1>44.78056</gps1>
+		<gps2>-88.58500</gps2>
+		<category><![CDATA[college]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>2</tier>
+	</entry>
+	
+	<entry>
+		<station_name>WLUW</station_name>
+		<details><![CDATA[Loyola College in Chicago]]></details>
+		<slogan><![CDATA[Free Your Radio]]></slogan>
+		<frequency><![CDATA[88.7 in Chicago]]></frequency>
+		<homepage><![CDATA[http://www.wluw.org/]]></homepage>
+		<calendar><![CDATA[http://wluw.org/station/1/]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>college</genre>
+		<stream_url><![CDATA[https://ice26.securenetsystems.net/WLUW?playSessionID=2401F6C3-F8CB-EA2F-F25A299F4958869F]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[(773) 508-WLUW]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[None]]></comments>
+		<submitted_by><![CDATA[None]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>January 9, 2008 3:01am</date_added>
+		<gps1>42.00111</gps1>
+		<gps2>-87.66000</gps2>
+		<category><![CDATA[college]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>2</tier>
+	</entry>
+	
+	<entry>
+		<station_name>WBAI</station_name>
+		<details><![CDATA[Pacifica station in NYC]]></details>
+		<slogan><![CDATA[Your Peace &amp; Justice Community Radio Station]]></slogan>
+		<frequency><![CDATA[99.5 in NYC]]></frequency>
+		<homepage><![CDATA[http://wbai.org/]]></homepage>
+		<calendar><![CDATA[http://wbai.org/images/WBAI_program_schedule_July26.2011.jpg]]></calendar>
+		<archives><![CDATA[http://archive.wbai.org/]]></archives>
+		<genre>npr</genre>
+		<stream_url><![CDATA[https://streams.pacifica.org:9000/wbai_128]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[(212) 209-2900 ]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[None]]></comments>
+		<submitted_by><![CDATA[None]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>January 10, 2008 2:28am</date_added>
+		<gps1>40.74833</gps1>
+		<gps2>-73.98611</gps2>
+		<category><![CDATA[npr]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>2</tier>
+	</entry>
+	
+	<entry>
+		<station_name>WCBN</station_name>
+		<details><![CDATA[University of Michigan]]></details>
+		<slogan><![CDATA[Freeing Your Mind for Over 30 Years]]></slogan>
+		<frequency><![CDATA[88.3 in Ann Arbor, Michigan]]></frequency>
+		<homepage><![CDATA[http://www.wcbn.org/]]></homepage>
+		<calendar><![CDATA[http://www.wcbn.org/schedule/schedule.php?from_day=0&amp;to_day=6]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>college</genre>
+		<stream_url><![CDATA[http://floyd.wcbn.org:8000/wcbn-hi.mp3]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[(734) 763-3500]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[http://www.wcbn.org/ryan-playlist/searchplaylist.php]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[None]]></comments>
+		<submitted_by><![CDATA[None]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>April 19, 2008 12:47pm</date_added>
+		<gps1>42.27694</gps1>
+		<gps2>-83.73528</gps2>
+		<category><![CDATA[college]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>2</tier>
+	</entry>
+	
+	<entry>
+		<station_name>KBOO</station_name>
+		<details><![CDATA[Portland Community Radio]]></details>
+		<slogan><![CDATA[K-Boo Community Radio]]></slogan>
+		<frequency><![CDATA[90.7 in Portland, Oregon]]></frequency>
+		<homepage><![CDATA[http://kboo.fm/]]></homepage>
+		<calendar><![CDATA[None]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>community</genre>
+		<stream_url><![CDATA[http://live.kboo.fm:8000/high]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[(503) 231-8187]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[64k...]]></comments>
+		<submitted_by><![CDATA[None]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>August 13, 2009 12:14pm</date_added>
+		<gps1>45.48889</gps1>
+		<gps2>-122.69444</gps2>
+		<category><![CDATA[community]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>2</tier>
+	</entry>
+	
+	<entry>
+		<station_name>KQAL</station_name>
+		<details><![CDATA[Winona State University]]></details>
+		<slogan><![CDATA[Winonas Radio Alternative]]></slogan>
+		<frequency><![CDATA[89.5 in Winona, Minnesota]]></frequency>
+		<homepage><![CDATA[http://www.kqal.org/winonas-radio-alternative/]]></homepage>
+		<calendar><![CDATA[None]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>college</genre>
+		<stream_url><![CDATA[https://us2.streamway.net/stream/kqal]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[(507) 457-2222]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[None]]></comments>
+		<submitted_by><![CDATA[wrybread]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>July 31, 2014 9:34pm</date_added>
+		<gps1>44.073889</gps1>
+		<gps2>-91.577222</gps2>
+		<category><![CDATA[college]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>2</tier>
+	</entry>
+	
+	<entry>
+		<station_name>KVSC</station_name>
+		<details><![CDATA[St. Cloud University]]></details>
+		<slogan><![CDATA[Your Sound Alternative]]></slogan>
+		<frequency><![CDATA[88.1 in Saint Cloud, Minnesota]]></frequency>
+		<homepage><![CDATA[http://www.kvsc.org/]]></homepage>
+		<calendar><![CDATA[http://www.kvsc.org/programming.php]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>college</genre>
+		<stream_url><![CDATA[https://corn.kvsc.org/broadband]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[320-308-5872]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[None]]></comments>
+		<submitted_by><![CDATA[wrybread]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>July 31, 2014 9:22pm</date_added>
+		<gps1>45.516666</gps1>
+		<gps2>-94.231111</gps2>
+		<category><![CDATA[college]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>2</tier>
+	</entry>
+	
+	<entry>
+		<station_name>WIIT</station_name>
+		<details><![CDATA[Illinois Institute of Technology]]></details>
+		<slogan><![CDATA[None]]></slogan>
+		<frequency><![CDATA[88.9 in Chicago]]></frequency>
+		<homepage><![CDATA[http://radio.iit.edu/blog/]]></homepage>
+		<calendar><![CDATA[https://docs.google.com/spreadsheet/pub?key=0AiovqinI1NvQckhfbW9VYjc3WC10V0dRVEdzMEJkMGc&amp;single=true&amp;gid=35&amp;output=html]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>college</genre>
+		<stream_url><![CDATA[http://216.47.133.68:8000/WIITstream]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[312.567.3088]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[None]]></comments>
+		<submitted_by><![CDATA[wrybread]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>July 31, 2014 9:48pm</date_added>
+		<gps1>41.834444</gps1>
+		<gps2>-87.628611</gps2>
+		<category><![CDATA[college]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>2</tier>
+	</entry>
+	
+	<entry>
+		<station_name>KSDT</station_name>
+		<details><![CDATA[UC San Diego]]></details>
+		<slogan><![CDATA[Fiercely Independent College Radio]]></slogan>
+		<frequency><![CDATA[None]]></frequency>
+		<homepage><![CDATA[http://scw.ucsd.edu/]]></homepage>
+		<calendar><![CDATA[None]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>internet</genre>
+		<stream_url><![CDATA[https://s4.radio.co/s2c33c7adb/listen]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[(858) 534-5738]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[AIM: ksdtradio]]></studio_im>
+		<studio_webcam><![CDATA[http://132.239.214.76:8080/]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>Usually pretty low volume.
+</keywords>
+		<comments><![CDATA[None]]></comments>
+		<submitted_by><![CDATA[wrybread]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>December 17, 2006 2:27am</date_added>
+		<gps1>None</gps1>
+		<gps2>None</gps2>
+		<category><![CDATA[internet]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>3</tier>
+	</entry>
+	
+	<entry>
+		<station_name>KUAC</station_name>
+		<details><![CDATA[AlaskaOne]]></details>
+		<slogan><![CDATA[Publicradioalaskainterior]]></slogan>
+		<frequency><![CDATA[89.9 in Fairbanks, AL]]></frequency>
+		<homepage><![CDATA[http://www.kuac.org/]]></homepage>
+		<calendar><![CDATA[http://www.publicbroadcasting.net/kuac/guide.guidemain#n]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>npr</genre>
+		<stream_url><![CDATA[https://ais-sa1.streamon.fm/7180_24k.aac]]></stream_url>
+		<bitrate>64</bitrate>
+		<studio_phone><![CDATA[None]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[None]]></comments>
+		<submitted_by><![CDATA[None]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>None</date_added>
+		<gps1>64.88028</gps1>
+		<gps2>-148.05222</gps2>
+		<category><![CDATA[npr]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>3</tier>
+	</entry>
+	
+	<entry>
+		<station_name>WGDR</station_name>
+		<details><![CDATA[Goddard College]]></details>
+		<slogan><![CDATA[None]]></slogan>
+		<frequency><![CDATA[91.1 in Plainfield, Vermont]]></frequency>
+		<homepage><![CDATA[http://www.wgdr.org/]]></homepage>
+		<calendar><![CDATA[None]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>college</genre>
+		<stream_url><![CDATA[https://wgdr.broadcasttool.stream/wgdr_128]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[None]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[None]]></comments>
+		<submitted_by><![CDATA[None]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>December 16, 2006 9:01pm</date_added>
+		<gps1>None</gps1>
+		<gps2>None</gps2>
+		<category><![CDATA[college]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>3</tier>
+	</entry>
+	
+	<entry>
+		<station_name>KPFA</station_name>
+		<details><![CDATA[Pacifica Radio]]></details>
+		<slogan><![CDATA[Community Powered Radio]]></slogan>
+		<frequency><![CDATA[94.1 in Berkeley, California]]></frequency>
+		<homepage><![CDATA[http://www.kpfa.org/]]></homepage>
+		<calendar><![CDATA[None]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>college</genre>
+		<stream_url><![CDATA[https://streams.kpfa.org:8443/kpfa]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[510-848-4425]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[None]]></comments>
+		<submitted_by><![CDATA[None]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>November 7, 2008 12:48am</date_added>
+		<gps1>37.865278</gps1>
+		<gps2>-122.221111</gps2>
+		<category><![CDATA[college]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>3</tier>
+	</entry>
+	
+	<entry>
+		<station_name>WGRE</station_name>
+		<details><![CDATA[DePauw University, Greencastle, IN]]></details>
+		<slogan><![CDATA[The Sound Alternative]]></slogan>
+		<frequency><![CDATA[None]]></frequency>
+		<homepage><![CDATA[https://www.wgre.org/]]></homepage>
+		<calendar><![CDATA[None]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>college</genre>
+		<stream_url><![CDATA[https://cp10.shoutcheap.com:18387/stream?1620860227840]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[765-658-4641]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[None]]></comments>
+		<submitted_by><![CDATA[None]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>May 12, 2021 4:52pm</date_added>
+		<gps1>39.638611</gps1>
+		<gps2>-86.863611</gps2>
+		<category><![CDATA[college]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>3</tier>
+	</entry>
+	
+	<entry>
+		<station_name>RADIOK</station_name>
+		<details><![CDATA[ University of Minnesota Radio]]></details>
+		<slogan><![CDATA[Real College Radio]]></slogan>
+		<frequency><![CDATA[None]]></frequency>
+		<homepage><![CDATA[https://www.radiok.org/]]></homepage>
+		<calendar><![CDATA[None]]></calendar>
+		<archives><![CDATA[None]]></archives>
+		<genre>college</genre>
+		<stream_url><![CDATA[https://27283.live.streamtheworld.com/KUSCAAC96.aac?tdsdk=js-2.9&amp;swm=false&amp;pname=TDSdk&amp;pversion=2.9&amp;banners=none&amp;burst-time=15&amp;sbmid=eb4751c3-eb74-4445-eda0-ac6b130999cb]]></stream_url>
+		<bitrate>None</bitrate>
+		<studio_phone><![CDATA[None]]></studio_phone>
+		<studio_email><![CDATA[None]]></studio_email>
+		<studio_im><![CDATA[None]]></studio_im>
+		<studio_webcam><![CDATA[None]]></studio_webcam>
+		<currently_playing_url><![CDATA[None]]></currently_playing_url>
+		<keywords>None</keywords>
+		<comments><![CDATA[None]]></comments>
+		<submitted_by><![CDATA[None]]></submitted_by>
+		<rating>None</rating>
+		<flags>None</flags>
+		<date_added>August 6, 2019 12:39pm</date_added>
+		<gps1>None</gps1>
+		<gps2>None</gps2>
+		<category><![CDATA[college]]></category>
+		<media_type>shoutcast</media_type>
+		<tier>3</tier>
+	</entry>
+	
+</entries>
+

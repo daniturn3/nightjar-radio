@@ -1,0 +1,17 @@
+{
+    "station_name": "WFMU",
+    "stream_url": "http:\/\/stream0.wfmu.org\/freeform-128k",
+    "details": "Community radio in NY\/NJ",
+    "url": "http:\/\/wfmu.org",
+    "genre": "community",
+    "phone": "(201) 209-9368",
+    "calendar": "http:\/\/wfmu.org\/sched.html",
+    "currently_playing_url": "",
+    "frequency": "91.1 in Jersey City \/ NYC",
+    "status": "live",
+    "slogan": "Freeform Radio the Way It Outta Be",
+    "logo": "http:\/\/goodradio.org\/google_earth_icons\/large\/WFMU.png"
+}
+
+
+
