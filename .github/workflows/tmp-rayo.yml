@@ -7,8 +7,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          out=tmpcheck/us.txt; : > $out
-          t(){ r=$(curl -s -m 10 -L -A "Mozilla/5.0" -r 0-4000 -o /dev/null -w "%{http_code} %{content_type} %{size_download} %{url_effective}" "$1" 2>&1); echo "$1 => $r" >> $out; }
+          set +e; out=tmpcheck/us.txt; : > $out
+          t(){ r=$(curl -s -m 6 -L -A "Mozilla/5.0" -r 0-4000 -o /dev/null -w "%{http_code} %{content_type} %{size_download} %{url_effective}" "$1" 2>&1); echo "$1 => $r" >> $out; }
           for m in wipfm wfanfm wfanam wxytfm knxfm knxam kshefm wscrfm; do
             t "https://stream.abacast.net/direct/audacy-${m}aac-imc"
             t "https://live.amperwave.net/direct/audacy-${m}aac-imc"
