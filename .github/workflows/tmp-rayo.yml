@@ -1,4 +1,4 @@
-name: tmp rayo check
+name: tmp stream check
 on: push
 permissions: {contents: write}
 jobs:
@@ -7,11 +7,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          mkdir -p d
-          for c in GB IE; do curl -sf "https://listenapi.planetradio.co.uk/api9.2/stations/$c?premium=1" -o d/st_$c.json || true; done
-          for c in gha hra hit cl1 kis abr mag jaz; do curl -sf "https://listenapi.planetradio.co.uk/api9.2/initweb/$c" -o d/iw_$c.json || true; done
-          for c in GB IE; do curl -sf "https://de1.api.radio-browser.info/json/stations/bycountrycodeexact/$c?limit=100000" -o d/rb_$c.json || curl -sf "https://de2.api.radio-browser.info/json/stations/bycountrycodeexact/$c?limit=100000" -o d/rb_$c.json; done
-          ls -la d
-          python3 tmpcheck/rayo.py
+          out=tmpcheck/us.txt; : > $out
+          t(){ r=$(curl -s -m 10 -L -A "Mozilla/5.0" -r 0-4000 -o /dev/null -w "%{http_code} %{content_type} %{size_download} %{url_effective}" "$1" 2>&1); echo "$1 => $r" >> $out; }
+          for m in wipfm wfanfm wfanam wxytfm knxfm knxam kshefm wscrfm; do
+            t "https://stream.abacast.net/direct/audacy-${m}aac-imc"
+            t "https://live.amperwave.net/direct/audacy-${m}aac-imc"
+          done
+          for m in WMVPAM WMVPAMAAC WMVPAM_SC KFXNFM KFXNFMAAC KJRFM KJRFMAAC; do t "https://playerservices.streamtheworld.com/api/livestream-redirect/$m.mp3"; t "https://playerservices.streamtheworld.com/api/livestream-redirect/$m"; done
+          for c in KJR-FM KFXN-FM WMVP-AM; do echo "== iheart $c" >> $out; curl -s -m 10 "https://api.iheart.com/api/v2/content/liveStations?callLetters=$c" | head -c 3000 >> $out; echo >> $out; done
           git config user.name daniturn3; git config user.email daniturn3@users.noreply.github.com
-          python3 -c "import json;print(len(json.load(open('d/rb_GB.json'))))"; git add tmpcheck/rayo_result.json; git commit -m "rayo result"; git push
+          git add tmpcheck/us.txt; git commit -m "us result"; git push
