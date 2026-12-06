@@ -1996,7 +1996,9 @@ function fxCarH(){return`<div class="fxc" id="fx"><div class="fxch"><h2>${fxDay?
 /* Country flags for national sides and players when the feed has no logo (England, Wales… get their own flags). */
 const FXNAT={england:'🏴\u{E0067}\u{E0062}\u{E0065}\u{E006E}\u{E0067}\u{E007F}',scotland:'🏴\u{E0067}\u{E0062}\u{E0073}\u{E0063}\u{E0074}\u{E007F}',wales:'🏴\u{E0067}\u{E0062}\u{E0077}\u{E006C}\u{E0073}\u{E007F}',
   'great britain':flag('GB'),'british & irish lions':'🦁','usa':flag('US'),'united states':flag('US'),'south korea':flag('KR'),'west indies':'🌴'};
-let FXCC=null;const fxNatFlag=nm=>{const n=String(nm||'').toLowerCase().replace(/\s+(women|u19|u20|a|xi)$/,'').trim();if(FXNAT[n])return FXNAT[n];
+let FXCC=null;const fxNatFlag=nm=>{const raw=String(nm||'').toLowerCase().trim();if(FXNAT[raw])return FXNAT[raw];
+  /* national age-group, women's and second XI sides: "India Women Under-19s", "South Africa A", "England Lions" → the country */
+  const n=raw.replace(/\b(women'?s?|men'?s?|ladies|under[- ]?\d+s?|u-?\d+s?|lions|emerging|development|academy|xi|a)\b/g,' ').replace(/\s+/g,' ').trim();if(FXNAT[n])return FXNAT[n];
   if(!FXCC){FXCC={};COUNTRIES.forEach(([c,name])=>{FXCC[String(name).toLowerCase()]=c})}return FXCC[n]?flag(FXCC[n]):''};
 const fxBadge=(logo,col,ab,nm)=>{const nf=!logo&&fxNatFlag(nm);if(nf)return`<i class="fxbd nf">${nf}</i>`;const c=/^[0-9a-f]{6}$/i.test(col||'')?'#'+col:'#5a6070',t=esc((ab||nm||'?').replace(/[^\p{L}\p{N}]/gu,'').slice(0,3).toUpperCase());
   return`<i class="fxbd" style="--bc:${c}">${t}${logo&&/^https:/.test(logo)?`<img${/\/countries\/|flag/i.test(logo)?' class="fl"':''} src="${esc(logo)}" alt="" loading="lazy" onerror="this.remove()">`:''}</i>`};
