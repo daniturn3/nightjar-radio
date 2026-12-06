@@ -4,7 +4,7 @@ def add(x):
     c=x['stationCode']
     s=[s['streamUrl'] for s in (x.get('stationStreams') or [])]+[x.get(k) for k in ('stationAACStream','stationMP3Stream','stationLqHLSUrl','stationHqHLSUrl') if x.get(k)]
     if c in st and st[c]['streams']: return
-    st[c]=dict(name=x['stationName'],streams=s,prem=x.get('premiumOnlyStation'),home=x.get('stationHomepage'))
+    st[c]=dict(name=x['stationName'],streams=s,prem=x.get('premiumOnlyStation'),home=x.get('stationHomepage'),la=x.get('stationLat'),lo=x.get('stationLon'),tags=x.get('stationGenreTags') or [],cc=x.get('stationRegion'),split=x.get('isStationSplit'))
 for c in ['GB','IE']:
     try:
         for x in json.load(open(f'd/st_{c}.json')): add(x)
@@ -40,7 +40,7 @@ miss=[];broken=[]
 for c,v in sorted(st.items(),key=lambda t:t[1]['name']):
     ks={key(u) for u in v['streams']}-{None}
     if not ks: continue
-    row=dict(code=c,name=v['name'],prem=v['prem'],streams=[u for u in v['streams'] if not u.endswith('.m3u8')][:2] or v['streams'][:1])
+    row=dict(code=c,name=v['name'],prem=v['prem'],streams=[u for u in v['streams'] if '.m3u8' not in u][:2] or v['streams'][:1],home=v['home'],la=v['la'],lo=v['lo'],tags=v['tags'],cc=v['cc'],split=v['split'])
     if not ks&dk: miss.append(row)
     elif not ks&ok: broken.append(row)
 json.dump(dict(total=len(st),missing=miss,broken_only=broken),open('tmpcheck/rayo_result.json','w'),indent=1)
