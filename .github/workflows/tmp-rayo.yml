@@ -10,7 +10,7 @@ jobs:
           mkdir d
           for c in GB IE; do curl -sf "https://listenapi.planetradio.co.uk/api9.2/stations/$c?premium=1" -o d/st_$c.json || true; done
           for c in gha hra hit cl1 kis abr mag jaz; do curl -sf "https://listenapi.planetradio.co.uk/api9.2/initweb/$c" -o d/iw_$c.json || true; done
-          for c in GB IE; do curl -sf "https://de1.api.radio-browser.info/json/stations/bycountrycodeexact/$c" -o d/rb_$c.json || curl -sf "https://de2.api.radio-browser.info/json/stations/bycountrycodeexact/$c" -o d/rb_$c.json; done
+          for c in GB IE; do curl -sf "https://de1.api.radio-browser.info/json/stations/bycountrycodeexact/$c?limit=100000" -o d/rb_$c.json || curl -sf "https://de2.api.radio-browser.info/json/stations/bycountrycodeexact/$c?limit=100000" -o d/rb_$c.json; done
           ls -la d
           python3 tmpcheck/rayo.py
           git config user.name daniturn3; git config user.email daniturn3@users.noreply.github.com
