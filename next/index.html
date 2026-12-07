@@ -2122,7 +2122,7 @@ const scard=(html,ic,a,b)=>html.replace('<section class="sec">',`<section class=
 /* Sports tributes (Daniel 4 Dec 2026): sports people go on the Sport page, not Home (the very biggest names go on both).
    One small line each, shown only in the listed countries, between the UK dates (inclusive). Example:
    {cc:['GB'],from:'2026-12-04',to:'2026-12-06',t:'⚽ Name, Club legend, 1940–2026 · thank you for the memories'} */
-const SPORT_TRIB=[];
+const SPORT_TRIB=[{cc:['JP'],from:'2026-12-07',to:'2026-12-09',t:'🏅 Mitsuo Tsukahara, Olympic gymnastics champion, 1947–2026 · thank you for the memories'}];
 function spTrib(){const d=TODAY().toLocaleDateString('en-CA',{timeZone:'Europe/London'});return SPORT_TRIB.filter(x=>x.cc.includes(S.country)&&d>=x.from&&d<=x.to).map(x=>`<p class="mcaine">${esc(x.t)}</p>`).join('')}
 VIEWS.sport=async(el,tok)=>{const cn=(COUNTRIES.find(c=>c[0]===S.country)||[S.country,cName(S.country)])[1];
   el.innerHTML=`<div class="hero"><div class="mono">Sports radio</div><h1>Sport<b>.</b></h1>${spTrib()}</div>
