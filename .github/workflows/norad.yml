@@ -3,6 +3,7 @@ name: NORAD Santa check
 on:
   schedule:
     - cron: '*/10 * 23-26 12 *'
+    - cron: '17 6 1-22 12 *'
   workflow_dispatch:
 permissions:
   contents: write
@@ -16,5 +17,5 @@ jobs:
       - run: |
           git config user.name daniturn3
           git config user.email daniturn3@users.noreply.github.com
-          git add norad/live.json
+          git add norad/live.json norad/route.json 2>/dev/null; git add norad/live.json
           git diff --cached --quiet || { git commit -m "NORAD Santa: on-air status"; git pull --rebase -q; git push; }

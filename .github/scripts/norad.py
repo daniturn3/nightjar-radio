@@ -41,3 +41,23 @@ print(json.dumps(new), note)
 if {k: old.get(k) for k in new} != new:
     new['since'] = datetime.datetime.utcnow().strftime('%Y-%m-%dT%H:%MZ')
     json.dump(new, open('norad/live.json', 'w'))
+
+# Santa's route for the card's "Santa is over…" line (Google Santa Tracker's public route, shifted to this year's take-off).
+# Written once (or when Google's take-off time changes) as a small file so the app never calls Google itself.
+try:
+    _, ib, _ = get('https://santa-api.appspot.com/info?client=web&language=en&fingerprint=&routeOffset=0&streamOffset=0')
+    info = json.loads(ib)
+    takeoff = int(info['takeoff'])
+    old_r = {}
+    try: old_r = json.load(open('norad/route.json'))
+    except Exception: pass
+    if old_r.get('takeoff') != takeoff or not old_r.get('stops'):
+        _, rb, _ = get('https://firebasestorage.googleapis.com/v0/b/santa-tracker-firebase.appspot.com/o/route%2Fsanta_en.json?alt=media', 5_000_000)
+        ds = json.loads(rb)['destinations']
+        shift = takeoff - ds[0]['departure']
+        stops = [[round((d['arrival'] + shift) / 1000), round((min(d['departure'], ds[-1]['arrival']) + shift) / 1000),
+                  d['city'], d['region'], d.get('presentsDelivered', 0)] for d in ds]
+        json.dump({'takeoff': takeoff, 'source': 'Google Santa Tracker route', 'stops': stops}, open('norad/route.json', 'w'), separators=(',', ':'), ensure_ascii=False)
+        print('route', len(stops), 'stops, take-off', takeoff)
+except Exception as e:
+    print('route failed:', str(e)[:120])
