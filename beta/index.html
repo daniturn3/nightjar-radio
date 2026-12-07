@@ -2570,7 +2570,7 @@ setInterval(()=>{const e=$('#scd');if(!e||document.hidden)return;const h=scdH();
 /* "Santa is over…" (Daniel 7 Dec): norad/route.json = Google Santa Tracker's public route shifted to this year's take-off (written by the
    NORAD Santa check workflow, so the app never calls Google). [arrive s, leave s, city, region, presents]. */
 let SROUTE=null;async function srouteLoad(){if(SROUTE||!santaWin())return;try{const r=await fetch('norad/route.json',{cache:'no-cache'});if(r.ok){SROUTE=(await r.json()).stops;const e=$('#sloc');if(e)e.innerHTML=slocH()}}catch{}}
-function slocH(){const s0=SROUTE;if(!s0||!s0.length)return'';/* the route starts at Santa's take-off on this card (santaT), not Google's own time */const o=santaT()/1e3-s0[0][1],s=s0.map(x=>[x[0]+o,x[1]+o,x[2],x[3],x[4]]),t=xcdNow().getTime()/1e3;if(t<s[0][1])return`<span>🎅 Santa’s getting ready at the North Pole</span>`;let i=0;while(i<s.length-1&&s[i+1][0]<=t)i++;
+function slocH(){const s=SROUTE;if(!s||!s.length)return'';/* route.json is timed so Santa reaches each place around its own local midnight */const t=xcdNow().getTime()/1e3;if(t<s[0][1])return`<span>🎅 Santa’s getting ready at the North Pole</span>`;let i=0;while(i<s.length-1&&s[i+1][0]<=t)i++;
   const nf=n=>Math.round(n).toLocaleString('en-GB'),pl=(c,r)=>`<b>${esc(c)}</b>${r?', '+esc(r):''}`;
   if(i===s.length-1)return`<span>🏠 Santa’s back home at the North Pole</span><small>🎁 ${nf(s[i][4])} presents delivered</small>`;
   const a=s[i],b=s[i+1];let line,pr;if(t<=a[1]){line=`🎅 Santa is in ${pl(a[2],a[3])}`;pr=a[4]}else{line=`🛷 Santa is flying to ${pl(b[2],b[3])}`;pr=a[4]+(b[4]-a[4])*Math.min(1,(t-a[1])/Math.max(1,b[0]-a[1]))}
