@@ -51,13 +51,30 @@ try:
     old_r = {}
     try: old_r = json.load(open('norad/route.json'))
     except Exception: pass
-    if old_r.get('takeoff') != takeoff or not old_r.get('stops'):
+    if old_r.get('takeoff') != takeoff or not old_r.get('stops') or old_r.get('v') != 2:
         _, rb, _ = get('https://firebasestorage.googleapis.com/v0/b/santa-tracker-firebase.appspot.com/o/route%2Fsanta_en.json?alt=media', 5_000_000)
         ds = json.loads(rb)['destinations']
-        shift = takeoff - ds[0]['departure']
-        stops = [[round((d['arrival'] + shift) / 1000), round((min(d['departure'], ds[-1]['arrival']) + shift) / 1000),
-                  d['city'], d['region'], d.get('presentsDelivered', 0)] for d in ds]
-        json.dump({'takeoff': takeoff, 'source': 'Google Santa Tracker route', 'stops': stops}, open('norad/route.json', 'w'), separators=(',', ':'), ensure_ascii=False)
+        # Retime so Santa reaches every stop around ITS OWN local midnight (Daniel 7 Dec): stops in the same time zone are
+        # spread over the hour around midnight in route order; times always move forward.
+        yr = datetime.datetime.utcfromtimestamp(takeoff / 1000).year
+        xmas = datetime.datetime(yr, 12, 25, tzinfo=datetime.timezone.utc).timestamp()
+        mid = ds[1:-1]
+        groups = {}
+        for i, d in enumerate(mid):
+            groups.setdefault(d['details']['timezone'], []).append(i)
+        arr = [0] * len(mid)
+        for tz, idx in groups.items():
+            n = len(idx)
+            for k, i in enumerate(idx):
+                arr[i] = xmas - tz - 1800 + (3600 * (k + .5) / n)
+        for i in range(1, len(arr)):
+            arr[i] = max(arr[i], arr[i - 1] + 40)
+        stops = [[round(arr[0] - 600), round(arr[0] - 600), ds[0]['city'], ds[0]['region'], 0]]
+        for d, a_ in zip(mid, arr):
+            stay = max(30, min(120, (d['departure'] - d['arrival']) / 1000))
+            stops.append([round(a_), round(a_ + stay), d['city'], d['region'], d.get('presentsDelivered', 0)])
+        stops.append([round(arr[-1] + 1200), round(arr[-1] + 1200), ds[-1]['city'], ds[-1]['region'], ds[-1].get('presentsDelivered', 0)])
+        json.dump({'v': 2, 'takeoff': takeoff, 'source': 'Google Santa Tracker route', 'stops': stops}, open('norad/route.json', 'w'), separators=(',', ':'), ensure_ascii=False)
         print('route', len(stops), 'stops, take-off', takeoff)
 except Exception as e:
     print('route failed:', str(e)[:120])
