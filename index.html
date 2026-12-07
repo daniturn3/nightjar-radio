@@ -2514,7 +2514,7 @@ setInterval(()=>{const e=$('#sloc');if(e&&!document.hidden)e.innerHTML=slocH()},
 function santaCard(){try{if(!santaOn())return'';const pre=santaT()>xcdNow().getTime(),live=!pre&&NORAD.live&&NORAD.url&&santaWin();
   return`<div id="santa">${sbkCard('santa',{...THEMES.christmas,name:'Santa Tracker'},{sm:1,eyebrow:live?'🎅 NORAD Tracks Santa · live now':pre?'🎅 NORAD Tracks Santa · get ready':'🎅 NORAD Tracks Santa · Santa’s flying',
     sub:live?'Live updates as Santa flies around the world':pre?'Santa’s sleigh is nearly ready for take-off':'Follow Santa’s flight around the world',extra:pre?`<div class="xcd sbxcd" id="scd">${scdH()}</div>`:`<div class="sloc" id="sloc">${(srouteLoad(),slocH())}</div>`,
-    btn:`<div class="sbrow">${live?`<button class="sbtn" data-santa="play"><i><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l14-8z"/></svg></i>Listen live</button><button class="sbtn sec" data-santa="track">Track Santa</button>`:`<button class="sbtn" data-santa="track">🎅 Track Santa</button><button class="sbtn sec" data-sgo="${esc(EVQ.christmas||'christmas')}" data-sgoplay="Christmas">Christmas radio</button>`}</div>`})}</div>`}catch{return''}}
+    btn:`<div class="sbrow">${pre?'':`<button class="sbtn" data-santa="play">🎅 Track Santa</button>`}<button class="sbtn${pre?'':' sec'}" data-sgo="${esc(EVQ.christmas||'christmas')}" data-sgoplay="Christmas"><i><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l14-8z"/></svg></i>Christmas radio</button></div>`})}</div>`}catch{return''}}
 async function noradPoll(){if(!santaWin())return;try{const r=await fetch('norad/live.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json(),was=JSON.stringify(NORAD);
   NORAD={live:!!j.live,url:j.url||''};try{localStorage.setItem('njr_norad',JSON.stringify(NORAD))}catch{}
   if(JSON.stringify(NORAD)!==was){const el=document.getElementById('santa'),h=santaCard();if(el)el.outerHTML=h;else if(h&&view==='home')document.querySelector('.hero')?.insertAdjacentHTML('beforeend',h)}}catch{}}
@@ -2591,7 +2591,7 @@ let flown=false;function firstFly(){}
 $('#setbtn').innerHTML=ic('gear');
 document.addEventListener('click',e=>{const t=e.target;
   const tb=t.closest('#tabs button');if(tb)return go(tb.dataset.tab);
-  const sn=t.closest('[data-santa]');if(sn){if(sn.dataset.santa==='track')sOpen('https://www.noradsanta.org/');else if(NORAD.url){const st=santaSt();play(st,{list:[st],name:'NORAD Tracks Santa'})}return}
+  const sn=t.closest('[data-santa]');if(sn){if(NORAD.live&&NORAD.url){const st=santaSt();play(st,{list:[st],name:'NORAD Tracks Santa'})}else{toast('NORAD’s Santa radio isn’t on air yet — opening the Santa map instead');sOpen('https://www.noradsanta.org/')}return}
   const tg=t.closest('[data-tab-go]');if(tg)return go(tg.dataset.tabGo);
   const fv=t.closest('[data-fav]');if(fv){e.stopPropagation();const st=L[fv.dataset.fav]?.arr[fv.dataset.i];if(st)toggleFav(st,fv);return}
   const df=t.closest('[data-dfav]');if(df){toggleFav(dialList[df.dataset.dfav],df);return}
