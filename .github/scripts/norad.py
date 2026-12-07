@@ -51,7 +51,7 @@ try:
     old_r = {}
     try: old_r = json.load(open('norad/route.json'))
     except Exception: pass
-    if old_r.get('takeoff') != takeoff or not old_r.get('stops') or old_r.get('v') != 3:
+    if old_r.get('v') != 'norad' and (old_r.get('takeoff') != takeoff or not old_r.get('stops') or old_r.get('v') != 3):
         _, rb, _ = get('https://firebasestorage.googleapis.com/v0/b/santa-tracker-firebase.appspot.com/o/route%2Fsanta_en.json?alt=media', 5_000_000)
         ds = json.loads(rb)['destinations']
         # Retime so Santa reaches each stop around ITS OWN local midnight (Daniel 7 Dec). The route order doesn't always follow the
@@ -79,3 +79,55 @@ try:
         print('route', len(stops), 'stops, take-off', takeoff)
 except Exception as e:
     print('route failed:', str(e)[:120])
+
+
+# NORAD's own route (Daniel 7 Dec): route.noradsanta.org/Santa.js lists ~100 CZML chunk files (one per 15 min) that NORAD's map loads.
+# Each chunk's "route" entity has previous/next stop names with time intervals and a straight-line presents count. If it's there,
+# it replaces the Google-based route above, so the card says what NORAD's own tracker says.
+def czml(u):
+    import gzip
+    _, b, _ = get(u, 30_000_000)
+    try: b = gzip.decompress(b)
+    except Exception: pass
+    t = b.decode('utf-8', 'replace')
+    return json.loads(t[t.index('['):t.rindex(']') + 1])
+def iso(x):
+    x = x.replace('24:00:00', '23:59:59')
+    return datetime.datetime.fromisoformat(x.replace('Z', '+00:00')[:25] if '.' not in x else x[:19] + '+00:00').timestamp()
+try:
+    idx = czml('https://route.noradsanta.org/Santa.js')
+    files = [d['string'] for e in idx if e.get('id') == 'document' and 'document' in e for d in e['document']]
+    legs, pres = {}, None
+    for f in files:
+        try: doc = czml('https://route.noradsanta.org/' + f)
+        except Exception: continue
+        r = next((e for e in doc if e.get('id') == 'route'), None)
+        if not r: continue
+        nx = {tuple(x['interval'].split('/')): x['string'] for x in r.get('next', [])}
+        for x in r.get('previous', []):
+            a, b = x['interval'].split('/')
+            legs[a] = (iso(a), iso(b), x['string'], nx.get((a, b), ''))
+        for x in r.get('presents', []):
+            n = x.get('number')
+            if isinstance(n, list) and len(n) == 4 and 'epoch' in x:
+                pres = (iso(x['epoch']), n[2], n[3])
+    if len(legs) > 50:
+        L = sorted(legs.values())
+        def gifts(t):
+            if not pres: return 0
+            e, dur, tot = pres
+            return round(max(0, min(1, (t - e) / dur)) * tot)
+        def split(nm):
+            c, _, r = nm.partition(', ')
+            return c, r
+        first = L[0]
+        stops = [[round(first[0]), round(first[0]), *split(first[2]), 0]]
+        for a, b, prev, nxt in L:
+            stops.append([round(b), round(b), *split(nxt), gifts(b)])
+        json.dump({'v': 'norad', 'takeoff': round(first[0] * 1000), 'source': 'NORAD Tracks Santa route', 'stops': stops},
+                  open('norad/route.json', 'w'), separators=(',', ':'), ensure_ascii=False)
+        print('NORAD route', len(stops), 'stops')
+    else:
+        print('NORAD route not available yet (', len(legs), 'legs) — keeping the midnight route')
+except Exception as e:
+    print('NORAD route failed:', str(e)[:160])
