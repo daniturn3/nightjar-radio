@@ -1,8 +1,133 @@
 {
- "https://opml.radiotime.com/Describe.ashx?id=p1134842&render=json": " { \"head\": {\t\"status\": \"200\"}, \"body\": [\n{\"element\":\"show\",\"title\":\"NORAD Santa Tracker\",\"hosts\":\"DVIDS\",\"guide_id\":\"p1134842\",\"preset_id\":\"p1134842\",\"description\":\"Through DVIDS, The North American Aerospace Defense Command will be tracking Santa December 24th as he travels the world delivering toys.\",\"is_preset\":false,\"is_event\":false,\"url\":\"\",\"report_url\":\"\",\"detail_url\":\"http://tun.in/pi4jY\",\"twitter_id\":\"\",\"logo\":\"https://cdn-profiles.tunein.com/p1134842/images/logoq.png?t=637214667520000000\",\"location\":\"United States\",\"has_topics\":false,\"email\":\"\",\"phone\":\"\",\"language\":\"English\",\"start\":\"\",\"start_utc\":\"\",\"duration\":\"\",\"genre_id\":\"g241\",\"genre_name\":\"Government\",\"secondary_genre_id\":\"g3398\",\"secondary_genre_name\":\"Podcasts\",\"fb_share\":true,\"twitter_share\":true,\"ad_eligible\":false,\"tunein_url\":\"http://tunein.com/program/?programId=1134842\",\"is_family_content\":false,\"is_mature_content\":false,\"content_classification\":\"talk\",\"favorited_count\":null,\"is_favorited\":null,\"is_favoritable\":null,\"has_profile\":\"true\"}\n] }",
- "https://opml.radiotime.com/Describe.ashx?c=schedule&id=p1134842&render=json": " { \"head\": {\t\"status\": \"200\"}, \"body\": [\n] }",
- "https://opml.radiotime.com/Browse.ashx?c=schedule&id=p1134842&render=json": " { \"head\": {\t\"title\": \"Invalid request\",\n\t\"status\": \"400\",\n\t\"fault\": \"Invalid ID for schedule\",\n\t\"fault_code\": \"request.idInvalid\"}, \"body\": [\n] }",
- "https://api.tunein.com/profiles/p1134842": "{\"Header\":{\"Title\":\"Profile\"},\"Item\":{\"GuideId\":\"p1134842\",\"Index\":0,\"Type\":\"Program\",\"ContainerType\":\"Undefined\",\"Image\":\"http://cdn-profiles.tunein.com/p1134842/images/logoq.png?t=637214667520000000\",\"AccessibilityTitle\":\"NORAD Santa Tracker\",\"Title\":\"NORAD Santa Tracker\",\"Subtitle\":\"Through DVIDS, The North American Aerospace Defense Command will be tracking Santa December 24th as he travels the world delivering toys.\",\"Description\":\"Through DVIDS, The North American Aerospace Defense Command will be tracking Santa December 24th as he travels the world delivering toys.\",\"Actions\":{\"Follow\":{\"CanFollow\":true,\"IsFollowing\":false,\"FollowerCount\":1,\"GuideId\":\"p1134842\",\"FollowText\":\"1 Favorite\"},\"Share\":{\"CanShare\":true,\"ShareUrl\":\"http://tun.in/pi4jY\",\"ShareText\":\"Listen to NORAD Santa Tracker on TuneIn\",\"CanShareOnFacebook\":true,\"CanShareOnTwitter\":true},\"Profile\":{\"CanViewProfile\":true,\"Url\":\"https://api.radiotime.com/profiles/p1134842?itemToken=BgUFAAAAAAAAAAAAAAAC-lARAAEFAvpQEQAC-lARAA\"},\"Embed\":{\"CanEmbed\":false,\"CanEmbedTwitterAudioCard\":false,\"CanEmbedTwitterPlayerCard\":false}},\"IsTitleVisible\":true,\"IsSubtitleVisible\":true,\"IsDescriptionVisible\":true,\"Pivots\":{\"Contents\":{\"DisplayName\":\"Broadcasts\",\"Count\":0,\"CountText\":\"0\",\"Url\":\"https://api.radiotime.com/profiles/p1134842/contents?itemToken=BgUFAAAAAAAAAAAAAAAC-lARAAEFAvpQEQAC-lARAA\",\"RequiresAuth\":false}},\"Behaviors\":{\"Default\":{\"ActionName\":\"Profile\"}},\"Properties\":{\"Location\":{\"DisplayName\":\"United States\",\"CountryRegionId\":0},\"Tier\":{\"Tier\":\"Free\"}},\"Context\":{\"Token\":\"BgUFAAAAAAAAAAAAAAAC-lARAAEFAvpQEQAC-lARAA\"}},\"Presentation\":{\"Ads\":{\"EnableAds\":false}}}",
- "https://api.tunein.com/profiles/p1134842/contents?partnerId=RadioTime": "{\"Header\":{\"Title\":\"Profile\"},\"Items\":[{\"Index\":1,\"Type\":\"Prompt\",\"ContainerType\":\"Undefined\",\"AccessibilityTitle\":\"This show will be available later. Please come back then.\",\"Title\":\"This show will be available later. Please come back then.\",\"Presentation\":{\"IsCompactMode\":false,\"Layout\":\"Prompt\"},\"Actions\":{\"Navigate\":{\"Destinations\":[]}},\"IsTitleVisible\":true,\"IsSubtitleVisible\":true,\"IsDescriptionVisible\":true,\"Context\":{\"Token\":\"BgUFAAEAAQAAAAAAAAAC-lARAAEFAAA\"}}],\"Presentation\":{\"Ads\":{\"EnableAds\":false}}}",
- "https://opml.radiotime.com/Browse.ashx?id=p1134842&render=json": " { \"head\": {\t\"title\": \"NORAD Santa Tracker\",\n\t\"status\": \"200\"}, \"body\": [\n { \"element\" : \"outline\",\n\"text\" : \"Genres\",\n\"key\" : \"genres\", \n\"children\": [\n { \"element\" : \"outline\",\n\"type\" : \"link\",\n\"text\" : \"Government\",\n\"URL\" : \"http://opml.radiotime.com/Browse.ashx?id=g241\",\n\"guide_id\" : \"g241\",\n\"key\" : \"talk\" },\n { \"element\" : \"outline\",\n\"type\" : \"link\",\n\"text\" : \"Podcasts\",\n\"URL\" : \"http://opml.radiotime.com/Browse.ashx?id=g3398\",\n\"guide_id\" : \"g3398\",\n\"key\" : \"talk\" }\n] }\n] }"
+ "https://www.noradsanta.org/": {
+  "srcs": [
+   "https://cdn.botframework.com/botframework-webchat/latest/webchat.js",
+   "/assets/index-LQNwyIZS.js",
+   "/assets/microsoft-SdOAEBlA.js",
+   "/assets/react-vendor-D_Ck9Xfy.js",
+   "/assets/i18n-Cc9iCP-k.js",
+   "/assets/azure-maps-BqClFtG_.js"
+  ]
+ },
+ "https://cdn.botframework.com/botframework-webchat/latest/webchat.js": {
+  "len": 911147,
+  "hits": []
+ },
+ "https://www.noradsanta.org/assets/index-LQNwyIZS.js": {
+  "len": 914567,
+  "hits": [
+   "/api/auth/chat",
+   "/api/auth/map",
+   "/api/auth/voice",
+   "/assets/images/noradHq/ContentPhotos/santa_and_shoup.jpg",
+   "/assets/images/overlay/games/calendar/img/track-santa.png",
+   "/assets/images/pop/library/book_aboutsanta.png",
+   "/assets/images/pop/library/book_santassleigh.png",
+   "/santahistory",
+   "http://www.cesium.com",
+   "http://www.dvidshub.net/feature/NORADTracksSanta",
+   "http://www.noradsanta.org",
+   "http://www.noradsanta.org\ub294",
+   "http://www.youtube.com/NORADTracksSanta",
+   "https://atlas.microsoft.com/styling/styles/${a}?api-version=2.0&styleVersion=2023-01-01",
+   "https://chat.noradsanta.org",
+   "https://functions.noradsanta.org",
+   "https://functions.noradsanta.org/api/timer",
+   "https://game.noradsanta.org",
+   "https://itunes.apple.com/us/app/norad-santa-tracker/id1181633163",
+   "https://media.noradsanta.org",
+   "https://noradsantanews.com/newsroom",
+   "https://play.google.com/store/apps/details?id=org.norad.santa",
+   "https://www.facebook.com/noradsanta",
+   "https://www.instagram.com/noradtrackssanta_official/?hl=en",
+   "https://www.noradsanta.org/",
+   "https://www.noradsanta.org/countdownClock.html",
+   "https://www.noradsanta.org/embed.html",
+   "https://www.promoplace.com/noradsantatrackergear",
+   "https://www.promoplace.com/noradsantatrackergear/",
+   "https://www.shirtstoponline.com/stores/NoradSantaTrackerGear",
+   "https://www.twitter.com/NoradSanta",
+   "https://www.youtube.com/noradtrackssanta",
+   "https://www.zillow.com/house/santas-house/"
+  ]
+ },
+ "https://www.noradsanta.org/assets/microsoft-SdOAEBlA.js": {
+  "len": 437321,
+  "hits": [
+   "/v2/track",
+   "http://169.254.169.254/metadata/instance/compute/location",
+   "https://js.monitor.azure.com/scripts/b/ai.config.1.cfg.json",
+   "https://login.chinacloudapi.cn/{tenantid}/discovery/v2.0/keys",
+   "https://login.chinacloudapi.cn/{tenantid}/oauth2/v2.0/authorize",
+   "https://login.chinacloudapi.cn/{tenantid}/oauth2/v2.0/logout",
+   "https://login.chinacloudapi.cn/{tenantid}/oauth2/v2.0/token",
+   "https://login.microsoftonline.com/common/discovery/instance?api-version=1.1&authorization_endpoint="
+  ]
+ },
+ "https://www.noradsanta.org/assets/react-vendor-D_Ck9Xfy.js": {
+  "len": 154594,
+  "hits": []
+ },
+ "https://www.noradsanta.org/assets/i18n-Cc9iCP-k.js": {
+  "len": 51459,
+  "hits": []
+ },
+ "https://www.noradsanta.org/assets/azure-maps-BqClFtG_.js": {
+  "len": 1730928,
+  "hits": [
+   "/mapconfigurations/metadata/",
+   "/v2/track",
+   "http://169.254.169.254/metadata/instance/compute/location",
+   "https://js.monitor.azure.com/scripts/b/ai.config.1.cfg.json",
+   "https://login.chinacloudapi.cn",
+   "https://login.chinacloudapi.cn/common/",
+   "https://login.chinacloudapi.cn/common/discovery/v2.0/keys",
+   "https://login.chinacloudapi.cn/common/kerberos",
+   "https://login.chinacloudapi.cn/common/oauth2/v2.0/authorize",
+   "https://login.chinacloudapi.cn/common/oauth2/v2.0/devicecode",
+   "https://login.chinacloudapi.cn/common/oauth2/v2.0/logout",
+   "https://login.chinacloudapi.cn/common/oauth2/v2.0/token",
+   "https://login.chinacloudapi.cn/common/v2.0/.well-known/openid-configuration",
+   "https://login.chinacloudapi.cn/consumers/",
+   "https://login.chinacloudapi.cn/consumers/discovery/v2.0/keys",
+   "https://login.chinacloudapi.cn/consumers/kerberos",
+   "https://login.chinacloudapi.cn/consumers/oauth2/v2.0/authorize",
+   "https://login.chinacloudapi.cn/consumers/oauth2/v2.0/devicecode",
+   "https://login.chinacloudapi.cn/consumers/oauth2/v2.0/logout",
+   "https://login.chinacloudapi.cn/consumers/oauth2/v2.0/token",
+   "https://login.chinacloudapi.cn/consumers/v2.0/.well-known/openid-configuration",
+   "https://login.chinacloudapi.cn/organizations/",
+   "https://login.chinacloudapi.cn/organizations/discovery/v2.0/keys",
+   "https://login.chinacloudapi.cn/organizations/kerberos",
+   "https://login.chinacloudapi.cn/organizations/oauth2/v2.0/authorize",
+   "https://login.chinacloudapi.cn/organizations/oauth2/v2.0/devicecode",
+   "https://login.chinacloudapi.cn/organizations/oauth2/v2.0/logout",
+   "https://login.chinacloudapi.cn/organizations/oauth2/v2.0/token",
+   "https://login.chinacloudapi.cn/organizations/v2.0/.well-known/openid-configuration",
+   "https://login.microsoftonline.com/common/discovery/instance?api-version=1.1&authorization_endpoint=",
+   "https://microsoftgraph.chinacloudapi.cn/oidc/userinfo",
+   "https://pas.chinacloudapi.cn",
+   "https://pasff.usgovcloudapi.net"
+  ]
+ },
+ "https://www.noradsanta.org/map": {
+  "srcs": [
+   "https://cdn.botframework.com/botframework-webchat/latest/webchat.js",
+   "/assets/index-LQNwyIZS.js",
+   "/assets/microsoft-SdOAEBlA.js",
+   "/assets/react-vendor-D_Ck9Xfy.js",
+   "/assets/i18n-Cc9iCP-k.js",
+   "/assets/azure-maps-BqClFtG_.js"
+  ]
+ },
+ "https://www.noradsanta.org/en/map": {
+  "srcs": [
+   "https://cdn.botframework.com/botframework-webchat/latest/webchat.js",
+   "/assets/index-LQNwyIZS.js",
+   "/assets/microsoft-SdOAEBlA.js",
+   "/assets/react-vendor-D_Ck9Xfy.js",
+   "/assets/i18n-Cc9iCP-k.js",
+   "/assets/azure-maps-BqClFtG_.js"
+  ]
+ }
 }
