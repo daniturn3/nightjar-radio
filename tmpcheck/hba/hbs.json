@@ -1,29 +1,30 @@
 {
- "tunein": "https://webradio.radiomonitor.com/stream/HHRtunein\n",
- "ids": [
-  "\"slug\":\"featuredImage\"",
-  "\"slug\":\"page\"",
-  "\"slug\":\"predefined-text\"",
-  "\"slug\":\"show\"",
-  "mount(e)||(t.emit(\\\"beforeInit\\\")",
-  "mount:\\\"3\\\"",
-  "mount=function(){clearTimeout(this.loader)",
-  "mount=function(e){var t=this;if(t.mounted)return!0;var i=x(e||t.p",
-  "mounted:!0",
-  "stationId\":820",
-  "stationId&&\\\"object\\\"==typeof h.__playerAudio&&(h.__playerAudio.muted",
-  "stationId&&\\\"object\\\"==typeof p.__playerAudio&&(p.__playerAudio.muted",
-  "stationId&&a.h(l.default",
-  "stationId+\\\"/?scheduleLength=7\\\")).then(function(t){return Promise.re",
-  "stationId+\\\"/\\\"+e.props.originalContentId+\\\"/\\\"+e.props.originalBlock",
-  "stationId:t.rendered.stationId",
-  "stationId==t.rendered.stationId",
-  "stationId=\\\"+a.rendered.stationId;e&&e.preventDefault();var r=\\\"site\\",
-  "stationId>0?\\\"/listen\\\":\\\"https://player.broadcast.radio/?autoplay=1&"
+ "https://opml.radiotime.com/Tune.ashx?id=p1134842&render=json": [
+  "application/json",
+  " { \"head\": {\t\"status\": \"200\"}, \"body\": [\n { \"element\" : \"audio\", \n\"url\": \"http://cdn-cms.tunein.com/service/Audio/notcompatible.enUS.mp3\",\n\"reliability\": 100,\n\"bitrate\": 24,\n\"media_type\": \"mp3\",\n\"position\": 0,\n\"player_width\": 0,\n\"player_height\": 0,\n\"is_hls_advanced\": \"false\",\n\"live_seek_stream\": \"false\",\n\"is_direct\": true }] }"
  ],
- "test https://webradio.radiomonitor.com/stream/HHRtunein": [
-  "audio/mpeg",
-  5000,
-  "https://stream1.radiomonitor.com/HHRtunein?token=Y4mGZ2eLfmZkiId5eqTBpqC3tp8="
+ "https://opml.radiotime.com/Describe.ashx?id=p1134842&render=json": [
+  "application/json",
+  " { \"head\": {\t\"status\": \"200\"}, \"body\": [\n{\"element\":\"show\",\"title\":\"NORAD Santa Tracker\",\"hosts\":\"DVIDS\",\"guide_id\":\"p1134842\",\"preset_id\":\"p1134842\",\"description\":\"Through DVIDS, The North American Aerospace Defense Command will be tracking Santa December 24th as he travels the world delivering toys.\",\"is_preset\":false,\"is_event\":false,\"url\":\"\",\"report_url\":\"\",\"detail_url\":\"http://tun.in/pi4jY\",\"twitter_id\":\"\",\"logo\":\"https://cdn-profiles.tunein.com/p1134842/images/logoq.png?t=637214667520000000\",\"location\":\"United States\",\"has_topics\":false,\"email\":\"\",\"phone\":\"\",\"language\":\"English\",\"start\":\"\",\"start_utc\":\"\",\"duration\":\"\",\"genre_id\":\"g241\",\"genre_name\":\"Government\",\"secondary_genre_id\":\"g3398\",\"secondary_genre_name\":\"Podcasts\",\"fb_share\":true,\"twitter_share\":true,\"ad_eligible\":false,\"tunein_url\":\"http://tunein.com/program/?programId=1134842\",\"is_family_content\":false,\"is_mature_content\":false,\"content_classification\":\"talk\",\"favorited_count\":null,\"is_favorited\":null,\"is_favoritable\":null,\"has_profile\":\"true\"}\n] }"
+ ],
+ "https://api.tunein.com/profiles/p1134842": [
+  "application/json; charset=utf-8",
+  "{\"Header\":{\"Title\":\"Profile\"},\"Item\":{\"GuideId\":\"p1134842\",\"Index\":0,\"Type\":\"Program\",\"ContainerType\":\"Undefined\",\"Image\":\"http://cdn-profiles.tunein.com/p1134842/images/logoq.png?t=637214667520000000\",\"AccessibilityTitle\":\"NORAD Santa Tracker\",\"Title\":\"NORAD Santa Tracker\",\"Subtitle\":\"Through DVIDS, The North American Aerospace Defense Command will be tracking Santa December 24th as he travels the world delivering toys.\",\"Description\":\"Through DVIDS, The North American Aerospace Defense Command will be tracking Santa December 24th as he travels the world delivering toys.\",\"Actions\":{\"Follow\":{\"CanFollow\":true,\"IsFollowing\":false,\"FollowerCount\":1,\"GuideId\":\"p1134842\",\"FollowText\":\"1 Favorite\"},\"Share\":{\"CanShare\":true,\"ShareUrl\":\"http://tun.in/pi4jY\",\"ShareText\":\"Listen to NORAD Santa Tracker on TuneIn\",\"CanShareOnFacebook\":true,\"CanShareOnTwitter\":true},\"Profile\":{\"CanViewProfile\":true,\"Url\":\"https://api.radiotime.com/profiles/p1134842?itemToken=BgUFAAAAAAAAAAAAAAAC-lARAAEFAvpQEQAC-lARAA\"},\"Embed\":{\"CanEmbed\":false,\"CanEmbedTwitterAudioCard\":false,\"CanEmbedTwitterPlayerCard\":false}},\"IsTitleVisible\":true,\"IsSubtitleVisible\":true,\"IsDescriptionVisible\":true,\"Pivots\":{\"Contents\":{\"DisplayName\":\"Broadcasts\",\"Count\":0,\"CountText\":\"0\",\"Url\":\"https://api.radiotime.com/profiles/p1134842/contents?itemToken=BgUFAAAAAAAAAAAAAAAC-lARAAEFAvpQEQAC-lARAA\",\"RequiresAuth\":false}},\"Behaviors\":{\"Default\":{\"ActionName\":\"Profile\"}},\"Properties\":{\"Location\":{\"DisplayName\":\"United States\",\"CountryRegionId\":0},\"Tier\":{\"Tier\":\"Free\"}},\"Context\":{\"Token\":\"BgUFAAAAAAAAAAAAAAAC-lARAAEFAvpQEQAC-lARAA\"}},\"Presentation\":{\"Ads\":{\"EnableAds\":false}}}"
+ ],
+ "https://api.tunein.com/profiles/p1134842/contents": [
+  "application/json; charset=utf-8",
+  "{\"Header\":{\"Title\":\"Profile\"},\"Items\":[{\"Index\":1,\"Type\":\"Prompt\",\"ContainerType\":\"Undefined\",\"AccessibilityTitle\":\"This show will be available later. Please come back then.\",\"Title\":\"This show will be available later. Please come back then.\",\"Presentation\":{\"IsCompactMode\":false,\"Layout\":\"Prompt\"},\"Actions\":{\"Navigate\":{\"Destinations\":[]}},\"IsTitleVisible\":true,\"IsSubtitleVisible\":true,\"IsDescriptionVisible\":true,\"Context\":{\"Token\":\"BgUFAAEAAQAAAAAAAAAC-lARAAEFAAA\"}}],\"Presentation\":{\"Ads\":{\"EnableAds\":false}}}"
+ ],
+ "https://opml.radiotime.com/Browse.ashx?id=p1134842&render=json": [
+  "application/json",
+  " { \"head\": {\t\"title\": \"NORAD Santa Tracker\",\n\t\"status\": \"200\"}, \"body\": [\n { \"element\" : \"outline\",\n\"text\" : \"Genres\",\n\"key\" : \"genres\", \n\"children\": [\n { \"element\" : \"outline\",\n\"type\" : \"link\",\n\"text\" : \"Government\",\n\"URL\" : \"http://opml.radiotime.com/Browse.ashx?id=g241\",\n\"guide_id\" : \"g241\",\n\"key\" : \"talk\" },\n { \"element\" : \"outline\",\n\"type\" : \"link\",\n\"text\" : \"Podcasts\",\n\"URL\" : \"http://opml.radiotime.com/Browse.ashx?id=g3398\",\n\"guide_id\" : \"g3398\",\n\"key\" : \"talk\" }\n] }\n] }"
+ ],
+ "https://api.tunein.com/profiles/p1134842/playItem": [
+  "ERR HTTP Error 404: Not Found",
+  ""
+ ],
+ "https://opml.radiotime.com/Describe.ashx?c=affiliates&id=p1134842&render=json": [
+  "application/json",
+  " { \"head\": {\t\"status\": \"200\"}, \"body\": [\n] }"
  ]
 }
