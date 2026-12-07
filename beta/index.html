@@ -2563,27 +2563,27 @@ function santaWin(){const d=new Date();return d.getMonth()===11&&d.getDate()>=23
 /* Countdown (Daniel 7 Dec): NORAD starts tracking at 2:01am Mountain on 24 Dec = 09:01 UTC. The Santa card appears 12 hours before,
    with a take-off countdown + Track Santa; after take-off it switches to "Listen live" when the TuneIn stream is on air. */
 function santaT(){const n=xcdNow();return Date.UTC(n.getFullYear(),11,24,9,1)}
-function santaOn(){const n=xcdNow(),t=santaT(),end=new Date(n.getFullYear(),11,25,8).getTime(),now=n.getTime();return n.getMonth()===11&&((NORAD.live&&santaWin())||(now>=t-12*36e5&&now<end))}
+function santaOn(){const n=xcdNow(),t=santaT(),end=(SROUTE&&SROUTE.length?SROUTE[SROUTE.length-1][0]*1e3:Date.UTC(n.getFullYear(),11,25,10,15))+36e5/* until an hour after Santa is home */,now=n.getTime();return n.getMonth()===11&&((NORAD.live&&santaWin())||(now>=t-12*36e5&&now<end))}
 function scdH(){const ms=santaT()-xcdNow().getTime();if(ms<=0)return'';const h=Math.floor(ms/36e5),m=Math.floor(ms/6e4)%60,sc=Math.floor(ms/1e3)%60,b=(v,l)=>`<span><b>${String(v).padStart(2,'0')}</b><i>${l}</i></span>`;
   return`${b(h,'hrs')}${b(m,'mins')}${b(sc,'secs')}<small>till Santa takes off</small>`}
 setInterval(()=>{const e=$('#scd');if(!e||document.hidden)return;const h=scdH();if(h)e.innerHTML=h;else{const c=$('#santa');if(c)c.outerHTML=santaCard()}},1000);
 /* "Santa is over…" (Daniel 7 Dec): norad/route.json = Google Santa Tracker's public route shifted to this year's take-off (written by the
    NORAD Santa check workflow, so the app never calls Google). [arrive s, leave s, city, region, presents]. */
-let SROUTE=null;async function srouteLoad(){if(SROUTE||!santaWin())return;try{const r=await fetch('norad/route.json',{cache:'no-cache'});if(r.ok){SROUTE=(await r.json()).stops;const e=$('#sloc');if(e)e.innerHTML=slocH()}}catch{}}
+let SROUTE=null;async function srouteLoad(){if(SROUTE||!santaWin())return;try{const r=await fetch('norad/route.json',{cache:'no-cache'});if(r.ok){SROUTE=(await r.json()).stops;const e=$('#sloc');if(e)e.innerHTML=slocH();else if(view==='home'&&!$('#santa')){const h=santaCard();if(h)document.querySelector('.hero')?.insertAdjacentHTML('beforeend',h)}}}catch{}}
 function slocH(){const s=SROUTE;if(!s||!s.length)return'';/* route.json is timed so Santa reaches each place around its own local midnight */const t=xcdNow().getTime()/1e3;if(t<s[0][1])return`<span>🎅 Santa’s getting ready at the North Pole</span>`;let i=0;while(i<s.length-1&&s[i+1][0]<=t)i++;
   const nf=n=>Math.round(n).toLocaleString('en-GB'),pl=(c,r)=>`<b>${esc(c)}</b>${r?', '+esc(r):''}`;
   if(i===s.length-1)return`<span>🏠 Santa’s back home at the North Pole</span><small>🎁 ${nf(s[i][4])} presents delivered</small>`;
   const a=s[i],b=s[i+1];let line,pr;if(t<=a[1]){line=`🎅 Santa is in ${pl(a[2],a[3])}`;pr=a[4]}else{line=`🛷 Santa is flying to ${pl(b[2],b[3])}`;pr=a[4]+(b[4]-a[4])*Math.min(1,(t-a[1])/Math.max(1,b[0]-a[1]))}
   return`<span>${line}</span>${pr?`<small>🎁 ${nf(pr)} presents delivered</small>`:''}`}
 setInterval(()=>{const e=$('#sloc');if(e&&!document.hidden)e.innerHTML=slocH()},5000);
-function santaCard(){try{if(!santaOn())return'';const live=!!(NORAD.live&&NORAD.url&&santaWin()),pre=!live&&santaT()>xcdNow().getTime();/* the stream going live ends the countdown early */
-  return`<div id="santa">${sbkCard('santa',{...THEMES.christmas,name:'Santa Tracker'},{sm:1,eyebrow:live?'🎅 NORAD Tracks Santa · live now':pre||(SROUTE&&xcdNow().getTime()/1e3<SROUTE[0][1])?'🎅 NORAD Tracks Santa · get ready':'🎅 NORAD Tracks Santa · Santa’s flying',
-    sub:live?'Live updates as Santa flies around the world':pre?'Santa’s sleigh is nearly ready for take-off':'Follow Santa’s flight around the world',extra:pre?`<div class="xcd sbxcd" id="scd">${scdH()}</div>`:`<div class="sloc" id="sloc">${(srouteLoad(),slocH())}</div>`,
-    btn:`<div class="sbrow"><button class="sbtn" data-santa="play">🎅 Track Santa</button><button class="sbtn sec" data-sgo="${esc(EVQ.christmas||'christmas')}" data-sgoplay="Christmas"><i><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l14-8z"/></svg></i>Christmas radio</button></div>`})}</div>`}catch{return''}}
+function santaCard(){try{if(!santaOn())return'';const live=!!(NORAD.live&&NORAD.url&&santaWin()),pre=!live&&santaT()>xcdNow().getTime();const home=!!(SROUTE&&SROUTE.length&&xcdNow().getTime()/1e3>=SROUTE[SROUTE.length-1][0]);/* the stream going live ends the countdown early */
+  return`<div id="santa">${sbkCard('santa',{...THEMES.christmas,name:'Santa Tracker'},{sm:1,eyebrow:home?'🎅 NORAD Tracks Santa · all done':live?'🎅 NORAD Tracks Santa · live now':pre||(SROUTE&&xcdNow().getTime()/1e3<SROUTE[0][1])?'🎅 NORAD Tracks Santa · get ready':'🎅 NORAD Tracks Santa · Santa’s flying',
+    sub:home?'Every present delivered — Merry Christmas!':live?'Live updates as Santa flies around the world':pre?'Santa’s sleigh is nearly ready for take-off':'Follow Santa’s flight around the world',extra:pre?`<div class="xcd sbxcd" id="scd">${scdH()}</div>`:`<div class="sloc" id="sloc">${(srouteLoad(),slocH())}</div>`,
+    btn:`<div class="sbrow">${home?'':`<button class="sbtn" data-santa="play">🎅 Track Santa</button>`}<button class="sbtn${home?'':' sec'}" data-sgo="${esc(EVQ.christmas||'christmas')}" data-sgoplay="Christmas"><i><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l14-8z"/></svg></i>Christmas radio</button></div>`})}</div>`}catch{return''}}
 async function noradPoll(){if(!santaWin())return;try{const r=await fetch('norad/live.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json(),was=JSON.stringify(NORAD);
   NORAD={live:!!j.live,url:j.url||''};try{localStorage.setItem('njr_norad',JSON.stringify(NORAD))}catch{}
   if(JSON.stringify(NORAD)!==was){const el=document.getElementById('santa'),h=santaCard();if(el)el.outerHTML=h;else if(h&&view==='home')document.querySelector('.hero')?.insertAdjacentHTML('beforeend',h)}}catch{}}
-setTimeout(noradPoll,3000);setInterval(noradPoll,5*60e3);
+setTimeout(noradPoll,3000);setTimeout(()=>{if(typeof srouteLoad==='function')srouteLoad()},3500);setInterval(noradPoll,5*60e3);
 function santaSt(){return mk({stationuuid:'njr-norad',name:'NORAD Santa Tracker',url:NORAD.url,url_resolved:NORAD.url,homepage:'https://www.noradsanta.org/',favicon:'https://cdn-profiles.tunein.com/p1134842/images/logoq.png',tags:'christmas,kids,talk',countrycode:'US',country:'The United States Of America'})}
 function hkCard(){try{const n=dayN(TODAY());if(festOn(n)!=='hanukkah'||themeId()==='hanukkah')return'';const t=THEMES.hanukkah;let s0=n;while(festOn(s0-1)==='hanukkah')s0--;const day=n-s0+1;
   return sbkCard('hanukkah',t,{eyebrow:`Happy Hanukkah · night ${day} of 8`,sub:'Eight nights of light and music',sm:1,arg:day})}catch{return''}}
