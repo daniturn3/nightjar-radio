@@ -1,11 +1,14 @@
-import urllib.request,ssl,json,re
+import urllib.request,ssl,json,gzip,time
 ctx=ssl.create_default_context();UA={'User-Agent':'Mozilla/5.0 Chrome/120'}
-def get(u,n=20000000):
-    try:
-        r=urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=90,context=ctx);return str(r.status)+' '+r.headers.get('Content-Type','')+' len?\n'+r.read(n).decode('utf-8','replace')
-    except Exception as e: return 'ERR '+str(e)
+def raw(u):
+    r=urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=90,context=ctx);b=r.read()
+    try: b=gzip.decompress(b)
+    except Exception: pass
+    return b.decode('utf-8','replace')
 out={}
-out['live']=get('https://route.noradsanta.org/Santa.js')
-out['cdx']=get('http://web.archive.org/cdx/search/cdx?url=route.noradsanta.org/*&limit=200&fl=timestamp,original,mimetype,statuscode,length')
-json.dump({'live':out['live'][:3000],'livelen':len(out['live']),'cdx':out['cdx'][:8000]},open('tmpcheck/hba/hbs.json','w'),indent=1)
-open('tmpcheck/hba/santa_live.js','w').write(out['live'][:20000000])
+try: out['live']=raw('https://route.noradsanta.org/Santa.js')
+except Exception as e: out['live']='ERR '+str(e)
+for k in range(4):
+    try: out['cdx']=raw('http://web.archive.org/cdx/search/cdx?url=route.noradsanta.org/*&limit=300&fl=timestamp,original,mimetype,statuscode,length');break
+    except Exception as e: out['cdx']='ERR '+str(e);time.sleep(20)
+json.dump(out,open('tmpcheck/hba/hbs.json','w'),indent=1)
