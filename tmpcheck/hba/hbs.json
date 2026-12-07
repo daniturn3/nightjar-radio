@@ -1,133 +1,50 @@
 {
- "https://www.noradsanta.org/": {
-  "srcs": [
-   "https://cdn.botframework.com/botframework-webchat/latest/webchat.js",
-   "/assets/index-LQNwyIZS.js",
-   "/assets/microsoft-SdOAEBlA.js",
-   "/assets/react-vendor-D_Ck9Xfy.js",
-   "/assets/i18n-Cc9iCP-k.js",
-   "/assets/azure-maps-BqClFtG_.js"
-  ]
- },
- "https://cdn.botframework.com/botframework-webchat/latest/webchat.js": {
-  "len": 911147,
-  "hits": []
- },
- "https://www.noradsanta.org/assets/index-LQNwyIZS.js": {
-  "len": 914567,
-  "hits": [
-   "/api/auth/chat",
-   "/api/auth/map",
-   "/api/auth/voice",
-   "/assets/images/noradHq/ContentPhotos/santa_and_shoup.jpg",
-   "/assets/images/overlay/games/calendar/img/track-santa.png",
-   "/assets/images/pop/library/book_aboutsanta.png",
-   "/assets/images/pop/library/book_santassleigh.png",
-   "/santahistory",
-   "http://www.cesium.com",
-   "http://www.dvidshub.net/feature/NORADTracksSanta",
-   "http://www.noradsanta.org",
-   "http://www.noradsanta.org\ub294",
-   "http://www.youtube.com/NORADTracksSanta",
-   "https://atlas.microsoft.com/styling/styles/${a}?api-version=2.0&styleVersion=2023-01-01",
-   "https://chat.noradsanta.org",
-   "https://functions.noradsanta.org",
-   "https://functions.noradsanta.org/api/timer",
-   "https://game.noradsanta.org",
-   "https://itunes.apple.com/us/app/norad-santa-tracker/id1181633163",
-   "https://media.noradsanta.org",
-   "https://noradsantanews.com/newsroom",
-   "https://play.google.com/store/apps/details?id=org.norad.santa",
-   "https://www.facebook.com/noradsanta",
-   "https://www.instagram.com/noradtrackssanta_official/?hl=en",
-   "https://www.noradsanta.org/",
-   "https://www.noradsanta.org/countdownClock.html",
-   "https://www.noradsanta.org/embed.html",
-   "https://www.promoplace.com/noradsantatrackergear",
-   "https://www.promoplace.com/noradsantatrackergear/",
-   "https://www.shirtstoponline.com/stores/NoradSantaTrackerGear",
-   "https://www.twitter.com/NoradSanta",
-   "https://www.youtube.com/noradtrackssanta",
-   "https://www.zillow.com/house/santas-house/"
-  ]
- },
- "https://www.noradsanta.org/assets/microsoft-SdOAEBlA.js": {
-  "len": 437321,
-  "hits": [
-   "/v2/track",
-   "http://169.254.169.254/metadata/instance/compute/location",
-   "https://js.monitor.azure.com/scripts/b/ai.config.1.cfg.json",
-   "https://login.chinacloudapi.cn/{tenantid}/discovery/v2.0/keys",
-   "https://login.chinacloudapi.cn/{tenantid}/oauth2/v2.0/authorize",
-   "https://login.chinacloudapi.cn/{tenantid}/oauth2/v2.0/logout",
-   "https://login.chinacloudapi.cn/{tenantid}/oauth2/v2.0/token",
-   "https://login.microsoftonline.com/common/discovery/instance?api-version=1.1&authorization_endpoint="
-  ]
- },
- "https://www.noradsanta.org/assets/react-vendor-D_Ck9Xfy.js": {
-  "len": 154594,
-  "hits": []
- },
- "https://www.noradsanta.org/assets/i18n-Cc9iCP-k.js": {
-  "len": 51459,
-  "hits": []
- },
- "https://www.noradsanta.org/assets/azure-maps-BqClFtG_.js": {
-  "len": 1730928,
-  "hits": [
-   "/mapconfigurations/metadata/",
-   "/v2/track",
-   "http://169.254.169.254/metadata/instance/compute/location",
-   "https://js.monitor.azure.com/scripts/b/ai.config.1.cfg.json",
-   "https://login.chinacloudapi.cn",
-   "https://login.chinacloudapi.cn/common/",
-   "https://login.chinacloudapi.cn/common/discovery/v2.0/keys",
-   "https://login.chinacloudapi.cn/common/kerberos",
-   "https://login.chinacloudapi.cn/common/oauth2/v2.0/authorize",
-   "https://login.chinacloudapi.cn/common/oauth2/v2.0/devicecode",
-   "https://login.chinacloudapi.cn/common/oauth2/v2.0/logout",
-   "https://login.chinacloudapi.cn/common/oauth2/v2.0/token",
-   "https://login.chinacloudapi.cn/common/v2.0/.well-known/openid-configuration",
-   "https://login.chinacloudapi.cn/consumers/",
-   "https://login.chinacloudapi.cn/consumers/discovery/v2.0/keys",
-   "https://login.chinacloudapi.cn/consumers/kerberos",
-   "https://login.chinacloudapi.cn/consumers/oauth2/v2.0/authorize",
-   "https://login.chinacloudapi.cn/consumers/oauth2/v2.0/devicecode",
-   "https://login.chinacloudapi.cn/consumers/oauth2/v2.0/logout",
-   "https://login.chinacloudapi.cn/consumers/oauth2/v2.0/token",
-   "https://login.chinacloudapi.cn/consumers/v2.0/.well-known/openid-configuration",
-   "https://login.chinacloudapi.cn/organizations/",
-   "https://login.chinacloudapi.cn/organizations/discovery/v2.0/keys",
-   "https://login.chinacloudapi.cn/organizations/kerberos",
-   "https://login.chinacloudapi.cn/organizations/oauth2/v2.0/authorize",
-   "https://login.chinacloudapi.cn/organizations/oauth2/v2.0/devicecode",
-   "https://login.chinacloudapi.cn/organizations/oauth2/v2.0/logout",
-   "https://login.chinacloudapi.cn/organizations/oauth2/v2.0/token",
-   "https://login.chinacloudapi.cn/organizations/v2.0/.well-known/openid-configuration",
-   "https://login.microsoftonline.com/common/discovery/instance?api-version=1.1&authorization_endpoint=",
-   "https://microsoftgraph.chinacloudapi.cn/oidc/userinfo",
-   "https://pas.chinacloudapi.cn",
-   "https://pasff.usgovcloudapi.net"
-  ]
- },
- "https://www.noradsanta.org/map": {
-  "srcs": [
-   "https://cdn.botframework.com/botframework-webchat/latest/webchat.js",
-   "/assets/index-LQNwyIZS.js",
-   "/assets/microsoft-SdOAEBlA.js",
-   "/assets/react-vendor-D_Ck9Xfy.js",
-   "/assets/i18n-Cc9iCP-k.js",
-   "/assets/azure-maps-BqClFtG_.js"
-  ]
- },
- "https://www.noradsanta.org/en/map": {
-  "srcs": [
-   "https://cdn.botframework.com/botframework-webchat/latest/webchat.js",
-   "/assets/index-LQNwyIZS.js",
-   "/assets/microsoft-SdOAEBlA.js",
-   "/assets/react-vendor-D_Ck9Xfy.js",
-   "/assets/i18n-Cc9iCP-k.js",
-   "/assets/azure-maps-BqClFtG_.js"
-  ]
- }
+ "ctx": [
+  " in e=a.defaultProps,e)s[i]===void 0&&(s[i]=e[i]);return{$$typeof:dr,type:a,key:o,ref:r,props:s,_owner:hr.current}}Ii.Fragment=cr;Ii.jsx=dn;Ii.jsxs=dn;ln.exports=Ii;var n=ln.exports,cn,rs=Zo;cn=rs.createRoot,rs.hydrateRoot;const b={timerUrl:\"https://functions.noradsanta.org/api/timer\",gameUrl:\"https://game.noradsanta.org\",mediaUrl:\"https://media.noradsanta.org\",functionsApiUrl:\"https://functions.noradsanta.org\",chatUrl:\"https://chat.noradsanta.org\",appInsightsKey:\"b2f2f800-a330-4b11-b1df-749a2b732532\",msalClientId:",
+  "[i]===void 0&&(s[i]=e[i]);return{$$typeof:dr,type:a,key:o,ref:r,props:s,_owner:hr.current}}Ii.Fragment=cr;Ii.jsx=dn;Ii.jsxs=dn;ln.exports=Ii;var n=ln.exports,cn,rs=Zo;cn=rs.createRoot,rs.hydrateRoot;const b={timerUrl:\"https://functions.noradsanta.org/api/timer\",gameUrl:\"https://game.noradsanta.org\",mediaUrl:\"https://media.noradsanta.org\",functionsApiUrl:\"https://functions.noradsanta.org\",chatUrl:\"https://chat.noradsanta.org\",appInsightsKey:\"b2f2f800-a330-4b11-b1df-749a2b732532\",msalClientId:\"8a602aab",
+  ";Ii.jsxs=dn;ln.exports=Ii;var n=ln.exports,cn,rs=Zo;cn=rs.createRoot,rs.hydrateRoot;const b={timerUrl:\"https://functions.noradsanta.org/api/timer\",gameUrl:\"https://game.noradsanta.org\",mediaUrl:\"https://media.noradsanta.org\",functionsApiUrl:\"https://functions.noradsanta.org\",chatUrl:\"https://chat.noradsanta.org\",appInsightsKey:\"b2f2f800-a330-4b11-b1df-749a2b732532\",msalClientId:\"8a602aab-6f84-499f-9b39-540d8eac0c6f\",msalAuthority:\"https://login.microsoftonline.com/9ece8793-b07d-43be-997f-15322ed7ff92\",graphScopes:[",
+  "ountdownTarget),this.voiceStart=new Date(`Dec 24 ${e} 11:00:00`),this.voiceEnd=new Date(`Dec 25 ${e} 07:00:00`)}async getServerTime(){return fn(b.timerUrl,{},{retries:12,delayMs:100})}async isVoiceAvailable(){try{return await Oi(`${b.functionsApiUrl}/api/voice/active`,{},{retries:2,delayMs:50})===!0}catch{return!1}}async initialize(){if(!this.isInitialized){this.isInitialized=!0;try{const e=await this.getServerTime();this.dateNow=new Date(e)}catch{this.dateNow=new Date}b.enableAuth&&this.setTargetDat",
+  "nsent(){this.consentGiven=null,localStorage.removeItem(this.localStorageName),sessionStorage.removeItem(this.sessionStorageName),this.cookieManager.deleteCookie(Pt.CONSENT_COOKIE_NAME),this.consentSubject.next(this.consentGiven)}}const Fe=new sd,Is=\"/api/auth/chat\";class nd{constructor(){_(this,\"cookieManager\");_(this,\"tokenName\");_(this,\"userIdName\");_(this,\"conversationIdName\");this.cookieManager=new Pt,this.tokenName=\"radar-token\",this.userIdName=\"radar-userid\",this.conversationIdName=\"radar-conve",
+  "ject\");_(this,\"show$\");this.subject=new qa,this.show$=this.subject.asObservable()}show(e,t=null,i=null,s=null){this.subject.next({message:e,customButtonText:t,customButtonAction:i,autoDismissMs:s})}hide(){this.subject.next(null)}}const qe=new od,Rs=\"/api/auth/voice\";class rd{constructor(){_(this,\"tokenName\");_(this,\"cookieManager\");this.tokenName=\"twilio-token\",this.cookieManager=new Pt}async setToken(){if(this.cookieManager.getCookie(this.tokenName))return;if(!Fe.isConsentGiven()){this.clearToken();",
+  "return await this.setToken(),this.cookieManager.getCookie(this.tokenName)}clearToken(){this.cookieManager.deleteCookie(this.tokenName)}}const ld=new rd;class dd{constructor(){_(this,\"countries\");this.countries=[{name:\"Germany\",code2:\"DE\",code3:\"DEU\",latitude:51,longitude:9,tradition:\"<p>There is so much celebrating that it has to begin on December 6th, St. Nicholas Day. As in many other European countries, on the eve of Dec. 6th children place a shoe or boot by the fireplace. During the night, St. Nicholas, th",
+  "with delicious holiday edibles. If they have not been good, their shoe is filled with twigs.</p>\",flag:\"/assets/images/pop/library/traditions/germanyFlag.png\",translationKey:\"views.holidayTraditionsPage.germany\"},{name:\"Italy\",code2:\"IT\",code3:\"ITA\",latitude:42.5,longitude:12.5,tradition:\"<p>On Christmas Eve, Italian children hang their stockings by the chimney where it remains empty until Jan. 6, the Befana day (also known as the Epiphany,) when the befana (during the night) fills it with sweets or coal, depend",
+  "ty. (The Befana is an old woman (witch) that flies on a broom; she is considered nice and kind.)</p>\",flag:\"/assets/images/pop/library/traditions/italyFlag.png\",translationKey:\"views.holidayTraditionsPage.italy\"},{name:\"Spain\",code2:\"ES\",code3:\"ESP\",latitude:40,longitude:-4,tradition:\"<p>Christmas dinner is never eaten until after midnight. Christmas Day is spent at church, at feasts and in more merry-making. It is not Santa who comes to Spain bearing gifts, but the Three Wise Men. [Children stuff their shoes ",
+  "taly\"},{name:\"Spain\",code2:\"ES\",code3:\"ESP\",latitude:40,longitude:-4,tradition:\"<p>Christmas dinner is never eaten until after midnight. Christmas Day is spent at church, at feasts and in more merry-making. It is not Santa who comes to Spain bearing gifts, but the Three Wise Men. [Children stuff their shoes with straw for the Magi's camels and receive gifts in return.]</p>\",flag:\"/assets/images/pop/library/traditions/spainFlag.png\",translationKey:\"views.holidayTraditionsPage.spain\"},{name:\"Mexico\",co",
+  "ever eaten until after midnight. Christmas Day is spent at church, at feasts and in more merry-making. It is not Santa who comes to Spain bearing gifts, but the Three Wise Men. [Children stuff their shoes with straw for the Magi's camels and receive gifts in return.]</p>\",flag:\"/assets/images/pop/library/traditions/spainFlag.png\",translationKey:\"views.holidayTraditionsPage.spain\"},{name:\"Mexico\",code2:\"MX\",code3:\"MEX\",latitude:23.63,longitude:-102.53,tradition:'<p>On Christmas Eve, small children dre",
+  "Men. [Children stuff their shoes with straw for the Magi's camels and receive gifts in return.]</p>\",flag:\"/assets/images/pop/library/traditions/spainFlag.png\",translationKey:\"views.holidayTraditionsPage.spain\"},{name:\"Mexico\",code2:\"MX\",code3:\"MEX\",latitude:23.63,longitude:-102.53,tradition:'<p>On Christmas Eve, small children dressed as shepherds stand on either side of the nativity scene while members of the company kneel and sing a litany, after which the Christ Child is lulled to sleep with the cradle song, ",
+  " though many have adopted the American style Christmas with a Christmas tree and Santa Claus.</p>',flag:\"/assets/images/pop/library/traditions/mexicoFlag.png\",translationKey:\"views.holidayTraditionsPage.mexico\"},{name:\"France\",code2:\"FR\",code3:\"FRA\",latitude:46.64,longitude:2.34,tradition:`<p>Family celebrations begin with the decoration of the Christmas tree a few days before Christmas; candles and lights, tinsel and many colored stars are attached to it. On Christmas Eve when the children are asleep, little toy",
+  "istmas tree a few days before Christmas; candles and lights, tinsel and many colored stars are attached to it. On Christmas Eve when the children are asleep, little toys, candies and fruits are hung on the branches of the tree as a supplement to the gifts Santa Claus has left in the shoes before the fireplace. Puppet shows are also given every year for Christmas. At midnight everyone attends the Christmas mass. When the family returns home after midnight mass, there is a late supper known as \"le r've",
+  " attends the Christmas mass. When the family returns home after midnight mass, there is a late supper known as \"le r'veillon.\" Ordinarily, young children do not attend midnight mass with their parents, but go to bed early to dream of their Christmas gifts. Before going to bed, they put their shoes by the fireside for a gift from \"le p're de Noel\" or \"le petit Jesus.\"</p>`,flag:\"/assets/images/pop/library/traditions/franceFlag.png\",translationKey:\"views.holidayTraditionsPage.france\"},{name:\"Japan\",cod",
+  "d, they put their shoes by the fireside for a gift from \"le p're de Noel\" or \"le petit Jesus.\"</p>`,flag:\"/assets/images/pop/library/traditions/franceFlag.png\",translationKey:\"views.holidayTraditionsPage.france\"},{name:\"Japan\",code2:\"JP\",code3:\"JPN\",latitude:36,longitude:138,tradition:\"<p>The Nativity scene is given a corner in every Christian house. They also have turkey for Christmas dinner, Christmas trees, evergreens and mistletoe in their stores and homes and even Hoeiosho, the Japanese equivalent of Sant",
+  "ene is given a corner in every Christian house. They also have turkey for Christmas dinner, Christmas trees, evergreens and mistletoe in their stores and homes and even Hoeiosho, the Japanese equivalent of Santa Claus, who is a Buddhist monk bearing gifts for the children. The family members exchange gifts and send cards with the true heart of giving. Japan's Christmas traditions for Japanese Christians are to spend the day for worship, and charity for the poor and sick. The children perform plays re",
+  " also have turkey for Christmas dinner, Christmas trees, evergreens and mistletoe in their stores and homes and even Hoeiosho, the Japanese equivalent of Santa Claus, who is a Buddhist monk bearing gifts for the children. The family members exchange gifts and send cards with the true heart of giving. Japan's Christmas traditions for Japanese Christians are to spend the day for worship, and charity for the poor and sick. The children perform plays re-enacting the Nativity scene on Christmas Eve. Uniqu",
+  "ristmas Eve. Unique Christmas traditions of Japan are Christmas Cakes, Fried Chicken, and Daiku.</p>\",flag:\"/assets/images/pop/library/traditions/japanFlag.png\",translationKey:\"views.holidayTraditionsPage.japan\"},{name:\"China\",code2:\"CN\",code3:\"CHN\",latitude:35.51,longitude:104.08,tradition:'<p>Christians in China celebrate by lighting their houses with beautiful paper lanterns and decorating their Christmas trees, which they call \"Trees of Light,\" with paper chains, paper flowers, and paper lanterns. Chinese chi",
+  "a Claus, whom they call Dun Che Lao Ren (dwyn-chuh-lau-oh-run) which means \"Christmas Old Man.\"</p>',flag:\"/assets/images/pop/library/traditions/chinaFlag.png\",translationKey:\"views.holidayTraditionsPage.china\"},{name:\"Russia\",code2:\"RU\",code3:\"RUS\",latitude:60,longitude:100,tradition:\"<p>Russia content</p>\",flag:\"/assets/images/pop/library/traditions/russiaFlag.png\",translationKey:\"views.holidayTraditionsPage.russia\"},{name:\"Brazil\",code2:\"BR\",code3:\"BRA\",latitude:-10,longitude:-55,tradition:\"<p>Brazil conten",
+  ",{name:\"Russia\",code2:\"RU\",code3:\"RUS\",latitude:60,longitude:100,tradition:\"<p>Russia content</p>\",flag:\"/assets/images/pop/library/traditions/russiaFlag.png\",translationKey:\"views.holidayTraditionsPage.russia\"},{name:\"Brazil\",code2:\"BR\",code3:\"BRA\",latitude:-10,longitude:-55,tradition:\"<p>Brazil content</p>\",flag:\"/assets/images/pop/library/traditions/brazilFlag.png\",translationKey:\"views.holidayTraditionsPage.brazil\"},{name:\"Australia\",code2:\"AU\",code3:\"AUS\",latitude:-27,longitude:133,tradition:\"<p>Australia ",
+  "me:\"Brazil\",code2:\"BR\",code3:\"BRA\",latitude:-10,longitude:-55,tradition:\"<p>Brazil content</p>\",flag:\"/assets/images/pop/library/traditions/brazilFlag.png\",translationKey:\"views.holidayTraditionsPage.brazil\"},{name:\"Australia\",code2:\"AU\",code3:\"AUS\",latitude:-27,longitude:133,tradition:\"<p>Australia content</p>\",flag:\"/assets/images/pop/library/traditions/australiaFlag.png\",translationKey:\"views.holidayTraditionsPage.australia\"},{name:\"Israel\",code2:\"IL\",code3:\"ISR\",latitude:31.3,longitude:34.45,tradition:\"<p>I",
+  "alia\",code2:\"AU\",code3:\"AUS\",latitude:-27,longitude:133,tradition:\"<p>Australia content</p>\",flag:\"/assets/images/pop/library/traditions/australiaFlag.png\",translationKey:\"views.holidayTraditionsPage.australia\"},{name:\"Israel\",code2:\"IL\",code3:\"ISR\",latitude:31.3,longitude:34.45,tradition:\"<p>Israel content</p>\",flag:\"/assets/images/pop/library/traditions/israelFlag.png\",translationKey:\"views.holidayTraditionsPage.israel\"},{name:\"India\",code2:\"IN\",code3:\"IND\",latitude:20,longitude:77,tradition:\"<p>India content<",
+  "ame:\"Israel\",code2:\"IL\",code3:\"ISR\",latitude:31.3,longitude:34.45,tradition:\"<p>Israel content</p>\",flag:\"/assets/images/pop/library/traditions/israelFlag.png\",translationKey:\"views.holidayTraditionsPage.israel\"},{name:\"India\",code2:\"IN\",code3:\"IND\",latitude:20,longitude:77,tradition:\"<p>India content</p>\",flag:\"/assets/images/pop/library/traditions/indiaFlag.png\",translationKey:\"views.holidayTraditionsPage.india\"},{name:\"Saudi Arabia\",code2:\"SA\",code3:\"SAU\",latitude:25,longitude:45,tradition:\"<p>Saudi Arabia ",
+  "{name:\"India\",code2:\"IN\",code3:\"IND\",latitude:20,longitude:77,tradition:\"<p>India content</p>\",flag:\"/assets/images/pop/library/traditions/indiaFlag.png\",translationKey:\"views.holidayTraditionsPage.india\"},{name:\"Saudi Arabia\",code2:\"SA\",code3:\"SAU\",latitude:25,longitude:45,tradition:\"<p>Saudi Arabia content</p>\",flag:\"/assets/images/pop/library/traditions/saudiFlag.png\",translationKey:\"views.holidayTraditionsPage.saudiArabia\"},{name:\"Kenya\",code2:\"KE\",code3:\"KEN\",latitude:1,longitude:38,tradition:\"<p>Kenya co",
+  "Arabia\",code2:\"SA\",code3:\"SAU\",latitude:25,longitude:45,tradition:\"<p>Saudi Arabia content</p>\",flag:\"/assets/images/pop/library/traditions/saudiFlag.png\",translationKey:\"views.holidayTraditionsPage.saudiArabia\"},{name:\"Kenya\",code2:\"KE\",code3:\"KEN\",latitude:1,longitude:38,tradition:\"<p>Kenya content</p>\",flag:\"/assets/images/pop/library/traditions/kenyaFlag.png\",translationKey:\"views.holidayTraditionsPage.kenya\"},{name:\"Sweden\",code2:\"SE\",code3:\"SWE\",latitude:62,longitude:15,tradition:\"<p>Sweden content</p>\"",
+  "abia\"},{name:\"Kenya\",code2:\"KE\",code3:\"KEN\",latitude:1,longitude:38,tradition:\"<p>Kenya content</p>\",flag:\"/assets/images/pop/library/traditions/kenyaFlag.png\",translationKey:\"views.holidayTraditionsPage.kenya\"},{name:\"Sweden\",code2:\"SE\",code3:\"SWE\",latitude:62,longitude:15,tradition:\"<p>Sweden content</p>\",flag:\"/assets/images/pop/library/traditions/swedenFlag.png\",translationKey:\"views.holidayTraditionsPage.sweden\"},{name:\"England\",code2:\"GB\",code3:\"GBR\",latitude:52.53,longitude:-1.26,tradition:\"<p>England c",
+  ",{name:\"Sweden\",code2:\"SE\",code3:\"SWE\",latitude:62,longitude:15,tradition:\"<p>Sweden content</p>\",flag:\"/assets/images/pop/library/traditions/swedenFlag.png\",translationKey:\"views.holidayTraditionsPage.sweden\"},{name:\"England\",code2:\"GB\",code3:\"GBR\",latitude:52.53,longitude:-1.26,tradition:\"<p>England content</p>\",flag:\"/assets/images/pop/library/traditions/englandFlag.png\",translationKey:\"views.holidayTraditionsPage.england\"},{name:\"Iceland\",code2:\"IS\",code3:\"ISL\",latitude:65,longitude:-18,tradition:\"<p>Iceland ",
+  "gland\",code2:\"GB\",code3:\"GBR\",latitude:52.53,longitude:-1.26,tradition:\"<p>England content</p>\",flag:\"/assets/images/pop/library/traditions/englandFlag.png\",translationKey:\"views.holidayTraditionsPage.england\"},{name:\"Iceland\",code2:\"IS\",code3:\"ISL\",latitude:65,longitude:-18,tradition:\"<p>Iceland content</p>\",flag:\"/assets/images/pop/library/traditions/icelandFlag.png\",translationKey:\"views.holidayTraditionsPage.iceland\"},{name:\"Canada\",code2:\"CA\",code3:\"CAN\",latitude:55,longitude:-95,tradition:\"<p>Canada cont",
+  "me:\"Iceland\",code2:\"IS\",code3:\"ISL\",latitude:65,longitude:-18,tradition:\"<p>Iceland content</p>\",flag:\"/assets/images/pop/library/traditions/icelandFlag.png\",translationKey:\"views.holidayTraditionsPage.iceland\"},{name:\"Canada\",code2:\"CA\",code3:\"CAN\",latitude:55,longitude:-95,tradition:\"<p>Canada content</p>\",flag:\"/assets/images/pop/library/traditions/canadaFlag.png\",translationKey:\"views.holidayTraditionsPage.canada\"},{name:\"United States of America\",code2:\"US\",code3:\"USA\",latitude:38,longitude:-97,tradition:",
+  "de2:\"CA\",code3:\"CAN\",latitude:55,longitude:-95,tradition:\"<p>Canada content</p>\",flag:\"/assets/images/pop/library/traditions/canadaFlag.png\",translationKey:\"views.holidayTraditionsPage.canada\"},{name:\"United States of America\",code2:\"US\",code3:\"USA\",latitude:38,longitude:-97,tradition:\"<p>United States content</p>\",flag:\"/assets/images/pop/library/traditions/unitedstatesFlag.png\",translationKey:\"views.holidayTraditionsPage.unitedStates\"}]}}const cd=new dd;class ud extends M.Component{constructor(t){super(t);_(",
+  "an https,           which does not support WebRTC in many browsers. Please load this page over https and           try again.\"):new ce(\"twilio.js 1.3+ SDKs require WebRTC browser support.         For more information, see <https://www.twilio.com/docs/api/client/twilio-js>.         If you have any questions about this announcement, please contact         Twilio Support at <help@twilio.com>.\");const i=globalThis,s=i.msBrowser||i.browser||i.chrome;if(this._isBrowserExtension=!!s&&!!s.runtime&&!!s.runtim",
+  "hildren:n.jsxs(\"a\",{target:\"_blank\",className:\"externalDisclaimer\",href:\"https://www.shirtstoponline.com/stores/NoradSantaTrackerGear\",\"aria-label\":t(\"homePage.giftShop\"),children:[n.jsx(\"svg\",{className:\"icon\",children:n.jsx(\"use\",{xlinkHref:\"#icon-giftshop\"})}),n.jsx(\"br\",{}),n.jsx(\"span\",{children:t(\"homePage.giftShop2\")})]})}),n.jsx(\"div\",{hidden:!this.hasCountdownExpired(),children:n.jsx(j,{to:\"/map\",id:\"trackSantaId\",children:n.jsx(\"img\",{src:this.getLocalizedImageUrl(),alt:t(\"homePage.buttonTh",
+  "popupHQ__content--mobilecheck\"})]}),n.jsx(\"div\",{className:\"clearfix\"})]})})}}class qu extends M.Component{constructor(t){super(t);_(this,\"subscription\");this.state={flags:{countdownExpired:!1,showPhone:!1,showChatbot:!1,showVillage:!1,currentDay:0},gifts:[{rowNumber:1,games:[{day:1,locked:!0,baseUrl:b.gameUrl+\"/AG/SDA/\",link:\"index.html\",image:\"GameTile.png\",lockedImage:\"#icon-01\",target:\"_blank\"},{day:2,locked:!0,baseUrl:b.gameUrl+\"/AG/CRD/\",link:\"index.html\",image:\"GameTile.png\",lockedImage:\"#icon",
+  "elf\"}]}]}}componentDidMount(){bt.initialize(),this.subscription=bt.flags$.subscribe(t=>{this.setState({flags:t},this.updateUnlockedGifts)})}componentWillUnmount(){this.subscription&&this.subscription.unsubscribe()}updateUnlockedGifts(){const{flags:t,gifts:i}=this.state,s=i.map(o=>({...o,games:o.games.map(r=>t.showVillage?r.day===24?{...r,locked:!(t.countdownExpired&&t.currentDay>=24)}:{...r,locked:!(r.day<=t.currentDay)}:{...r,locked:!0})}));this.setState({gifts:s})}playOrStopMusic(){window&&window.t",
+  "()}updateUnlockedGifts(){const{flags:t,gifts:i}=this.state,s=i.map(o=>({...o,games:o.games.map(r=>t.showVillage?r.day===24?{...r,locked:!(t.countdownExpired&&t.currentDay>=24)}:{...r,locked:!(r.day<=t.currentDay)}:{...r,locked:!0})}));this.setState({gifts:s})}playOrStopMusic(){window&&window.top&&window.top.playOrStopMusicPlayer&&window.top.playOrStopMusicPlayer(1)}render(){const{t}=this.props,{gifts:i}=this.state;return n.jsxs(\"div\",{className:\"popup__wrapper\",style:{minHeight:\"100vh\"},children:[n.j",
+  "nExpired&&t.currentDay>=24)}:{...r,locked:!(r.day<=t.currentDay)}:{...r,locked:!0})}));this.setState({gifts:s})}playOrStopMusic(){window&&window.top&&window.top.playOrStopMusicPlayer&&window.top.playOrStopMusicPlayer(1)}render(){const{t}=this.props,{gifts:i}=this.state;return n.jsxs(\"div\",{className:\"popup__wrapper\",style:{minHeight:\"100vh\"},children:[n.jsx(\"span\",{className:\"button b-close\",children:n.jsx(j,{to:\"/\",role:\"button\",children:n.jsx(\"img\",{src:\"/assets/images/close.png\",alt:t(\"components.",
+  "umber}`,children:s.games.map((r,l)=>n.jsx(\"div\",{style:{border:\"none\",backgroundColor:\"transparent\",display:\"inline-block\"},children:r.locked?n.jsx(\"div\",{id:r.day.toString(),className:\"calendar__day locked\",children:n.jsx(\"img\",{src:`/assets/images/gifts/${r.day}.png`,width:\"120\",height:\"120\",alt:`gift for day ${r.day}`})}):n.jsx(\"div\",{id:r.day.toString(),className:\"calendar__day opened\",children:r.baseUrl!==\"\"?n.jsx(\"a\",{target:r.target,href:`${r.baseUrl}${r.link}`,className:\"showsBack\",children:n",
+  ":return\"ko-KR\";case\"pt\":return\"pt-PT\";case\"zh\":return\"zh-HanS-CN\";default:return\"en-US\"}}async componentDidMount(){if(!b.azureMapsClientId){console.warn(\"HolidayTraditionsPage: Azure Maps credentials are not set. Map will not load.\");return}const t=\"/api/auth/map\",i=b.cookieDomain==\"localhost\"?t:`${b.functionsApiUrl.replace(/\\/$/,\"\")}${t}`,s={authType:sr.anonymous,clientId:b.azureMapsClientId,getToken:(r,l)=>{fn(i,{credentials:\"include\"},{retries:3}).then(d=>{r(d)}).catch(d=>{console.log(\"Error fetch",
+  "onsPage.christmasDinnerIsNeverEatenUntilAfterMidnightChristmasDayIsSpent\":{source:\"Christmas dinner is never eaten until after midnight. Christmas Day is spent at church, at feasts and in more merry-making. It is not Santa who comes to Spain bearing gifts, but the Three Wise Men. [Children stuff their shoes with straw for the Magi's camels and receive gifts in return.]\",legacyId:\"6651881562458807169\",files:[\"src/views/HolidayTraditionsPage.tsx\"]},\"views.holidayTraditionsPage.mexico\":{source:\"Mexico\","
+ ],
+ "https://functions.noradsanta.org/api/timer": "200 text/plain\n12/07/2026 17:00:08",
+ "https://functions.noradsanta.org/api/santa": "ERR HTTP Error 404: Not Found",
+ "https://functions.noradsanta.org/api/location": "ERR HTTP Error 404: Not Found",
+ "https://functions.noradsanta.org/api/route": "ERR HTTP Error 404: Not Found",
+ "https://functions.noradsanta.org/api/tracker": "ERR HTTP Error 404: Not Found",
+ "https://media.noradsanta.org/": "200 text/html; charset=utf-8\n<!DOCTYPE html>\r\n<html>\r\n<head>\r\n</head>\r\n<body>\r\n    Ho Ho Ho\r\n</body>\r\n"
 }
