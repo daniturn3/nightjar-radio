@@ -2577,7 +2577,7 @@ function slocH(){const s=SROUTE;if(!s||!s.length)return'';/* route.json is timed
   return`<span>${line}</span>${pr?`<small>🎁 ${nf(pr)} presents delivered</small>`:''}`}
 setInterval(()=>{const e=$('#sloc');if(e&&!document.hidden)e.innerHTML=slocH()},5000);
 function santaCard(){try{if(!santaOn())return'';const live=!!(NORAD.live&&NORAD.url&&santaWin()),pre=!live&&santaT()>xcdNow().getTime();/* the stream going live ends the countdown early */
-  return`<div id="santa">${sbkCard('santa',{...THEMES.christmas,name:'Santa Tracker'},{sm:1,eyebrow:live?'🎅 NORAD Tracks Santa · live now':pre?'🎅 NORAD Tracks Santa · get ready':'🎅 NORAD Tracks Santa · Santa’s flying',
+  return`<div id="santa">${sbkCard('santa',{...THEMES.christmas,name:'Santa Tracker'},{sm:1,eyebrow:live?'🎅 NORAD Tracks Santa · live now':pre||(SROUTE&&xcdNow().getTime()/1e3<SROUTE[0][1])?'🎅 NORAD Tracks Santa · get ready':'🎅 NORAD Tracks Santa · Santa’s flying',
     sub:live?'Live updates as Santa flies around the world':pre?'Santa’s sleigh is nearly ready for take-off':'Follow Santa’s flight around the world',extra:pre?`<div class="xcd sbxcd" id="scd">${scdH()}</div>`:`<div class="sloc" id="sloc">${(srouteLoad(),slocH())}</div>`,
     btn:`<div class="sbrow"><button class="sbtn" data-santa="play">🎅 Track Santa</button><button class="sbtn sec" data-sgo="${esc(EVQ.christmas||'christmas')}" data-sgoplay="Christmas"><i><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l14-8z"/></svg></i>Christmas radio</button></div>`})}</div>`}catch{return''}}
 async function noradPoll(){if(!santaWin())return;try{const r=await fetch('norad/live.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json(),was=JSON.stringify(NORAD);
