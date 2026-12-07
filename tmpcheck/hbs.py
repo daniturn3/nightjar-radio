@@ -1,12 +1,10 @@
-import urllib.request,ssl,json
+import urllib.request,ssl,json,re
 ctx=ssl.create_default_context();UA={'User-Agent':'Mozilla/5.0 Chrome/120'}
-def get(u,n=2000000):
+def get(u,n=8000000):
     try:
-        r=urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=60,context=ctx);return r.read(n).decode('utf-8','replace')
+        r=urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=90,context=ctx);return r.read(n).decode('utf-8','replace')
     except Exception as e: return 'ERR '+str(e)
-out={}
-for q in ['noradsanta.org/*','*.noradsanta.org/*']:
-    for yr in ['2025','2024']:
-        u=f'http://web.archive.org/cdx/search/cdx?url={q}&from={yr}1223&to={yr}1226&collapse=urlkey&limit=400&fl=timestamp,original,mimetype,statuscode'
-        out[q+yr]=get(u)
+t=get('http://web.archive.org/web/20251225031116id_/https://www.noradsanta.org/de/assets/map/TrackSantaStartup.js')
+out={'len':len(t),'urls':sorted(set(re.findall(r'''["']([^"'\s]{3,200}(?:\.json|\.czml|/api/[^"'\s]*|\.txt|\.csv|https?://[^"'\s]+))["']''',t)))[:200],
+ 'ctx':[t[max(0,m.start()-300):m.end()+300] for m in re.finditer(r'czml|json|route|destinations|stops|presents|giftCount',t)][:30]}
 json.dump(out,open('tmpcheck/hba/hbs.json','w'),indent=1)
