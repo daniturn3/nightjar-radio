@@ -123,6 +123,7 @@ try:
         first = L[0]
         stops = [[round(first[0]), round(first[0]), *split(first[2]), 0]]
         for a, b, prev, nxt in L:
+            if re.search(r'tracking|satellite', nxt, re.I): continue  # NORAD's 'spotted by a satellite' moments, not places
             stops.append([round(b), round(b), *split(nxt), gifts(b)])
         json.dump({'v': 'norad', 'takeoff': round(first[0] * 1000), 'source': 'NORAD Tracks Santa route', 'stops': stops},
                   open('norad/route.json', 'w'), separators=(',', ':'), ensure_ascii=False)
