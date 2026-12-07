@@ -47,7 +47,7 @@ if {k: old.get(k) for k in new} != new:
 try:
     _, ib, _ = get('https://santa-api.appspot.com/info?client=web&language=en&fingerprint=&routeOffset=0&streamOffset=0')
     info = json.loads(ib)
-    takeoff = int(info['takeoff'])
+    takeoff = round(int(info['takeoff']) / 60000) * 60000  # the API's take-off wobbles by seconds
     old_r = {}
     try: old_r = json.load(open('norad/route.json'))
     except Exception: pass
