@@ -1,30 +1,270 @@
 {
- "https://opml.radiotime.com/Tune.ashx?id=p1134842&render=json": [
-  "application/json",
-  " { \"head\": {\t\"status\": \"200\"}, \"body\": [\n { \"element\" : \"audio\", \n\"url\": \"http://cdn-cms.tunein.com/service/Audio/notcompatible.enUS.mp3\",\n\"reliability\": 100,\n\"bitrate\": 24,\n\"media_type\": \"mp3\",\n\"position\": 0,\n\"player_width\": 0,\n\"player_height\": 0,\n\"is_hls_advanced\": \"false\",\n\"live_seek_stream\": \"false\",\n\"is_direct\": true }] }"
- ],
- "https://opml.radiotime.com/Describe.ashx?id=p1134842&render=json": [
-  "application/json",
-  " { \"head\": {\t\"status\": \"200\"}, \"body\": [\n{\"element\":\"show\",\"title\":\"NORAD Santa Tracker\",\"hosts\":\"DVIDS\",\"guide_id\":\"p1134842\",\"preset_id\":\"p1134842\",\"description\":\"Through DVIDS, The North American Aerospace Defense Command will be tracking Santa December 24th as he travels the world delivering toys.\",\"is_preset\":false,\"is_event\":false,\"url\":\"\",\"report_url\":\"\",\"detail_url\":\"http://tun.in/pi4jY\",\"twitter_id\":\"\",\"logo\":\"https://cdn-profiles.tunein.com/p1134842/images/logoq.png?t=637214667520000000\",\"location\":\"United States\",\"has_topics\":false,\"email\":\"\",\"phone\":\"\",\"language\":\"English\",\"start\":\"\",\"start_utc\":\"\",\"duration\":\"\",\"genre_id\":\"g241\",\"genre_name\":\"Government\",\"secondary_genre_id\":\"g3398\",\"secondary_genre_name\":\"Podcasts\",\"fb_share\":true,\"twitter_share\":true,\"ad_eligible\":false,\"tunein_url\":\"http://tunein.com/program/?programId=1134842\",\"is_family_content\":false,\"is_mature_content\":false,\"content_classification\":\"talk\",\"favorited_count\":null,\"is_favorited\":null,\"is_favoritable\":null,\"has_profile\":\"true\"}\n] }"
- ],
- "https://api.tunein.com/profiles/p1134842": [
-  "application/json; charset=utf-8",
-  "{\"Header\":{\"Title\":\"Profile\"},\"Item\":{\"GuideId\":\"p1134842\",\"Index\":0,\"Type\":\"Program\",\"ContainerType\":\"Undefined\",\"Image\":\"http://cdn-profiles.tunein.com/p1134842/images/logoq.png?t=637214667520000000\",\"AccessibilityTitle\":\"NORAD Santa Tracker\",\"Title\":\"NORAD Santa Tracker\",\"Subtitle\":\"Through DVIDS, The North American Aerospace Defense Command will be tracking Santa December 24th as he travels the world delivering toys.\",\"Description\":\"Through DVIDS, The North American Aerospace Defense Command will be tracking Santa December 24th as he travels the world delivering toys.\",\"Actions\":{\"Follow\":{\"CanFollow\":true,\"IsFollowing\":false,\"FollowerCount\":1,\"GuideId\":\"p1134842\",\"FollowText\":\"1 Favorite\"},\"Share\":{\"CanShare\":true,\"ShareUrl\":\"http://tun.in/pi4jY\",\"ShareText\":\"Listen to NORAD Santa Tracker on TuneIn\",\"CanShareOnFacebook\":true,\"CanShareOnTwitter\":true},\"Profile\":{\"CanViewProfile\":true,\"Url\":\"https://api.radiotime.com/profiles/p1134842?itemToken=BgUFAAAAAAAAAAAAAAAC-lARAAEFAvpQEQAC-lARAA\"},\"Embed\":{\"CanEmbed\":false,\"CanEmbedTwitterAudioCard\":false,\"CanEmbedTwitterPlayerCard\":false}},\"IsTitleVisible\":true,\"IsSubtitleVisible\":true,\"IsDescriptionVisible\":true,\"Pivots\":{\"Contents\":{\"DisplayName\":\"Broadcasts\",\"Count\":0,\"CountText\":\"0\",\"Url\":\"https://api.radiotime.com/profiles/p1134842/contents?itemToken=BgUFAAAAAAAAAAAAAAAC-lARAAEFAvpQEQAC-lARAA\",\"RequiresAuth\":false}},\"Behaviors\":{\"Default\":{\"ActionName\":\"Profile\"}},\"Properties\":{\"Location\":{\"DisplayName\":\"United States\",\"CountryRegionId\":0},\"Tier\":{\"Tier\":\"Free\"}},\"Context\":{\"Token\":\"BgUFAAAAAAAAAAAAAAAC-lARAAEFAvpQEQAC-lARAA\"}},\"Presentation\":{\"Ads\":{\"EnableAds\":false}}}"
- ],
- "https://api.tunein.com/profiles/p1134842/contents": [
-  "application/json; charset=utf-8",
-  "{\"Header\":{\"Title\":\"Profile\"},\"Items\":[{\"Index\":1,\"Type\":\"Prompt\",\"ContainerType\":\"Undefined\",\"AccessibilityTitle\":\"This show will be available later. Please come back then.\",\"Title\":\"This show will be available later. Please come back then.\",\"Presentation\":{\"IsCompactMode\":false,\"Layout\":\"Prompt\"},\"Actions\":{\"Navigate\":{\"Destinations\":[]}},\"IsTitleVisible\":true,\"IsSubtitleVisible\":true,\"IsDescriptionVisible\":true,\"Context\":{\"Token\":\"BgUFAAEAAQAAAAAAAAAC-lARAAEFAAA\"}}],\"Presentation\":{\"Ads\":{\"EnableAds\":false}}}"
- ],
- "https://opml.radiotime.com/Browse.ashx?id=p1134842&render=json": [
-  "application/json",
-  " { \"head\": {\t\"title\": \"NORAD Santa Tracker\",\n\t\"status\": \"200\"}, \"body\": [\n { \"element\" : \"outline\",\n\"text\" : \"Genres\",\n\"key\" : \"genres\", \n\"children\": [\n { \"element\" : \"outline\",\n\"type\" : \"link\",\n\"text\" : \"Government\",\n\"URL\" : \"http://opml.radiotime.com/Browse.ashx?id=g241\",\n\"guide_id\" : \"g241\",\n\"key\" : \"talk\" },\n { \"element\" : \"outline\",\n\"type\" : \"link\",\n\"text\" : \"Podcasts\",\n\"URL\" : \"http://opml.radiotime.com/Browse.ashx?id=g3398\",\n\"guide_id\" : \"g3398\",\n\"key\" : \"talk\" }\n] }\n] }"
- ],
- "https://api.tunein.com/profiles/p1134842/playItem": [
-  "ERR HTTP Error 404: Not Found",
-  ""
- ],
- "https://opml.radiotime.com/Describe.ashx?c=affiliates&id=p1134842&render=json": [
-  "application/json",
-  " { \"head\": {\t\"status\": \"200\"}, \"body\": [\n] }"
- ]
+ "https://firebasestorage.googleapis.com/v0/b/santa-tracker-firebase.appspot.com/o/route%2Fsanta_en.json?alt=media": {
+  "h": {
+   "Content-Type": "application/json",
+   "X-GUploader-UploadID": "AFy3sg3jkLQUaQhukcN7Vlm3Lc78bfbzoTfjSP3x4Ma6WXDg0EJrDOXbntF64xB3p2PRbtbXKtYWXL6o_L-hAw",
+   "Expires": "Mon, 07 Dec 2026 16:09:16 GMT",
+   "Date": "Mon, 07 Dec 2026 16:09:16 GMT",
+   "Cache-Control": "private, max-age=0",
+   "Last-Modified": "Thu, 24 Dec 2020 07:37:19 GMT",
+   "ETag": "\"639b1ca68f9a9f3cd414717e56f11757\"",
+   "x-goog-generation": "1608795439894973",
+   "x-goog-metageneration": "2",
+   "x-goog-stored-content-encoding": "identity",
+   "x-goog-stored-content-length": "726818",
+   "x-goog-meta-firebaseStorageDownloadTokens": "e51050f3-c8f9-4600-b19d-4e927d526064",
+   "Content-Language": "en",
+   "x-goog-hash": "crc32c=LynWNg==",
+   "x-goog-storage-class": "STANDARD",
+   "Accept-Ranges": "bytes",
+   "Content-Length": "726818",
+   "Access-Control-Allow-Origin": "*",
+   "Access-Control-Expose-Headers": "Content-Length, Date, Server, Transfer-Encoding, X-GUploader-UploadID, X-Google-Trace",
+   "Server": "UploadServer",
+   "Alt-Svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+   "Connection": "close"
+  },
+  "n": 726818,
+  "head": "{\"destinations\":[{\"id\":\"takeoff\",\"arrival\":1577181600000,\"departure\":1577181600000,\"population\":0,\"presentsDelivered\":0,\"city\":\"Santa's Village\",\"region\":\"North Pole\",\"location\":{\"lat\":84.6,\"lng\":168},\"details\":{\"timezone\":0,\"photos\":[{\"url\":\"https://lh5.googleusercontent.com/p/AF1QipMhgoxVwS5-vW7ZFCig6xgWjpfdDPcghlBeZNTu=w400\",\"attributionHtml\":\"<a href=\\\"https://www.google.com/maps/contrib/111018596560553388228/photos\\\">Kolea Nikoriuk</a>\",\"lg\":true},{\"url\":\"https://lh5.googleusercontent.com/p/AF1QipO1FZaDVeFG41nEZYlbS_GiB_PCGDJrcYR4yyhp=w400\",\"attributionHtml\":\"<a href=\\\"https://www.google.com/maps/contrib/107979820699548596117\\\">Hanno Kross</a>\",\"lg\":true},{\"url\":\"https://lh5.googleusercontent.com/p/AF1QipOG6LXBEUTxs_0snOmknY8dnjmPRsibGvbrecvk=w400\",\"attributionHtml\":\"<a href=\\\"https://www.google.com/maps/contrib/104570694734214925408/photos/@45.5691493,9.2117452,11z/data=!3m1!4b1!4m3!8m2!3m1!1e1\\\">Mauro Scardoni</a>\",\"lg\":true},{\"url\":\"https://lh5.googleusercontent.com/p/AF1QipO1FZaDVeFG41nEZYlbS_GiB_PCGDJrcYR4yyhp=s0\",\"attributionHtml\":\"<a href=\\\"https://www.google.com/maps/contrib/112540837083587789908\\\">Ville Karhusaari</a>\",\"lg\":true},{\"url\":\"https://lh3.googleusercontent.com/p/AF1QipOTt4OWy2xhriAahhTAEl-mBX_t_CI3c6nvKQEM=w400\",\"attributionHtml\":\"<a href=\\\"https://www.google.com/maps/contrib/114747552171571172388\\\">Eric Caltagirone</a>\",\"lg\":true},{\"url\":\"https://lh3.googleusercontent.com/p/AF1QipOOixqExM23853uWn898T5JlurPKiwlIaMRoaPC=w400\",\"attributionHtml\":\"<a href",
+  "count": 420,
+  "first3": [
+   {
+    "id": "takeoff",
+    "arrival": 1577181600000,
+    "departure": 1577181600000,
+    "population": 0,
+    "presentsDelivered": 0,
+    "city": "Santa's Village",
+    "region": "North Pole",
+    "location": {
+     "lat": 84.6,
+     "lng": 168
+    },
+    "details": {
+     "timezone": 0,
+     "photos": [
+      {
+       "url": "https://lh5.googleusercontent.com/p/AF1QipMhgoxVwS5-vW7ZFCig6xgWjpfdDPcghlBeZNTu=w400",
+       "attributionHtml": "<a href=\"https://www.google.com/maps/contrib/111018596560553388228/photos\">Kolea Nikoriuk</a>",
+       "lg": true
+      },
+      {
+       "url": "https://lh5.googleusercontent.com/p/AF1QipO1FZaDVeFG41nEZYlbS_GiB_PCGDJrcYR4yyhp=w400",
+       "attributionHtml": "<a href=\"https://www.google.com/maps/contrib/107979820699548596117\">Hanno Kross</a>",
+       "lg": true
+      },
+      {
+       "url": "https://lh5.googleusercontent.com/p/AF1QipOG6LXBEUTxs_0snOmknY8dnjmPRsibGvbrecvk=w400",
+       "attributionHtml": "<a href=\"https://www.google.com/maps/contrib/104570694734214925408/photos/@45.5691493,9.2117452,11z/data=!3m1!4b1!4m3!8m2!3m1!1e1\">Mauro Scardoni</a>",
+       "lg": true
+      },
+      {
+       "url": "https://lh5.googleusercontent.com/p/AF1QipO1FZaDVeFG41nEZYlbS_GiB_PCGDJrcYR4yyhp=s0",
+       "attributionHtml": "<a href=\"https://www.google.com/maps/contrib/112540837083587789908\">Ville Karhusaari</a>",
+       "lg": true
+      },
+      {
+       "url": "https://lh3.googleusercontent.com/p/AF1QipOTt4OWy2xhriAahhTAEl-mBX_t_CI3c6nvKQEM=w400",
+       "attributionHtml": "<a href=\"https://www.google.com/maps/contrib/114747552171571172388\">Eric Caltagirone</a>",
+       "lg": true
+      },
+      {
+       "url": "https://lh3.googleusercontent.com/p/AF1QipOOixqExM23853uWn898T5JlurPKiwlIaMRoaPC=w400",
+       "attributionHtml": "<a href=\"https://www.google.com/maps/contrib/101635980455739477246\">Cristian Tapus</a>",
+       "lg": true
+      },
+      {
+       "url": "https://lh3.googleusercontent.com/p/AF1QipPUOq_HMaLP86fvwrkRJsvh85EXqarYs68TBGas=w400",
+       "attributionHtml": "<a href=\"https://www.google.com/maps/contrib/106528603836313989717\">Natalie Dang</a>",
+       "lg": true
+      },
+      {
+       "url": "https://lh3.googleusercontent.com/p/AF1QipPJOPW2bEsXHYLcfPqDRXaiKxwm7A4-DCndsLPV=w400",
+       "attributionHtml": "<a href=\"https://www.google.com/maps/contrib/108620495402890227668\">Konstantin Golubev</a>",
+       "lg": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "provideniya",
+    "arrival": 1577182140000,
+    "departure": 1577182200000,
+    "population": 3000,
+    "presentsDelivered": 40581,
+    "city": "Provideniya",
+    "region": "Russia",
+    "location": {
+     "lat": 64.436249,
+     "lng": -173.233337
+    },
+    "details": {
+     "timezone": 43200,
+     "photos": [
+      {
+       "url": "https://lh5.googleusercontent.com/p/AF1QipO8YvzFZmVyDASjRmsTjXb-w8pdzn8zVz8oVWAy=w400",
+       "attributionHtml": "<a href=\"https://maps.google.com/maps/contrib/112912508807441379206/photos\">vyacheslav slava</a>",
+       "lg": true
+      },
+      {
+       "url": "https://lh5.googleusercontent.com/p/AF1QipOtI-8qUSQwlO6uraeROjC0VUmlLy46NqXEE2sX=w400",
+       "attributionHtml": "<a href=\"https://maps.google.com/maps/contrib/112912508807441379206/photos\">vyacheslav slava</a>",
+       "lg": true
+      },
+      {
+       "url": "https://lh5.googleusercontent.com/p/AF1QipM2HFwBA_Ij_u8xuEo1QQ_333BGZ1B2SjcuDGrS=w400",
+       "attributionHtml": "<a href=\"https://maps.google.com/maps/contrib/112912508807441379206/photos\">vyacheslav slava</a>",
+       "lg": true
+      },
+      {
+       "url": "https://lh5.googleusercontent.com/p/AF1QipO52iYJ39FsOYfcOrmQWwhsAbDgQcyFg7MaxepX=w400",
+       "attributionHtml": "<a href=\"https://maps.google.com/maps/contrib/112912508807441379206/photos\">vyacheslav slava</a>",
+       "lg": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "anadyr",
+    "arrival": 1577182500000,
+    "departure": 1577182560000,
+    "population": 10300,
+    "presentsDelivered": 179911,
+    "city": "Anadyr",
+    "region": "Russia",
+    "location": {
+     "lat": 64.736656,
+     "lng": 177.477371
+    },
+    "details": {
+     "timezone": 43200,
+     "photos": [
+      {
+       "url": "https://lh5.googleusercontent.com/p/AF1QipNOzPiJypxbPvIc90cKu9bF3X8pfIXJMavcdmvf=w400",
+       "attributionHtml": "<a href=\"https://maps.google.com/maps/contrib/106979142667058444718/photos\">Igor&#39; S</a>",
+       "lg": true
+      },
+      {
+       "url": "https://lh5.googleusercontent.com/p/AF1QipMIGttLCRDiG2Xas5-kn3EMLWHVHBNJCDqJ_yl6=w400",
+       "attributionHtml": "<a href=\"https://maps.google.com/maps/contrib/107714436965111068549/photos\">Marina Lystseva</a>",
+       "lg": true
+      },
+      {
+       "url": "https://lh5.googleusercontent.com/p/AF1QipME5iL0Wn6msEUwb_eNN4HN61AbsHP-MBXQczSe=w400",
+       "attributionHtml": "<a href=\"https://maps.google.com/maps/contrib/118324200806899040303/photos\">Eugene Zyablikov</a>",
+       "lg": true
+      },
+      {
+       "url": "https://lh5.googleusercontent.com/p/AF1QipOyqSlViFa8Cj6_2h2oV-8naeO-yvmApY5bzqvd=w400",
+       "attributionHtml": "<a href=\"https://maps.google.com/maps/contrib/113708342951641436914/photos\">\u0424\u0435\u0434\u044f \u0424\u0435\u0434\u043e\u0440\u043e\u0432</a>",
+       "lg": true
+      },
+      {
+       "url": "https://lh5.googleusercontent.com/p/AF1QipNKJcjzXt3o45CBZWb-IgBzv1HzsYAsvXGVg8jD=w400",
+       "attributionHtml": "<a href=\"https://maps.google.com/maps/contrib/103115118174711820529/photos\">Sherry Ott</a>",
+       "lg": true
+      },
+      {
+       "url": "https://lh5.googleusercontent.com/p/AF1QipNQnrwg49v7o1nD5r8024IUerXVRSrMlXswdn-m=w400",
+       "attributionHtml": "<a href=\"https://maps.google.com/maps/contrib/101931455969080380159/photos\">Alexey Kovalchuk</a>",
+       "lg": true
+      },
+      {
+       "url": "https://lh5.googleusercontent.com/p/AF1QipMmoja2GY2xc8OYItrFWDkIQ_BFtg1xqtqzUlSJ=w400",
+       "attributionHtml": "<a href=\"https://maps.google.com/maps/contrib/117441044901481464890/photos\">\u0421\u0435\u0440\u0433\u0435\u0439 \u0422\u0443\u0437\u043e\u0432</a>",
+       "lg": true
+      },
+      {
+       "url": "https://lh5.googleusercontent.com/p/AF1QipM42gFAuyDreFFVEbq0yFEGqoyyb9uUsD8mQAME=w400",
+       "attributionHtml": "<a href=\"https://maps.google.com/maps/contrib/107714436965111068549/photos\">Marina Lystseva</a>",
+       "lg": true
+      }
+     ]
+    }
+   }
+  ],
+  "last2": [
+   {
+    "id": "hilo",
+    "arrival": 1577271060000,
+    "departure": 1577271120000,
+    "population": 43263,
+    "presentsDelivered": 7700000000,
+    "city": "Hilo",
+    "region": "Hawaii, USA",
+    "location": {
+     "lat": 19.693225,
+     "lng": -155.090423
+    },
+    "details": {
+     "timezone": -36000,
+     "photos": [
+      {
+       "url": "https://lh5.googleusercontent.com/p/AF1QipNGsYRyop5_4c6T7Y-FwRTlHYUpAN1rVJvlX-Cl=w400",
+       "attributionHtml": "<a href=\"https://maps.google.com/maps/contrib/117922575375904727138/photos\">Mandy T</a>",
+       "lg": true
+      },
+      {
+       "url": "https://lh5.googleusercontent.com/p/AF1QipOV2l0hWEaKTLyOFT0qBia1go8aXVtjTf0vdebI=w400",
+       "attributionHtml": "<a href=\"https://maps.google.com/maps/contrib/101894741837927775399/photos\">D. B.</a>",
+       "lg": true
+      },
+      {
+       "url": "https://lh5.googleusercontent.com/p/AF1QipMZltZPRUInFyYrKJ0fUNPpPj5pczqzAYdPhL8W=w400",
+       "attributionHtml": "<a href=\"https://maps.google.com/maps/contrib/111340098309864809103/photos\">Sir Brice</a>",
+       "lg": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "landing",
+    "arrival": 1577271600000,
+    "departure": 1608717600000,
+    "population": 0,
+    "presentsDelivered": 7700000000,
+    "city": "Santa's Village",
+    "region": "North Pole",
+    "location": {
+     "lat": 84.6,
+     "lng": 168
+    },
+    "details": {
+     "timezone": 0,
+     "photos": []
+    }
+   }
+  ],
+  "keys": [
+   "destinations"
+  ]
+ },
+ "https://santa-api.appspot.com/info?client=web&language=en&fingerprint=&routeOffset=0&streamOffset=0": {
+  "h": {
+   "content-type": "application/json;charset=UTF-8",
+   "vary": "Accept-Encoding",
+   "access-control-allow-origin": "*",
+   "cache-control": "no-store,private",
+   "x-cloud-trace-context": "170df5f8dcbb6ed65a4b8ecdaf2846e0",
+   "date": "Mon, 07 Dec 2026 16:09:16 GMT",
+   "server": "Google Frontend",
+   "Content-Length": "248",
+   "Alt-Svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+   "Connection": "close"
+  },
+  "n": 248,
+  "head": "{\"status\":\"OK\",\"v\":\"co20\",\"now\":1796659756464,\"takeoff\":1798106422793,\"duration\":90000000,\"location\":\"33.448295,-112.072549\",\"route\":[\"https://firebasestorage.googleapis.com/v0/b/santa-api.appspot.com/o/route%2Fsanta.json?alt=media\\u0026token=x\"]}\n",
+  "count": 0,
+  "first3": [],
+  "last2": [],
+  "keys": [
+   "status",
+   "v",
+   "now",
+   "takeoff",
+   "duration",
+   "location",
+   "route"
+  ]
+ }
 }
