@@ -2,39 +2,18 @@ name: tmp stream check
 on: push
 permissions: {contents: write}
 jobs:
-  rb:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - run: |
-          python3 - <<'PY'
-          import urllib.request,json,gzip
-          out=[];off=0
-          while True:
-            u=f'https://de1.api.radio-browser.info/json/stations?limit=20000&offset={off}&hidebroken=false'
-            d=json.loads(urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'NightjarRadio/1.0'}),timeout=300).read())
-            out+=[{k:s.get(k) for k in ('name','url','url_resolved','countrycode')} for s in d]
-            if len(d)<20000:break
-            off+=20000
-          print(len(out));open('rb_all.json.gz','wb').write(gzip.compress(json.dumps(out).encode()))
-          PY
-          ls -la rb_all.json.gz
-      - uses: actions/upload-artifact@v4
-        with: {name: rb, path: rb_all.json.gz}
   go:
-    needs: rb
     runs-on: ubuntu-latest
-    timeout-minutes: 340
+    timeout-minutes: 300
     strategy:
       fail-fast: false
-      matrix: {cont: [africa, asia, australasia, centralam, europe, northam, southam]}
+      matrix: {k: [0,1,2,3,4,5,6,7,8,9]}
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
-        with: {name: rb, path: tmpcheck}
       - run: |
           set +e
-          python3 tmpcheck/tin.py ${{ matrix.cont }}
+          pip install -q pycountry --break-system-packages 2>/dev/null || pip install -q pycountry
+          python3 tmpcheck/site.py 10 ${{ matrix.k }}
           git config user.name daniturn3; git config user.email daniturn3@users.noreply.github.com
-          git add tmpcheck/tin/${{ matrix.cont }}.json.gz; git commit -m "tin ${{ matrix.cont }}"
-          for i in 1 2 3 4 5 6 7 8; do git pull --rebase -q && git push -q && break; sleep $((RANDOM%20+5)); done
+          git add tmpcheck/site/${{ matrix.k }}.json; git commit -m "site ${{ matrix.k }}"
+          for i in 1 2 3 4 5 6 7 8 9 10; do git pull --rebase -q && git push -q && break; sleep $((RANDOM%20+5)); done
