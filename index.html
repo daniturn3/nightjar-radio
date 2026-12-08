@@ -1447,6 +1447,10 @@ function xcdH(){const n=xcdNow(),y=n.getMonth()===0?n.getFullYear()-1:n.getFullY
   const d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60,sc=Math.floor(ms/1e3)%60,b=(v,l)=>`<span><b>${String(v).padStart(2,'0')}</b><i>${l}</i></span>`;
   return`${b(d,d===1?'day':'days')}${b(h,'hrs')}${b(m,'mins')}${b(sc,'secs')}<small>till Christmas Day</small>`}
 setInterval(()=>{const e=$('#xcd');if(e&&!document.hidden)e.innerHTML=xcdH()},1000);
+function nyH(){const n=xcdNow();if(n.getMonth()===0)return'';const ms=new Date(n.getFullYear()+1,0,1)-n;if(ms<=0)return'';
+  const d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60,sc=Math.floor(ms/1e3)%60,b=(v,l)=>`<span><b>${String(v).padStart(2,'0')}</b><i>${l}</i></span>`;
+  return`${b(d,d===1?'day':'days')}${b(h,'hrs')}${b(m,'mins')}${b(sc,'secs')}<small>till ${n.getFullYear()+1}</small>`}
+setInterval(()=>{const e=$('#nycd');if(e&&!document.hidden){const h=nyH();if(h)e.innerHTML=h;else if(typeof render==='function')render()}},1000);
 function xcH(){const d=new Date(),dd=new Date(d.getFullYear()+(d.getMonth()===0?-1:0),11,25),left=Math.ceil((dd-new Date(d.getFullYear(),d.getMonth(),d.getDate()))/864e5);
   const sub=left>1?'Pick a style — carols, classics, pop and more':left===1?'It’s Christmas Eve — the big day is tomorrow 🎅':left===0?'Merry Christmas! 🎁':'Christmas tunes until Twelfth Night';
   return`<div class="vc xc"><div class="xcsnow">${'❄✦❅✧❄✦'.split('').map((g,i)=>`<i style="--x:${6+i*16}%;--d:${i*.9}s">${g}</i>`).join('')}</div><div class="vctop"><b>Christmas stations 🎄</b><span>${sub}</span></div>
@@ -1827,9 +1831,10 @@ function evCard(id=THID){const t=id&&THEMES[id];if(!t||!t.greet||['spring','summ
   if(id==='christmas'){const D=d.getDate();if(D<=24){line=D===24?'Christmas Eve · Santa’s on his way':'Christmas is coming';clk=1}
     else if(D===25){const ph=xdPhase();line=ph==='m'?'Christmas morning · presents time':ph==='a'?'Christmas afternoon · party time':'Christmas night · cosy by the fire';pct=1;p=ph==='a'?'Party hits and festive bangers':ph==='e'?'Cosy classics for a quiet night in':'Christmas songs while the presents get opened'}
     else line='Merry Christmas & happy holidays'}
+  let ny='';if(id==='newyear'){const n=xcdNow();if(n.getMonth()===11){const D=n.getDate(),Y=n.getFullYear()+1;line=D===31?`New Year’s Eve · ${Y} is nearly here`:`Counting down to ${Y}`;ny=nyH()}else line=`Happy New Year ${n.getFullYear()}!`}
   else if(t.sport){const n0=dayN(d),y=d.getFullYear(),e=sportEvents(y-1,y+1).find(e=>e.id===id&&n0>=dayN(e.st)&&n0<dayN(e.st)+e.len);
     if(e){const day=n0-dayN(e.st)+1;pct=day/e.len;line=e.len===1?'It’s today':`Day ${day} of ${e.len}`+(e.len-day?` · ${e.len-day} day${e.len-day>1?'s':''} to go`:' · final day!')}p=gr}
-  if(!t.sport)return sbkCard(id,t,{eyebrow:line,sub:p&&p!==line?p:(t.tag||''),arg:id==='hanukkah'?1:undefined,extra:clk&&xcdH()?`<div class="xcd sbxcd" id="xcd">${xcdH()}</div>`:''});
+  if(!t.sport)return sbkCard(id,t,{eyebrow:line,sub:p&&p!==line?p:(t.tag||''),arg:id==='hanukkah'?1:undefined,extra:clk&&xcdH()?`<div class="xcd sbxcd" id="xcd">${xcdH()}</div>`:ny?`<div class="xcd sbxcd" id="nycd">${ny}</div>`:''});
   if(t.sport)return sbkCard(id,t,{eyebrow:line,sub:t.tag||p||'',btn:spBtns(t)});
   const btn=t.sport?`${t.fxs?`<button data-bigfx="${t.fxs}">📊 Live scores</button>`:''}<button data-sgo="${esc(t.q||'sport')}">📻 Find coverage</button>`:`<button data-sgo="${esc(EVQ[id]||t.name)}" data-sgoplay="${esc(t.name.replace(/^Your /,''))}">🎵 Play ${esc(t.name.replace(/^Your /,''))} radio</button>`;
   const pp=(t.p&&t.p.length?t.p:[t.badge]);
@@ -2532,7 +2537,7 @@ function hkCard(){try{const n=dayN(TODAY());if(festOn(n)!=='hanukkah'||themeId()
 function themeId(d=new Date()){const y=d.getFullYear(),m=d.getMonth()+1,D=d.getDate(),n=dayN(d),E=dayN(easter(y)),md=m*100+D,cc=S.country,uk=UKI.includes(cc),gb=['GB','IM','JE','GG'].includes(cc),south=SOUTH.includes(cc);
   let f=festOn(n);if(f==='comicrelief'&&!gb)f=null;if((f==='eurovision'||f==='eurosemi')&&!(EUR.includes(cc)||['AU','IL'].includes(cc)))f=null;
   if(S.bday&&S.bday===String(m).padStart(2,'0')+'-'+String(D).padStart(2,'0'))return'birthday';
-  if(md>=1231||md<=102)return'newyear';if(md>=1224&&md<=1226)return'christmas';if(f==='hanukkah'&&(festOn(n-1)!=='hanukkah'||!(md>=1201&&md<=1230)))return'hanukkah';/* Daniel 5 Dec: full Hanukkah theme on its first day only; in December the other days keep Christmas with a smaller card (hkCard) */if(md>=1201&&md<=1230)return'christmas';
+  if(md>=1226||md<=102)return'newyear';if(md>=1224&&md<=1225)return'christmas';/* Daniel 8 Dec: New Year card + countdown from Boxing Day 00:00 */if(f==='hanukkah'&&(festOn(n-1)!=='hanukkah'||!(md>=1201&&md<=1230)))return'hanukkah';/* Daniel 5 Dec: full Hanukkah theme on its first day only; in December the other days keep Christmas with a smaller card (hkCard) */if(md>=1201&&md<=1230)return'christmas';
   if(f&&f!=='hanukkah'&&!(f==='diwali'&&uk&&n===dayN(nthSun(y,10,2))))return f;
   if(md===401)return'aprilfools';const sp=sportOn(d);
   if(n>=E-2&&n<=E+1)return'easter';if(uk&&n===E-47)return'pancake';
