@@ -8,7 +8,7 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           set +e; mkdir -p tmpcheck/hba
-          curl -s -m 120 "https://de1.api.radio-browser.info/json/stations/bycountrycodeexact/GB?limit=100000" | gzip -9 > tmpcheck/hba/rb_GB.json.gz
+          sudo apt-get install -y -qq ffmpeg >/dev/null 2>&1
           true
           git config user.name daniturn3; git config user.email daniturn3@users.noreply.github.com
           python3 tmpcheck/hbs.py; git add tmpcheck/hba/norad_index.js tmpcheck/hba/santa_live.js tmpcheck/hba/stops.json tmpcheck/hba/hbs.json tmpcheck/hba/rb_GB.json.gz tmpcheck/hba/result2.json tmpcheck/hba/result.json tmpcheck/hba/members.json; git commit -m "hba result"; git push
