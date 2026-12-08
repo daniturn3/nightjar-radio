@@ -760,7 +760,7 @@ html.a-xl .mono,html.a-xl .sh h2 i,html.a-xl .sh p,html.a-xl .pre b,html.a-xl .r
 .sbk.sm{min-height:220px}.sbk .scn{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .sbk .sey{position:relative;font:600 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--sec);max-width:64%}
 .sbk h3{position:relative;margin:6px 0 0;font:italic 600 40px/1 var(--serif);letter-spacing:-.01em;color:var(--stc);text-shadow:0 2px 18px rgba(0,0,0,.25);max-width:72%}.sbk.sm h3{font-size:34px}
-.sbk .sbxcd{justify-content:flex-start;margin:12px 0 0;gap:6px}.sbk .sbxcd span{min-width:48px;background:rgba(10,14,30,.42);border-color:rgba(255,255,255,.22);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}.sbk .sbxcd b{font-size:20px}.sbk .sbxcd small{order:-1;margin:0 0 2px;text-align:left;color:var(--ssc);opacity:.9}
+.sbk .sbxcd{justify-content:flex-start;margin:12px 0 0;gap:6px}.sbk .sbxcd.nyten{flex-direction:column;align-items:flex-start;gap:0}.sbk .nybig{font-style:normal;font-family:var(--mono,monospace);font-size:64px;line-height:1;font-weight:700;color:#ffd77a;text-shadow:0 0 24px rgba(255,215,122,.6);animation:nypop .25s ease-out}@keyframes nypop{from{transform:scale(1.35);opacity:.5}to{transform:none;opacity:1}}html.a-rm .sbk .nybig,body.calm .sbk .nybig{animation:none}.npcred{font-size:11px;opacity:.6;text-align:center;margin:2px 0 0}.sbk .sbxcd span{min-width:48px;background:rgba(10,14,30,.42);border-color:rgba(255,255,255,.22);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}.sbk .sbxcd b{font-size:20px}.sbk .sbxcd small{order:-1;margin:0 0 2px;text-align:left;color:var(--ssc);opacity:.9}
 .sbk p{position:relative;margin:8px 0 0;max-width:62%;font-size:14.5px;line-height:1.4;font-weight:500;color:var(--ssc)}.sbk .sgap{flex:1;min-height:16px}
 .sbk .sbtn{position:relative;width:100%;min-height:52px;display:flex;align-items:center;justify-content:center;gap:12px;border-radius:18px;background:var(--sbb);color:var(--sbc);font-weight:600;font-size:16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 10px 24px -10px rgba(0,0,0,.55)}
 .sbk .sbrow{position:relative;display:flex;gap:8px}.sbk .sbrow .sbtn{flex:1;margin:0}.sbk .sbtn.sec{flex:0 0 auto;margin:0;width:auto;padding:0 18px;background:rgba(255,255,255,.18);color:#fff6ea;border:1px solid rgba(255,255,255,.3)}.sbk .sbtn i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.22)}.sbk .sbtn:active{transform:scale(.98)}
@@ -902,7 +902,7 @@ function siteLogo(im){const home=im.dataset.home||'',k=siteKey(home);if(!k||!sit
   const c=LOGOH[k];if(c&&Date.now()-c.t<12096e5){if(c.u){im.src=c.u;return true}return false}
   (LOGOW[k]=LOGOW[k]||[]).push(im);if(LOGOW[k].length===1)try{NAT.siteLogo(home)}catch{delete LOGOW[k];return false}return true}
 const artSrc=st=>artC(st)[0]||'';
-window.njrArt=(im,bad)=>{try{if(!bad&&im.naturalWidth>=48){const r=im.naturalWidth/im.naturalHeight;if(r<.8||r>1.25){im.classList.add('fit');
+window.njrArt=(im,bad)=>{try{if(!bad&&im.naturalWidth>=48&&im.closest&&im.closest('#np')){const cr=document.getElementById('npcred');if(cr)cr.textContent=/wikimedia\.org/.test(im.currentSrc||im.src)?'Logo: Wikimedia Commons':''}}catch{}try{if(!bad&&im.naturalWidth>=48){const r=im.naturalWidth/im.naturalHeight;if(r<.8||r>1.25){im.classList.add('fit');
       const bd=document.createElement('img');bd.className='bd';bd.alt='';bd.src=im.src;bd.referrerPolicy='no-referrer';im.before(bd)}im.classList.add('ok');im.parentElement&&im.parentElement.classList.add('pic');return}
     im.dataset.tried=((im.dataset.tried||'')+'|'+im.src).slice(-3000);const n=(im.dataset.alt||'').split('|').filter(Boolean);if(n.length){im.dataset.alt=n.slice(1).join('|');im.src=n[0]}else if(!twinLogo(im)&&!siteLogo(im))im.remove()}catch{im.remove()}};
 const artImg=st=>{const c=artC(st);if(!c.length&&twinBase(st.n).length>=3)c.push('data:,');return c.length?`<img src="${esc(c[0])}" data-alt="${esc(c.slice(1).join('|'))}" data-home="${esc(homeOf(st))}" data-name="${esc(st.n||'')}" data-cc="${esc(st.cc||'')}" alt="" loading="lazy" referrerpolicy="no-referrer" onload="njrArt(this)" onerror="njrArt(this,1)">`:''};
@@ -1437,13 +1437,15 @@ async function globeSpin(){if(globeBusy)return;auUnlock();stF('g');globeBusy=tru
      so every station (where it's the chosen time of day) has the same chance. Skips the last 3 countries and stations you've just heard. */
   const seen=LS.get('gseen2',[]),heard=new Set(S.recent.map(x=>x.u));
   let all=[];try{all=(await rb('/json/countries',864e5)).filter(c=>c.stationcount>0&&CT[c.iso_3166_1])}catch{}
+  /* extra stations (extra/stations.json) join the globe too, weighted fairly by how many each country has (Daniel 8 Dec) */
+  try{await Promise.race([wxLoad(),new Promise(r=>setTimeout(r,2500))])}catch{}const wxBy={},dirN={};for(const w of WX)if(good(w))(wxBy[w.countrycode]=wxBy[w.countrycode]||[]).push(w);all=all.map(c=>{dirN[c.iso_3166_1]=c.stationcount;return{...c,stationcount:c.stationcount+(wxBy[c.iso_3166_1]||[]).length}});
   const tzs=cc=>[CT[cc].tz,...ZONES.filter(z=>z[0]===cc).map(z=>z[2])].filter(Boolean);
   let el=all.filter(c=>per[0]==='any'||tzs(c.iso_3166_1).some(tz=>okHour(per,tz)));if(!el.length)el=all;
   const fresh=el.filter(c=>!seen.includes(c.iso_3166_1));if(fresh.length>=3)el=fresh;
   /* Look up several countries at once while the globe turns gently, then make one spin to the winner — no long empty spins. */
   const picks=[];for(let k=0;k<4&&el.length;k++){const tot=el.reduce((a,c)=>a+c.stationcount,0);let r0=rnd(tot),q=0;while(q<el.length-1&&r0>=el[q].stationcount){r0-=el[q].stationcount;q++}picks.push(el.splice(q,1)[0].iso_3166_1)}
   let idle=true;const t0=performance.now(),turn=()=>{if(!idle)return;G.rot=[G.rot[0]+.6,G.rot[1],0];if(!playful())gDraw();const sec=Math.round((performance.now()-t0)/1e3);const sp=$('#gres .gwhere div span');if(sp&&sec>=4)sp.textContent=`Tuning in to ${picks.length} countries… ${sec}s`;requestAnimationFrame(turn)};requestAnimationFrame(turn);
-  const look=cc=>Promise.race([(async()=>{try{const tr=await trueRandom({countrycode:cc},6);if(tr.length>=2)return tr;return await stations({countrycode:cc,order:'random'},40,0)}catch{return[]}})(),new Promise(r=>setTimeout(()=>r([]),12000))]);
+  const look=cc=>Promise.race([(async()=>{const W=wxBy[cc]||[];if(W.length&&Math.random()<W.length/((dirN[cc]||0)+W.length))return W.slice().sort(()=>Math.random()-.5).slice(0,6).map(mk);try{const tr=await trueRandom({countrycode:cc},6);if(tr.length>=2)return tr;return await stations({countrycode:cc,order:'random'},40,0)}catch{return[]}})(),new Promise(r=>setTimeout(()=>r([]),12000))]);
   const found=await Promise.all(picks.map(look));idle=false;
   let st,z,cc;for(let k=0;k<picks.length&&!st;k++){const r=found[k];cc=picks[k];
     const nw=r.filter(x=>!heard.has(x.u)),R1=nw.length?nw:r,R2=R1.filter(x=>per[0]==='any'||okHour(per,gPlace(cc,x.rg).tz)),R=R2.length?R2:R1;
@@ -1534,7 +1536,17 @@ setInterval(()=>{const e=$('#xcd');if(e&&!document.hidden)e.innerHTML=xcdH()},10
 function nyH(){const n=xcdNow();if(n.getMonth()===0)return'';const ms=new Date(n.getFullYear()+1,0,1)-n;if(ms<=0)return'';
   const d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60,sc=Math.floor(ms/1e3)%60,b=(v,l)=>`<span><b>${String(v).padStart(2,'0')}</b><i>${l}</i></span>`;
   return`${b(d,d===1?'day':'days')}${b(h,'hrs')}${b(m,'mins')}${b(sc,'secs')}<small>till ${n.getFullYear()+1}</small>`}
-setInterval(()=>{const e=$('#nycd');if(e&&!document.hidden){const h=nyH();if(h)e.innerHTML=h;else if(typeof render==='function')render()}},1000);
+function nyMs(){const n=xcdNow();return n.getMonth()===0?0:new Date(n.getFullYear()+1,0,1)-n}
+function nyCalm(){return document.documentElement.classList.contains('a-rm')||document.body.classList.contains('calm')}
+function nyBoom(){if(nyCalm())return;try{const c=document.createElement('canvas');c.id='nyfx';c.setAttribute('aria-hidden','true');c.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9999';document.body.append(c);
+  const W=c.width=innerWidth*devicePixelRatio,H=c.height=innerHeight*devicePixelRatio,x=c.getContext('2d'),P=[],C=['#ffd77a','#ff7a8a','#7ad7ff','#b48cff','#8cffb4','#fff'];let t0=performance.now(),last=0;
+  const burst=()=>{const cx=W*(.15+Math.random()*.7),cy=H*(.12+Math.random()*.4),col=C[Math.random()*C.length|0],n=70;for(let i=0;i<n;i++){const a=i/n*6.283,v=(2+Math.random()*4)*devicePixelRatio;P.push({x:cx,y:cy,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,c:col})}};
+  const step=now=>{const el=now-t0;if(el-last>420&&el<4200){burst();last=el}x.clearRect(0,0,W,H);
+    for(const p of P){p.x+=p.vx;p.y+=p.vy;p.vy+=.05*devicePixelRatio;p.vx*=.985;p.l-=.011;if(p.l>0){x.globalAlpha=p.l;x.fillStyle=p.c;x.beginPath();x.arc(p.x,p.y,2.2*devicePixelRatio,0,7);x.fill()}}
+    if(el<6000)requestAnimationFrame(step);else c.remove()};burst();requestAnimationFrame(step)}catch{}}
+setInterval(()=>{const e=$('#nycd');if(!e||document.hidden)return;const ms=nyMs();
+  if(ms>0&&ms<=10500){e.classList.add('nyten');e.innerHTML=`<em class="nybig">${Math.ceil(ms/1000)}</em><small>${xcdNow().getFullYear()+1} in…</small>`;return}
+  const h=nyH();if(h)e.innerHTML=h;else{if(e.classList.contains('nyten'))nyBoom();if(typeof render==='function')render()}},250);
 function xcH(){const d=TODAY(),dd=new Date(d.getFullYear()+(d.getMonth()===0?-1:0),11,25),left=Math.ceil((dd-new Date(d.getFullYear(),d.getMonth(),d.getDate()))/864e5);
   const sub=left>1?'Pick a style — carols, classics, pop and more':left===1?'It’s Christmas Eve — the big day is tomorrow 🎅':left===0?'Merry Christmas! 🎁':'Christmas tunes until Twelfth Night';
   return`<div class="vc xc"><div class="xcsnow">${'❄✦❅✧❄✦'.split('').map((g,i)=>`<i style="--x:${6+i*16}%;--d:${i*.9}s">${g}</i>`).join('')}</div><div class="vctop"><b>Christmas stations 🎄</b><span>${sub}</span></div>
@@ -1919,7 +1931,7 @@ function evCard(id=THID){const t=id&&THEMES[id];if(!t||!t.greet||['spring','summ
   if(id==='christmas'){const D=d.getDate();if(D<=24){line=D===24?'Christmas Eve · Santa’s on his way':'Christmas is coming';clk=1}
     else if(D===25){const ph=xdPhase();line=ph==='m'?'Christmas morning · presents time':ph==='a'?'Christmas afternoon · party time':'Christmas night · cosy by the fire';pct=1;p=ph==='a'?'Party hits and festive bangers':ph==='e'?'Cosy classics for a quiet night in':'Christmas songs while the presents get opened'}
     else line='Merry Christmas & happy holidays'}
-  let ny='';if(id==='newyear'){const n=xcdNow();if(n.getMonth()===11){const D=n.getDate(),Y=n.getFullYear()+1;line=D===31?`New Year’s Eve · ${Y} is nearly here`:`Counting down to ${Y}`;ny=nyH()}else line=`Happy New Year ${n.getFullYear()}!`}
+  let ny='';if(id==='newyear'){const n=xcdNow();if(n.getMonth()===11){const D=n.getDate(),Y=n.getFullYear()+1;line=D===31?`New Year’s Eve · ${Y} is nearly here`:`Counting down to ${Y}`;if(D===26)p='Leftover turkey sandwiches and party radio';ny=nyH()}else line=`Happy New Year ${n.getFullYear()}!`}
   else if(t.sport){const n0=dayN(d),y=d.getFullYear(),e=sportEvents(y-1,y+1).find(e=>e.id===id&&n0>=dayN(e.st)&&n0<dayN(e.st)+e.len);
     if(e){const day=n0-dayN(e.st)+1;pct=day/e.len;line=e.len===1?'It’s today':`Day ${day} of ${e.len}`+(e.len-day?` · ${e.len-day} day${e.len-day>1?'s':''} to go`:' · final day!')}p=gr}
   if(!t.sport)return sbkCard(id,t,{eyebrow:line,sub:p&&p!==line?p:(t.tag||''),arg:id==='hanukkah'?1:undefined,extra:clk&&xcdH()?`<div class="xcd sbxcd" id="xcd">${xcdH()}</div>`:ny?`<div class="xcd sbxcd" id="nycd">${ny}</div>`:''});
@@ -2226,7 +2238,7 @@ function renderNP(){if(!npOpen||!cur)return;const pi=S.presets.findIndex(p=>p&&p
   ${S.skin==='modern'?'':`<div class="npt"><div class="npinfo"><h2>${esc(cur.n)}</h2><div class="rsong" id="rsong">${song?'♪ '+esc(song):''}</div></div></div>`}
   <div class="ctrls"><button class="ib" data-act="prev" aria-label="Previous station">${ic('prev')}</button><button class="bigplay" data-act="toggle" id="npbig" aria-label="Play or pause">${playing||buffering?icf('pause'):icf('play')}</button><button class="ib" data-act="next" aria-label="Next station">${ic('next')}</button></div>
   <div class="npx"><button data-act="favcur" class="${isFav(cur)?'on':''}">${isFav(cur)?icf('star'):ic('star')}<span>Favourite</span></button><button data-act="topreset">${ic('plus')}<span>Preset</span></button><button data-act="sleep" class="${sleepAt?'on':''}" id="bsleep">${ic('timer')}<span>${sleepAt?Math.ceil((sleepAt-Date.now())/6e4)+' min':'Sleep'}</span></button><button data-act="npmore" class="${cast.on?'on':''}"><b class="dots">•••</b><span>More</span></button></div>
-  <div class="vol">${ic('vol')}<input type="range" min="0" max="1" step="0.01" value="${stVol(cur)}" id="volr"></div><div class="volnote" id="volnote"></div><div class="npmark mono">radio.churr.co.uk</div>
+  <div class="vol">${ic('vol')}<input type="range" min="0" max="1" step="0.01" value="${stVol(cur)}" id="volr"></div><div class="volnote" id="volnote"></div><div class="npcred" id="npcred"></div><div class="npmark mono">radio.churr.co.uk</div>
 `;
   $('#volr').oninput=e=>{const v=+e.target.value;applyVol(v);S.vol=v;save('vol');if(cur){S.svol[cur.u]=v;const k=Object.keys(S.svol);if(k.length>300)delete S.svol[k[0]];LS.set('svol',S.svol);const n=$('#volnote');if(n){n.textContent='Volume remembered for '+cur.n;n.classList.add('on');clearTimeout(window.vnT);window.vnT=setTimeout(()=>n.classList.remove('on'),2200)}}};
   requestAnimationFrame(npFit);setTimeout(npFit,350)}
