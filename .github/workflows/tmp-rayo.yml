@@ -9,4 +9,4 @@ jobs:
       - run: |
           set +e; mkdir -p tmpcheck/hba
           git config user.name daniturn3; git config user.email daniturn3@users.noreply.github.com
-          python3 tmpcheck/hbs.py; git add tmpcheck/hba/hbs.json; git commit -m "hba result"; git push
+          python3 tmpcheck/hbs.py; git add tmpcheck/hba/hbs.json tmpcheck/hba/iprd_missing.json; git commit -m "hba result"; git push
