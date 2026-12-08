@@ -4,9 +4,23 @@ UA={'User-Agent':'NightjarRadio/1.0'};ctx2=ssl._create_unverified_context()
 def get(u,n=None,t=60):
   r=urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=t);return r,(r.read(n) if n else r.read())
 o={}
-_,b=get('https://iprd-org.github.io/iprd/metadata/catalog.json');cat=json.loads(b)
-st=cat.get('stations',cat if isinstance(cat,list) else [])
-o['n']=len(st);o['keys']=list(st[0].keys()) if st else [];o['sample']=st[:2]
+import subprocess,glob,os
+subprocess.run(['git','clone','-q','--depth','1','https://github.com/iprd-org/iprd.git','/tmp/iprd'])
+files=[f for f in glob.glob('/tmp/iprd/**/*.m3u',recursive=True) if '/site_data/' not in f and 'all_stations' not in f]
+o['files']=len(files);o['tree']=sorted(set(os.path.relpath(f,'/tmp/iprd').split('/')[0] for f in files))
+st=[];seenu=set()
+for f in files:
+  lines=open(f,encoding='utf-8',errors='replace').read().splitlines();info=None
+  for L in lines:
+    L=L.strip()
+    if L.startswith('#EXTINF'):info=L
+    elif L and not L.startswith('#') and info:
+      if L in seenu:info=None;continue
+      seenu.add(L)
+      at=dict(re.findall(r'([\w-]+)="([^"]*)"',info));nm=info.rsplit(',',1)[-1].strip()
+      st.append({'name':nm,'streams':[{'url':L}],'country':os.path.basename(f)[:-4],'genres':at.get('group-title'),'logo':at.get('tvg-logo'),'website':at.get('tvg-url') or '','file':os.path.relpath(f,'/tmp/iprd'),'attrs':at})
+      info=None
+o['n']=len(st);o['sample']=st[:3]
 rb=[]
 for srv in ['de1','de2','fi1']:
   try:
