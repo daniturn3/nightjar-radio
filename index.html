@@ -964,10 +964,15 @@ async function rb(path,ttl=6*36e5){if(!wxP&&/\/json\/stations\/(search|byuuid)/.
       if(i!==rbOk){rbOk=i;LS.set('rbOk',i)}CACHE[key]={t:Date.now(),d};try{sessionStorage.setItem('njr'+key,JSON.stringify(CACHE[key]))}catch{}return d}catch(e){err=e}}
   throw err||new Error('offline')}
 /* "0R - SPA LOUNGE || Relax, Spa, Calm…" → "0R - SPA LOUNGE": cut keyword lists stuck on the end of station names. */
-const stName=n=>{n=String(n||'').replace(/\bhttps?:\/\/\S+|\bwww\.\S+/gi,' ').replace(/\s+[-–—|]\s*powered by\b.*$/i,'').replace(/\s*\((?:[^()]*,){2,}[^()]*\)/g,'')
+const stURL=n=>{let s=String(n||'').replace(/\bhttps?:\/\/(?:www\.)?/gi,'').replace(/\bwww\.(?=[\w-]+\.)/gi,'');
+  s=s.replace(/\b(?:(?:stream|listen|live|play|player|radio|ice|cast)\d*\.)?([\w-]+(?:\.[\w-]+)*?)\.(?:com|net|org|co\.uk|org\.uk|uk|de|fr|es|it|nl|ru|br|com\.br|info|online|me|tv|cl|ar|com\.ar|mx|com\.mx|co|pl|ro|gr|ca|us|be|ch|at|eu|biz|club|io|app|ie|pt|hu|cz|sk|lv|lt|ee|ua|by|kz|in|za|co\.za|au|com\.au|nz|jp|se|no|dk|fi|tk|ml|ga|cf|gq|xyz|site|website|top|ws|cc|ec|pe|ve|uy|py|bo|do|cu|gt|hn|sv|ni|cr|pa|pr|ph|my|id|tr|il|ae|sa|eg|ma|ng|gh|ke|ug|tz)\b(?::\d+)?(\/\S*)?/gi,(m,a,p)=>{if(/^\d+$/.test(a))return m;return a});
+  s=s.replace(/\/\S*$/,'').trim();if(s&&s===s.toLowerCase()&&!/\s/.test(s)&&/[a-z]/.test(s))s=s[0].toUpperCase()+s.slice(1);return s};
+const stName=n=>{const n0=String(n||'').trim();n=stURL(n0).replace(/\s+[-–—|]\s*powered by\b.*$/i,'').replace(/\s*\((?:[^()]*,){2,}[^()]*\)/g,'')
     .replace(/\s*[(\[]?\b\d{2,3}\s?k(?:bps)?\b(?:\s?(?:mp3|aac\+?|opus|ogg|he-aac))?[)\]]?/gi,'').replace(/^[\s*_#\-–—.]+|[\s*_#\-–—.]+$/g,'').replace(/_{2,}|\*/g,'').trim().replace(/\s+/g,' ');
-  {const h=n.length>8?n.slice(0,n.length/2|0).trim():'';if(h&&(n.match(new RegExp(h.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'g'))||[]).length>1)n=n.slice(0,n.lastIndexOf(h)).trim()||n}const a=n.split(/\s*(?:\|\||::|\s\|\s|\s~\s)\s*/)[0];if(a.length>=3)n=a;
-  const d=n.match(/^(.{3,}?)\s[-–—]\s(.+)$/);if(d&&(d[2].match(/,/g)||[]).length>=2)n=d[1];return n};
+  {const h=n.length>8?n.slice(0,n.length/2|0).trim():'';if(h&&(n.match(new RegExp(h.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'g'))||[]).length>1)n=n.slice(0,n.lastIndexOf(h)).trim()||n}const pp=n.split(/\s*(?:\|\||::|\s\|\s|\s~\s)\s*/);const a=(/^[\d.,\s]+(?:fm|am|mhz|khz)?$/i.test(pp[0])&&pp[1])?pp[1]:pp[0];if(a.length>=3)n=a;
+  const d=n.match(/^(.{3,}?)\s[-–—]\s(.+)$/);if(d&&(d[2].match(/,/g)||[]).length>=2)n=d[1];return n||n0};
+/* tidy names saved before (web addresses) */
+{try{let ch=0;const fx=x=>{if(x&&x.n){const t=stName(x.n);if(t&&t!==x.n){x.n=t;ch=1}}};S.favs.forEach(fx);S.presets.forEach(fx);S.recent.forEach(fx);if(ch){LS.set('favs',S.favs);LS.set('presets',S.presets);LS.set('recent',S.recent)}}catch(e){}}
 const ccName=(cc,c)=>{try{return cc?new Intl.DisplayNames(['en-GB'],{type:'region'}).of(cc.toUpperCase()):c}catch{return c||''}};
 const TAGGOOD=/^(pop|rock|jazz|classical|chillout|chill|ambient|lounge|dance|house|techno|trance|electronic|edm|hip ?-?hop|rap|r&b|rnb|soul|funk|blues|country|folk|indie|alternative|metal|punk|reggae|latin|oldies|news|talk|sports?|christmas|christmas music|80s|70s|60s|90s|00s|2000s|lofi|lo-fi|classic rock|hard rock|soft rock|disco|gospel|kids|comedy|easy listening|world|top 40|hits|smooth jazz|piano|acoustic|instrumental|soundtrack|k-pop|bollywood|anime|drum and bass|dubstep|grime)$/i;
 const tagOrder=a=>{const g=a.filter(t=>TAGGOOD.test(t)),o=a.filter(t=>!TAGGOOD.test(t)&&!/^\d+$/.test(t)&&t.length<28),d=a.filter(t=>/^\d+$/.test(t)||t.length>=28);return[...g,...o,...d]};
