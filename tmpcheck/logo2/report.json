@@ -1,26 +1,65 @@
 {
  "rb": 67319,
  "fav_urls": 34180,
- "fav_dead": 5587,
- "need": 37348,
- "need_dead_fav": 8996,
+ "fav_dead": 5763,
+ "need": 37531,
+ "need_dead_fav": 9179,
  "commons_countries": 98,
- "commons_files": 6419,
- "commons_cc_unknown": 4392,
- "matched": 818,
+ "unknown_cats": [
+  "Category:AM radio station logos by country",
+  "Category:Logos of FM radio stations by country"
+ ],
+ "commons_files": 11396,
+ "commons_cc_unknown": 4387,
+ "matched": 996,
  "how": {
-  "wd name+country": 189,
-  "commons file name": 97,
-  "wd website+name": 508,
+  "wd name+country": 191,
+  "commons file name": 276,
+  "wd website+name": 505,
   "wd stream": 24
  },
- "licerr": "HTTP Error 429: Too Many Requests",
- "added": 0,
- "credit_files": 0,
+ "added": 993,
+ "credit_files": 204,
  "lic_kinds": [
   [
-   "?",
-   387
+   "Public domain",
+   322
+  ],
+  [
+   "CC BY-SA 4.0",
+   161
+  ],
+  [
+   "CC BY-SA 3.0",
+   25
+  ],
+  [
+   "CC BY 4.0",
+   12
+  ],
+  [
+   "CC0",
+   7
+  ],
+  [
+   "Copyrighted free use",
+   3
+  ],
+  [
+   "CC BY 3.0",
+   3
+  ],
+  [
+   "CC BY-SA 3.0 de",
+   1
+  ],
+  [
+   "CC BY-SA 2.5",
+   1
+  ],
+  [
+   "CC BY 2.5",
+   1
   ]
  ]
 }
