@@ -1,32 +1,64 @@
 {
- "Planet Rock": [
-  [
-   " PLANET ROCK: Where Rock Lives",
-   "GB",
-   "https://stream-mz.hellorayo.co.uk/planetrock.aac?direct=true&aw_0_1st.playerid=BMUK_Airable&aw_0_1st.skey=6778249992",
-   1
-  ],
-  [
-   "Planet Rock Channel",
-   "IT",
-   "https://stream.rcs.revma.com/w66qp4pp81uvv.xspf",
-   1
-  ]
+ "files": 259,
+ "tree": [
+  "streams"
  ],
- "Premier Christian": [
-  [
-   "Premier Christian Radio",
-   "GB",
-   "https://pcr.streamguys1.com/pcrnational-96k.aac",
-   1
-  ]
+ "n": 25419,
+ "sample": [
+  {
+   "name": "24 Horas R\u00e1dio",
+   "streams": [
+    {
+     "url": "http://94.23.159.187:9958/;stream.mp3"
+    }
+   ],
+   "country": "es",
+   "genres": "gospel;religion;variety",
+   "logo": "http://www.24horasradio.com/resources/Untitled.jpg",
+   "website": "",
+   "file": "streams/es/es.m3u",
+   "attrs": {
+    "tvg-logo": "http://www.24horasradio.com/resources/Untitled.jpg",
+    "group-title": "gospel;religion;variety"
+   }
+  },
+  {
+   "name": "Funky Corner Radio",
+   "streams": [
+    {
+     "url": "https://ais-sa2.cdnstream1.com/2447_96.aac"
+    }
+   ],
+   "country": "es",
+   "genres": "70s;disco;80s",
+   "logo": "https://www.funkycorner.it/FCR300.png",
+   "website": "",
+   "file": "streams/es/es.m3u",
+   "attrs": {
+    "tvg-logo": "https://www.funkycorner.it/FCR300.png",
+    "group-title": "70s;disco;80s"
+   }
+  },
+  {
+   "name": "1 Slow-Radio laut.fm",
+   "streams": [
+    {
+     "url": "https://1slowradio.stream.laut.fm/1_slowradio"
+    }
+   ],
+   "country": "es",
+   "genres": "60er;70er;80er",
+   "logo": "https://assets.laut.fm/9670c7c141ede546101df1cdfe18e0b4?t=_640x640",
+   "website": "",
+   "file": "streams/es/es.m3u",
+   "attrs": {
+    "tvg-logo": "https://assets.laut.fm/9670c7c141ede546101df1cdfe18e0b4?t=_640x640",
+    "group-title": "60er;70er;80er"
+   }
+  }
  ],
- "Premier Praise": [
-  [
-   "Premier Praise",
-   "GB",
-   "https://pcr.streamguys1.com/ppraise-96k.aac",
-   1
-  ]
- ]
+ "rb": 70543,
+ "missing_by_url": 13600,
+ "missing_playing": 5502,
+ "by_name_too": 1560
 }
