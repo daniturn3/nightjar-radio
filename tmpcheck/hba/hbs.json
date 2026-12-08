@@ -1,1 +1,51 @@
-{"rbn": 61762, "dup": 1437, "n": 5502}
+{
+ "wd_rows": 2554,
+ "wd_items": 2225,
+ "rb": 67318,
+ "nologo": 29616,
+ "matched": 1426,
+ "how": {
+  "name+country": 412,
+  "website+name": 942,
+  "stream": 72
+ },
+ "lic_kinds": [
+  [
+   "Public domain | pd",
+   399
+  ],
+  [
+   "CC BY-SA 4.0 | cc-by-sa-4.0",
+   75
+  ],
+  [
+   "CC0 | cc0",
+   11
+  ],
+  [
+   "CC BY-SA 3.0 | cc-by-sa-3.0",
+   8
+  ],
+  [
+   "CC BY 4.0 | cc-by-4.0",
+   4
+  ],
+  [
+   "Copyrighted free use | ",
+   1
+  ],
+  [
+   "CC BY-SA 3.0 de | cc-by-sa-3.0-de",
+   1
+  ],
+  [
+   "CC BY 3.0 | cc-by-3.0",
+   1
+  ],
+  [
+   "CC BY 2.5 | cc-by-2.5",
+   1
+  ]
+ ],
+ "free": 1264
+}
