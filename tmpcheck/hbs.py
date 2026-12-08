@@ -4,16 +4,19 @@ def j(u):
   u=u.replace('http://','https://');u+=('&' if '?' in u else '?')+'render=json'
   return json.loads(urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=30,context=ctx).read())
 o={}
-try:
-  o['eu']=j('https://opml.radiotime.com/Browse.ashx?id=r101217')
-  uk=[x for x in o['eu']['body'] if 'United Kingdom' in x.get('text','')][0];o['uk']=j(uk['URL'])
-  b=o['uk']['body'];o['ukkeys']=[(x.get('text'),x.get('key'),x.get('URL'),len(x.get('children',[]))) for x in b]
-  for x in b:
-    if x.get('URL'):o['uksub']=j(x['URL']);break
-  b2=o['uksub']['body']
-  for x in b2:
-    if x.get('children'):o['ex_children']=x['children'][:5]
-  o['ex']=b2[:6]
-  o['premium']=j('https://opml.radiotime.com/Browse.ashx?c=music')
-except Exception as e:o['err']=repr(e)
-open('tmpcheck/hba/hbs.json','w').write(json.dumps(o,indent=1)[:300000])
+def links(d):
+  r=[]
+  def w(l,par):
+    for x in l:
+      if x.get('children'):w(x['children'],par+[x.get('text') or x.get('key')]);continue
+      if x.get('type')!='audio':r.append([par,x.get('type'),x.get('text'),x.get('key'),x.get('URL'),x.get('guide_id')])
+  w(d.get('body',[]),[]);return r
+for k,u in [('london','https://opml.radiotime.com/Browse.ashx?id=r100780'),('uk','https://opml.radiotime.com/Browse.ashx?id=r101309'),('aus','https://opml.radiotime.com/Browse.ashx?id=r101101')]:
+  try:
+    d=j(u);o[k]={'links':links(d),'nst':sum(1 for x in json.dumps(d).split('"item": "station"'))-1}
+  except Exception as e:o[k]=repr(e)
+for u in ['https://de1.api.radio-browser.info/json/stations?limit=5','https://all.api.radio-browser.info/json/stations?limit=5','https://de2.api.radio-browser.info/json/stations/search?limit=5&hidebroken=false']:
+  try:
+    r=urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'NightjarRadio/1.0'}),timeout=30,context=ctx);o[u]=r.read()[:200].decode()
+  except Exception as e:o[u]=repr(e)
+open('tmpcheck/hba/hbs.json','w').write(json.dumps(o,indent=1))
