@@ -1,0 +1,26 @@
+{
+ "rb": 67319,
+ "fav_urls": 34180,
+ "fav_dead": 5587,
+ "need": 37348,
+ "need_dead_fav": 8996,
+ "commons_countries": 98,
+ "commons_files": 6419,
+ "commons_cc_unknown": 4392,
+ "matched": 818,
+ "how": {
+  "wd name+country": 189,
+  "commons file name": 97,
+  "wd website+name": 508,
+  "wd stream": 24
+ },
+ "licerr": "HTTP Error 429: Too Many Requests",
+ "added": 0,
+ "credit_files": 0,
+ "lic_kinds": [
+  [
+   "?",
+   387
+  ]
+ ]
+}
