@@ -110,5 +110,5 @@ def work(x):
   with lock:stats['dead']+=1
 with ThreadPoolExecutor(16) as ex:list(ex.map(work,cand))
 res={'cont':CONT,'pages':pages[0],'stations':len(stations),'candidates':len(cand),'stats':stats,'keysets':[[list(k),v] for k,v in sorted(keysets.items(),key=lambda kv:-kv[1])[:8]],'ok':out}
-open(f'tmpcheck/tin/{CONT}.json.gz','wb').write(gzip.compress(json.dumps(res).encode()))
+import os;os.makedirs('tmpcheck/tin',exist_ok=True);open(f'tmpcheck/tin/{CONT}.json.gz','wb').write(gzip.compress(json.dumps(res).encode()))
 print(json.dumps({k:v for k,v in res.items() if k!='ok'}),flush=True)
