@@ -2,13 +2,29 @@ name: tmp stream check
 on: push
 permissions: {contents: write}
 jobs:
-  go:
+  rb:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - run: |
-          set +e; mkdir -p tmpcheck/hba
-          sudo apt-get install -y -qq ffmpeg >/dev/null 2>&1
-          true
+          curl -s -m 600 --compressed "https://de1.api.radio-browser.info/json/stations?limit=1000000&hidebroken=false" | gzip -9 > rb_all.json.gz
+          ls -la rb_all.json.gz
+      - uses: actions/upload-artifact@v4
+        with: {name: rb, path: rb_all.json.gz}
+  go:
+    needs: rb
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix: {cont: [africa, asia, australasia, centralam, europe, northam, southam]}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {name: rb, path: tmpcheck}
+      - run: |
+          set +e
+          python3 tmpcheck/tin.py ${{ matrix.cont }}
           git config user.name daniturn3; git config user.email daniturn3@users.noreply.github.com
-          python3 tmpcheck/hbs.py; git add tmpcheck/hba/norad_index.js tmpcheck/hba/santa_live.js tmpcheck/hba/stops.json tmpcheck/hba/hbs.json tmpcheck/hba/rb_GB.json.gz tmpcheck/hba/result2.json tmpcheck/hba/result.json tmpcheck/hba/members.json; git commit -m "hba result"; git push
+          git add tmpcheck/tin/${{ matrix.cont }}.json.gz; git commit -m "tin ${{ matrix.cont }}"
+          for i in 1 2 3 4 5 6 7 8; do git pull --rebase -q && git push -q && break; sleep $((RANDOM%20+5)); done
