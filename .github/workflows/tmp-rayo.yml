@@ -2,11 +2,39 @@ name: tmp stream check
 on: push
 permissions: {contents: write}
 jobs:
-  go:
+  rb:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - run: |
-          set +e; mkdir -p tmpcheck/hba
+          python3 - <<'PY'
+          import urllib.request,json,gzip
+          out=[];off=0
+          while True:
+            u=f'https://de1.api.radio-browser.info/json/stations?limit=20000&offset={off}&hidebroken=false'
+            d=json.loads(urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'NightjarRadio/1.0'}),timeout=300).read())
+            out+=[{k:s.get(k) for k in ('name','url','url_resolved','countrycode')} for s in d]
+            if len(d)<20000:break
+            off+=20000
+          print(len(out));open('rb_all.json.gz','wb').write(gzip.compress(json.dumps(out).encode()))
+          PY
+          ls -la rb_all.json.gz
+      - uses: actions/upload-artifact@v4
+        with: {name: rb, path: rb_all.json.gz}
+  go:
+    needs: rb
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix: {cont: [africa, asia, australasia, centralam, europe, northam, southam]}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {name: rb, path: tmpcheck}
+      - run: |
+          set +e
+          python3 tmpcheck/tin.py ${{ matrix.cont }}
           git config user.name daniturn3; git config user.email daniturn3@users.noreply.github.com
-          python3 tmpcheck/hbs.py; git add tmpcheck/hba/hbs.json; git commit -m "hba result"; git push
+          git add tmpcheck/tin/${{ matrix.cont }}.json.gz; git commit -m "tin ${{ matrix.cont }}"
+          for i in 1 2 3 4 5 6 7 8; do git pull --rebase -q && git push -q && break; sleep $((RANDOM%20+5)); done
