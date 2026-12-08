@@ -63,19 +63,20 @@ def cat_members(cat,typ):
   while True:
     d=J('https://commons.wikimedia.org/w/api.php?action=query&format=json&list=categorymembers&cmlimit=500&cmtype='+typ+'&cmtitle='+urllib.parse.quote(cat)+cont)
     out+=[m['title'] for m in d['query']['categorymembers']]
+    time.sleep(.3)
     if 'continue' in d:cont='&cmcontinue='+urllib.parse.quote(d['continue']['cmcontinue'])
     else:break
   return out
 countries=cat_members('Category:Radio station logos by country','subcat')
 o['commons_countries']=len(countries)
 import pycountry
+ALIAS={'united kingdom':'GB','great britain':'GB','england':'GB','scotland':'GB','wales':'GB','northern ireland':'GB','united states':'US','usa':'US','russia':'RU','south korea':'KR','north korea':'KP','czech republic':'CZ','czechia':'CZ','turkey':'TR','taiwan':'TW','iran':'IR','vietnam':'VN','venezuela':'VE','bolivia':'BO','moldova':'MD','the netherlands':'NL','netherlands':'NL','kosovo':'XK','ivory coast':'CI','syria':'SY','tanzania':'TZ','laos':'LA','vatican':'VA','brunei':'BN','cape verde':'CV','palestine':'PS','macedonia':'MK','north macedonia':'MK','bosnia':'BA','congo':'CD'}
+NAMES=sorted([(c.name.lower(),c.alpha_2) for c in pycountry.countries]+[(getattr(c,'common_name','').lower(),c.alpha_2) for c in pycountry.countries if getattr(c,'common_name','')]+list(ALIAS.items()),key=lambda x:-len(x[0]))
 def ccof(title):
-  n=re.sub(r'^Category:Radio station logos (of|from|in) (the )?','',title).strip()
-  n={'the United Kingdom':'United Kingdom','United States':'United States','the United States':'United States','Russia':'Russian Federation','Czech Republic':'Czechia','South Korea':'Korea, Republic of','Turkey':'Türkiye','Taiwan':'Taiwan, Province of China','Iran':'Iran, Islamic Republic of','Vietnam':'Viet Nam','Venezuela':'Venezuela, Bolivarian Republic of','Bolivia':'Bolivia, Plurinational State of','Moldova':'Moldova, Republic of'}.get(n,n)
-  try:return pycountry.countries.lookup(n).alpha_2
-  except Exception:
-    try:return pycountry.countries.search_fuzzy(n)[0].alpha_2
-    except Exception:return ''
+  t=title.lower()
+  for n,c in NAMES:
+    if n and re.search(r'\b'+re.escape(n)+r'\b',t):return c
+  return ''
 cfiles=collections.defaultdict(set);seen=set()
 def walk(cat,cc,depth):
   if cat in seen or depth>3:return
@@ -85,6 +86,7 @@ def walk(cat,cc,depth):
     for c in cat_members(cat,'subcat'):walk(c,cc,depth+1)
   except Exception:pass
 for c in countries:walk(c,ccof(c),0)
+o['unknown_cats']=[c for c in countries if not ccof(c)][:30]
 o['commons_files']=sum(len(v) for v in cfiles.values());o['commons_cc_unknown']=len(cfiles.get('',[]))
 STOPW=re.compile(r'\b(logo|logos|logotype|logotipo|logotip|svg|png|jpg|jpeg|gif|webp|\d{4}|new|old|current|horizontal|vertical|icon|version|v\d)\b',re.I)
 def fkey(f):
@@ -113,14 +115,16 @@ o['matched']=len(match);o['how']=how
 files=sorted(set(match.values()));lic={}
 for i in range(0,len(files),50):
   t='|'.join('File:'+f for f in files[i:i+50])
-  try:
-    d=J('https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=extmetadata&iiextmetadatafilter=LicenseShortName|License|Artist|AttributionRequired&titles='+urllib.parse.quote(t))
-    norms={x['to']:x['from'] for x in d['query'].get('normalized',[])}
-    for p in d['query']['pages'].values():
-      m=(p.get('imageinfo') or [{}])[0].get('extmetadata',{})
-      lic[norms.get(p['title'],p['title'])[5:]]={'s':m.get('LicenseShortName',{}).get('value',''),'l':m.get('License',{}).get('value',''),'a':re.sub(r'<[^>]+>','',m.get('Artist',{}).get('value','')).strip()}
-  except Exception as e:o['licerr']=str(e)
-  time.sleep(.2)
+  for att in range(6):
+    try:
+      d=J('https://commons.wikimedia.org/w/api.php?action=query&format=json&maxlag=5&prop=imageinfo&iiprop=extmetadata&iiextmetadatafilter=LicenseShortName|License|Artist|AttributionRequired&titles='+urllib.parse.quote(t))
+      norms={x['to']:x['from'] for x in d['query'].get('normalized',[])}
+      for p in d['query']['pages'].values():
+        m=(p.get('imageinfo') or [{}])[0].get('extmetadata',{})
+        lic[norms.get(p['title'],p['title'])[5:]]={'s':m.get('LicenseShortName',{}).get('value',''),'l':m.get('License',{}).get('value',''),'a':re.sub(r'<[^>]+>','',m.get('Artist',{}).get('value','')).strip()}
+      break
+    except Exception as e:o['licerr']=str(e);time.sleep(10*(att+1))
+  time.sleep(1.5)
 FREE=re.compile(r'^(pd|cc0)|public domain',re.I);BY=re.compile(r'^cc-by(-sa)?-[\d.]+',re.I)
 out={};credit={}
 for u,f in match.items():
