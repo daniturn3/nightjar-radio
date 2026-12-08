@@ -1,1668 +1,1312 @@
 {
- "eu": {
-  "head": {
-   "title": "Europe",
-   "status": "200"
-  },
-  "body": [
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Albania",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=r100288",
-    "guide_id": "r100288"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Andorra",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=r100290",
-    "guide_id": "r100290"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Armenia",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=r100295",
-    "guide_id": "r100295"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Austria",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=r101221",
-    "guide_id": "r101221"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Azerbaijan",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=r101222",
-    "guide_id": "r101222"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Belarus",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=r100303",
-    "guide_id": "r100303"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Belgium",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=r100304",
-    "guide_id": "r100304"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Bosnia and Herzegovina",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=r100309",
-    "guide_id": "r100309"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Bulgaria",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=r101225",
-    "guide_id": "r101225"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Croatia",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=r100331",
-    "guide_id": "r100331"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Cyprus",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=r101231",
-    "guide_id": "r101231"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Czech Republic",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=r101232",
-    "guide_id": "r101232"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Denmark",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=r101233",
-    "guide_id": "r101233"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Estonia",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=r101237",
-    "guide_id": "r101237"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Finland",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=r101239",
-    "guide_id": "r101239"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "France",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=r101240",
-    "guide_id": "r101240"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Georgia",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=r101435",
-    "guide_id": "r101435"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Germany",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=r100346",
-    "guide_id": "r100346"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Greece",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=r101244",
-    "guide_id": "r101244"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Hungary",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=r101249",
-    "guide_id": "r101249"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Iceland",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=r101250",
-    "guide_id": "r101250"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Ireland",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=r101252",
-    "guide_id": "r101252"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Italy",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=r100359",
-    "guide_id": "r100359"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Kosovo",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=r102406",
-    "guide_id": "r102406"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Latvia",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=r101259",
-    "guide_id": "r101259"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Liechtenstein",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=r100373",
-    "guide_id": "r100373"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Lithuania",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=r100374",
-    "guide_id": "r100374"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Luxembourg",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=r101262",
-    "guide_id": "r101262"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Macedonia",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=r101263",
-    "guide_id": "r101263"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Malta",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=r101268",
-    "guide_id": "r101268"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Moldova",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=r101273",
-    "guide_id": "r101273"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Monaco",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=r101274",
-    "guide_id": "r101274"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Montenegro",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=r101358",
-    "guide_id": "r101358"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Netherlands",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=r100385",
-    "guide_id": "r100385"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Norway",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=r100392",
-    "guide_id": "r100392"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Poland",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=r100398",
-    "guide_id": "r100398"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Portugal",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=r101286",
-    "guide_id": "r101286"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Romania",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=r101287",
-    "guide_id": "r101287"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Russia",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=r100401",
-    "guide_id": "r100401"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Serbia",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=r101357",
-    "guide_id": "r101357"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Slovakia",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=r100410",
-    "guide_id": "r100410"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Slovenia",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=r100411",
-    "guide_id": "r100411"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Spain",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=r100416",
-    "guide_id": "r100416"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Sweden",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=r101300",
-    "guide_id": "r101300"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Switzerland",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=r100422",
-    "guide_id": "r100422"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Turkey",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=r101308",
-    "guide_id": "r101308"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Ukraine",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=r100434",
-    "guide_id": "r100434"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "United Kingdom",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=r101309",
-    "guide_id": "r101309"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Vatican City",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=r101312",
-    "guide_id": "r101312"
-   }
-  ]
+ "london": {
+  "links": [
+   [
+    [
+     "All Stations"
+    ],
+    "link",
+    "More Stations",
+    "nextStations",
+    "http://opml.radiotime.com/Browse.ashx?offset=301&id=r100780&filter=s",
+    null
+   ],
+   [
+    [
+     "By Genre"
+    ],
+    "link",
+    "00's Music",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r100780&filter=g2754",
+    "g2754"
+   ],
+   [
+    [
+     "By Genre"
+    ],
+    "link",
+    "80's",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r100780&filter=g42",
+    "g42"
+   ],
+   [
+    [
+     "By Genre"
+    ],
+    "link",
+    "90's",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r100780&filter=g2677",
+    "g2677"
+   ],
+   [
+    [
+     "By Genre"
+    ],
+    "link",
+    "Adult Hits",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r100780&filter=g3",
+    "g3"
+   ],
+   [
+    [
+     "By Genre"
+    ],
+    "link",
+    "Ambient Music",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r100780&filter=g2804",
+    "g2804"
+   ],
+   [
+    [
+     "By Genre"
+    ],
+    "link",
+    "Americana and Alt. Country",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r100780&filter=g62",
+    "g62"
+   ],
+   [
+    [
+     "By Genre"
+    ],
+    "link",
+    "Arts & Culture",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r100780&filter=g2737",
+    "g2737"
+   ],
+   [
+    [
+     "By Genre"
+    ],
+    "link",
+    "Arts & Culture Podcasts",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r100780&filter=g3430",
+    "g3430"
+   ],
+   [
+    [
+     "By Genre"
+    ],
+    "link",
+    "Asian Talk",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r100780&filter=g334",
+    "g334"
+   ],
+   [
+    [
+     "By Genre"
+    ],
+    "link",
+    "Bhangra",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r100780&filter=g2838",
+    "g2838"
+   ],
+   [
+    [
+     "By Genre"
+    ],
+    "link",
+    "Business",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r100780&filter=g24",
+    "g24"
+   ],
+   [
+    [
+     "By Genre"
+    ],
+    "link",
+    "Children's Music",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r100780&filter=g76",
+    "g76"
+   ],
+   [
+    [
+     "By Genre"
+    ],
+    "link",
+    "Chill",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r100780&filter=g2759",
+    "g2759"
+   ],
+   [
+    [
+     "By Genre"
+    ],
+    "link",
+    "Classic Hits",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r100780&filter=g2755",
+    "g2755"
+   ],
+   [
+    [
+     "By Genre"
+    ],
+    "link",
+    "Classic Rock",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r100780&filter=g54",
+    "g54"
+   ],
+   [
+    [
+     "By Genre"
+    ],
+    "link",
+    "Classical",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r100780&filter=g5",
+    "g5"
+   ],
+   [
+    [
+     "By Genre"
+    ],
+    "link",
+    "College Radio",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r100780&filter=g6",
+    "g6"
+   ],
+   [
+    [
+     "By Genre"
+    ],
+    "link",
+    "Comedy",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r100780&filter=g209",
+    "g209"
+   ],
+   [
+    [
+     "By Genre"
+    ],
+    "link",
+    "Dance",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r100780&filter=g4139",
+    "g4139"
+   ],
+   [
+    [
+     "By Genre"
+    ],
+    "link",
+    "Dance & Electronic",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r100780&filter=g59",
+    "g59"
+   ],
+   [
+    [
+     "By Genre"
+    ],
+    "link",
+    "Drum 'N' Bass",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r100780&filter=g4576",
+    "g4576"
+   ],
+   [
+    [
+     "By Genre"
+    ],
+    "link",
+    "Easy Listening",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r100780&filter=g10",
+    "g10"
+   ],
+   [
+    [
+     "By Genre"
+    ],
+    "link",
+    "Entertainment & Media",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r100780&filter=g2736",
+    "g2736"
+   ],
+   [
+    [
+     "By Genre"
+    ],
+    "link",
+    "French Music",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r100780&filter=g143",
+    "g143"
+   ],
+   [
+    [
+     "By Genre"
+    ],
+    "link",
+    "Funk",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r100780&filter=g2774",
+    "g2774"
+   ],
+   [
+    [
+     "By Genre"
+    ],
+    "link",
+    "Gospel",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r100780&filter=g103",
+    "g103"
+   ],
+   [
+    [
+     "By Genre"
+    ],
+    "link",
+    "Greek Music",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r100780&filter=g145",
+    "g145"
+   ],
+   [
+    [
+     "By Genre"
+    ],
+    "link",
+    "Hip Hop Music",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r100780&filter=g128",
+    "g128"
+   ],
+   [
+    [
+     "By Genre"
+    ],
+    "link",
+    "House",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r100780&filter=g2757",
+    "g2757"
+   ],
+   [
+    [
+     "By Genre"
+    ],
+    "link",
+    "Islamic Talk",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r100780&filter=g272",
+    "g272"
+   ],
+   [
+    [
+     "By Genre"
+    ],
+    "link",
+    "Jazz",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r100780&filter=g11",
+    "g11"
+   ],
+   [
+    [
+     "By Genre"
+    ],
+    "link",
+    "Local News",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r100780&filter=g3126",
+    "g3126"
+   ],
+   [
+    [
+     "By Genre"
+    ],
+    "link",
+    "Media",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r100780&filter=g251",
+    "g251"
+   ],
+   [
+    [
+     "By Genre"
+    ],
+    "link",
+    "Metal",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r100780&filter=g373",
+    "g373"
+   ],
+   [
+    [
+     "By Genre"
+    ],
+    "link",
+    "Music",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r100780&filter=g1",
+    "g1"
+   ],
+   [
+    [
+     "By Genre"
+    ],
+    "link",
+    "Music News",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r100780&filter=g3147",
+    "g3147"
+   ],
+   [
+    [
+     "By Genre"
+    ],
+    "link",
+    "Music Talk",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r100780&filter=g214",
+    "g214"
+   ],
+   [
+    [
+     "By Genre"
+    ],
+    "link",
+    "Polish Music",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r100780&filter=g157",
+    "g157"
+   ],
+   [
+    [
+     "By Genre"
+    ],
+    "link",
+    "Punk",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r100780&filter=g2698",
+    "g2698"
+   ],
+   [
+    [
+     "By Genre"
+    ],
+    "link",
+    "R&B Music",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r100780&filter=g4152",
+    "g4152"
+   ],
+   [
+    [
+     "By Genre"
+    ],
+    "link",
+    "Reggae",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r100780&filter=g85",
+    "g85"
+   ],
+   [
+    [
+     "By Genre"
+    ],
+    "link",
+    "Rock",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r100780&filter=g19",
+    "g19"
+   ],
+   [
+    [
+     "By Genre"
+    ],
+    "link",
+    "Smooth Jazz",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r100780&filter=g71",
+    "g71"
+   ],
+   [
+    [
+     "By Genre"
+    ],
+    "link",
+    "Soul",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r100780&filter=g18",
+    "g18"
+   ],
+   [
+    [
+     "By Genre"
+    ],
+    "link",
+    "Sports",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r100780&filter=g323",
+    "g323"
+   ],
+   [
+    [
+     "By Genre"
+    ],
+    "link",
+    "Top 40 & Pop Music",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r100780&filter=g61",
+    "g61"
+   ],
+   [
+    [
+     "By Genre"
+    ],
+    "link",
+    "Variety",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r100780&filter=g88",
+    "g88"
+   ],
+   [
+    [
+     "By Genre"
+    ],
+    "link",
+    "World Music",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r100780&filter=g22",
+    "g22"
+   ],
+   [
+    [
+     "By Genre"
+    ],
+    "link",
+    "World News",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r100780&filter=g3125",
+    "g3125"
+   ]
+  ],
+  "nst": 164
  },
  "uk": {
-  "head": {
-   "title": "United Kingdom",
-   "status": "200"
-  },
-  "body": [
-   {
-    "element": "outline",
-    "text": "All Stations",
-    "key": "pivot",
-    "children": [
-     {
-      "element": "outline",
-      "type": "link",
-      "text": "Most Popular",
-      "URL": "http://opml.radiotime.com/Browse.ashx?id=r101309&filter=s:popular",
-      "key": "popular"
-     },
-     {
-      "element": "outline",
-      "type": "link",
-      "text": "By Genre",
-      "URL": "http://opml.radiotime.com/Browse.ashx?id=r101309&pivot=genre&filter=country",
-      "key": "pivotGenre"
-     },
-     {
-      "element": "outline",
-      "type": "link",
-      "text": "Find by Name",
-      "URL": "http://opml.radiotime.com/Browse.ashx?id=r101309&pivot=name&filter=country",
-      "key": "pivotName"
-     }
-    ]
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "National Networks",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=c459441",
-    "guide_id": "c459441"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Aberdeen",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=r101556",
-    "guide_id": "r101556"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Aberystwyth",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=r102247",
-    "guide_id": "r102247"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Ashkirk",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=r101561",
-    "guide_id": "r101561"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Ayr",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=r101563",
-    "guide_id": "r101563"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Barnstaple",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=r102257",
-    "guide_id": "r102257"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Belfast",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=r101355",
-    "guide_id": "r101355"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Birmingham",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=r101353",
-    "guide_id": "r101353"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Blackpool",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=r102245",
-    "guide_id": "r102245"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Brighton",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=r101981",
-    "guide_id": "r101981"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Bristol",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=r100788",
-    "guide_id": "r100788"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Caernarfon",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=r102241",
-    "guide_id": "r102241"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Cambridge",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=r101354",
-    "guide_id": "r101354"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Cardiff",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=r100786",
-    "guide_id": "r100786"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Carlisle",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=r101952",
-    "guide_id": "r101952"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Chelmsford",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=r102238",
-    "guide_id": "r102238"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Colchester",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=r102252",
-    "guide_id": "r102252"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Derby",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=r102255",
-    "guide_id": "r102255"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Derry",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=r101558",
-    "guide_id": "r101558"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Dorchester",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=r101751",
-    "guide_id": "r101751"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Dumfries",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=r101557",
-    "guide_id": "r101557"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Dundee",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=r101562",
-    "guide_id": "r101562"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Edinburgh",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=r100783",
-    "guide_id": "r100783"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Elgin",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=r102256",
-    "guide_id": "r102256"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Enniskillen",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=r102260",
-    "guide_id": "r102260"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Exeter",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=r100414",
-    "guide_id": "r100414"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Fort William",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=r101560",
-    "guide_id": "r101560"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Gibraltar",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=r100347",
-    "guide_id": "r100347"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Glasgow",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=r100791",
-    "guide_id": "r100791"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Gloucester",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=r102259",
-    "guide_id": "r102259"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Guernsey",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=r101566",
-    "guide_id": "r101566"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Hereford",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=r102249",
-    "guide_id": "r102249"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Hull",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=r102244",
-    "guide_id": "r102244"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Inverness",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=r101393",
-    "guide_id": "r101393"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Ipswich",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=r102250",
-    "guide_id": "r102250"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Isle of Man",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=r101532",
-    "guide_id": "r101532"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Jersey",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=r101567",
-    "guide_id": "r101567"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Leeds",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=r100782",
-    "guide_id": "r100782"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Leicester",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=r101980",
-    "guide_id": "r101980"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Liverpool",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=r102038",
-    "guide_id": "r102038"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "London",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=r100780",
-    "guide_id": "r100780"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Luton",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=r102254",
-    "guide_id": "r102254"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Maidstone",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=r102239",
-    "guide_id": "r102239"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Manchester",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=r100781",
-    "guide_id": "r100781"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Newbury",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=r101836",
-    "guide_id": "r101836"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Newcastle",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=r100784",
-    "guide_id": "r100784"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Northampton",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=r102253",
-    "guide_id": "r102253"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Norwich",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=r101744",
-    "guide_id": "r101744"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Nottingham",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=r100787",
-    "guide_id": "r100787"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Oxford",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=r101747",
-    "guide_id": "r101747"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Peterborough",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=r102242",
-    "guide_id": "r102242"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Plymouth",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=r101750",
-    "guide_id": "r101750"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Portsmouth-Southampton",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=r100789",
-    "guide_id": "r100789"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Sheffield",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=r100790",
-    "guide_id": "r100790"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Shetland Islands",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=r101559",
-    "guide_id": "r101559"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Southend-on-Sea",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=r102251",
-    "guide_id": "r102251"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Stockton-on-Tees",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=r102237",
-    "guide_id": "r102237"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Stoke-on-Trent",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=r102243",
-    "guide_id": "r102243"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Swansea",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=r101752",
-    "guide_id": "r101752"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Swindon",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=r102248",
-    "guide_id": "r102248"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Taunton",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=r102258",
-    "guide_id": "r102258"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Truro",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=r102246",
-    "guide_id": "r102246"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Wrexham",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=r102240",
-    "guide_id": "r102240"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "York",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=r101743",
-    "guide_id": "r101743"
-   }
-  ]
- },
- "ukkeys": [
-  [
-   "All Stations",
-   "pivot",
-   null,
-   3
-  ],
-  [
-   "National Networks",
-   null,
-   "http://opml.radiotime.com/Browse.ashx?id=c459441",
-   0
-  ],
-  [
-   "Aberdeen",
-   null,
-   "http://opml.radiotime.com/Browse.ashx?id=r101556",
-   0
-  ],
-  [
-   "Aberystwyth",
-   null,
-   "http://opml.radiotime.com/Browse.ashx?id=r102247",
-   0
-  ],
-  [
-   "Ashkirk",
-   null,
-   "http://opml.radiotime.com/Browse.ashx?id=r101561",
-   0
-  ],
-  [
-   "Ayr",
-   null,
-   "http://opml.radiotime.com/Browse.ashx?id=r101563",
-   0
-  ],
-  [
-   "Barnstaple",
-   null,
-   "http://opml.radiotime.com/Browse.ashx?id=r102257",
-   0
-  ],
-  [
-   "Belfast",
-   null,
-   "http://opml.radiotime.com/Browse.ashx?id=r101355",
-   0
-  ],
-  [
-   "Birmingham",
-   null,
-   "http://opml.radiotime.com/Browse.ashx?id=r101353",
-   0
-  ],
-  [
-   "Blackpool",
-   null,
-   "http://opml.radiotime.com/Browse.ashx?id=r102245",
-   0
-  ],
-  [
-   "Brighton",
-   null,
-   "http://opml.radiotime.com/Browse.ashx?id=r101981",
-   0
-  ],
-  [
-   "Bristol",
-   null,
-   "http://opml.radiotime.com/Browse.ashx?id=r100788",
-   0
-  ],
-  [
-   "Caernarfon",
-   null,
-   "http://opml.radiotime.com/Browse.ashx?id=r102241",
-   0
-  ],
-  [
-   "Cambridge",
-   null,
-   "http://opml.radiotime.com/Browse.ashx?id=r101354",
-   0
-  ],
-  [
-   "Cardiff",
-   null,
-   "http://opml.radiotime.com/Browse.ashx?id=r100786",
-   0
-  ],
-  [
-   "Carlisle",
-   null,
-   "http://opml.radiotime.com/Browse.ashx?id=r101952",
-   0
-  ],
-  [
-   "Chelmsford",
-   null,
-   "http://opml.radiotime.com/Browse.ashx?id=r102238",
-   0
-  ],
-  [
-   "Colchester",
-   null,
-   "http://opml.radiotime.com/Browse.ashx?id=r102252",
-   0
-  ],
-  [
-   "Derby",
-   null,
-   "http://opml.radiotime.com/Browse.ashx?id=r102255",
-   0
-  ],
-  [
-   "Derry",
-   null,
-   "http://opml.radiotime.com/Browse.ashx?id=r101558",
-   0
-  ],
-  [
-   "Dorchester",
-   null,
-   "http://opml.radiotime.com/Browse.ashx?id=r101751",
-   0
-  ],
-  [
-   "Dumfries",
-   null,
-   "http://opml.radiotime.com/Browse.ashx?id=r101557",
-   0
-  ],
-  [
-   "Dundee",
-   null,
-   "http://opml.radiotime.com/Browse.ashx?id=r101562",
-   0
-  ],
-  [
-   "Edinburgh",
-   null,
-   "http://opml.radiotime.com/Browse.ashx?id=r100783",
-   0
-  ],
-  [
-   "Elgin",
-   null,
-   "http://opml.radiotime.com/Browse.ashx?id=r102256",
-   0
-  ],
-  [
-   "Enniskillen",
-   null,
-   "http://opml.radiotime.com/Browse.ashx?id=r102260",
-   0
-  ],
-  [
-   "Exeter",
-   null,
-   "http://opml.radiotime.com/Browse.ashx?id=r100414",
-   0
-  ],
-  [
-   "Fort William",
-   null,
-   "http://opml.radiotime.com/Browse.ashx?id=r101560",
-   0
-  ],
-  [
-   "Gibraltar",
-   null,
-   "http://opml.radiotime.com/Browse.ashx?id=r100347",
-   0
-  ],
-  [
-   "Glasgow",
-   null,
-   "http://opml.radiotime.com/Browse.ashx?id=r100791",
-   0
-  ],
-  [
-   "Gloucester",
-   null,
-   "http://opml.radiotime.com/Browse.ashx?id=r102259",
-   0
-  ],
-  [
-   "Guernsey",
-   null,
-   "http://opml.radiotime.com/Browse.ashx?id=r101566",
-   0
-  ],
-  [
-   "Hereford",
-   null,
-   "http://opml.radiotime.com/Browse.ashx?id=r102249",
-   0
-  ],
-  [
-   "Hull",
-   null,
-   "http://opml.radiotime.com/Browse.ashx?id=r102244",
-   0
-  ],
-  [
-   "Inverness",
-   null,
-   "http://opml.radiotime.com/Browse.ashx?id=r101393",
-   0
-  ],
-  [
-   "Ipswich",
-   null,
-   "http://opml.radiotime.com/Browse.ashx?id=r102250",
-   0
-  ],
-  [
-   "Isle of Man",
-   null,
-   "http://opml.radiotime.com/Browse.ashx?id=r101532",
-   0
-  ],
-  [
-   "Jersey",
-   null,
-   "http://opml.radiotime.com/Browse.ashx?id=r101567",
-   0
-  ],
-  [
-   "Leeds",
-   null,
-   "http://opml.radiotime.com/Browse.ashx?id=r100782",
-   0
-  ],
-  [
-   "Leicester",
-   null,
-   "http://opml.radiotime.com/Browse.ashx?id=r101980",
-   0
-  ],
-  [
-   "Liverpool",
-   null,
-   "http://opml.radiotime.com/Browse.ashx?id=r102038",
-   0
-  ],
-  [
-   "London",
-   null,
-   "http://opml.radiotime.com/Browse.ashx?id=r100780",
-   0
-  ],
-  [
-   "Luton",
-   null,
-   "http://opml.radiotime.com/Browse.ashx?id=r102254",
-   0
-  ],
-  [
-   "Maidstone",
-   null,
-   "http://opml.radiotime.com/Browse.ashx?id=r102239",
-   0
-  ],
-  [
-   "Manchester",
-   null,
-   "http://opml.radiotime.com/Browse.ashx?id=r100781",
-   0
-  ],
-  [
-   "Newbury",
-   null,
-   "http://opml.radiotime.com/Browse.ashx?id=r101836",
-   0
-  ],
-  [
-   "Newcastle",
-   null,
-   "http://opml.radiotime.com/Browse.ashx?id=r100784",
-   0
-  ],
-  [
-   "Northampton",
-   null,
-   "http://opml.radiotime.com/Browse.ashx?id=r102253",
-   0
-  ],
-  [
-   "Norwich",
-   null,
-   "http://opml.radiotime.com/Browse.ashx?id=r101744",
-   0
-  ],
-  [
-   "Nottingham",
-   null,
-   "http://opml.radiotime.com/Browse.ashx?id=r100787",
-   0
-  ],
-  [
-   "Oxford",
-   null,
-   "http://opml.radiotime.com/Browse.ashx?id=r101747",
-   0
-  ],
-  [
-   "Peterborough",
-   null,
-   "http://opml.radiotime.com/Browse.ashx?id=r102242",
-   0
-  ],
-  [
-   "Plymouth",
-   null,
-   "http://opml.radiotime.com/Browse.ashx?id=r101750",
-   0
-  ],
-  [
-   "Portsmouth-Southampton",
-   null,
-   "http://opml.radiotime.com/Browse.ashx?id=r100789",
-   0
-  ],
-  [
-   "Sheffield",
-   null,
-   "http://opml.radiotime.com/Browse.ashx?id=r100790",
-   0
-  ],
-  [
-   "Shetland Islands",
-   null,
-   "http://opml.radiotime.com/Browse.ashx?id=r101559",
-   0
-  ],
-  [
-   "Southend-on-Sea",
-   null,
-   "http://opml.radiotime.com/Browse.ashx?id=r102251",
-   0
-  ],
-  [
-   "Stockton-on-Tees",
-   null,
-   "http://opml.radiotime.com/Browse.ashx?id=r102237",
-   0
-  ],
-  [
-   "Stoke-on-Trent",
-   null,
-   "http://opml.radiotime.com/Browse.ashx?id=r102243",
-   0
-  ],
-  [
-   "Swansea",
-   null,
-   "http://opml.radiotime.com/Browse.ashx?id=r101752",
-   0
-  ],
-  [
-   "Swindon",
-   null,
-   "http://opml.radiotime.com/Browse.ashx?id=r102248",
-   0
-  ],
-  [
-   "Taunton",
-   null,
-   "http://opml.radiotime.com/Browse.ashx?id=r102258",
-   0
-  ],
-  [
-   "Truro",
-   null,
-   "http://opml.radiotime.com/Browse.ashx?id=r102246",
-   0
-  ],
-  [
-   "Wrexham",
-   null,
-   "http://opml.radiotime.com/Browse.ashx?id=r102240",
-   0
-  ],
-  [
-   "York",
-   null,
-   "http://opml.radiotime.com/Browse.ashx?id=r101743",
-   0
-  ]
- ],
- "uksub": {
-  "head": {
-   "title": "UK National",
-   "status": "200"
-  },
-  "body": [
-   {
-    "element": "outline",
-    "text": "Stations",
-    "key": "stations",
-    "children": [
-     {
-      "element": "outline",
-      "type": "audio",
-      "text": "talkSPORT (London)",
-      "URL": "http://opml.radiotime.com/Tune.ashx?id=s17077",
-      "bitrate": "96",
-      "reliability": "100",
-      "guide_id": "s17077",
-      "subtext": "White & Jordan",
-      "genre_id": "g2723",
-      "formats": "mp3",
-      "show_id": "p4497142",
-      "item": "station",
-      "image": "http://cdn-profiles.tunein.com/s17077/images/logoq.jpg?t=1698156599000",
-      "current_track": "White & Jordan",
-      "now_playing_id": "s17077",
-      "preset_id": "s17077"
-     }
-    ]
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Recent Episodes",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=c459441&filter=p:topic"
-   },
-   {
-    "element": "outline",
-    "text": "Explore UK National",
-    "key": "related",
-    "children": [
-     {
-      "element": "outline",
-      "type": "link",
-      "text": "BBC",
-      "URL": "http://opml.radiotime.com/Browse.ashx?id=c467491",
-      "guide_id": "c467491"
-     },
-     {
-      "element": "outline",
-      "type": "link",
-      "text": "BFBS",
-      "URL": "http://opml.radiotime.com/Browse.ashx?id=a38328",
-      "guide_id": "a38328"
-     },
-     {
-      "element": "outline",
-      "type": "link",
-      "text": "Radio X",
-      "URL": "http://opml.radiotime.com/Browse.ashx?id=a38316",
-      "guide_id": "a38316"
-     },
-     {
-      "element": "outline",
-      "type": "link",
-      "text": "Rock Radio",
-      "URL": "http://opml.radiotime.com/Browse.ashx?id=a38248",
-      "guide_id": "a38248"
-     }
-    ]
-   }
-  ]
- },
- "ex_children": [
-  {
-   "element": "outline",
-   "type": "link",
-   "text": "BBC",
-   "URL": "http://opml.radiotime.com/Browse.ashx?id=c467491",
-   "guide_id": "c467491"
-  },
-  {
-   "element": "outline",
-   "type": "link",
-   "text": "BFBS",
-   "URL": "http://opml.radiotime.com/Browse.ashx?id=a38328",
-   "guide_id": "a38328"
-  },
-  {
-   "element": "outline",
-   "type": "link",
-   "text": "Radio X",
-   "URL": "http://opml.radiotime.com/Browse.ashx?id=a38316",
-   "guide_id": "a38316"
-  },
-  {
-   "element": "outline",
-   "type": "link",
-   "text": "Rock Radio",
-   "URL": "http://opml.radiotime.com/Browse.ashx?id=a38248",
-   "guide_id": "a38248"
-  }
- ],
- "ex": [
-  {
-   "element": "outline",
-   "text": "Stations",
-   "key": "stations",
-   "children": [
-    {
-     "element": "outline",
-     "type": "audio",
-     "text": "talkSPORT (London)",
-     "URL": "http://opml.radiotime.com/Tune.ashx?id=s17077",
-     "bitrate": "96",
-     "reliability": "100",
-     "guide_id": "s17077",
-     "subtext": "White & Jordan",
-     "genre_id": "g2723",
-     "formats": "mp3",
-     "show_id": "p4497142",
-     "item": "station",
-     "image": "http://cdn-profiles.tunein.com/s17077/images/logoq.jpg?t=1698156599000",
-     "current_track": "White & Jordan",
-     "now_playing_id": "s17077",
-     "preset_id": "s17077"
-    }
+  "links": [
+   [
+    [
+     "All Stations"
+    ],
+    "link",
+    "Most Popular",
+    "popular",
+    "http://opml.radiotime.com/Browse.ashx?id=r101309&filter=s:popular",
+    null
+   ],
+   [
+    [
+     "All Stations"
+    ],
+    "link",
+    "By Genre",
+    "pivotGenre",
+    "http://opml.radiotime.com/Browse.ashx?id=r101309&pivot=genre&filter=country",
+    null
+   ],
+   [
+    [
+     "All Stations"
+    ],
+    "link",
+    "Find by Name",
+    "pivotName",
+    "http://opml.radiotime.com/Browse.ashx?id=r101309&pivot=name&filter=country",
+    null
+   ],
+   [
+    [],
+    "link",
+    "National Networks",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=c459441",
+    "c459441"
+   ],
+   [
+    [],
+    "link",
+    "Aberdeen",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r101556",
+    "r101556"
+   ],
+   [
+    [],
+    "link",
+    "Aberystwyth",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r102247",
+    "r102247"
+   ],
+   [
+    [],
+    "link",
+    "Ashkirk",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r101561",
+    "r101561"
+   ],
+   [
+    [],
+    "link",
+    "Ayr",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r101563",
+    "r101563"
+   ],
+   [
+    [],
+    "link",
+    "Barnstaple",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r102257",
+    "r102257"
+   ],
+   [
+    [],
+    "link",
+    "Belfast",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r101355",
+    "r101355"
+   ],
+   [
+    [],
+    "link",
+    "Birmingham",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r101353",
+    "r101353"
+   ],
+   [
+    [],
+    "link",
+    "Blackpool",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r102245",
+    "r102245"
+   ],
+   [
+    [],
+    "link",
+    "Brighton",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r101981",
+    "r101981"
+   ],
+   [
+    [],
+    "link",
+    "Bristol",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r100788",
+    "r100788"
+   ],
+   [
+    [],
+    "link",
+    "Caernarfon",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r102241",
+    "r102241"
+   ],
+   [
+    [],
+    "link",
+    "Cambridge",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r101354",
+    "r101354"
+   ],
+   [
+    [],
+    "link",
+    "Cardiff",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r100786",
+    "r100786"
+   ],
+   [
+    [],
+    "link",
+    "Carlisle",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r101952",
+    "r101952"
+   ],
+   [
+    [],
+    "link",
+    "Chelmsford",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r102238",
+    "r102238"
+   ],
+   [
+    [],
+    "link",
+    "Colchester",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r102252",
+    "r102252"
+   ],
+   [
+    [],
+    "link",
+    "Derby",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r102255",
+    "r102255"
+   ],
+   [
+    [],
+    "link",
+    "Derry",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r101558",
+    "r101558"
+   ],
+   [
+    [],
+    "link",
+    "Dorchester",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r101751",
+    "r101751"
+   ],
+   [
+    [],
+    "link",
+    "Dumfries",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r101557",
+    "r101557"
+   ],
+   [
+    [],
+    "link",
+    "Dundee",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r101562",
+    "r101562"
+   ],
+   [
+    [],
+    "link",
+    "Edinburgh",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r100783",
+    "r100783"
+   ],
+   [
+    [],
+    "link",
+    "Elgin",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r102256",
+    "r102256"
+   ],
+   [
+    [],
+    "link",
+    "Enniskillen",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r102260",
+    "r102260"
+   ],
+   [
+    [],
+    "link",
+    "Exeter",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r100414",
+    "r100414"
+   ],
+   [
+    [],
+    "link",
+    "Fort William",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r101560",
+    "r101560"
+   ],
+   [
+    [],
+    "link",
+    "Gibraltar",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r100347",
+    "r100347"
+   ],
+   [
+    [],
+    "link",
+    "Glasgow",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r100791",
+    "r100791"
+   ],
+   [
+    [],
+    "link",
+    "Gloucester",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r102259",
+    "r102259"
+   ],
+   [
+    [],
+    "link",
+    "Guernsey",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r101566",
+    "r101566"
+   ],
+   [
+    [],
+    "link",
+    "Hereford",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r102249",
+    "r102249"
+   ],
+   [
+    [],
+    "link",
+    "Hull",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r102244",
+    "r102244"
+   ],
+   [
+    [],
+    "link",
+    "Inverness",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r101393",
+    "r101393"
+   ],
+   [
+    [],
+    "link",
+    "Ipswich",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r102250",
+    "r102250"
+   ],
+   [
+    [],
+    "link",
+    "Isle of Man",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r101532",
+    "r101532"
+   ],
+   [
+    [],
+    "link",
+    "Jersey",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r101567",
+    "r101567"
+   ],
+   [
+    [],
+    "link",
+    "Leeds",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r100782",
+    "r100782"
+   ],
+   [
+    [],
+    "link",
+    "Leicester",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r101980",
+    "r101980"
+   ],
+   [
+    [],
+    "link",
+    "Liverpool",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r102038",
+    "r102038"
+   ],
+   [
+    [],
+    "link",
+    "London",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r100780",
+    "r100780"
+   ],
+   [
+    [],
+    "link",
+    "Luton",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r102254",
+    "r102254"
+   ],
+   [
+    [],
+    "link",
+    "Maidstone",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r102239",
+    "r102239"
+   ],
+   [
+    [],
+    "link",
+    "Manchester",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r100781",
+    "r100781"
+   ],
+   [
+    [],
+    "link",
+    "Newbury",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r101836",
+    "r101836"
+   ],
+   [
+    [],
+    "link",
+    "Newcastle",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r100784",
+    "r100784"
+   ],
+   [
+    [],
+    "link",
+    "Northampton",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r102253",
+    "r102253"
+   ],
+   [
+    [],
+    "link",
+    "Norwich",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r101744",
+    "r101744"
+   ],
+   [
+    [],
+    "link",
+    "Nottingham",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r100787",
+    "r100787"
+   ],
+   [
+    [],
+    "link",
+    "Oxford",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r101747",
+    "r101747"
+   ],
+   [
+    [],
+    "link",
+    "Peterborough",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r102242",
+    "r102242"
+   ],
+   [
+    [],
+    "link",
+    "Plymouth",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r101750",
+    "r101750"
+   ],
+   [
+    [],
+    "link",
+    "Portsmouth-Southampton",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r100789",
+    "r100789"
+   ],
+   [
+    [],
+    "link",
+    "Sheffield",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r100790",
+    "r100790"
+   ],
+   [
+    [],
+    "link",
+    "Shetland Islands",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r101559",
+    "r101559"
+   ],
+   [
+    [],
+    "link",
+    "Southend-on-Sea",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r102251",
+    "r102251"
+   ],
+   [
+    [],
+    "link",
+    "Stockton-on-Tees",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r102237",
+    "r102237"
+   ],
+   [
+    [],
+    "link",
+    "Stoke-on-Trent",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r102243",
+    "r102243"
+   ],
+   [
+    [],
+    "link",
+    "Swansea",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r101752",
+    "r101752"
+   ],
+   [
+    [],
+    "link",
+    "Swindon",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r102248",
+    "r102248"
+   ],
+   [
+    [],
+    "link",
+    "Taunton",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r102258",
+    "r102258"
+   ],
+   [
+    [],
+    "link",
+    "Truro",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r102246",
+    "r102246"
+   ],
+   [
+    [],
+    "link",
+    "Wrexham",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r102240",
+    "r102240"
+   ],
+   [
+    [],
+    "link",
+    "York",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r101743",
+    "r101743"
    ]
-  },
-  {
-   "element": "outline",
-   "type": "link",
-   "text": "Recent Episodes",
-   "URL": "http://opml.radiotime.com/Browse.ashx?id=c459441&filter=p:topic"
-  },
-  {
-   "element": "outline",
-   "text": "Explore UK National",
-   "key": "related",
-   "children": [
-    {
-     "element": "outline",
-     "type": "link",
-     "text": "BBC",
-     "URL": "http://opml.radiotime.com/Browse.ashx?id=c467491",
-     "guide_id": "c467491"
-    },
-    {
-     "element": "outline",
-     "type": "link",
-     "text": "BFBS",
-     "URL": "http://opml.radiotime.com/Browse.ashx?id=a38328",
-     "guide_id": "a38328"
-    },
-    {
-     "element": "outline",
-     "type": "link",
-     "text": "Radio X",
-     "URL": "http://opml.radiotime.com/Browse.ashx?id=a38316",
-     "guide_id": "a38316"
-    },
-    {
-     "element": "outline",
-     "type": "link",
-     "text": "Rock Radio",
-     "URL": "http://opml.radiotime.com/Browse.ashx?id=a38248",
-     "guide_id": "a38248"
-    }
+  ],
+  "nst": 0
+ },
+ "aus": {
+  "links": [
+   [
+    [
+     "By Genre"
+    ],
+    "link",
+    "00's Music",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r101101&filter=g2754",
+    "g2754"
+   ],
+   [
+    [
+     "By Genre"
+    ],
+    "link",
+    "24/7 Podcast Streams",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r101101&filter=g3420",
+    "g3420"
+   ],
+   [
+    [
+     "By Genre"
+    ],
+    "link",
+    "80's",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r101101&filter=g42",
+    "g42"
+   ],
+   [
+    [
+     "By Genre"
+    ],
+    "link",
+    "90's",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r101101&filter=g2677",
+    "g2677"
+   ],
+   [
+    [
+     "By Genre"
+    ],
+    "link",
+    "Adult Hits",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r101101&filter=g3",
+    "g3"
+   ],
+   [
+    [
+     "By Genre"
+    ],
+    "link",
+    "African Music",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r101101&filter=g133",
+    "g133"
+   ],
+   [
+    [
+     "By Genre"
+    ],
+    "link",
+    "Christian Rock",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r101101&filter=g101",
+    "g101"
+   ],
+   [
+    [
+     "By Genre"
+    ],
+    "link",
+    "Easy Listening",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r101101&filter=g10",
+    "g10"
+   ],
+   [
+    [
+     "By Genre"
+    ],
+    "link",
+    "Educational",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r101101&filter=g28",
+    "g28"
+   ],
+   [
+    [
+     "By Genre"
+    ],
+    "link",
+    "Hip Hop Music",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r101101&filter=g128",
+    "g128"
+   ],
+   [
+    [
+     "By Genre"
+    ],
+    "link",
+    "House",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r101101&filter=g2757",
+    "g2757"
+   ],
+   [
+    [
+     "By Genre"
+    ],
+    "link",
+    "Islamic Talk",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r101101&filter=g272",
+    "g272"
+   ],
+   [
+    [
+     "By Genre"
+    ],
+    "link",
+    "Jazz",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r101101&filter=g11",
+    "g11"
+   ],
+   [
+    [
+     "By Genre"
+    ],
+    "link",
+    "Local News",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r101101&filter=g3126",
+    "g3126"
+   ],
+   [
+    [
+     "By Genre"
+    ],
+    "link",
+    "Music",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r101101&filter=g1",
+    "g1"
+   ],
+   [
+    [
+     "By Genre"
+    ],
+    "link",
+    "Music Talk",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r101101&filter=g214",
+    "g214"
+   ],
+   [
+    [
+     "By Genre"
+    ],
+    "link",
+    "Oldies Music",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r101101&filter=g16",
+    "g16"
+   ],
+   [
+    [
+     "By Genre"
+    ],
+    "link",
+    "Reggae",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r101101&filter=g85",
+    "g85"
+   ],
+   [
+    [
+     "By Genre"
+    ],
+    "link",
+    "Religion & Spirituality",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r101101&filter=g34",
+    "g34"
+   ],
+   [
+    [
+     "By Genre"
+    ],
+    "link",
+    "Soul",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r101101&filter=g18",
+    "g18"
+   ],
+   [
+    [
+     "By Genre"
+    ],
+    "link",
+    "Talk",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r101101&filter=g2",
+    "g2"
+   ],
+   [
+    [
+     "By Genre"
+    ],
+    "link",
+    "Top 40 & Pop Music",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r101101&filter=g61",
+    "g61"
+   ],
+   [
+    [
+     "By Genre"
+    ],
+    "link",
+    "Variety",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r101101&filter=g88",
+    "g88"
+   ],
+   [
+    [
+     "By Genre"
+    ],
+    "link",
+    "World Music",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r101101&filter=g22",
+    "g22"
+   ],
+   [
+    [
+     "By Genre"
+    ],
+    "link",
+    "World Talk",
+    null,
+    "http://opml.radiotime.com/Browse.ashx?id=r101101&filter=g40",
+    "g40"
    ]
-  }
- ],
- "premium": {
-  "head": {
-   "title": "Music",
-   "status": "200"
-  },
-  "body": [
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Country",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=c57940",
-    "guide_id": "c57940"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Powerhitz",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=c100035612",
-    "guide_id": "c100035612"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "World Music",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=g22",
-    "guide_id": "g22"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Top 40 & Pop Music",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=c57943",
-    "guide_id": "c57943"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Soul & R&B",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=c1367173",
-    "guide_id": "c1367173"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Rock Music",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=c57951",
-    "guide_id": "c57951"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Religious Music",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=c57950",
-    "guide_id": "c57950"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Reggae & Dancehall",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=c100000949",
-    "guide_id": "c100000949"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Latin Music",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=c100002533",
-    "guide_id": "c100002533"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Jazz",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=c57944",
-    "guide_id": "c57944"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Indie Music",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=c100000952",
-    "guide_id": "c100000952"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Holiday Music",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=c100002506",
-    "guide_id": "c100002506"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Hip Hop",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=c57942",
-    "guide_id": "c57942"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Folk",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=c100000948",
-    "guide_id": "c100000948"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Easy Listening",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=c10635888",
-    "guide_id": "c10635888"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Decades Music",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=c481372",
-    "guide_id": "c481372"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Dance & Electronic",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=c57941",
-    "guide_id": "c57941"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "College Radio",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=c100002494",
-    "guide_id": "c100002494"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Classical Music",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=c57939",
-    "guide_id": "c57939"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Children's Music",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=c530749",
-    "guide_id": "c530749"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Blues",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=c100001870",
-    "guide_id": "c100001870"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Adult Hits",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=c57935",
-    "guide_id": "c57935"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Classic Hits",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=c100001676",
-    "guide_id": "c100001676"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Boss Radio",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=c100006395",
-    "guide_id": "c100006395"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Variety",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=c100006348",
-    "guide_id": "c100006348"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Mental Health",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=c100003819",
-    "guide_id": "c100003819"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Prisa Spain (SER)",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=c100035807",
-    "guide_id": "c100035807"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "RTL Group",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=c100035795",
-    "guide_id": "c100035795"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Prisa Colombia",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=c100035787",
-    "guide_id": "c100035787"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "VRT (Belgium)",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=c100035774",
-    "guide_id": "c100035774"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "DPG Media Belgium",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=c100035771",
-    "guide_id": "c100035771"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Stereoray Mexico S.A.",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=c100035766",
-    "guide_id": "c100035766"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "RadioCorp BV",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=c100035756",
-    "guide_id": "c100035756"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Q Music Nederland",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=c100035753",
-    "guide_id": "c100035753"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Publieke Omroep",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=c100035750",
-    "guide_id": "c100035750"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Radio NRW",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=c100035735",
-    "guide_id": "c100035735"
-   },
-   {
-    "element": "outline",
-    "type": "link",
-    "text": "Grupo Radio Centro",
-    "URL": "http://opml.radiotime.com/Browse.ashx?id=c100035728",
-    "guide_id": "c100035728"
-   }
-  ]
- }
+  ],
+  "nst": 40
+ },
+ "https://de1.api.radio-browser.info/json/stations?limit=5": "[{\"changeuuid\":\"4af32abe-0c71-4ccf-94a8-62387cad17b2\",\"stationuuid\":\"ffc0d701-f43b-4232-8be6-f7ff72add8ef\",\"serveruuid\":null,\"name\":\"\\tBlasmusikradio mit Bernd\",\"url\":\"https://stream.laut.fm/blasmusik",
+ "https://all.api.radio-browser.info/json/stations?limit=5": "[{\"changeuuid\":\"4af32abe-0c71-4ccf-94a8-62387cad17b2\",\"stationuuid\":\"ffc0d701-f43b-4232-8be6-f7ff72add8ef\",\"serveruuid\":null,\"name\":\"\\tBlasmusikradio mit Bernd\",\"url\":\"https://stream.laut.fm/blasmusik",
+ "https://de2.api.radio-browser.info/json/stations/search?limit=5&hidebroken=false": "[{\"changeuuid\":\"4af32abe-0c71-4ccf-94a8-62387cad17b2\",\"stationuuid\":\"ffc0d701-f43b-4232-8be6-f7ff72add8ef\",\"serveruuid\":null,\"name\":\"\\tBlasmusikradio mit Bernd\",\"url\":\"https://stream.laut.fm/blasmusik"
 }
