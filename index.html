@@ -1977,7 +1977,7 @@ async function fxOther(sp,days){if(sp==='cricket'){const c=await fxCricket();if(
   if(TEAMP[sp]){const P=sp==='rugby'?rugLg().map(x=>'rugby/'+x):TEAMP[sp];const r=await Promise.all(P.flatMap((p,li)=>ds.map(d=>espnGet(p,d).then(j=>{if(j){ok++;return espnTeam(j,li,p)}return[]}))));ev=r.flat()}
   else{const r=await Promise.all(SOLOP[sp].map((p,li)=>espnGet(p).then(j=>{if(j){ok++;return espnSolo(sp,j,li)}return[]})));ev=r.flat()}
   if(!ok)throw new Error('espn');return ev}
-async function fxLoad(force,sp=fxSport){const key=sp==='soccer'?'fx':'fx_'+sp,k=S.country+'|'+ymd(new Date()),c0=LS.get(key,null),c=c0&&c0.k===k?c0:null,live=c&&c.ev.some(e=>e.s==='in'),age=c?Date.now()-c.at:1e12;
+async function fxLoad(force,sp=fxSport){const key=sp==='soccer'?'fx':'fx_'+sp,k=S.country+'|'+ymd(new Date())+'|n2'/* n2: full team names (8 Dec) — bump to drop saved scores */,c0=LS.get(key,null),c=c0&&c0.k===k?c0:null,live=c&&c.ev.some(e=>e.s==='in'),age=c?Date.now()-c.at:1e12;
   const need=fxDay?[0,1]:[0],have=c?c.days||[0]:[],miss=need.filter(n=>!have.includes(n)),stale=force||age>(live?120e3:600e3);
   if(c&&!stale&&(!miss.length||SOLOP[sp]))return c;if(fxBusy[sp])return fxBusy[sp];const get=stale?need:miss;
   fxBusy[sp]=(async()=>{let ev,src='ESPN';try{ev=sp==='soccer'?await fxEspn(S.country,get):await fxOther(sp,SOLOP[sp]?[0,1]:get)}catch{try{ev=sp==='soccer'?await fxDb(S.country,get):null;src='TheSportsDB'}catch{ev=null}}
