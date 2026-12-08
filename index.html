@@ -1914,7 +1914,7 @@ async function fxEspn(cc,days){const L0=fxLeagues(cc),ds=espnDates(days);let ok=
     const r=await fetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/${lg}/scoreboard?dates=${d}`,{signal:ctl.signal});clearTimeout(tm);
     if(r.status===400){ok++;return[]}if(!r.ok)return[];const j=await r.json();ok++;const ln=fxTidy(j.leagues?.[0]?.name||j.leagues?.[0]?.abbreviation||lg);
     return(j.events||[]).map(e=>{const c=e.competitions?.[0]||{},cs=c.competitors||[],h=cs.find(x=>x.homeAway==='home')||cs[0]||{},a=cs.find(x=>x.homeAway==='away')||cs[1]||{},st=e.status?.type||{};
-      return{id:e.id,t:Date.parse(e.date),h:h.team?.shortDisplayName||h.team?.displayName||'?',a:a.team?.shortDisplayName||a.team?.displayName||'?',hn:h.team?.displayName||'',an:a.team?.displayName||'',hi:h.team?.id||'',ai:a.team?.id||'',hs:h.score??'',as:a.score??'',hl:h.team?.logo||'',al:a.team?.logo||'',hc:h.team?.color||'',ac:a.team?.color||'',hb:h.team?.abbreviation||'',ab:a.team?.abbreviation||'',
+      return{id:e.id,t:Date.parse(e.date),h:fxNm(h.team)||'?',a:fxNm(a.team)||'?',hn:h.team?.displayName||'',an:a.team?.displayName||'',hi:h.team?.id||'',ai:a.team?.id||'',hs:h.score??'',as:a.score??'',hl:h.team?.logo||'',al:a.team?.logo||'',hc:h.team?.color||'',ac:a.team?.color||'',hb:h.team?.abbreviation||'',ab:a.team?.abbreviation||'',
         s:/POSTPONED|CANCELED|CANCELLED|SUSPENDED/.test(st.name||'')?'off':st.state||'pre',clk:st.state==='in'?(/HALF/.test(st.name||'')?'HT':e.status?.displayClock||''):'',lg:ln,o:li}})}catch{return[]}};
   const res=await Promise.all(L0.flatMap((lg,li)=>ds.map(d=>one(lg,li,d))));
   if(!ok)throw new Error('espn');const all=res.flat(),ids={};
@@ -1951,9 +1951,11 @@ let fxBusy={},fxDay=0,fxSport=LS.get('fxSport','');
 async function espnGet(path,d){try{const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),9000);const r=await fetch(`https://site.api.espn.com/apis/site/v2/sports/${path}/scoreboard${d?'?dates='+d:''}`,{signal:ctl.signal});clearTimeout(tm);
   if(r.status===400)return{events:[]};return r.ok?await r.json():null}catch{return null}}
 const espnState=st=>/POSTPONED|CANCELED|CANCELLED|SUSPENDED|DELAYED/.test(st?.name||'')?'off':st?.state||'pre';
+/* Team name: the short one only when it's the start of the full name (West Ham ⊂ West Ham United); nicknames like Boro, Spurs, Wolves, Man City use the full name (Daniel 8 Dec) */
+function fxNm(t){if(!t)return'';const sh=t.shortDisplayName||'',fu=t.displayName||t.name||'',k=x=>x.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]/g,'');return sh&&fu&&!k(fu).startsWith(k(sh))?fu:(sh||fu)}
 function espnTeam(j,li,path){const ln=fxTidy(j.leagues?.[0]?.name||j.leagues?.[0]?.abbreviation||path);
   return(j.events||[]).map(e=>{const c=e.competitions?.[0]||{},cs=c.competitors||[],h=cs.find(x=>x.homeAway==='home')||cs[0]||{},a=cs.find(x=>x.homeAway==='away')||cs[1]||{},st=e.status?.type||{};
-    const nm=x=>x.team?.shortDisplayName||x.team?.displayName||x.athlete?.displayName||'?';
+    const nm=x=>fxNm(x.team)||x.athlete?.displayName||'?';
     const tl=x=>x.team?.logo||x.athlete?.flag?.href||'';
     return{id:e.id,t:Date.parse(e.date),h:nm(h),a:nm(a),hs:h.score??'',as:a.score??'',hl:tl(h),al:tl(a),hc:h.team?.color||'',ac:a.team?.color||'',hb:h.team?.abbreviation||'',ab:a.team?.abbreviation||'',s:espnState(st),clk:st.state==='in'?(/HALF/.test(st.name||'')?'HT':st.shortDetail||e.status?.displayClock||''):'',lg:ln,o:li}})}
 const F1S={FP1:'Practice 1',FP2:'Practice 2',FP3:'Practice 3',Qual:'Qualifying',SS:'Sprint Shootout',SQ:'Sprint Qualifying',Sprint:'Sprint',Race:'Race'};
