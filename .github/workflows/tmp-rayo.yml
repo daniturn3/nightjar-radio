@@ -10,7 +10,7 @@ jobs:
       - run: |
           set +e
           pip install -q pycountry --break-system-packages 2>/dev/null || pip install -q pycountry
-          python3 tmpcheck/logo2.py
+          bash tmpcheck/top.sh
           git config user.name daniturn3; git config user.email daniturn3@users.noreply.github.com
-          git add tmpcheck/logo2; git commit -m "logo2 result"
+          git add tmpcheck/top; git commit -m "top result"
           for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && break; sleep 10; done
