@@ -1,0 +1,8 @@
+HTTP/2 200 
+access-control-allow-headers: origin, x-requested-with, content-type, User-Agent
+access-control-allow-methods: GET,POST
+access-control-allow-origin: *
+content-type: application/json
+date: Wed, 09 Dec 2026 22:29:45 GMT
+server: tiny-http (Rust)
+
