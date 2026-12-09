@@ -876,8 +876,8 @@ const artImg=st=>{const c=artC(st);if(!c.length&&twinBase(st.n).length>=3)c.push
 const lgo=(st,cls='lg')=>`<div class="${cls} art" style="--hue:${hueOf(st.n)}"><i class="gx"><b>${initials(st.n)}</b><em>${glyph(st)}</em></i>${artImg(st)}</div>`;
 
 /* ---------- radio directory (radio-browser.info, a free community directory) ---------- */
-const RB=['https://de1.api.radio-browser.info','https://de2.api.radio-browser.info','https://fi1.api.radio-browser.info','https://all.api.radio-browser.info'];
-let rbOk=LS.get('rbOk',0);const CACHE={};
+const RB=['https://de1.api.radio-browser.info','https://de2.api.radio-browser.info',/* fi1 dropped 9 Dec: answers [] to everything */'https://all.api.radio-browser.info'];
+let rbOk=(+LS.get('rbOk',0)||0)%RB.length;const CACHE={};
 /* Truly random stations: count how many stations match, pick exact positions with a cryptographic
    random number, and fetch just those. Every station has the same chance, big or small. */
 const RNDC={};
@@ -959,10 +959,10 @@ function rayoX(path,d){try{
   if(!name){for(let i=x.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[x[i],x[j]]=[x[j],x[i]]}x=x.slice(0,q.get('geo_lat')?8:(tag||!cc)?3:4)}else x=x.slice(0,20);
   return name?x.concat(d):d.concat(x)}catch(e){return d}}
 async function rb(path,ttl=6*36e5){if(!wxP&&/\/json\/stations\/(search|byuuid)/.test(path))await Promise.race([wxLoad(),new Promise(r=>setTimeout(r,2500))]);const key='c:'+path,hit=CACHE[key]||(()=>{try{return JSON.parse(sessionStorage.getItem('njr'+key))}catch{return null}})();
-  if(hit&&Date.now()-hit.t<ttl)return hit.d;let err;
+  if(hit&&Date.now()-hit.t<ttl&&!(Array.isArray(hit.d)&&!hit.d.length))return hit.d;let err;
   for(let k=0;k<RB.length;k++){const i=(rbOk+k)%RB.length;try{const c=new AbortController(),to=setTimeout(()=>c.abort(),8000);
       const r=await fetch(RB[i]+path,{signal:c.signal});clearTimeout(to);if(!r.ok)throw new Error(r.status);let d=webUp(noSanc(rayoX(path,await r.json())));if(!/\/byuuid/.test(path))d=dropDead(d);
-      if(i!==rbOk){rbOk=i;LS.set('rbOk',i)}CACHE[key]={t:Date.now(),d};try{sessionStorage.setItem('njr'+key,JSON.stringify(CACHE[key]))}catch{}return d}catch(e){err=e}}
+      if(i!==rbOk){rbOk=i;LS.set('rbOk',i)}if(Array.isArray(d)&&!d.length)return d;CACHE[key]={t:Date.now(),d};try{sessionStorage.setItem('njr'+key,JSON.stringify(CACHE[key]))}catch{}return d}catch(e){err=e}}
   throw err||new Error('offline')}
 /* "0R - SPA LOUNGE || Relax, Spa, Calm…" → "0R - SPA LOUNGE": cut keyword lists stuck on the end of station names. */
 const stURL=n=>{let s=String(n||'').replace(/\bhttps?:\/\/(?:www\.)?/gi,'').replace(/\bwww\.(?=[\w-]+\.)/gi,'');
@@ -1520,7 +1520,7 @@ VIEWS.home=async(el,tok)=>{const cn=(COUNTRIES.find(c=>c[0]===S.country)||[S.cou
   if(xmasOn())xcWire(tok);
   gSetup();
   if($('#hcountry'))fill('#hcountry',stations({countrycode:S.country},16),r=>cards(r,'Popular in '+cn));
-  if($('#hworld'))fill('#hworld',rb('/json/stations/topclick/80').then(d=>d.filter(good).map(mk).slice(0,8)),r=>rows(r,'Most loved worldwide'));
+  if($('#hworld'))fill('#hworld',rb('/json/stations/search?order=clickcount&reverse=true&hidebroken=true&limit=80').then(d=>d.filter(good).map(mk).slice(0,8)),r=>rows(r,'Most loved worldwide'));
   if($('#hnight'))fill('#hnight',stations({tag:['chillout','ambient','jazz','lofi'][new Date().getDate()%4]},14),r=>cards(r,'Late-night picks'))};
 let dialTag=LS.get('dialTag','chillout'),dialList=[];
 VIEWS.dial=async(el,tok)=>{window.dialSpin=null;el.innerHTML=`<div class="hero"><div class="mono">Turn the dial</div><h1>The dial<b>.</b></h1></div>
