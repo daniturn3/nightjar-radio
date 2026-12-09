@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script>/* Accessibility settings, applied before anything draws */try{if(JSON.parse(localStorage.getItem('njr_look')||'"glass"')==='glass')document.documentElement.classList.add('lk-glass');const a=JSON.parse(localStorage.getItem('njr_a11y')||'{}'),c=document.documentElement.classList;if(a.ts==='l')c.add('a-l');if(a.ts==='xl')c.add('a-xl');if(a.hc)c.add('a-hc');if(a.rm||(a.rm===undefined&&matchMedia('(prefers-reduced-motion: reduce)').matches))c.add('a-rm');if(a.big)c.add('a-big');if(a.plain)c.add('a-plain')}catch(e){}</script>
+<script>/* Accessibility settings, applied before anything draws */try{document.documentElement.classList.add('lk-glass');const a=JSON.parse(localStorage.getItem('njr_a11y')||'{}'),c=document.documentElement.classList;if(a.ts==='l')c.add('a-l');if(a.ts==='xl')c.add('a-xl');if(a.hc)c.add('a-hc');if(a.rm||(a.rm===undefined&&matchMedia('(prefers-reduced-motion: reduce)').matches))c.add('a-rm');if(a.big)c.add('a-big');if(a.plain)c.add('a-plain')}catch(e){}</script>
 
 <meta charset="utf-8">
 <base href="/nightjar-radio/">
@@ -800,7 +800,7 @@ html.lk-glass .fxtabs button.on{border-color:rgba(45,212,191,.6);background:rgba
 html.lk-glass .fxcard{border:1px solid rgba(45,212,191,.55);box-shadow:inset 0 1px 0 rgba(200,255,245,.18),0 0 26px -4px rgba(45,212,191,.32),0 14px 30px -16px #000}
 html.lk-glass .fxgo{border:1px solid rgba(255,255,255,.2);background:rgba(10,14,22,.7);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 html.lk-glass .fxgo::after{content:'';width:30px;height:12px;margin-left:4px;background:#2dd4bf;opacity:.8;-webkit-mask:repeating-linear-gradient(90deg,#000 0 2px,transparent 2px 4px);mask:repeating-linear-gradient(90deg,#000 0 2px,transparent 2px 4px);clip-path:polygon(0 40%,15% 20%,30% 60%,45% 0,60% 70%,75% 25%,90% 55%,100% 40%,100% 100%,0 100%)}
-html.lk-glass .spnote{padding:10px 14px;border-radius:14px;background:rgba(245,185,90,.08);border:1px solid rgba(245,185,90,.35);color:#ecd6aa;box-shadow:none}
+html.lk-glass .spnote.spnote{padding:10px 14px;border-radius:14px;background:rgba(245,185,90,.08);border:1px solid rgba(245,185,90,.35);color:#ecd6aa;box-shadow:none}
 html.lk-glass .sbk{border:1.5px solid color-mix(in srgb,var(--sed,#ef5a4c) 60%,#ef5a4c);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 0 24px -4px rgba(239,90,76,.35),0 0 46px -12px rgba(139,92,246,.4),0 20px 40px -20px #000}
 html.lk-glass .hcard{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(18,24,36,.82) 20%,rgba(12,17,26,.9));border:1px solid color-mix(in srgb,var(--a) 55%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 0 26px -6px color-mix(in srgb,var(--a) 45%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 html.lk-glass .row{margin:6px 0;padding:9px 10px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.09)}
@@ -808,7 +808,7 @@ html.lk-glass #tabs button.on::before{content:'';position:absolute;top:0;left:28
 /* Glass look · Sport cards as wide glass banners (Daniel 9 Dec: "the cards look nothing alike"): text left, picture right with a fade */
 html.lk-glass .sbk{min-height:0;padding:14px 16px 14px;border-radius:20px;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(14,19,30,.94) 30%)}
 html.lk-glass .sbk .scn{left:auto;right:0;width:58%;background:var(--sbg);-webkit-mask:linear-gradient(90deg,transparent,#000 38%);mask:linear-gradient(90deg,transparent,#000 38%)}
-html.lk-glass .sbk .sey{align-self:flex-start;max-width:58%;padding:3px 9px;border-radius:99px;border:1px solid rgba(245,185,90,.55);background:rgba(245,185,90,.1);color:#f7c978;font-size:9.5px;letter-spacing:.1em}
+html.lk-glass .sbk .sey{align-self:flex-start;max-width:78%;padding:3px 9px;border-radius:99px;border:1px solid rgba(245,185,90,.55);background:rgba(245,185,90,.1);color:#f7c978;font-size:9.5px;letter-spacing:.1em}
 html.lk-glass .sbk h3{margin:8px 0 0;max-width:56%;font:700 21px/1.15 'Space Grotesk',system-ui,sans-serif;letter-spacing:-.01em;color:#fff;text-shadow:none}
 html.lk-glass .sbk p{margin:4px 0 0;max-width:54%;font-size:12.5px;line-height:1.35;font-weight:400;color:#b4bdcc}
 html.lk-glass .sbk .sgap{min-height:12px}
@@ -859,6 +859,51 @@ html.lk-glass{--serif:'Space Grotesk',system-ui,sans-serif}
 html.lk-glass :is(h1,h2,h3,h4,.sh h2,#sheet h3){font-style:normal}
 html.lk-glass :is(h2,h3,h4){font-weight:700;letter-spacing:-.01em}
 html.lk-glass :is(.sbn,.dialcard,.sempty,.alarm,.recap,.empty) :is(b,strong,em,h3,h4,p:first-child){font-style:normal}
+/* Mockup redesign (Daniel 9 Dec, "every page"): dense dark-glass layout, neon gradient rims, full-width dock */
+.rwv,.rhp{display:none}
+html.lk-glass body{font-size:14px}
+html.lk-glass header{padding:10px 18px}
+html.lk-glass .brand span{font:700 17px 'Space Grotesk',system-ui,sans-serif;letter-spacing:-.01em}
+html.lk-glass .brand span em{font-style:normal;color:inherit}
+html.lk-glass .brand img{width:26px;height:26px}
+html.lk-glass .ib{width:38px;height:38px}
+html.lk-glass .hero{padding:12px 2px 2px}
+html.lk-glass .hero .mono{font-size:10px;letter-spacing:.18em}
+html.lk-glass .hero h1{font-size:34px}
+html.lk-glass :is(.fxch h2,.sh h2,.sec h2){font-size:16px}
+html.lk-glass .sh p{font-size:12px}
+html.lk-glass .sec{margin:18px 0 6px}
+html.lk-glass .hico{width:28px;height:28px;font-size:15px;border-radius:9px}
+html.lk-glass .hcard .sh p{padding-left:38px}
+html.lk-glass .hcard{padding:14px 12px 10px;border-radius:20px;border:1.2px solid transparent;background:linear-gradient(180deg,rgba(24,31,46,.94),rgba(11,15,24,.96)) padding-box,linear-gradient(135deg,var(--a),color-mix(in srgb,var(--b) 60%,#8b5cf6) 55%,var(--a)) border-box;box-shadow:0 0 24px -8px color-mix(in srgb,var(--a) 60%,transparent),0 18px 36px -22px #000}
+html.lk-glass .row{min-height:52px;margin:6px 0;padding:6px 8px 6px 8px;gap:10px;border-radius:12px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08)}
+html.lk-glass .row.now{border-color:rgba(245,185,90,.45);background:rgba(245,185,90,.06)}
+html.lk-glass .row .lg{width:34px;height:34px;border-radius:8px}
+html.lk-glass .row b{font-size:13.5px;font-weight:600}
+html.lk-glass .row span{font-size:11px}
+html.lk-glass .row .ib.st{width:32px;height:32px}
+html.lk-glass .row .ib.st svg{width:18px;height:18px}
+html.lk-glass .row .ib.st.on{color:#f5b95a}
+html.lk-glass .rhp{display:grid;place-items:center;flex:none;width:24px;color:#9aa6b8}
+html.lk-glass .row.now .rwv{display:block;flex:none;width:28px;height:14px;background:#2dd4bf;-webkit-mask:repeating-linear-gradient(90deg,#000 0 2px,transparent 2px 4px);mask:repeating-linear-gradient(90deg,#000 0 2px,transparent 2px 4px);clip-path:polygon(0 45%,12% 20%,25% 60%,38% 0,50% 70%,62% 15%,75% 55%,88% 30%,100% 45%,100% 55%,88% 70%,75% 45%,62% 85%,50% 30%,38% 100%,25% 40%,12% 80%,0 55%)}
+html.lk-glass .sbk{border:1.5px solid transparent!important;background:linear-gradient(180deg,rgba(26,33,50,.96),rgba(12,16,26,.97)) padding-box,linear-gradient(100deg,#ec4899,#f59e0b 45%,var(--sed,#8b5cf6)) border-box!important}
+html.lk-glass .sbk h3{font-size:19px}
+html.lk-glass .sbk .sbtn{background:linear-gradient(90deg,#8b5cf6,#ec4899);color:#fff;border-color:rgba(255,255,255,.2);box-shadow:0 0 18px -4px rgba(236,72,153,.6)}
+html.lk-glass .sbk .sbtn.sec{background:rgba(255,255,255,.08);box-shadow:none}
+html.lk-glass .sbk.sm .sbtn,html.lk-glass .sbk .sbtn+.sbtn:not(.sec){background:linear-gradient(90deg,#2563eb,#38bdf8);box-shadow:0 0 18px -4px rgba(56,189,248,.6)}
+html.lk-glass .fxcard{width:min(460px,calc(100vw - 36px));padding:10px 12px;border:1.2px solid transparent;background:linear-gradient(#0e131e,#0e131e) padding-box,linear-gradient(135deg,#2dd4bf,#22c55e 50%,#2dd4bf) border-box}
+html.lk-glass .fxtm span{font-size:14px}
+html.lk-glass .fxtm b{font-size:17px}
+html.lk-glass .fxcs{font-size:12px}
+html.lk-glass :is(.sbn,.pre,.dialcard,.alarm,.recap,.sempty,.empty,.nearask){border:1.2px solid transparent;background:linear-gradient(180deg,rgba(24,31,46,.94),rgba(11,15,24,.96)) padding-box,linear-gradient(135deg,rgba(139,92,246,.8),rgba(45,212,191,.6)) border-box}
+html.lk-glass .pre{min-height:86px}
+html.lk-glass .card b{font-size:12.5px}
+@media (max-width:767px){
+html.lk-glass #tabs{left:0;right:0;bottom:0;max-width:none;border-radius:0;border-width:1px 0 0;padding:4px 6px calc(4px + env(safe-area-inset-bottom));background:rgba(10,15,24,.95)}
+html.lk-glass #tabs button{border-radius:12px}
+html.lk-glass #tabs button.on{background:transparent}
+html.lk-glass #mini{bottom:calc(70px + env(safe-area-inset-bottom))}
+}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){html.lk-glass :is(.pre,.sotd,.sbn,.chip,.pill,.sbar,#tabs,#mini,#sheet){background:#121824}}
 </style>
 </head>
@@ -1421,7 +1466,7 @@ const skCards=()=>`<div class="hs">${Array.from({length:4},()=>'<div class="sk" 
 const L={};let lid=0;function reg(arr,name){const k='l'+(++lid);L[k]={arr,name};return k}
 /* Screen readers / keyboards: each station is a labelled button ("Play BBC Radio 2, United Kingdom"), each star names its station. */
 const stLab=st=>esc(st.n+(st.c?', '+st.c:'')),favLab=st=>esc((isFav(st)?'Remove '+st.n+' from favourites':'Add '+st.n+' to favourites'));
-const rowH=(st,k,i)=>`<div class="row${cur?.u===st.u?' now':''}" data-st="${k}" data-i="${i}" role="button" tabindex="0" aria-label="Play ${stLab(st)}">${lgo(st)}<div class="meta"><b>${esc(st.n)}</b><span>${L[k]?.near&&st.km!=null?`${st.km<1?'Under 1':Math.round(st.km)} km away · `:flag(st.cc)+' '}${esc([L[k]?.near?'':st.c,...st.tags.slice(0,2)].filter(Boolean).join(' · '))}</span></div><button class="ib st${isFav(st)?' on':''}" data-fav="${k}" data-i="${i}" aria-label="${favLab(st)}" aria-pressed="${isFav(st)}">${isFav(st)?icf('star'):ic('star')}</button></div>`;
+const rowH=(st,k,i)=>`<div class="row${cur?.u===st.u?' now':''}" data-st="${k}" data-i="${i}" role="button" tabindex="0" aria-label="Play ${stLab(st)}">${lgo(st)}<div class="meta"><b>${esc(st.n)}</b><span>${L[k]?.near&&st.km!=null?`${st.km<1?'Under 1':Math.round(st.km)} km away · `:flag(st.cc)+' '}${esc([L[k]?.near?'':st.c,...st.tags.slice(0,2)].filter(Boolean).join(' · '))}</span></div><i class="rwv" aria-hidden="true"></i><button class="ib st${isFav(st)?' on':''}" data-fav="${k}" data-i="${i}" aria-label="${favLab(st)}" aria-pressed="${isFav(st)}">${isFav(st)?icf('star'):ic('star')}</button><i class="rhp" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/></svg></i></div>`;
 const cardH=(st,k,i)=>`<div class="card" data-st="${k}" data-i="${i}" role="button" tabindex="0" aria-label="Play ${stLab(st)}">${lgo(st)}<b>${esc(st.n)}</b><span>${flag(st.cc)} ${esc(st.tags[0]||st.c||'')}</span></div>`;
 const rows=(arr,name,near)=>{const k=reg(arr,name);if(near)L[k].near=1;return arr.map((s,i)=>rowH(s,k,i)).join('')};
 const cards=(arr,name)=>{const k=reg(arr,name);return`<div class="hs">${arr.map((s,i)=>cardH(s,k,i)).join('')}</div>`};
@@ -2732,7 +2777,7 @@ function settings(){const ago=S.lastBackup?Math.floor((Date.now()-S.lastBackup)/
   sheet(`<h3>Settings</h3>
   <button class="mi" id="s_a11y" style="margin:0 0 6px"><span class="a11yi" aria-hidden="true"><svg viewBox='0 0 24 24' width='70%' height='70%' fill='none' stroke='currentColor' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='4.5' r='1.6'/><path d='M5 8.5l7 1.5 7-1.5'/><path d='M12 10v5'/><path d='M8.5 21l3.5-6 3.5 6'/></svg></span> <span style="flex:1;text-align:left">Accessibility <span class="dim" style="font-size:12px;display:block">Text size, contrast, bigger buttons, less motion</span></span><span class="dim">›</span></button>
   <label class="mono" style="display:block;margin:6px 0">Home country</label><select class="sel" id="s_cc">${(COUNTRIES.some(c=>c[0]===S.country)?COUNTRIES:[[S.country,cName(S.country)],...COUNTRIES]).map(([c,n])=>`<option value="${c}" ${c===S.country?'selected':''}>${flag(c)} ${n}</option>`).join('')}</select>
-  <label class="mono" style="display:block;margin:16px 0 6px">Look</label><select class="sel" id="s_look"><option value="classic" ${LS.get('look','glass')!=='glass'?'selected':''}>Classic</option><option value="glass" ${LS.get('look','glass')==='glass'?'selected':''}>Glass &amp; waveform</option></select><label class="mono" style="display:block;margin:16px 0 6px">Seasonal themes</label><select class="sel" id="s_th"><option value="auto" ${S.theme==='auto'?'selected':''}>Automatic — UK calendar</option><option value="off" ${S.theme==='off'?'selected':''}>Off</option>${Object.entries(THEMES).map(([k,t])=>`<option value="${k}" ${S.theme===k?'selected':''}>Preview: ${t.name}</option>`).join('')}</select>
+  <label class="mono" style="display:block;margin:16px 0 6px">Seasonal themes</label><select class="sel" id="s_th"><option value="auto" ${S.theme==='auto'?'selected':''}>Automatic — UK calendar</option><option value="off" ${S.theme==='off'?'selected':''}>Off</option>${Object.entries(THEMES).map(([k,t])=>`<option value="${k}" ${S.theme===k?'selected':''}>Preview: ${t.name}</option>`).join('')}</select>
   <label class="mono" style="display:block;margin:16px 0 6px">Your birthday (optional)</label><div style="display:flex;gap:8px;align-items:center"><input type="date" class="sel" id="s_bday" style="flex:1;color-scheme:dark" value="${S.bday?'2000-'+S.bday:''}">${S.bday?'<button class="pill" id="s_bdx">Clear</button>':''}</div><p class="dim" style="font-size:12px;margin:6px 0 0">Get a little celebration on the day. Only the day and month are kept, on this phone.</p>
   <label class="mono" style="display:block;margin:16px 0 6px">Bedtime sleep timer</label><select class="sel" id="s_bed">${[15,30,45,60,90].map(m=>`<option value="${m}" ${S.bedMin===m?'selected':''}>${m} minutes</option>`).join('')}</select>
   <label class="mono" style="display:block;margin:16px 0 6px">Data</label>
@@ -2776,7 +2821,7 @@ function settings(){const ago=S.lastBackup?Math.floor((Date.now()-S.lastBackup)/
   $$('[data-chan]').forEach(b=>b.onclick=()=>{const c=b.dataset.chan;if(c===chan())return;LS.set('chan',c);LS.set('updChk',0);$$('[data-chan]').forEach(x=>x.classList.toggle('on',x===b));$('#chtxt').textContent=c==='beta'?'You get new versions as soon as they’re released. They may have the odd bug.':'Tried and tested: new versions arrive once they’ve been through beta.';$('#s_ver').textContent=verLabel();
     toast(c==='beta'?'⚡ Beta on — checking for the newest version…':'🛡️ Stable — you’ll move over when Stable reaches your version',3500);if(c==='beta')checkUpdate(true);setTimeout(njrRoute,1600)});
   $('#s_bug').onclick=()=>fbSheet();
-  $('#s_look').onchange=e=>{LS.set('look',e.target.value);document.documentElement.classList.toggle('lk-glass',e.target.value==='glass');toast(e.target.value==='glass'?'✨ Glass look on':'Classic look back')};$('#s_bk').onclick=backup;$('#s_sync').onclick=()=>syncSend();$('#s_rcv').onclick=()=>syncAsk();$('#s_bday').onchange=e=>{const v=e.target.value;if(!v&&S.bday){e.target.value='2000-'+S.bday;return}S.bday=v?v.slice(5):'';LS.set('bday',S.bday);toast(S.bday?'🎂 Birthday saved':'Birthday cleared');applyTheme();if(view==='home')render()};if($('#s_bdx'))$('#s_bdx').onclick=()=>{S.bday='';LS.set('bday','');closeSheet();toast('Birthday cleared');applyTheme()};$('#s_th').onchange=e=>{S.theme=e.target.value;LS.set('theme',S.theme);applyTheme();if(view==='home')render()};$('#s_fx').onchange=e=>{S.sfx=e.target.checked;LS.set('sfx',S.sfx)};$('#s_share').onclick=async()=>{const u='https://radio.churr.co.uk/get/',t='Nightjar Radio — free live radio from around the world. Get it here: '+u;if(NAT)return NAT.share('Share Nightjar Radio',t);try{await navigator.share({title:'Nightjar Radio',text:t})}catch{try{await navigator.clipboard.writeText(u);toast('Link copied')}catch{}}};$('#s_bed').onchange=e=>{S.bedMin=+e.target.value;LS.set('bedMin',S.bedMin)};$('#s_tour').onclick=()=>{closeSheet();setTimeout(tour,400)};$('#s_new').onclick=()=>{closeSheet();setTimeout(()=>whatsNew(true),400)};if($('#s_upd'))$('#s_upd').onclick=()=>checkUpdate(true);if($('#s_geo'))$('#s_geo').onclick=()=>{S.geo=null;save('geo');closeSheet();toast('Location forgotten');if(view==='home')render()};$('#s_rs').onclick=()=>$('#s_file').click();
+  $('#s_bk').onclick=backup;$('#s_sync').onclick=()=>syncSend();$('#s_rcv').onclick=()=>syncAsk();$('#s_bday').onchange=e=>{const v=e.target.value;if(!v&&S.bday){e.target.value='2000-'+S.bday;return}S.bday=v?v.slice(5):'';LS.set('bday',S.bday);toast(S.bday?'🎂 Birthday saved':'Birthday cleared');applyTheme();if(view==='home')render()};if($('#s_bdx'))$('#s_bdx').onclick=()=>{S.bday='';LS.set('bday','');closeSheet();toast('Birthday cleared');applyTheme()};$('#s_th').onchange=e=>{S.theme=e.target.value;LS.set('theme',S.theme);applyTheme();if(view==='home')render()};$('#s_fx').onchange=e=>{S.sfx=e.target.checked;LS.set('sfx',S.sfx)};$('#s_share').onclick=async()=>{const u='https://radio.churr.co.uk/get/',t='Nightjar Radio — free live radio from around the world. Get it here: '+u;if(NAT)return NAT.share('Share Nightjar Radio',t);try{await navigator.share({title:'Nightjar Radio',text:t})}catch{try{await navigator.clipboard.writeText(u);toast('Link copied')}catch{}}};$('#s_bed').onchange=e=>{S.bedMin=+e.target.value;LS.set('bedMin',S.bedMin)};$('#s_tour').onclick=()=>{closeSheet();setTimeout(tour,400)};$('#s_new').onclick=()=>{closeSheet();setTimeout(()=>whatsNew(true),400)};if($('#s_upd'))$('#s_upd').onclick=()=>checkUpdate(true);if($('#s_geo'))$('#s_geo').onclick=()=>{S.geo=null;save('geo');closeSheet();toast('Location forgotten');if(view==='home')render()};$('#s_rs').onclick=()=>$('#s_file').click();
   $('#s_file').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(d.app!=='nightjar-radio')throw 0;Object.keys(localStorage).filter(k=>k.startsWith('njr_')).forEach(k=>localStorage.removeItem(k));Object.entries(d.all).forEach(([k,v])=>localStorage.setItem(k,v));toast('Restored — reloading');setTimeout(()=>location.reload(),700)}catch{toast('That isn’t a Nightjar Radio backup')}}}
 /* ---- Receive from another device: presets, favourites and settings arrive in the link after #sync=
    (after the #, so they never reach any server). This device looks the stations up itself. ---- */
