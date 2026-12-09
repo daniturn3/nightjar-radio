@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script>/* Accessibility settings, applied before anything draws */try{document.documentElement.classList.add('lk-glass');const a=JSON.parse(localStorage.getItem('njr_a11y')||'{}'),c=document.documentElement.classList;if(a.ts==='l')c.add('a-l');if(a.ts==='xl')c.add('a-xl');if(a.hc)c.add('a-hc');if(a.rm||(a.rm===undefined&&matchMedia('(prefers-reduced-motion: reduce)').matches))c.add('a-rm');if(a.big)c.add('a-big');if(a.plain)c.add('a-plain')}catch(e){}</script>
+<script>/* Accessibility settings, applied before anything draws */try{const a=JSON.parse(localStorage.getItem('njr_a11y')||'{}'),c=document.documentElement.classList;if(a.ts==='l')c.add('a-l');if(a.ts==='xl')c.add('a-xl');if(a.hc)c.add('a-hc');if(a.rm||(a.rm===undefined&&matchMedia('(prefers-reduced-motion: reduce)').matches))c.add('a-rm');if(a.big)c.add('a-big');if(a.plain)c.add('a-plain')}catch(e){}</script>
 
 <meta charset="utf-8">
 <base href="/nightjar-radio/">
@@ -773,138 +773,6 @@ span.hsw{display:inline-block}.hsw input:focus-visible+i{outline:3px solid #9cc0
 .a11yrows .drow{min-height:48px;cursor:pointer;-webkit-tap-highlight-color:transparent}.a11yrows .drow span[id]{font-size:13px}.a11yrows .hsw{width:52px;height:30px}
 .a11yrows .hsw i{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.45)}.a11yrows .hsw i::after{width:24px;height:24px}.a11yrows .hsw input:checked+i::after{left:25px}
 html.a-big .a11yrows .hsw i::after{width:26px;height:26px}html.a-big .a11yrows .hsw input:checked+i::after{left:27px}
-/* Look: "Glass & waveform" (Daniel 9 Dec, Test): opt-in via Settings → Look (LS look='glass' → html.lk-glass, set in the head script). Seasonal themes still set --acc/--acc2/--cor on top. */
-html.lk-glass{--bg:#080c12;--bg2:#0e131c;--card:rgba(18,24,36,.78);--line:rgba(255,255,255,.12);--cream:#f4f6fa;--mut:#9aa6b8;--acc:#f5b95a;--acc2:#ffd58a;--cor:#ef5a4c;--gv:#8b5cf6;--gt:#2dd4bf;--glass:rgba(18,24,36,.78);--ghi:inset 0 1px 0 rgba(255,255,255,.09)}
-html.lk-glass,html.lk-glass body{background:#080c12}
-html.lk-glass .a1{--c:#14383b;opacity:.9;top:-20vh;left:-25vw;right:auto}
-html.lk-glass .a2{--c:#2a1738;opacity:.95;top:15vh;left:auto;right:-30vw}
-html.lk-glass .a3{--c:#382210;opacity:.85;bottom:-20vh;right:auto;left:10vw}
-html.lk-glass .a4{opacity:0}
-html.lk-glass :is(.pre,.sotd,.sbn,.dialcard,.alarm,.recap,.spnote,.dbox,.fx,.nearask,.sempty,.alrep,.chip,.pill,.sbar,select.sel,.npx button){background:var(--glass);border-color:var(--line);box-shadow:var(--ghi),0 12px 32px -14px rgba(0,0,0,.6);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
-html.lk-glass :is(.sbk,.bigev,.vc){box-shadow:var(--ghi),0 0 26px -4px rgba(239,90,76,.28),0 20px 44px -20px #000;border-color:rgba(245,185,90,.4)}
-html.lk-glass :is(.evsm,.sempty){border-color:rgba(139,92,246,.45);box-shadow:var(--ghi),0 0 24px -4px rgba(139,92,246,.25)}
-html.lk-glass :is(.fxcard,.fx,.dialcard,.dbox){border-color:rgba(45,212,191,.4);box-shadow:var(--ghi),0 0 24px -6px rgba(45,212,191,.22)}
-html.lk-glass .sbar:focus-within{border-color:rgba(139,92,246,.6);box-shadow:var(--ghi),0 0 22px -4px rgba(139,92,246,.35)}
-html.lk-glass :is(#tabs,#mini){background:rgba(12,17,26,.92);border-color:rgba(255,255,255,.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 18px 40px -16px #000;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
-html.lk-glass #tabs button.on{color:var(--acc);background:rgba(245,185,90,.1);text-shadow:0 0 14px rgba(245,185,90,.45)}
-html.lk-glass #tabs button.on::after{background:var(--acc);box-shadow:0 0 10px var(--acc)}
-html.lk-glass #sheet{background:rgba(14,19,28,.94);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
-html.lk-glass :is(.xcd,.freq,.fxcard,#scd,#nycd,.sbxcd,.fxpl){font-variant-numeric:tabular-nums}
-/* Glass look · Sport tab (Daniel 9 Dec mockup): gradient title + waveform rule, glowing score/event/station panels, gold dock bar */
-html.lk-glass .hero h1{display:flex;align-items:center;gap:0;background:linear-gradient(90deg,#f5a3e6,#b39dff 70%);-webkit-background-clip:text;background-clip:text;color:transparent}
-html.lk-glass .hero h1 b{color:#f5a3e6}
-html.lk-glass .hero h1::after{content:'';flex:1;min-width:60px;max-width:none;width:auto;height:26px;margin:0 0 0 16px;background:linear-gradient(90deg,rgba(45,212,191,.15),#2dd4bf 70%,rgba(45,212,191,.4));clip-path:polygon(0 48%,62% 48%,64% 30%,66% 70%,68% 10%,70% 85%,72% 20%,74% 95%,76% 0,78% 80%,80% 15%,82% 90%,84% 25%,86% 75%,88% 35%,90% 65%,92% 42%,94% 58%,100% 48%,100% 52%,94% 62%,92% 58%,90% 52%,0 52%);-webkit-mask:none;mask:none;filter:drop-shadow(0 0 6px rgba(45,212,191,.6))}
-html.lk-glass .fxlv{background:rgba(239,90,76,.12);border:1px solid rgba(239,90,76,.55);color:#ff8a7e;box-shadow:0 0 12px -2px rgba(239,90,76,.45)}
-html.lk-glass .fxtabs button{border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04)}
-html.lk-glass .fxtabs button.on{border-color:rgba(45,212,191,.6);background:rgba(45,212,191,.14);color:#7ff0dc;box-shadow:0 0 12px -3px rgba(45,212,191,.5)}
-html.lk-glass .fxcard{border:1px solid rgba(45,212,191,.55);box-shadow:inset 0 1px 0 rgba(200,255,245,.18),0 0 26px -4px rgba(45,212,191,.32),0 14px 30px -16px #000}
-html.lk-glass .fxgo{border:1px solid rgba(255,255,255,.2);background:rgba(10,14,22,.7);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-html.lk-glass .fxgo::after{content:'';width:30px;height:12px;margin-left:4px;background:#2dd4bf;opacity:.8;-webkit-mask:repeating-linear-gradient(90deg,#000 0 2px,transparent 2px 4px);mask:repeating-linear-gradient(90deg,#000 0 2px,transparent 2px 4px);clip-path:polygon(0 40%,15% 20%,30% 60%,45% 0,60% 70%,75% 25%,90% 55%,100% 40%,100% 100%,0 100%)}
-html.lk-glass .spnote.spnote{padding:10px 14px;border-radius:14px;background:rgba(245,185,90,.08);border:1px solid rgba(245,185,90,.35);color:#ecd6aa;box-shadow:none}
-html.lk-glass .sbk{border:1.5px solid color-mix(in srgb,var(--sed,#ef5a4c) 60%,#ef5a4c);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 0 24px -4px rgba(239,90,76,.35),0 0 46px -12px rgba(139,92,246,.4),0 20px 40px -20px #000}
-html.lk-glass .hcard{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(18,24,36,.82) 20%,rgba(12,17,26,.9));border:1px solid color-mix(in srgb,var(--a) 55%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 0 26px -6px color-mix(in srgb,var(--a) 45%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
-html.lk-glass .row{margin:6px 0;padding:9px 10px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.09)}
-html.lk-glass #tabs button.on::before{content:'';position:absolute;top:0;left:28%;right:28%;height:2px;border-radius:2px;background:var(--acc);box-shadow:0 0 10px var(--acc)}
-/* Glass look · Sport cards as wide glass banners (Daniel 9 Dec: "the cards look nothing alike"): text left, picture right with a fade */
-html.lk-glass .sbk{min-height:0;padding:14px 16px 14px;border-radius:20px;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(14,19,30,.94) 30%)}
-html.lk-glass .sbk .scn{left:auto;right:0;width:58%;background:var(--sbg);-webkit-mask:linear-gradient(90deg,transparent,#000 38%);mask:linear-gradient(90deg,transparent,#000 38%)}
-html.lk-glass .sbk .sey{align-self:flex-start;max-width:78%;padding:3px 9px;border-radius:99px;border:1px solid rgba(245,185,90,.55);background:rgba(245,185,90,.1);color:#f7c978;font-size:9.5px;letter-spacing:.1em}
-html.lk-glass .sbk h3{margin:8px 0 0;max-width:56%;font:700 21px/1.15 'Space Grotesk',system-ui,sans-serif;letter-spacing:-.01em;color:#fff;text-shadow:none}
-html.lk-glass .sbk p{margin:4px 0 0;max-width:54%;font-size:12.5px;line-height:1.35;font-weight:400;color:#b4bdcc}
-html.lk-glass .sbk .sgap{min-height:12px}
-html.lk-glass .sbk .sbrow{justify-content:flex-start;flex-wrap:wrap;max-width:62%}
-html.lk-glass .sbk .sbtn{flex:0 0 auto!important;width:auto;min-height:38px;padding:0 14px;border-radius:99px;font-size:13.5px;gap:7px;background:var(--sbb);border:1px solid rgba(255,255,255,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 0 18px -4px var(--sbb)}
-html.lk-glass .sbk .sbtn.sec{background:rgba(255,255,255,.08);box-shadow:none}
-html.lk-glass .sbk .sbtn i{width:auto;height:auto;background:none;box-shadow:none}
-html.lk-glass .fxcard{width:min(420px,calc(100vw - 44px));padding:12px 14px;border-radius:20px;gap:6px;background:#0e131e}
-html.lk-glass .fxcard>.fxsh{background:linear-gradient(90deg,rgba(14,19,30,.97),rgba(14,19,30,.9) 42%,rgba(14,19,30,.15) 72%,transparent)}
-html.lk-glass .fxcard.pic :is(.fxct,.fxtm,.fxres,.fxgo){max-width:68%}
-html.lk-glass .fxtm span{overflow-wrap:normal;word-break:normal}
-html.lk-glass .fxtm b{white-space:nowrap}
-html.lk-glass .fxct .fxcomp{font:600 10.5px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#9aa6b8}
-html.lk-glass .fxpl{border:1px solid rgba(45,212,191,.5);background:rgba(45,212,191,.12)!important;color:#7ff0dc}
-html.lk-glass .fxpl.lv{border-color:rgba(239,90,76,.55);background:rgba(239,90,76,.15)!important;color:#ff9b8f}
-html.lk-glass .fxtm span{font-size:15px}
-html.lk-glass .fxtm b{font:700 19px/1 'Space Grotesk',system-ui,sans-serif;color:#fff;font-variant-numeric:tabular-nums}
-html.lk-glass .fxbd{width:24px;height:24px;border-radius:7px}
-html.lk-glass :is(.fxch h2,.sh h2,.sec h2){font:700 18px/1.2 'Space Grotesk',system-ui,sans-serif;letter-spacing:-.01em}
-html.lk-glass .hcard .hico{width:30px;height:30px;font-size:16px}
-html.lk-glass .hcard .sh p{padding-left:40px}
-html.lk-glass .row{padding:7px 10px;gap:10px}
-html.lk-glass .row .lg{width:36px;height:36px;border-radius:9px}
-html.lk-glass .row b{font-size:14px}
-html.lk-glass .row span{font-size:11.5px}
-html.lk-glass .fxgo{min-height:32px;font-size:13px;border-radius:99px}
-/* Glass look everywhere (Daniel 9 Dec: "like this on everything"): sans-bold gradient page titles, boxed rows, glass tiles, sheets, player */
-html.lk-glass .hero h1{font:700 clamp(36px,10vw,48px)/1.05 'Space Grotesk',system-ui,sans-serif;letter-spacing:-.03em;font-style:normal}
-html.lk-glass .hero h1 b{font-style:normal}
-html.lk-glass.a-rm .hero h1::after,html.lk-glass body.calm .hero h1::after{filter:none}
-html.lk-glass .hero .mono{color:#7f8aa0}
-html.lk-glass .row{border-radius:14px;padding:7px 10px;gap:10px}
-html.lk-glass .row.on,html.lk-glass .row[aria-current]{border-color:rgba(245,185,90,.5);box-shadow:0 0 16px -6px rgba(245,185,90,.5)}
-html.lk-glass .card .lg,html.lk-glass .card>div:first-child{border-radius:16px;box-shadow:0 0 0 1px rgba(255,255,255,.1),0 10px 24px -12px #000}
-html.lk-glass .pre{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(18,24,36,.85) 40%);border-color:rgba(45,212,191,.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 0 18px -8px rgba(45,212,191,.4)}
-html.lk-glass .sbn{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(18,24,36,.86) 30%);border:1px solid rgba(139,92,246,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 0 26px -6px rgba(139,92,246,.35)}
-html.lk-glass .sbk{border:1.5px solid color-mix(in srgb,var(--sed,#ef5a4c) 55%,#ef5a4c)}
-html.lk-glass .sbk .sbxcd{max-width:100%}
-html.lk-glass .sbk .sbxcd span{background:rgba(10,14,22,.72);border:1px solid rgba(255,255,255,.14);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-html.lk-glass .sbk .sloc{max-width:100%}
-html.lk-glass .chip.on,html.lk-glass .pill.on,html.lk-glass .seg .on{border-color:rgba(45,212,191,.6);background:rgba(45,212,191,.14);color:#7ff0dc}
-html.lk-glass .hico{border-radius:10px;box-shadow:0 0 14px -2px color-mix(in srgb,var(--a) 60%,transparent)}
-html.lk-glass .hcard::after{opacity:.5}
-html.lk-glass #sheet{border-top:1px solid rgba(255,255,255,.14);box-shadow:0 -10px 40px -10px #000,0 -1px 30px -12px rgba(139,92,246,.5)}
-html.lk-glass #sheet h3{font:700 20px/1.2 'Space Grotesk',system-ui,sans-serif;font-style:normal}
-html.lk-glass #np{background:radial-gradient(90% 50% at 15% 10%,rgba(20,56,59,.7),transparent 60%),radial-gradient(80% 50% at 90% 40%,rgba(42,23,56,.75),transparent 60%),radial-gradient(90% 50% at 50% 100%,rgba(56,34,16,.6),transparent 60%),#080c12}
-html.lk-glass{--serif:'Space Grotesk',system-ui,sans-serif}
-html.lk-glass :is(h1,h2,h3,h4,.sh h2,#sheet h3){font-style:normal}
-html.lk-glass :is(h2,h3,h4){font-weight:700;letter-spacing:-.01em}
-html.lk-glass :is(.sbn,.dialcard,.sempty,.alarm,.recap,.empty) :is(b,strong,em,h3,h4,p:first-child){font-style:normal}
-/* Mockup redesign (Daniel 9 Dec, "every page"): dense dark-glass layout, neon gradient rims, full-width dock */
-.rwv,.rhp{display:none}
-html.lk-glass body{font-size:14px}
-html.lk-glass header{padding:10px 18px}
-html.lk-glass .brand span{font:700 17px 'Space Grotesk',system-ui,sans-serif;letter-spacing:-.01em}
-html.lk-glass .brand span em{font-style:normal;color:inherit}
-html.lk-glass .brand img{width:26px;height:26px}
-html.lk-glass .ib{width:38px;height:38px}
-html.lk-glass .hero{padding:12px 2px 2px}
-html.lk-glass .hero .mono{font-size:10px;letter-spacing:.18em}
-html.lk-glass .hero h1{font-size:34px}
-html.lk-glass :is(.fxch h2,.sh h2,.sec h2){font-size:16px}
-html.lk-glass .sh p{font-size:12px}
-html.lk-glass .sec{margin:18px 0 6px}
-html.lk-glass .hico{width:28px;height:28px;font-size:15px;border-radius:9px}
-html.lk-glass .hcard .sh p{padding-left:38px}
-html.lk-glass .hcard{padding:14px 12px 10px;border-radius:20px;border:1.2px solid transparent;background:linear-gradient(180deg,rgba(24,31,46,.94),rgba(11,15,24,.96)) padding-box,linear-gradient(135deg,var(--a),color-mix(in srgb,var(--b) 60%,#8b5cf6) 55%,var(--a)) border-box;box-shadow:0 0 24px -8px color-mix(in srgb,var(--a) 60%,transparent),0 18px 36px -22px #000}
-html.lk-glass .row{min-height:52px;margin:6px 0;padding:6px 8px 6px 8px;gap:10px;border-radius:12px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08)}
-html.lk-glass .row.now{border-color:rgba(245,185,90,.45);background:rgba(245,185,90,.06)}
-html.lk-glass .row .lg{width:34px;height:34px;border-radius:8px}
-html.lk-glass .row b{font-size:13.5px;font-weight:600}
-html.lk-glass .row span{font-size:11px}
-html.lk-glass .row .ib.st{width:32px;height:32px}
-html.lk-glass .row .ib.st svg{width:18px;height:18px}
-html.lk-glass .row .ib.st.on{color:#f5b95a}
-html.lk-glass .rhp{display:grid;place-items:center;flex:none;width:24px;color:#9aa6b8}
-html.lk-glass .row.now .rwv{display:block;flex:none;width:28px;height:14px;background:#2dd4bf;-webkit-mask:repeating-linear-gradient(90deg,#000 0 2px,transparent 2px 4px);mask:repeating-linear-gradient(90deg,#000 0 2px,transparent 2px 4px);clip-path:polygon(0 45%,12% 20%,25% 60%,38% 0,50% 70%,62% 15%,75% 55%,88% 30%,100% 45%,100% 55%,88% 70%,75% 45%,62% 85%,50% 30%,38% 100%,25% 40%,12% 80%,0 55%)}
-html.lk-glass .sbk{border:1.5px solid transparent!important;background:linear-gradient(180deg,rgba(26,33,50,.96),rgba(12,16,26,.97)) padding-box,linear-gradient(100deg,#ec4899,#f59e0b 45%,var(--sed,#8b5cf6)) border-box!important}
-html.lk-glass .sbk h3{font-size:19px}
-html.lk-glass .sbk .sbtn{background:linear-gradient(90deg,#8b5cf6,#ec4899);color:#fff;border-color:rgba(255,255,255,.2);box-shadow:0 0 18px -4px rgba(236,72,153,.6)}
-html.lk-glass .sbk .sbtn.sec{background:rgba(255,255,255,.08);box-shadow:none}
-html.lk-glass .sbk.sm .sbtn,html.lk-glass .sbk .sbtn+.sbtn:not(.sec){background:linear-gradient(90deg,#2563eb,#38bdf8);box-shadow:0 0 18px -4px rgba(56,189,248,.6)}
-html.lk-glass .fxcard{width:min(460px,calc(100vw - 36px));padding:10px 12px;border:1.2px solid transparent;background:linear-gradient(#0e131e,#0e131e) padding-box,linear-gradient(135deg,#2dd4bf,#22c55e 50%,#2dd4bf) border-box}
-html.lk-glass .fxtm span{font-size:14px}
-html.lk-glass .fxtm b{font-size:17px}
-html.lk-glass .fxcs{font-size:12px}
-html.lk-glass :is(.sbn,.pre,.dialcard,.alarm,.recap,.sempty,.empty,.nearask){border:1.2px solid transparent;background:linear-gradient(180deg,rgba(24,31,46,.94),rgba(11,15,24,.96)) padding-box,linear-gradient(135deg,rgba(139,92,246,.8),rgba(45,212,191,.6)) border-box}
-html.lk-glass .pre{min-height:86px}
-html.lk-glass .card b{font-size:12.5px}
-@media (max-width:767px){
-html.lk-glass #tabs{left:0;right:0;bottom:0;max-width:none;border-radius:0;border-width:1px 0 0;padding:4px 6px calc(4px + env(safe-area-inset-bottom));background:rgba(10,15,24,.95)}
-html.lk-glass #tabs button{border-radius:12px}
-html.lk-glass #tabs button.on{background:transparent}
-html.lk-glass #mini{bottom:calc(70px + env(safe-area-inset-bottom))}
-}
-@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){html.lk-glass :is(.pre,.sotd,.sbn,.chip,.pill,.sbar,#tabs,#mini,#sheet){background:#121824}}
 </style>
 </head>
 <body>
@@ -1466,7 +1334,7 @@ const skCards=()=>`<div class="hs">${Array.from({length:4},()=>'<div class="sk" 
 const L={};let lid=0;function reg(arr,name){const k='l'+(++lid);L[k]={arr,name};return k}
 /* Screen readers / keyboards: each station is a labelled button ("Play BBC Radio 2, United Kingdom"), each star names its station. */
 const stLab=st=>esc(st.n+(st.c?', '+st.c:'')),favLab=st=>esc((isFav(st)?'Remove '+st.n+' from favourites':'Add '+st.n+' to favourites'));
-const rowH=(st,k,i)=>`<div class="row${cur?.u===st.u?' now':''}" data-st="${k}" data-i="${i}" role="button" tabindex="0" aria-label="Play ${stLab(st)}">${lgo(st)}<div class="meta"><b>${esc(st.n)}</b><span>${L[k]?.near&&st.km!=null?`${st.km<1?'Under 1':Math.round(st.km)} km away · `:flag(st.cc)+' '}${esc([L[k]?.near?'':st.c,...st.tags.slice(0,2)].filter(Boolean).join(' · '))}</span></div><i class="rwv" aria-hidden="true"></i><button class="ib st${isFav(st)?' on':''}" data-fav="${k}" data-i="${i}" aria-label="${favLab(st)}" aria-pressed="${isFav(st)}">${isFav(st)?icf('star'):ic('star')}</button><i class="rhp" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/></svg></i></div>`;
+const rowH=(st,k,i)=>`<div class="row${cur?.u===st.u?' now':''}" data-st="${k}" data-i="${i}" role="button" tabindex="0" aria-label="Play ${stLab(st)}">${lgo(st)}<div class="meta"><b>${esc(st.n)}</b><span>${L[k]?.near&&st.km!=null?`${st.km<1?'Under 1':Math.round(st.km)} km away · `:flag(st.cc)+' '}${esc([L[k]?.near?'':st.c,...st.tags.slice(0,2)].filter(Boolean).join(' · '))}</span></div><button class="ib st${isFav(st)?' on':''}" data-fav="${k}" data-i="${i}" aria-label="${favLab(st)}" aria-pressed="${isFav(st)}">${isFav(st)?icf('star'):ic('star')}</button></div>`;
 const cardH=(st,k,i)=>`<div class="card" data-st="${k}" data-i="${i}" role="button" tabindex="0" aria-label="Play ${stLab(st)}">${lgo(st)}<b>${esc(st.n)}</b><span>${flag(st.cc)} ${esc(st.tags[0]||st.c||'')}</span></div>`;
 const rows=(arr,name,near)=>{const k=reg(arr,name);if(near)L[k].near=1;return arr.map((s,i)=>rowH(s,k,i)).join('')};
 const cards=(arr,name)=>{const k=reg(arr,name);return`<div class="hs">${arr.map((s,i)=>cardH(s,k,i)).join('')}</div>`};
