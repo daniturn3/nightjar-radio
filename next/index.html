@@ -792,6 +792,21 @@ html.lk-glass #sheet{background:rgba(14,19,28,.94);-webkit-backdrop-filter:blur(
 html.lk-glass :is(.xcd,.freq,.fxcard,#scd,#nycd,.sbxcd,.fxpl){font-variant-numeric:tabular-nums}
 html.lk-glass .hero h1::after{content:'';display:block;width:132px;height:14px;margin-top:10px;background:linear-gradient(90deg,#ef5a4c,#f5b95a 35%,#2dd4bf 70%,#8b5cf6);-webkit-mask:repeating-linear-gradient(90deg,#000 0 3px,transparent 3px 6px);mask:repeating-linear-gradient(90deg,#000 0 3px,transparent 3px 6px);clip-path:polygon(0 60%,4% 35%,9% 70%,14% 20%,19% 55%,24% 0,30% 65%,36% 25%,42% 80%,48% 10%,54% 55%,60% 30%,66% 75%,72% 15%,78% 60%,84% 35%,90% 70%,95% 45%,100% 60%,100% 100%,0 100%);opacity:.85}
 html.lk-glass.a-rm .hero h1::after,html.lk-glass body.calm .hero h1::after{opacity:.6}
+/* Glass look · Sport tab (Daniel 9 Dec mockup): gradient title + waveform rule, glowing score/event/station panels, gold dock bar */
+html.lk-glass body[data-view=sport] .hero h1{display:flex;align-items:center;gap:0;background:linear-gradient(90deg,#f5a3e6,#b39dff 70%);-webkit-background-clip:text;background-clip:text;color:transparent}
+html.lk-glass body[data-view=sport] .hero h1 b{color:#f5a3e6}
+html.lk-glass body[data-view=sport] .hero h1::after{flex:1;min-width:60px;max-width:none;width:auto;height:26px;margin:0 0 0 16px;background:linear-gradient(90deg,rgba(45,212,191,.15),#2dd4bf 70%,rgba(45,212,191,.4));clip-path:polygon(0 48%,62% 48%,64% 30%,66% 70%,68% 10%,70% 85%,72% 20%,74% 95%,76% 0,78% 80%,80% 15%,82% 90%,84% 25%,86% 75%,88% 35%,90% 65%,92% 42%,94% 58%,100% 48%,100% 52%,94% 62%,92% 58%,90% 52%,0 52%);-webkit-mask:none;mask:none;filter:drop-shadow(0 0 6px rgba(45,212,191,.6))}
+html.lk-glass .fxlv{background:rgba(239,90,76,.12);border:1px solid rgba(239,90,76,.55);color:#ff8a7e;box-shadow:0 0 12px -2px rgba(239,90,76,.45)}
+html.lk-glass .fxtabs button{border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04)}
+html.lk-glass .fxtabs button.on{border-color:rgba(45,212,191,.6);background:rgba(45,212,191,.14);color:#7ff0dc;box-shadow:0 0 12px -3px rgba(45,212,191,.5)}
+html.lk-glass .fxcard{border:1px solid rgba(45,212,191,.55);box-shadow:inset 0 1px 0 rgba(200,255,245,.18),0 0 26px -4px rgba(45,212,191,.32),0 14px 30px -16px #000}
+html.lk-glass .fxgo{border:1px solid rgba(255,255,255,.2);background:rgba(10,14,22,.7);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+html.lk-glass .fxgo::after{content:'';width:30px;height:12px;margin-left:4px;background:#2dd4bf;opacity:.8;-webkit-mask:repeating-linear-gradient(90deg,#000 0 2px,transparent 2px 4px);mask:repeating-linear-gradient(90deg,#000 0 2px,transparent 2px 4px);clip-path:polygon(0 40%,15% 20%,30% 60%,45% 0,60% 70%,75% 25%,90% 55%,100% 40%,100% 100%,0 100%)}
+html.lk-glass body[data-view=sport] .spnote{padding:10px 14px;border-radius:14px;background:rgba(245,185,90,.08);border:1px solid rgba(245,185,90,.35);color:#ecd6aa;box-shadow:none}
+html.lk-glass body[data-view=sport] .sbk{border:1.5px solid color-mix(in srgb,var(--sed,#ef5a4c) 60%,#ef5a4c);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 0 24px -4px rgba(239,90,76,.35),0 0 46px -12px rgba(139,92,246,.4),0 20px 40px -20px #000}
+html.lk-glass .hcard{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(18,24,36,.82) 20%,rgba(12,17,26,.9));border:1px solid color-mix(in srgb,var(--a) 55%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 0 26px -6px color-mix(in srgb,var(--a) 45%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+html.lk-glass .hcard .row{margin:6px 0;padding:9px 10px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.09)}
+html.lk-glass #tabs button.on::before{content:'';position:absolute;top:0;left:28%;right:28%;height:2px;border-radius:2px;background:var(--acc);box-shadow:0 0 10px var(--acc)}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){html.lk-glass :is(.pre,.sotd,.sbn,.chip,.pill,.sbar,#tabs,#mini,#sheet){background:#121824}}
 </style>
 </head>
