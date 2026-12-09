@@ -1604,7 +1604,7 @@ VIEWS.home=async(el,tok)=>{const cn=(COUNTRIES.find(c=>c[0]===S.country)||[S.cou
   if(xmasOn())xcWire(tok);
   gSetup();
   if($('#hcountry'))fill('#hcountry',stations({countrycode:S.country},16),r=>cards(r,'Popular in '+cn));
-  if($('#hworld'))fill('#hworld',rb('/json/stations/topclick/80').then(d=>d.filter(good).map(mk).slice(0,8)).catch(()=>[]).then(r=>r.length?r:rb('/json/stations/topvote/80').then(d=>d.filter(good).map(mk).slice(0,8)))),r=>rows(r,'Most loved worldwide');
+  if($('#hworld'))fill('#hworld',rb('/json/stations/search?order=clickcount&reverse=true&hidebroken=true&limit=80').then(d=>d.filter(good).map(mk).slice(0,8)).catch(()=>[]).then(r=>r.length?r:rb('/json/stations/topclick/80').then(d=>d.filter(good).map(mk).slice(0,8)))),r=>rows(r,'Most loved worldwide');
   if($('#hnight'))fill('#hnight',stations({tag:['chillout','ambient','jazz','lofi'][new Date().getDate()%4]},14),r=>cards(r,'Late-night picks'))};
 let dialTag=LS.get('dialTag','chillout'),dialList=[];
 VIEWS.dial=async(el,tok)=>{window.dialSpin=null;el.innerHTML=`<div class="hero"><div class="mono">Turn the dial</div><h1>The dial<b>.</b></h1></div>
