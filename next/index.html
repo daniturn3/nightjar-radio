@@ -909,8 +909,8 @@ const artImg=st=>{const c=artC(st);if(!c.length&&twinBase(st.n).length>=3)c.push
 const lgo=(st,cls='lg')=>`<div class="${cls} art" style="--hue:${hueOf(st.n)}"><i class="gx"><b>${initials(st.n)}</b><em>${glyph(st)}</em></i>${artImg(st)}</div>`;
 
 /* ---------- radio directory (radio-browser.info, a free community directory) ---------- */
-const RB=['https://de1.api.radio-browser.info','https://de2.api.radio-browser.info','https://fi1.api.radio-browser.info','https://all.api.radio-browser.info'];
-let rbOk=LS.get('rbOk',0);const CACHE={};
+const RB=['https://de1.api.radio-browser.info','https://de2.api.radio-browser.info',/* fi1 dropped 9 Dec: answers [] to everything */'https://all.api.radio-browser.info'];
+let rbOk=(+LS.get('rbOk',0)||0)%RB.length;const CACHE={};
 /* Truly random stations: count how many stations match, pick exact positions with a cryptographic
    random number, and fetch just those. Every station has the same chance, big or small. */
 const RNDC={};
