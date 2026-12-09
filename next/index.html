@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script>/* Accessibility settings, applied before anything draws */try{if(JSON.parse(localStorage.getItem('njr_look')||'""')==='glass')document.documentElement.classList.add('lk-glass');const a=JSON.parse(localStorage.getItem('njr_a11y')||'{}'),c=document.documentElement.classList;if(a.ts==='l')c.add('a-l');if(a.ts==='xl')c.add('a-xl');if(a.hc)c.add('a-hc');if(a.rm||(a.rm===undefined&&matchMedia('(prefers-reduced-motion: reduce)').matches))c.add('a-rm');if(a.big)c.add('a-big');if(a.plain)c.add('a-plain')}catch(e){}</script>
+<script>/* Accessibility settings, applied before anything draws */try{if(JSON.parse(localStorage.getItem('njr_look')||'"glass"')==='glass')document.documentElement.classList.add('lk-glass');const a=JSON.parse(localStorage.getItem('njr_a11y')||'{}'),c=document.documentElement.classList;if(a.ts==='l')c.add('a-l');if(a.ts==='xl')c.add('a-xl');if(a.hc)c.add('a-hc');if(a.rm||(a.rm===undefined&&matchMedia('(prefers-reduced-motion: reduce)').matches))c.add('a-rm');if(a.big)c.add('a-big');if(a.plain)c.add('a-plain')}catch(e){}</script>
 
 <meta charset="utf-8">
 <base href="/nightjar-radio/">
@@ -790,34 +790,32 @@ html.lk-glass #tabs button.on{color:var(--acc);background:rgba(245,185,90,.1);te
 html.lk-glass #tabs button.on::after{background:var(--acc);box-shadow:0 0 10px var(--acc)}
 html.lk-glass #sheet{background:rgba(14,19,28,.94);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
 html.lk-glass :is(.xcd,.freq,.fxcard,#scd,#nycd,.sbxcd,.fxpl){font-variant-numeric:tabular-nums}
-html.lk-glass .hero h1::after{content:'';display:block;width:132px;height:14px;margin-top:10px;background:linear-gradient(90deg,#ef5a4c,#f5b95a 35%,#2dd4bf 70%,#8b5cf6);-webkit-mask:repeating-linear-gradient(90deg,#000 0 3px,transparent 3px 6px);mask:repeating-linear-gradient(90deg,#000 0 3px,transparent 3px 6px);clip-path:polygon(0 60%,4% 35%,9% 70%,14% 20%,19% 55%,24% 0,30% 65%,36% 25%,42% 80%,48% 10%,54% 55%,60% 30%,66% 75%,72% 15%,78% 60%,84% 35%,90% 70%,95% 45%,100% 60%,100% 100%,0 100%);opacity:.85}
-html.lk-glass.a-rm .hero h1::after,html.lk-glass body.calm .hero h1::after{opacity:.6}
 /* Glass look · Sport tab (Daniel 9 Dec mockup): gradient title + waveform rule, glowing score/event/station panels, gold dock bar */
-html.lk-glass body[data-view=sport] .hero h1{display:flex;align-items:center;gap:0;background:linear-gradient(90deg,#f5a3e6,#b39dff 70%);-webkit-background-clip:text;background-clip:text;color:transparent}
-html.lk-glass body[data-view=sport] .hero h1 b{color:#f5a3e6}
-html.lk-glass body[data-view=sport] .hero h1::after{flex:1;min-width:60px;max-width:none;width:auto;height:26px;margin:0 0 0 16px;background:linear-gradient(90deg,rgba(45,212,191,.15),#2dd4bf 70%,rgba(45,212,191,.4));clip-path:polygon(0 48%,62% 48%,64% 30%,66% 70%,68% 10%,70% 85%,72% 20%,74% 95%,76% 0,78% 80%,80% 15%,82% 90%,84% 25%,86% 75%,88% 35%,90% 65%,92% 42%,94% 58%,100% 48%,100% 52%,94% 62%,92% 58%,90% 52%,0 52%);-webkit-mask:none;mask:none;filter:drop-shadow(0 0 6px rgba(45,212,191,.6))}
+html.lk-glass .hero h1{display:flex;align-items:center;gap:0;background:linear-gradient(90deg,#f5a3e6,#b39dff 70%);-webkit-background-clip:text;background-clip:text;color:transparent}
+html.lk-glass .hero h1 b{color:#f5a3e6}
+html.lk-glass .hero h1::after{content:'';flex:1;min-width:60px;max-width:none;width:auto;height:26px;margin:0 0 0 16px;background:linear-gradient(90deg,rgba(45,212,191,.15),#2dd4bf 70%,rgba(45,212,191,.4));clip-path:polygon(0 48%,62% 48%,64% 30%,66% 70%,68% 10%,70% 85%,72% 20%,74% 95%,76% 0,78% 80%,80% 15%,82% 90%,84% 25%,86% 75%,88% 35%,90% 65%,92% 42%,94% 58%,100% 48%,100% 52%,94% 62%,92% 58%,90% 52%,0 52%);-webkit-mask:none;mask:none;filter:drop-shadow(0 0 6px rgba(45,212,191,.6))}
 html.lk-glass .fxlv{background:rgba(239,90,76,.12);border:1px solid rgba(239,90,76,.55);color:#ff8a7e;box-shadow:0 0 12px -2px rgba(239,90,76,.45)}
 html.lk-glass .fxtabs button{border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04)}
 html.lk-glass .fxtabs button.on{border-color:rgba(45,212,191,.6);background:rgba(45,212,191,.14);color:#7ff0dc;box-shadow:0 0 12px -3px rgba(45,212,191,.5)}
 html.lk-glass .fxcard{border:1px solid rgba(45,212,191,.55);box-shadow:inset 0 1px 0 rgba(200,255,245,.18),0 0 26px -4px rgba(45,212,191,.32),0 14px 30px -16px #000}
 html.lk-glass .fxgo{border:1px solid rgba(255,255,255,.2);background:rgba(10,14,22,.7);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 html.lk-glass .fxgo::after{content:'';width:30px;height:12px;margin-left:4px;background:#2dd4bf;opacity:.8;-webkit-mask:repeating-linear-gradient(90deg,#000 0 2px,transparent 2px 4px);mask:repeating-linear-gradient(90deg,#000 0 2px,transparent 2px 4px);clip-path:polygon(0 40%,15% 20%,30% 60%,45% 0,60% 70%,75% 25%,90% 55%,100% 40%,100% 100%,0 100%)}
-html.lk-glass body[data-view=sport] .spnote{padding:10px 14px;border-radius:14px;background:rgba(245,185,90,.08);border:1px solid rgba(245,185,90,.35);color:#ecd6aa;box-shadow:none}
-html.lk-glass body[data-view=sport] .sbk{border:1.5px solid color-mix(in srgb,var(--sed,#ef5a4c) 60%,#ef5a4c);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 0 24px -4px rgba(239,90,76,.35),0 0 46px -12px rgba(139,92,246,.4),0 20px 40px -20px #000}
+html.lk-glass .spnote{padding:10px 14px;border-radius:14px;background:rgba(245,185,90,.08);border:1px solid rgba(245,185,90,.35);color:#ecd6aa;box-shadow:none}
+html.lk-glass .sbk{border:1.5px solid color-mix(in srgb,var(--sed,#ef5a4c) 60%,#ef5a4c);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 0 24px -4px rgba(239,90,76,.35),0 0 46px -12px rgba(139,92,246,.4),0 20px 40px -20px #000}
 html.lk-glass .hcard{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(18,24,36,.82) 20%,rgba(12,17,26,.9));border:1px solid color-mix(in srgb,var(--a) 55%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 0 26px -6px color-mix(in srgb,var(--a) 45%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
-html.lk-glass .hcard .row{margin:6px 0;padding:9px 10px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.09)}
+html.lk-glass .row{margin:6px 0;padding:9px 10px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.09)}
 html.lk-glass #tabs button.on::before{content:'';position:absolute;top:0;left:28%;right:28%;height:2px;border-radius:2px;background:var(--acc);box-shadow:0 0 10px var(--acc)}
 /* Glass look · Sport cards as wide glass banners (Daniel 9 Dec: "the cards look nothing alike"): text left, picture right with a fade */
-html.lk-glass body[data-view=sport] .sbk{min-height:0;padding:14px 16px 14px;border-radius:20px;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(14,19,30,.94) 30%)}
-html.lk-glass body[data-view=sport] .sbk .scn{left:auto;right:0;width:58%;background:var(--sbg);-webkit-mask:linear-gradient(90deg,transparent,#000 38%);mask:linear-gradient(90deg,transparent,#000 38%)}
-html.lk-glass body[data-view=sport] .sbk .sey{align-self:flex-start;max-width:58%;padding:3px 9px;border-radius:99px;border:1px solid rgba(245,185,90,.55);background:rgba(245,185,90,.1);color:#f7c978;font-size:9.5px;letter-spacing:.1em}
-html.lk-glass body[data-view=sport] .sbk h3{margin:8px 0 0;max-width:56%;font:700 21px/1.15 'Space Grotesk',system-ui,sans-serif;letter-spacing:-.01em;color:#fff;text-shadow:none}
-html.lk-glass body[data-view=sport] .sbk p{margin:4px 0 0;max-width:54%;font-size:12.5px;line-height:1.35;font-weight:400;color:#b4bdcc}
-html.lk-glass body[data-view=sport] .sbk .sgap{min-height:12px}
-html.lk-glass body[data-view=sport] .sbk .sbrow{justify-content:flex-start;flex-wrap:wrap;max-width:62%}
-html.lk-glass body[data-view=sport] .sbk .sbtn{flex:0 0 auto!important;width:auto;min-height:38px;padding:0 14px;border-radius:99px;font-size:13.5px;gap:7px;background:var(--sbb);border:1px solid rgba(255,255,255,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 0 18px -4px var(--sbb)}
-html.lk-glass body[data-view=sport] .sbk .sbtn.sec{background:rgba(255,255,255,.08);box-shadow:none}
-html.lk-glass body[data-view=sport] .sbk .sbtn i{width:auto;height:auto;background:none;box-shadow:none}
+html.lk-glass .sbk{min-height:0;padding:14px 16px 14px;border-radius:20px;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(14,19,30,.94) 30%)}
+html.lk-glass .sbk .scn{left:auto;right:0;width:58%;background:var(--sbg);-webkit-mask:linear-gradient(90deg,transparent,#000 38%);mask:linear-gradient(90deg,transparent,#000 38%)}
+html.lk-glass .sbk .sey{align-self:flex-start;max-width:58%;padding:3px 9px;border-radius:99px;border:1px solid rgba(245,185,90,.55);background:rgba(245,185,90,.1);color:#f7c978;font-size:9.5px;letter-spacing:.1em}
+html.lk-glass .sbk h3{margin:8px 0 0;max-width:56%;font:700 21px/1.15 'Space Grotesk',system-ui,sans-serif;letter-spacing:-.01em;color:#fff;text-shadow:none}
+html.lk-glass .sbk p{margin:4px 0 0;max-width:54%;font-size:12.5px;line-height:1.35;font-weight:400;color:#b4bdcc}
+html.lk-glass .sbk .sgap{min-height:12px}
+html.lk-glass .sbk .sbrow{justify-content:flex-start;flex-wrap:wrap;max-width:62%}
+html.lk-glass .sbk .sbtn{flex:0 0 auto!important;width:auto;min-height:38px;padding:0 14px;border-radius:99px;font-size:13.5px;gap:7px;background:var(--sbb);border:1px solid rgba(255,255,255,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 0 18px -4px var(--sbb)}
+html.lk-glass .sbk .sbtn.sec{background:rgba(255,255,255,.08);box-shadow:none}
+html.lk-glass .sbk .sbtn i{width:auto;height:auto;background:none;box-shadow:none}
 html.lk-glass .fxcard{width:min(420px,calc(100vw - 44px));padding:12px 14px;border-radius:20px;gap:6px;background:#0e131e}
 html.lk-glass .fxcard>.fxsh{background:linear-gradient(90deg,rgba(14,19,30,.97),rgba(14,19,30,.9) 42%,rgba(14,19,30,.15) 72%,transparent)}
 html.lk-glass .fxcard.pic :is(.fxct,.fxtm,.fxres,.fxgo){max-width:68%}
@@ -829,14 +827,38 @@ html.lk-glass .fxpl.lv{border-color:rgba(239,90,76,.55);background:rgba(239,90,7
 html.lk-glass .fxtm span{font-size:15px}
 html.lk-glass .fxtm b{font:700 19px/1 'Space Grotesk',system-ui,sans-serif;color:#fff;font-variant-numeric:tabular-nums}
 html.lk-glass .fxbd{width:24px;height:24px;border-radius:7px}
-html.lk-glass body[data-view=sport] :is(.fxch h2,.hcard .sh h2){font:700 18px/1.2 'Space Grotesk',system-ui,sans-serif;letter-spacing:-.01em}
-html.lk-glass body[data-view=sport] .hcard .hico{width:30px;height:30px;font-size:16px}
-html.lk-glass body[data-view=sport] .hcard .sh p{padding-left:40px}
-html.lk-glass body[data-view=sport] .hcard .row{padding:7px 10px;gap:10px}
-html.lk-glass body[data-view=sport] .hcard .row .lg{width:36px;height:36px;border-radius:9px}
-html.lk-glass body[data-view=sport] .hcard .row b{font-size:14px}
-html.lk-glass body[data-view=sport] .hcard .row span{font-size:11.5px}
+html.lk-glass :is(.fxch h2,.sh h2,.sec h2){font:700 18px/1.2 'Space Grotesk',system-ui,sans-serif;letter-spacing:-.01em}
+html.lk-glass .hcard .hico{width:30px;height:30px;font-size:16px}
+html.lk-glass .hcard .sh p{padding-left:40px}
+html.lk-glass .row{padding:7px 10px;gap:10px}
+html.lk-glass .row .lg{width:36px;height:36px;border-radius:9px}
+html.lk-glass .row b{font-size:14px}
+html.lk-glass .row span{font-size:11.5px}
 html.lk-glass .fxgo{min-height:32px;font-size:13px;border-radius:99px}
+/* Glass look everywhere (Daniel 9 Dec: "like this on everything"): sans-bold gradient page titles, boxed rows, glass tiles, sheets, player */
+html.lk-glass .hero h1{font:700 clamp(36px,10vw,48px)/1.05 'Space Grotesk',system-ui,sans-serif;letter-spacing:-.03em;font-style:normal}
+html.lk-glass .hero h1 b{font-style:normal}
+html.lk-glass.a-rm .hero h1::after,html.lk-glass body.calm .hero h1::after{filter:none}
+html.lk-glass .hero .mono{color:#7f8aa0}
+html.lk-glass .row{border-radius:14px;padding:7px 10px;gap:10px}
+html.lk-glass .row.on,html.lk-glass .row[aria-current]{border-color:rgba(245,185,90,.5);box-shadow:0 0 16px -6px rgba(245,185,90,.5)}
+html.lk-glass .card .lg,html.lk-glass .card>div:first-child{border-radius:16px;box-shadow:0 0 0 1px rgba(255,255,255,.1),0 10px 24px -12px #000}
+html.lk-glass .pre{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(18,24,36,.85) 40%);border-color:rgba(45,212,191,.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 0 18px -8px rgba(45,212,191,.4)}
+html.lk-glass .sbn{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(18,24,36,.86) 30%);border:1px solid rgba(139,92,246,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 0 26px -6px rgba(139,92,246,.35)}
+html.lk-glass .sbk{border:1.5px solid color-mix(in srgb,var(--sed,#ef5a4c) 55%,#ef5a4c)}
+html.lk-glass .sbk .sbxcd{max-width:100%}
+html.lk-glass .sbk .sbxcd span{background:rgba(10,14,22,.72);border:1px solid rgba(255,255,255,.14);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+html.lk-glass .sbk .sloc{max-width:100%}
+html.lk-glass .chip.on,html.lk-glass .pill.on,html.lk-glass .seg .on{border-color:rgba(45,212,191,.6);background:rgba(45,212,191,.14);color:#7ff0dc}
+html.lk-glass .hico{border-radius:10px;box-shadow:0 0 14px -2px color-mix(in srgb,var(--a) 60%,transparent)}
+html.lk-glass .hcard::after{opacity:.5}
+html.lk-glass #sheet{border-top:1px solid rgba(255,255,255,.14);box-shadow:0 -10px 40px -10px #000,0 -1px 30px -12px rgba(139,92,246,.5)}
+html.lk-glass #sheet h3{font:700 20px/1.2 'Space Grotesk',system-ui,sans-serif;font-style:normal}
+html.lk-glass #np{background:radial-gradient(90% 50% at 15% 10%,rgba(20,56,59,.7),transparent 60%),radial-gradient(80% 50% at 90% 40%,rgba(42,23,56,.75),transparent 60%),radial-gradient(90% 50% at 50% 100%,rgba(56,34,16,.6),transparent 60%),#080c12}
+html.lk-glass{--serif:'Space Grotesk',system-ui,sans-serif}
+html.lk-glass :is(h1,h2,h3,h4,.sh h2,#sheet h3){font-style:normal}
+html.lk-glass :is(h2,h3,h4){font-weight:700;letter-spacing:-.01em}
+html.lk-glass :is(.sbn,.dialcard,.sempty,.alarm,.recap,.empty) :is(b,strong,em,h3,h4,p:first-child){font-style:normal}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){html.lk-glass :is(.pre,.sotd,.sbn,.chip,.pill,.sbar,#tabs,#mini,#sheet){background:#121824}}
 </style>
 </head>
@@ -2710,7 +2732,7 @@ function settings(){const ago=S.lastBackup?Math.floor((Date.now()-S.lastBackup)/
   sheet(`<h3>Settings</h3>
   <button class="mi" id="s_a11y" style="margin:0 0 6px"><span class="a11yi" aria-hidden="true"><svg viewBox='0 0 24 24' width='70%' height='70%' fill='none' stroke='currentColor' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='4.5' r='1.6'/><path d='M5 8.5l7 1.5 7-1.5'/><path d='M12 10v5'/><path d='M8.5 21l3.5-6 3.5 6'/></svg></span> <span style="flex:1;text-align:left">Accessibility <span class="dim" style="font-size:12px;display:block">Text size, contrast, bigger buttons, less motion</span></span><span class="dim">›</span></button>
   <label class="mono" style="display:block;margin:6px 0">Home country</label><select class="sel" id="s_cc">${(COUNTRIES.some(c=>c[0]===S.country)?COUNTRIES:[[S.country,cName(S.country)],...COUNTRIES]).map(([c,n])=>`<option value="${c}" ${c===S.country?'selected':''}>${flag(c)} ${n}</option>`).join('')}</select>
-  <label class="mono" style="display:block;margin:16px 0 6px">Look</label><select class="sel" id="s_look"><option value="classic" ${LS.get('look','classic')!=='glass'?'selected':''}>Classic</option><option value="glass" ${LS.get('look','classic')==='glass'?'selected':''}>Glass &amp; waveform (new)</option></select><label class="mono" style="display:block;margin:16px 0 6px">Seasonal themes</label><select class="sel" id="s_th"><option value="auto" ${S.theme==='auto'?'selected':''}>Automatic — UK calendar</option><option value="off" ${S.theme==='off'?'selected':''}>Off</option>${Object.entries(THEMES).map(([k,t])=>`<option value="${k}" ${S.theme===k?'selected':''}>Preview: ${t.name}</option>`).join('')}</select>
+  <label class="mono" style="display:block;margin:16px 0 6px">Look</label><select class="sel" id="s_look"><option value="classic" ${LS.get('look','glass')!=='glass'?'selected':''}>Classic</option><option value="glass" ${LS.get('look','glass')==='glass'?'selected':''}>Glass &amp; waveform</option></select><label class="mono" style="display:block;margin:16px 0 6px">Seasonal themes</label><select class="sel" id="s_th"><option value="auto" ${S.theme==='auto'?'selected':''}>Automatic — UK calendar</option><option value="off" ${S.theme==='off'?'selected':''}>Off</option>${Object.entries(THEMES).map(([k,t])=>`<option value="${k}" ${S.theme===k?'selected':''}>Preview: ${t.name}</option>`).join('')}</select>
   <label class="mono" style="display:block;margin:16px 0 6px">Your birthday (optional)</label><div style="display:flex;gap:8px;align-items:center"><input type="date" class="sel" id="s_bday" style="flex:1;color-scheme:dark" value="${S.bday?'2000-'+S.bday:''}">${S.bday?'<button class="pill" id="s_bdx">Clear</button>':''}</div><p class="dim" style="font-size:12px;margin:6px 0 0">Get a little celebration on the day. Only the day and month are kept, on this phone.</p>
   <label class="mono" style="display:block;margin:16px 0 6px">Bedtime sleep timer</label><select class="sel" id="s_bed">${[15,30,45,60,90].map(m=>`<option value="${m}" ${S.bedMin===m?'selected':''}>${m} minutes</option>`).join('')}</select>
   <label class="mono" style="display:block;margin:16px 0 6px">Data</label>
