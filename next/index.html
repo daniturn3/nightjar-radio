@@ -2126,7 +2126,11 @@ async function fxHomeTeams(){const k=S.country,c=LS.get('fxHT',null);if(c&&c.k==
   if(ok)LS.set('fxHT',{k,at:Date.now(),ids})}
 function fxIsMine(e,sp){const home=fxHomeN().map(fxBare),nat=n=>home.includes(fxBare(n)),ioc=(FXIOC[S.country]||'').split(' ').filter(Boolean);
   const flagMine=u=>{const m=String(u||'').match(/countries\/\d+\/([a-z]{3})\./);return!!m&&ioc.includes(m[1])};
-  if(sp==='soccer'){const lk=e.lk||'',fol=(FXL[S.country]||'').split(' ');return fol.includes(lk)||fxDomP().includes(lk.split('.')[0])||!!(fxHT&&(fxHT.has(String(e.hi))||fxHT.has(String(e.ai))))||nat(e.h)||nat(e.a)}
+  if(sp==='soccer'){const lk=e.lk||'',fol=(FXL[S.country]||'').split(' ');
+    /* Daniel 10 Dec: competitions your country's teams are or could be in show every game — all UEFA club cups for European countries,
+       and the World Cups/Euros for everyone. */
+    if(/^(fifa\.world|fifa\.wwc|uefa\.euro|uefa\.weuro)$/.test(lk)||EUR.includes(S.country)&&/^uefa\.(champions|europa|europa\.conf|wchampions|super_cup)$/.test(lk))return true;
+    return fol.includes(lk)||fxDomP().includes(lk.split('.')[0])||!!(fxHT&&(fxHT.has(String(e.hi))||fxHT.has(String(e.ai))))||nat(e.h)||nat(e.a)}
   if(sp==='rugby'){const d=(RUGD[S.country]||RUGD[{IM:'GB',JE:'GB',GG:'GB'}[S.country]]||'').split(' ');return d.includes(String(e.lk||'').split('/')[1])||nat(e.h)||nat(e.a)}
   if(sp==='cricket'){const hm=ckHome().map(x=>x.toLowerCase());return[e.h,e.a].some(n=>hm.includes(fxBare(n))||nat(n))||(FXUKG.includes(S.country)&&/county|vitality|the hundred|blast|one-day cup|metro bank|rachael heyhoe|charlotte edwards/i.test(e.lg||''))}
   if(sp==='tennis'||sp==='ufc'){if(!ioc.length)return true;return flagMine(e.hl)||flagMine(e.al)}
