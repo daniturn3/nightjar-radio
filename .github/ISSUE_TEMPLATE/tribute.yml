@@ -1,0 +1,47 @@
+name: Add a tribute
+description: Show a short tribute line in Nightjar Radio (only works for daniturn3)
+title: "Tribute: "
+labels: ["tribute"]
+body:
+  - type: input
+    id: line
+    attributes:
+      label: Tribute line
+      description: Exactly as it should appear in the app (max 160 characters).
+      placeholder: "🏉 Ian Robertson, Scotland rugby player and BBC commentator, 1945–2026 · thank you for the memories"
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where
+      options:
+        - Home
+        - Sport page
+        - Home + Sport page
+      default: 0
+    validations:
+      required: true
+  - type: input
+    id: cc
+    attributes:
+      label: Countries
+      description: Two-letter country codes, comma separated (GB = UK, IE, US, AU, CA, NZ…)
+      value: "GB"
+    validations:
+      required: true
+  - type: dropdown
+    id: days
+    attributes:
+      label: How many days
+      options: ["1", "2", "3", "5", "7"]
+      default: 2
+    validations:
+      required: true
+  - type: input
+    id: start
+    attributes:
+      label: Start date
+      description: Leave empty for today (UK date), or YYYY-MM-DD
+    validations:
+      required: false

@@ -1,0 +1,38 @@
+name: Add a tribute
+on:
+  issues:
+    types: [opened]
+permissions:
+  contents: write
+  issues: write
+concurrency: tribute
+jobs:
+  add:
+    if: github.event.issue.user.login == 'daniturn3' && startsWith(github.event.issue.title, 'Tribute')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Add the line to tributes/tributes.json
+        id: add
+        run: python3 .github/scripts/tribute.py
+      - name: Commit
+        env:
+          SHORT: ${{ steps.add.outputs.short }}
+        run: |
+          git config user.name daniturn3
+          git config user.email daniturn3@users.noreply.github.com
+          git add tributes/tributes.json
+          git commit -m "Tribute: $SHORT" || exit 0
+          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
+      - name: Reply and close
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue comment ${{ github.event.issue.number }} --repo ${{ github.repository }} --body-file /tmp/reply.md
+          gh issue close ${{ github.event.issue.number }} --repo ${{ github.repository }}
+      - name: Report a problem
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue comment ${{ github.event.issue.number }} --repo ${{ github.repository }} --body "❌ The tribute wasn't added: $(cat /tmp/err.txt 2>/dev/null || echo 'see the workflow run')"
