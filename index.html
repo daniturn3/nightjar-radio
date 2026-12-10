@@ -728,7 +728,7 @@ html.a-xl .mono,html.a-xl .sh h2 i,html.a-xl .sh p,html.a-xl .pre b,html.a-xl .r
 /* Today's scores carousel */
 .fxc{margin-top:18px}.fxch{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.fxch h2{margin:0;font:italic 400 26px/1.1 var(--serif)}.fxch .sp{flex:1}
 .fxlv{display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:999px;background:rgba(255,90,74,.16);color:#ffb3a6;font:600 11px var(--mono);text-transform:uppercase}.fxlv i,.fxpl.lv i{width:7px;height:7px;border-radius:50%;background:#ff5a4a;animation:fxp 1.4s infinite}@keyframes fxp{50%{opacity:.35}}
-.fxc .fxtabs{margin:0}.fxcs{margin:6px 0 0;font-size:13px;color:var(--mut)}
+.fxc .fxtabs{margin:0}.fxwho{border-left:1px solid var(--line);padding-left:8px!important}.fxcs{margin:6px 0 0;font-size:13px;color:var(--mut)}
 .spnote.sm{margin:2px 2px 4px;padding:0;border:0;background:none;font-size:12px;line-height:1.4;color:var(--dim)}.fxc .fxtabs{padding:0}.fxc .fxtabs button{padding:5px 11px}
 .fxcar{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 18px;padding:12px 18px 14px;margin:0 -18px;scrollbar-width:none}.fxcar::-webkit-scrollbar{display:none}
 .fxcard{flex:none;scroll-snap-align:start;width:min(300px,80vw);box-sizing:border-box;padding:14px 14px 12px;border-radius:22px;display:flex;flex-direction:column;gap:8px;background:linear-gradient(160deg,color-mix(in srgb,var(--sc) 38%,#141826),#121522 80%);border:1px solid rgba(234,242,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 14px 30px -16px rgba(0,0,0,.8)}
@@ -1918,7 +1918,7 @@ async function fxEspn(cc,days){const L0=fxLeagues(cc),ds=espnDates(days);let ok=
     const r=await fetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/${lg}/scoreboard?dates=${d}`,{signal:ctl.signal});clearTimeout(tm);
     if(r.status===400){ok++;return[]}if(!r.ok)return[];const j=await r.json();ok++;const ln=fxTidy(j.leagues?.[0]?.name||j.leagues?.[0]?.abbreviation||lg);
     return(j.events||[]).map(e=>{const c=e.competitions?.[0]||{},cs=c.competitors||[],h=cs.find(x=>x.homeAway==='home')||cs[0]||{},a=cs.find(x=>x.homeAway==='away')||cs[1]||{},st=e.status?.type||{};
-      return{id:e.id,t:Date.parse(e.date),h:fxNm(h.team)||'?',a:fxNm(a.team)||'?',hn:h.team?.displayName||'',an:a.team?.displayName||'',hi:h.team?.id||'',ai:a.team?.id||'',hs:h.score??'',as:a.score??'',hl:h.team?.logo||'',al:a.team?.logo||'',hc:h.team?.color||'',ac:a.team?.color||'',hb:h.team?.abbreviation||'',ab:a.team?.abbreviation||'',
+      return{id:e.id,t:Date.parse(e.date),h:fxNm(h.team)||'?',a:fxNm(a.team)||'?',hn:h.team?.displayName||'',an:a.team?.displayName||'',hi:h.team?.id||'',ai:a.team?.id||'',hs:h.score??'',as:a.score??'',hl:h.team?.logo||'',al:a.team?.logo||'',hc:h.team?.color||'',ac:a.team?.color||'',hb:h.team?.abbreviation||'',ab:a.team?.abbreviation||'',lk:lg,
         s:/POSTPONED|CANCELED|CANCELLED|SUSPENDED/.test(st.name||'')?'off':st.state||'pre',clk:st.state==='in'?(/HALF/.test(st.name||'')?'HT':e.status?.displayClock||''):'',lg:ln,o:li}})}catch{return[]}};
   const res=await Promise.all(L0.flatMap((lg,li)=>ds.map(d=>one(lg,li,d))));
   if(!ok)throw new Error('espn');const all=res.flat(),ids={};
@@ -1961,7 +1961,7 @@ function espnTeam(j,li,path){const ln=fxTidy(j.leagues?.[0]?.name||j.leagues?.[0
   return(j.events||[]).map(e=>{const c=e.competitions?.[0]||{},cs=c.competitors||[],h=cs.find(x=>x.homeAway==='home')||cs[0]||{},a=cs.find(x=>x.homeAway==='away')||cs[1]||{},st=e.status?.type||{};
     const nm=x=>fxNm(x.team)||x.athlete?.displayName||'?';
     const tl=x=>x.team?.logo||x.athlete?.flag?.href||'';
-    return{id:e.id,t:Date.parse(e.date),h:nm(h),a:nm(a),hs:h.score??'',as:a.score??'',hl:tl(h),al:tl(a),hc:h.team?.color||'',ac:a.team?.color||'',hb:h.team?.abbreviation||'',ab:a.team?.abbreviation||'',s:espnState(st),clk:st.state==='in'?(/HALF/.test(st.name||'')?'HT':st.shortDetail||e.status?.displayClock||''):'',lg:ln,o:li}})}
+    return{id:e.id,t:Date.parse(e.date),h:nm(h),a:nm(a),hs:h.score??'',as:a.score??'',hl:tl(h),al:tl(a),hc:h.team?.color||'',ac:a.team?.color||'',hb:h.team?.abbreviation||'',ab:a.team?.abbreviation||'',s:espnState(st),clk:st.state==='in'?(/HALF/.test(st.name||'')?'HT':st.shortDetail||e.status?.displayClock||''):'',lg:ln,lk:path,o:li}})}
 const F1S={FP1:'Practice 1',FP2:'Practice 2',FP3:'Practice 3',Qual:'Qualifying',SS:'Sprint Shootout',SQ:'Sprint Qualifying',Sprint:'Sprint',Race:'Race'};
 function espnSolo(sp,j,li){const out=[];(j.events||[]).forEach(e=>{const lgn=fxTidy(e.shortName&&sp==='golf'?e.name:e.name||'');
   if(sp==='f1')(e.competitions||[]).forEach((c,ci)=>{const st=c.status?.type||{},ab=c.type?.abbreviation||'',cs=[...(c.competitors||[])].sort((x,y)=>(x.order||99)-(y.order||99)),top=cs[0]?.athlete?.displayName||'',tfl=cs[0]?.athlete?.flag?.href||'';
@@ -1981,7 +1981,7 @@ async function fxOther(sp,days){if(sp==='cricket'){const c=await fxCricket();if(
   if(TEAMP[sp]){const P=sp==='rugby'?rugLg().map(x=>'rugby/'+x):TEAMP[sp];const r=await Promise.all(P.flatMap((p,li)=>ds.map(d=>espnGet(p,d).then(j=>{if(j){ok++;return espnTeam(j,li,p)}return[]}))));ev=r.flat()}
   else{const r=await Promise.all(SOLOP[sp].map((p,li)=>espnGet(p).then(j=>{if(j){ok++;return espnSolo(sp,j,li)}return[]})));ev=r.flat()}
   if(!ok)throw new Error('espn');return ev}
-async function fxLoad(force,sp=fxSport){const key=sp==='soccer'?'fx':'fx_'+sp,k=S.country+'|'+ymd(new Date())+'|n2'/* n2: full team names (8 Dec) — bump to drop saved scores */,c0=LS.get(key,null),c=c0&&c0.k===k?c0:null,live=c&&c.ev.some(e=>e.s==='in'),age=c?Date.now()-c.at:1e12;
+async function fxLoad(force,sp=fxSport){const key=sp==='soccer'?'fx':'fx_'+sp,k=S.country+'|'+ymd(new Date())+'|n3'/* n3: league slug lk for the country filter (10 Dec) */,c0=LS.get(key,null),c=c0&&c0.k===k?c0:null,live=c&&c.ev.some(e=>e.s==='in'),age=c?Date.now()-c.at:1e12;
   const need=fxDay?[0,1]:[0],have=c?c.days||[0]:[],miss=need.filter(n=>!have.includes(n)),stale=force||age>(live?120e3:600e3);
   if(c&&!stale&&(!miss.length||SOLOP[sp]))return c;if(fxBusy[sp])return fxBusy[sp];const get=stale?need:miss;
   fxBusy[sp]=(async()=>{let ev,src='ESPN';try{ev=sp==='soccer'?await fxEspn(S.country,get):await fxOther(sp,SOLOP[sp]?[0,1]:get)}catch{try{ev=sp==='soccer'?await fxDb(S.country,get):null;src='TheSportsDB'}catch{ev=null}}
@@ -2016,8 +2016,37 @@ function fxPaint(o){const sub=$('#fxsub'),b=$('#fxbody');if(!sub)return;sub.inne
    match cards — live first, then later today, then finished. Team badges come from the ESPN feed (logo), else a shield in the
    team's colour with its short name. ---- */
 let fxCar={};
+/* Your country / All switch (Daniel 10 Dec 2026). "Yours" = games in the leagues followed for your country (FXL), games with a club from
+   your country's own leagues (team ids from ESPN's league team lists, refreshed weekly), your national sides, and for tennis/UFC players
+   with your flag. F1, golf and the US-only sports always count. If nothing of yours is on that day, it shows everything. */
+let fxMine=LS.get('fxMine',1)!==0,fxHT=null;
+const FXIOC={GB:'gbr eng sco wal nir',IM:'gbr eng',JE:'gbr eng',GG:'gbr eng',IE:'irl',US:'usa',CA:'can',AU:'aus',NZ:'nzl',ZA:'rsa',FR:'fra',DE:'ger',ES:'esp',IT:'ita',NL:'ned',BE:'bel',PT:'por',CH:'sui',AT:'aut',DK:'den',SE:'swe',NO:'nor',FI:'fin',PL:'pol',CZ:'cze',GR:'gre',TR:'tur',RU:'rus',UA:'ukr',RO:'rou',HR:'cro',RS:'srb',HU:'hun',SK:'svk',SI:'slo',BG:'bul',KZ:'kaz',GE:'geo',IL:'isr',BR:'bra',AR:'arg',MX:'mex',CL:'chi',CO:'col',JP:'jpn',KR:'kor',CN:'chn',IN:'ind'};
+const FXUKG=['GB','IM','JE','GG'];
+const fxHomeLbl=()=>({GB:'🇬🇧 UK',US:'🇺🇸 USA'}[S.country]||(String.fromCodePoint(...[...S.country].map(c=>127397+c.charCodeAt(0)))+' '+cName(S.country)));
+const fxDomP=()=>{if(FXUKG.includes(S.country))return S.country==='GB'?['eng','sco','wal','nir']:['eng'];const f=(FXL[S.country]||'').split(' ')[0];return f?[f.split('.')[0]]:[]};
+const fxHomeN=()=>(FXUKG.includes(S.country)?'england|scotland|wales|northern ireland|great britain|team gb|british & irish lions|british and irish lions'+(S.country==='GB'?'':'|'+cName(S.country).toLowerCase()):cName(S.country).toLowerCase()).split('|');
+const fxBare=n=>String(n||'').toLowerCase().replace(/\b(women'?s?|men'?s?|ladies|under[- ]?\d+s?|u-?\d+s?|emerging|development|academy|lions|xi|a)\b/g,' ').replace(/\s+/g,' ').trim();
+async function fxHomeTeams(){const k=S.country,c=LS.get('fxHT',null);if(c&&c.k===k&&Date.now()-c.at<7*864e5){fxHT=new Set(c.ids);return}
+  const dom=fxDomP(),L=(FXL[k]||'').split(' ').filter(x=>dom.includes(x.split('.')[0])&&/^[a-z]+\.(w\.)?\d$/.test(x));if(!L.length){fxHT=new Set();return}
+  /* ESPN's /teams list has no CORS header, so take the clubs from last month's fixtures (scoreboard ?dates=YYYYMM, ~35 KB gzipped;
+     goes back up to 3 months over the summer break). */
+  const mon=n=>{const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-n);return''+d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')};let ok=0;
+  const r=await Promise.all(L.map(async lg=>{for(let n=1;n<=3;n++){const j=await espnGet('soccer/'+lg,mon(n));if(!j)return[];ok++;const ev=j.events||[];if(ev.length)return ev.flatMap(e=>(e.competitions?.[0]?.competitors||[]).map(c=>String(c.team?.id||'')))}return[]}));
+  const ids=[...new Set(r.flat().filter(Boolean))];fxHT=new Set(ids);
+  if(ok)LS.set('fxHT',{k,at:Date.now(),ids})}
+function fxIsMine(e,sp){const home=fxHomeN().map(fxBare),nat=n=>home.includes(fxBare(n)),ioc=(FXIOC[S.country]||'').split(' ').filter(Boolean);
+  const flagMine=u=>{const m=String(u||'').match(/countries\/\d+\/([a-z]{3})\./);return!!m&&ioc.includes(m[1])};
+  if(sp==='soccer'){const lk=e.lk||'',fol=(FXL[S.country]||'').split(' ');
+    /* Daniel 10 Dec: competitions your country's teams are or could be in show every game — all UEFA club cups for European countries,
+       and the World Cups/Euros for everyone. */
+    if(/^(fifa\.world|fifa\.wwc|uefa\.euro|uefa\.weuro)$/.test(lk)||EUR.includes(S.country)&&/^uefa\.(champions|europa|europa\.conf|wchampions|super_cup)$/.test(lk))return true;
+    return fol.includes(lk)||fxDomP().includes(lk.split('.')[0])||!!(fxHT&&(fxHT.has(String(e.hi))||fxHT.has(String(e.ai))))||nat(e.h)||nat(e.a)}
+  if(sp==='rugby'){const d=(RUGD[S.country]||RUGD[{IM:'GB',JE:'GB',GG:'GB'}[S.country]]||'').split(' ');return d.includes(String(e.lk||'').split('/')[1])||nat(e.h)||nat(e.a)}
+  if(sp==='cricket'){const hm=ckHome().map(x=>x.toLowerCase());return[e.h,e.a].some(n=>hm.includes(fxBare(n))||nat(n))||(FXUKG.includes(S.country)&&/county|vitality|the hundred|blast|one-day cup|metro bank|rachael heyhoe|charlotte edwards/i.test(e.lg||''))}
+  if(sp==='tennis'||sp==='ufc'){if(!ioc.length)return true;return flagMine(e.hl)||flagMine(e.al)}
+  return true}
 function fxCarH(){return`<div class="fxc" id="fx"><div class="fxch"><h2>${fxDay?'Tomorrow’s matches':'Today’s scores'}</h2><span class="fxlv" id="fxlv" hidden></span><div class="sp"></div>
-  <div class="fxtabs"><button data-fxd="0" class="${fxDay?'':'on'}">Today</button><button data-fxd="1" class="${fxDay?'on':''}">Tomorrow</button></div></div>
+  <div class="fxtabs"><button data-fxd="0" class="${fxDay?'':'on'}">Today</button><button data-fxd="1" class="${fxDay?'on':''}">Tomorrow</button></div><div class="fxtabs fxwho"><button data-fxw="1" class="${fxMine?'on':''}">${fxHomeLbl()}</button><button data-fxw="0" class="${fxMine?'':'on'}">🌍 All</button></div></div>
   <p class="fxcs" id="fxsub">Checking the scores…</p><div class="fxcar" id="fxbody">${'<div class="fxcard sk"></div>'.repeat(3)}</div>
   <div class="fxfoot"><span id="fxupd"></span><button data-fxgo>Find sports radio ›</button></div></div>`}
 /* Country flags for national sides and players when the feed has no logo (England, Wales… get their own flags). */
@@ -2050,16 +2079,19 @@ function fxCard(e,sp){const [ic,nm]=SPORTS[sp]||['🏅','Sport'],lv=e.s==='in';
 function fxCarPaint(){const b=$('#fxbody');if(!b)return;const ord=spOrder(),rank={in:0,pre:1,post:2,off:3},all=[];let got=0,fail=0,at=0;
   ord.forEach(sp=>{const o=fxCar[sp];if(o===undefined)return;got++;if(!o){fail++;return}at=Math.max(at,o.at||0);o.ev.filter(e=>fxOn(e,fxDay)).forEach(e=>all.push([e,sp]))});
   all.sort((x,y)=>(rank[x[0].s]??1)-(rank[y[0].s]??1)||(x[0].s==='post'?y[0].t-x[0].t:x[0].t-y[0].t));
+  let none=false;if(fxMine){const m=all.filter(([e,sp])=>fxIsMine(e,sp));if(m.length||got<ord.length){all.length=0;all.push(...m)}else none=all.length>0}
   const lv=all.filter(x=>x[0].s==='in').length,pre=all.filter(x=>x[0].s==='pre').length,done=all.length-lv-pre,l=$('#fxlv');
   if(l){l.hidden=!lv;l.innerHTML=`<i></i>${lv} live`}
   if(!all.length){b.innerHTML=got<ord.length?'<div class="fxcard sk"></div>'.repeat(3):`<div class="fxnone">${fail===ord.length?'Couldn’t reach the scores service. Check your connection, or try again in a bit.':`No matches ${fxDay?'tomorrow':'today'} in the sports we follow.`}</div>`;}
   else b.innerHTML=all.slice(0,40).map(([e,sp])=>fxCard(e,sp)).join('');
-  $('#fxsub').textContent=all.length?`${all.length} ${fxDay?'tomorrow':'today'}${pre&&!fxDay?` · ${pre} to come`:''}${done&&!fxDay?` · ${done} finished`:''}`:got<ord.length?'Checking the scores…':'';
+  $('#fxsub').textContent=none?`Nothing from ${fxHomeLbl().replace(/^\S+ /,'')} ${fxDay?'tomorrow':'today'}, so here’s everything · ${all.length}${fxDay?'':` · ${pre} to come`}`:all.length?`${all.length} ${fxDay?'tomorrow':'today'}${pre&&!fxDay?` · ${pre} to come`:''}${done&&!fxDay?` · ${done} finished`:''}`:got<ord.length?'Checking the scores…':'';
   $('#fxupd').textContent=at?`Your local times · updated ${new Date(at).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}`:''}
 function fxCarWire(tok){const d=$('#fx');if(!d)return;
   const go=()=>{spOrder().forEach(sp=>fxLoad(false,sp).catch(()=>null).then(o=>{if(tok!==renderTok)return;fxCar[sp]=o;fxCarPaint()}))};
   d.querySelectorAll('[data-fxd]').forEach(b=>b.onclick=()=>{fxDay=+b.dataset.fxd;d.querySelectorAll('[data-fxd]').forEach(x=>x.classList.toggle('on',x===b));
     d.querySelector('h2').textContent=fxDay?'Tomorrow’s matches':'Today’s scores';fxCar={};fxCarPaint();go()});
+  d.querySelectorAll('[data-fxw]').forEach(b=>b.onclick=()=>{fxMine=b.dataset.fxw==='1';LS.set('fxMine',fxMine?1:0);d.querySelectorAll('[data-fxw]').forEach(x=>x.classList.toggle('on',x===b));fxCarPaint();$('#fxbody').scrollLeft=0});
+  if(!fxHT)fxHomeTeams().then(()=>{if(tok===renderTok)fxCarPaint()}).catch(()=>{fxHT=new Set()});
   d.addEventListener('click',e=>{if(e.target.closest('[data-fxgo]'))$('#spcc')?.scrollIntoView({behavior:'smooth',block:'start'})});
   fxCar={};go();
   const iv=setInterval(()=>{if(tok!==renderTok||!document.body.contains(d))return clearInterval(iv);if(!document.hidden)go()},60e3)}
