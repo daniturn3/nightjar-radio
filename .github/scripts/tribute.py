@@ -5,6 +5,7 @@ body = (ev['issue'].get('body') or '').replace('\r', '')
 def field(label):
     m = re.search(r'^### ' + re.escape(label) + r'\s*\n+(.*?)(?=\n### |\Z)', body, re.S | re.M)
     v = (m.group(1).strip() if m else '')
+    v = re.split(r'\n\s*\n|\n---', v)[0].strip()  # first paragraph only (ignores any footer)
     return '' if v == '_No response_' else v
 def fail(msg):
     open('/tmp/err.txt', 'w').write(msg); print(msg); sys.exit(1)
