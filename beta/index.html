@@ -2072,7 +2072,7 @@ const FXNAT={england:'🏴\u{E0067}\u{E0062}\u{E0065}\u{E006E}\u{E0067}\u{E007F}
   'great britain':flag('GB'),'british & irish lions':'🦁','usa':flag('US'),'united states':flag('US'),'south korea':flag('KR'),'west indies':'🌴'};
 let FXCC=null;const fxNatFlag=nm=>{const raw=String(nm||'').toLowerCase().trim();if(FXNAT[raw])return FXNAT[raw];
   /* national age-group, women's and second XI sides: "India Women Under-19s", "South Africa A", "England Lions" → the country */
-  const n=raw.replace(/\b(women'?s?|men'?s?|ladies|under[- ]?\d+s?|u-?\d+s?|lions|emerging|development|academy|xi|a)\b/g,' ').replace(/\s+/g,' ').trim();if(FXNAT[n])return FXNAT[n];
+  const n=raw.replace(/\b(women'?s?|men'?s?|ladies|under[- ]?\d+s?|u-?\d+s?|lions|emerging|development|academy|xi|a|cricket|board|invitation(al)?|select|president'?s|chairman'?s)\b/g,' ').replace(/\s+/g,' ').trim();if(FXNAT[n])return FXNAT[n];
   if(!FXCC){FXCC={};COUNTRIES.forEach(([c,name])=>{FXCC[String(name).toLowerCase()]=c})}return FXCC[n]?flag(FXCC[n]):''};
 /* Team badges (Daniel 9 Dec): club crests and logos are owned artwork, so clubs/franchises get a little shirt in their own colours
    (shape by sport) with their short code; countries and players get their flag. Only flag pictures are ever loaded. */
