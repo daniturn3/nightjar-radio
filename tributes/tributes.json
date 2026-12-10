@@ -1,4 +1,16 @@
 {
  "note": "Tributes shown in the app. Added by the 'Add a tribute' issue form (only issues opened by daniturn3 are used). where: home, sport or both. cc: country codes. from/to: UK dates, inclusive.",
- "list": []
+ "list": [
+  {
+   "where": "home",
+   "cc": [
+    "GB",
+    "IE"
+   ],
+   "from": "2026-12-10",
+   "to": "2026-12-12",
+   "t": "📺 Eamonn Holmes, Northern Irish television and radio presenter, 1959–2026 · thank you for the memories",
+   "issue": 4
+  }
+ ]
 }
