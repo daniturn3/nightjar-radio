@@ -1,15 +1,4 @@
 {
  "note": "Tributes shown in the app. Added by the 'Add a tribute' issue form (only issues opened by daniturn3 are used). where: home, sport or both. cc: country codes. from/to: UK dates, inclusive.",
- "list": [
-  {
-   "where": "sport",
-   "cc": [
-    "GB"
-   ],
-   "from": "2026-01-01",
-   "to": "2026-01-01",
-   "t": "🧪 Test tribute, please ignore",
-   "issue": 3
-  }
- ]
+ "list": []
 }
