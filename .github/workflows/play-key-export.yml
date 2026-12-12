@@ -1,0 +1,43 @@
+name: Export signing key for Google Play (PEPK)
+# One-off: wraps the app signing key with Google Play's encryption public key so Play App Signing
+# can use the SAME key as the website APK. The key and password never leave the secrets;
+# the output ZIP can only be opened by Google.
+on:
+  workflow_dispatch:
+    inputs:
+      pem:
+        description: Google Play encryption public key (contents of encryption_public_key.pem, one line is fine)
+        required: true
+permissions:
+  contents: read
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - name: Restore signing key
+        env: { NJR_KS_B64: '${{ secrets.NJR_KS_B64 }}' }
+        run: printf '%s' "$NJR_KS_B64" | tr -d '[:space:]' | base64 -d > njr.p12
+      - name: Google Play encryption key
+        env: { PEM: '${{ inputs.pem }}' }
+        run: |
+          b=$(printf '%s' "$PEM" | sed 's/-----[A-Z ]*-----//g' | tr -d '[:space:]')
+          case "$b" in *[!A-Za-z0-9+/=]*|'') echo "::error::That doesn't look like the encryption_public_key.pem contents"; exit 1;; esac
+          { echo '-----BEGIN PUBLIC KEY-----'; echo "$b" | fold -w 64; echo '-----END PUBLIC KEY-----'; } > enc.pem
+          openssl pkey -pubin -in enc.pem -noout -text | head -1
+      - name: Download PEPK
+        run: curl -fsSL -o pepk.jar https://www.gstatic.com/play-apps-publisher-rapid/signing-tool/prod/pepk.jar
+      - name: Export and encrypt
+        env: { NJR_KS_PASS: '${{ secrets.NJR_KS_PASS }}' }
+        run: |
+          P=$(printf '%s' "$NJR_KS_PASS" | tr -d '[:space:]')
+          java -jar pepk.jar --keystore=njr.p12 --alias=njr --output=nightjar-play-key.zip --include-cert \
+            --rsa-aes-encryption --encryption-key-path=enc.pem --keystore-pass="$P" --key-pass="$P"
+          rm -f njr.p12
+          ls -l nightjar-play-key.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nightjar-play-key
+          path: nightjar-play-key.zip
+          retention-days: 1
