@@ -2004,7 +2004,7 @@ const ptDay=t=>{const p=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Los_A
 function espnDates(days){const s=new Set();days.forEach(n=>{const a=dOff(n);a.setHours(0,0,0,0);const b=new Date(a);b.setHours(23,59,0,0);for(let t=a.getTime();t<=b.getTime()+1;t+=3*36e5)s.add(ptDay(t));s.add(ptDay(b))});return[...s]}
 async function fxEspn(cc,days){const L0=fxLeagues(cc),ds=espnDates(days);let ok=0;
   const one=async(lg,li,d)=>{try{const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),9000);
-    const r=await fetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/${lg}/scoreboard?dates=${d}`,{signal:ctl.signal});clearTimeout(tm);
+    const r=await scFetch(`soccer/${lg}/scoreboard?dates=${d}`,{signal:ctl.signal});clearTimeout(tm);
     if(r.status===400){ok++;return[]}if(!r.ok)return[];const j=await r.json();ok++;const ln=fxTidy(j.leagues?.[0]?.name||j.leagues?.[0]?.abbreviation||lg);
     return(j.events||[]).map(e=>{const c=e.competitions?.[0]||{},cs=c.competitors||[],h=cs.find(x=>x.homeAway==='home')||cs[0]||{},a=cs.find(x=>x.homeAway==='away')||cs[1]||{},st=e.status?.type||{};
       return{id:e.id,t:Date.parse(e.date),h:fxNm(h.team)||'?',a:fxNm(a.team)||'?',hn:h.team?.displayName||'',an:a.team?.displayName||'',hi:h.team?.id||'',ai:a.team?.id||'',hs:h.score??'',as:a.score??'',hl:h.team?.logo||'',al:a.team?.logo||'',hc:h.team?.color||'',ac:a.team?.color||'',hc2:h.team?.alternateColor||'',ac2:a.team?.alternateColor||'',hb:h.team?.abbreviation||'',ab:a.team?.abbreviation||'',lk:lg,
@@ -2041,7 +2041,15 @@ async function fxCricket(){const home=ckHome();try{const ctl=new AbortController
     const clk=st==='in'?(ty.description&&!/^live$/i.test(ty.description)?ty.description:multi&&fs.session||'Live'):'';
     return{id:'ck'+e.id,t,te:multi?te:0,h:h.displayName||h.name||'TBC',a:a.displayName||a.name||'TBC',hl:h.logo||h.logos?.[0]?.href||'',al:a.logo||a.logos?.[0]?.href||'',hc:h.color||'',ac:a.color||'',hc2:h.alternateColor||'',ac2:a.alternateColor||'',hb:h.abbreviation||'',ab:a.abbreviation||'',hs:sc(h.score,st==='in'),as:sc(a.score,st==='in'),s:/abandon|cancel/i.test(sum+ty.description)?'off':st,clk,res:st!=='pre'?sum:'',lg:lgn,o:intl?0:CKBIG.test(l.name||'')?1:2}}))}catch{return null}}
 let fxBusy={},fxDay=0,fxSport=LS.get('fxSport','');
-async function espnGet(path,d){try{const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),9000);const r=await fetch(`https://site.api.espn.com/apis/site/v2/sports/${path}/scoreboard${d?'?dates='+d:''}`,{signal:ctl.signal});clearTimeout(tm);
+/* Scores go through our own relay (Cloudflare Worker njr-scores, 13 Dec): it fetches each ESPN scoreboard about once a minute for
+   everyone, so ESPN sees far fewer requests and never sees listeners. If the relay fails, go straight to ESPN for 10 minutes. */
+var SCORES='https://scores.churr.co.uk/s/',scOff=0,scOk=0,scProbe=null;/* var: safe even if scores load before this line runs */
+/* Until the relay has answered once, the first request checks it and the others wait (so 80+ parallel requests don't all try a dead relay). */
+async function scFetch(p,o){if(!scOk&&scProbe)await scProbe.catch(()=>{});
+  if(Date.now()>scOff){const t=fetch(SCORES+p,o);if(!scOk&&!scProbe)scProbe=t.then(r=>{if(r.ok)scOk=1;else throw 0}).catch(()=>{scOff=Date.now()+6e5}).finally(()=>{scProbe=null});
+    try{const r=await t;if(r.ok){scOk=1;return r}scOk=0;scOff=Date.now()+6e5}catch(e){if(e&&e.name==='AbortError')throw e;scOk=0;scOff=Date.now()+6e5}}
+  return fetch('https://site.api.espn.com/apis/site/v2/sports/'+p,o)}
+async function espnGet(path,d){try{const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),9000);const r=await scFetch(`${path}/scoreboard${d?'?dates='+d:''}`,{signal:ctl.signal});clearTimeout(tm);
   if(r.status===400)return{events:[]};return r.ok?await r.json():null}catch{return null}}
 const espnState=st=>/POSTPONED|CANCELED|CANCELLED|SUSPENDED|DELAYED/.test(st?.name||'')?'off':st?.state||'pre';
 /* Team name: the short one only when it's the start of the full name (West Ham ⊂ West Ham United); nicknames like Boro, Spurs, Wolves, Man City use the full name (Daniel 8 Dec) */
