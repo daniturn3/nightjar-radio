@@ -828,6 +828,8 @@ html.a-big .a11yrows .hsw i::after{width:26px;height:26px}html.a-big .a11yrows .
 .pppr{font:400 9.5px var(--mono);font-style:normal;color:#1d4fa3;margin-left:3px}.ppix li.ppsub button{padding-left:22px;min-height:46px}.ppix li.ppsub .ppin{font-size:13.5px}
 .ppcl.big{columns:1;font:600 16px var(--serif);display:grid;grid-template-columns:1fr 1fr;gap:12px 8px;margin-top:16px}.ppcl.big li{flex-direction:column;align-items:center;text-align:center;gap:6px;position:relative}
 .ppcl.big .ppsh{width:min(28vw,110px);height:min(28vw,110px)}.ppcl.big .ppsh path{stroke-width:2.2}.ppcl.big .ppck{position:absolute;top:0;left:8px;font-size:20px}
+.ppnat{display:flex;gap:12px;align-items:center;margin:16px 0 0;padding:10px 12px;border:1.5px dashed rgba(107,90,58,.45);border-radius:10px;color:#2a2620;font:400 13px 'Space Grotesk',sans-serif}
+.ppnf{font-size:30px;line-height:1}.ppnat b{display:block;font:600 15px var(--serif)}.ppnat small{display:block;font-size:11px;color:#7d6b4b;margin-top:2px}
 html.a-rm .ppcover{transition:none}/*@END*/
 </style>
 </head>
@@ -2358,7 +2360,8 @@ function ppPillTxt(){try{if(!LS.get('tester',false)||!cur)return'';ppMig();const
     return`🛂 ${flag(cc)} ${D[ab].n} stamp · ${Math.floor((LS.get('ppStProg',{})[ab]||0)/60)} / ${PPNEED/60} min`}}return`🛂 ${flag(cc)} ${cName(cc)} · stamped`}const m=Math.floor((LS.get('ppProg',{})[cc]||0)/60);return`🛂 ${flag(cc)} ${cName(cc)} stamp · ${m} / ${PPNEED/60} min`}catch{return''}}
 function ppPillUp(){const e=$('#pppill');if(e)e.textContent=ppPillTxt()}
 function ppCheck(g){try{if(!LS.get('tester',false)||!sess||!playing)return;ppMig();const cc=String(sess.cc||'').toUpperCase();if(!/^[A-Z]{2}$/.test(cc))return;
-  if(PPREG[cc]&&cur&&cur.u===sess.u){const D=PPR[cc];if(!D)ppRLoad(cc);else{const ab=ppReg(cur),SS=LS.get('ppSt',{});if(ab&&!SS[ab]){const SR=LS.get('ppStProg',{});SR[ab]=(SR[ab]||0)+Math.max(0,Math.min(90,+g||0));
+  if(PPREG[cc]&&cur&&cur.u===sess.u){const D=PPR[cc];if(!D)ppRLoad(cc);else{const ab=ppReg(cur),SS=LS.get('ppSt',{});if(!ab){const NT=LS.get('ppNat',{}),z=NT[cc]||(NT[cc]={s:0,u:[]});z.s+=Math.max(0,Math.min(90,+g||0));if(!z.u.includes(cur.u)){z.u.push(cur.u);if(z.u.length>500)z.u.shift()}LS.set('ppNat',NT)}
+    if(ab&&!SS[ab]){const SR=LS.get('ppStProg',{});SR[ab]=(SR[ab]||0)+Math.max(0,Math.min(90,+g||0));
     if(SR[ab]>=PPNEED){SS[ab]={t:Date.now(),n:sess.n||'',u:sess.u||''};delete SR[ab];LS.set('ppSt',SS);const k=Object.keys(D).filter(x=>SS[x]).length;toast(`🛂 New ${cc==='US'?'state':'nation'} stamp: ${D[ab].n} · ${k} of ${Object.keys(D).length}`);if(view==='passport')render()}
     LS.set('ppStProg',SR)}}}const P=LS.get('pass',{});if(P[cc])return ppPillUp();
   const R=LS.get('ppProg',{});R[cc]=(R[cc]||0)+Math.max(0,Math.min(90,+g||0));
@@ -2412,7 +2415,9 @@ VIEWS.passport=(el)=>{for(const cc in PPREG)if(!PPR[cc])ppRLoad(cc).then(j=>{if(
   const regs=Object.entries(PPREG).filter(([cc])=>PPR[cc]).map(([cc,R])=>{const D=PPR[cc],ks=Object.keys(D).sort((a,b)=>D[a].n.localeCompare(D[b].n));return{cc,R,D,ks,got:ks.filter(k=>SS[k]).sort((a,b)=>SS[a].t-SS[b].t)}});
   const regHtml=g=>{const few=g.ks.length<=8;let h=`<section class="pppg ppcon" data-con="r${g.cc}" aria-label="${g.R.title}: ${g.got.length} of ${g.ks.length} collected"><div class="pphd"><span>${esc(cName(g.cc).toUpperCase())} · ${g.R.title.split(' ')[1].toUpperCase()}</span>${PN}</div>
       <h3 class="ppct">${flag(g.cc)} ${g.R.title}</h3><p class="ppcn"><b>${g.got.length}</b> / ${g.ks.length} collected</p><div class="ppbar" style="--p:${(g.got.length/g.ks.length*100).toFixed(1)}%"><i></i></div>
-      <ul class="ppcl${few?' big':' sm'}">${g.ks.map(k=>`<li class="${SS[k]?'got':''}"><span class="ppck" aria-hidden="true">${SS[k]?'✓':''}</span><svg class="ppsh" viewBox="0 0 100 100" aria-hidden="true"><path d="${g.D[k].d}"/></svg><s>${esc(g.D[k].n)}</s>${SS[k]?'<span class="vh"> (collected)</span>':(SR[k]>=60?`<i class="pppr">${Math.floor(SR[k]/60)}m</i>`:'')}</li>`).join('')}</ul></section>`;
+      <ul class="ppcl${few?' big':' sm'}">${g.ks.map(k=>`<li class="${SS[k]?'got':''}"><span class="ppck" aria-hidden="true">${SS[k]?'✓':''}</span><svg class="ppsh" viewBox="0 0 100 100" aria-hidden="true"><path d="${g.D[k].d}"/></svg><s>${esc(g.D[k].n)}</s>${SS[k]?'<span class="vh"> (collected)</span>':(SR[k]>=60?`<i class="pppr">${Math.floor(SR[k]/60)}m</i>`:'')}</li>`).join('')}</ul>${(()=>{const z=LS.get('ppNat',{})[g.cc];if(!z||z.s<60)return'';
+        const m=Math.floor(z.s/60),t=m>=60?Math.floor(m/60)+' h '+(m%60)+' min':m+' min',nu=z.u.length;
+        return`<div class="ppnat"><span class="ppnf" aria-hidden="true">${flag(g.cc)}</span><span><b>${g.cc==='GB'?'UK-wide':'Nationwide'} or not sure where</b>${nu} station${nu===1?'':'s'} · ${t}<small>These count towards your ${esc(cName(g.cc))} stamp but not a ${g.cc==='GB'?'nation':'state'}.</small></span></div>`})()}</section>`;
     for(let i=0;i<Math.ceil(g.got.length/6);i++)h+=`<section class="pppg ppvisa" aria-label="${g.R.title} stamps page ${i+1}"><div class="pphd"><span>${g.R.title.toUpperCase()} · STAMPS</span>${PN}</div>
       <div class="ppgrid">${g.got.slice(i*6,i*6+6).map((k,j)=>ppStampSt(g.cc,k,SS[k],g.cc+i*6+j)).join('')}</div></section>`;return h};
   const conHtml=cons.map(c=>{const got=c.st.length,sp=[];for(let i=0;i<Math.ceil(got/6);i++)sp.push(c.st.slice(i*6,i*6+6));
@@ -2425,9 +2430,6 @@ VIEWS.passport=(el)=>{for(const cc in PPREG)if(!PPR[cc])ppRLoad(cc).then(j=>{if(
   const conRow=(id,ic,name,got,tot)=>`<li><button data-ppgo="${id}"><span class="ppii">${ic}</span><span class="ppin">${esc(name)}<span class="ppbar" style="--p:${(got/tot*100).toFixed(1)}%"><i></i></span></span><b>${got}<small>/${tot}</small></b><span class="pppn" data-pfor="${id}"></span></button></li>`;
   const contents=`<section class="pppg ppidx" aria-label="Contents"><div class="pphd"><span>CONTENTS</span>${PN}</div><h3 class="ppct">Countries to collect</h3>
     <ol class="ppix">${cons.map(c=>conRow(c.id,c.ic,c.name,c.st.length,c.list.length)+regs.filter(g=>g.R.con===c.id).map(g=>conRow('r'+g.cc,flag(g.cc),g.R.title+' (bonus)',g.got.length,g.ks.length).replace('<li>','<li class="ppsub">')).join('')).join('')}</ol>
-    ${(()=>{const R=LS.get('ppProg',{}),w=Object.entries(R).filter(([c,v])=>!have.has(c)&&v>=60).sort((a,b)=>b[1]-a[1]).slice(0,4).map(([c,v])=>[flag(c)+' '+esc(cName(c)),v]);
-      regs.forEach(g=>Object.entries(SR).filter(([k,v])=>!SS[k]&&g.D[k]&&v>=60).sort((a,b)=>b[1]-a[1]).slice(0,3).forEach(([k,v])=>w.push([flag(g.cc)+' '+esc(g.D[k].n),v])));
-      return w.length?`<p class="ppway"><b>On the way</b>${w.map(([t,v])=>`<span>${t} · ${Math.floor(v/60)} / ${PPNEED/60} min</span>`).join('')}</p>`:''})()}
     ${n?'':`<p class="ppempty sm">Listen to stations from a country for 30 minutes in total and it gets stamped in this passport.</p>`}</section>`;
   let totalPg=1;
   el.innerHTML=`<div class="hero"><div class="mono">Your travels by radio</div><h1>Passport<b>.</b></h1></div>
