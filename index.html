@@ -802,7 +802,7 @@ function detectCountry(){const TZ={'Europe/London':'GB','Europe/Belfast':'GB','E
   'Australia/Sydney':'AU','Australia/Melbourne':'AU','Australia/Brisbane':'AU','Australia/Perth':'AU','Australia/Adelaide':'AU','Australia/Hobart':'AU','Australia/Darwin':'AU','Pacific/Auckland':'NZ','Asia/Tokyo':'JP','Asia/Seoul':'KR','Asia/Shanghai':'CN','Asia/Hong_Kong':'HK','Asia/Singapore':'SG','Asia/Kolkata':'IN','Asia/Calcutta':'IN','Asia/Dubai':'AE','Asia/Manila':'PH','Asia/Jakarta':'ID','Asia/Bangkok':'TH','Asia/Karachi':'PK','Asia/Dhaka':'BD','Africa/Johannesburg':'ZA','Africa/Lagos':'NG','Africa/Nairobi':'KE','Africa/Cairo':'EG','Africa/Casablanca':'MA'};
   try{const z=Intl.DateTimeFormat().resolvedOptions().timeZone;if(TZ[z])return TZ[z]}catch{}
   for(const l of navigator.languages||[navigator.language||'']){const m=/[-_]([A-Za-z]{2})$/.exec(l);if(m)return m[1].toUpperCase()}return'GB'}
-const S={bday:LS.get('bday',''),theme:LS.get('theme','auto'),sfx:LS.get('sfx',true),skin:LS.get('skin','modern'),svol:LS.get('svol',{}),bedMin:LS.get('bedMin',30),presets:LS.get('presets',[null,null,null,null,null,null]),favs:LS.get('favs',[]),recent:LS.get('recent',[]),log:LS.get('log',[]),country:LS.get('country',null)||detectCountry(),
+const S={bday:LS.get('bday',''),theme:LS.get('theme','auto'),sfx:LS.get('sfx',true),skin:LS.get('skin','modern'),svol:LS.get('svol',{}),bedMin:LS.get('bedMin',30),presets:LS.get('presets',[null,null,null,null,null,null]),favs:LS.get('favs',[]),recent:LS.get('recent',[]),log:LS.get('log',[]),country:(c=>typeof c==='string'&&/^[A-Z]{2}$/.test(c)?c:null)(LS.get('country',null))||detectCountry(),/* only a 2-letter code (13 Dec: a sync link could otherwise inject HTML) */
   vol:LS.get('vol',.9),last:LS.get('last',null),ldim:LS.get('ldim','auto'),playful:LS.get('playful','auto'),nightlight:LS.get('nightlight',false),staticfx:LS.get('staticfx',true),lastBackup:LS.get('lastBackup',0)};
 S.geo=LS.get('geo',null);S.gper=LS.get('gper','night');
 const NAT=window.NJR||null;let natList=[],natLoaded=false,natErr='',song='';
@@ -2403,6 +2403,8 @@ const syncU8=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c
 const syncDash=h=>h.length===32?h.replace(/^(.{8})(.{4})(.{4})(.{4})(.{12})$/,'$1-$2-$3-$4-$5'):h;
 async function syncUnpack(t){let b=syncU8(t.slice(1));if(t[0]==='z')b=new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());
   const d=JSON.parse(new TextDecoder().decode(b));if(!d||d.v!==1||!Array.isArray(d.p)||!Array.isArray(d.f))throw 0;return d}
+/* Settings from a sync link must be valid JSON, and the country a 2-letter code (13 Dec security check). */
+function syncOk(k,v){try{const j=JSON.parse(v);return k!=='country'||(typeof j==='string'&&/^[A-Z]{2}$/.test(j))}catch{return false}}
 async function syncReceive(t){let d;try{d=await syncUnpack(String(t||'').trim())}catch{return toast('That link didn’t work — try sending it again',6000)}
   const np=d.p.filter(Boolean).length,nf=d.f.length;
   sheet(`<h3>📲 From your other device</h3><p class="dim" style="font-size:14px;margin:0 0 12px">${np} preset${np===1?'':'s'}, ${nf} favourite${nf===1?'':'s'} and your settings.</p>
@@ -2416,7 +2418,7 @@ async function syncReceive(t){let d;try{d=await syncUnpack(String(t||'').trim())
     if(rep){S.presets=Array.from({length:6},(_,i)=>P[i]||null);S.favs=F}
     else{S.presets=S.presets.map((x,i)=>x||P[i]||null);const have=new Set(S.favs.map(x=>x.u));F.forEach(x=>{if(!have.has(x.u)){S.favs.push(x);have.add(x.u)}})}
     save('presets','favs');let reload=false;
-    if(rep&&d.s){Object.entries(d.s).forEach(([k,v])=>{if(SYNC_KEYS.includes(k)&&typeof v==='string'&&v.length<20000){localStorage.setItem('njr_'+k,v);reload=true}})}
+    if(rep&&d.s){Object.entries(d.s).forEach(([k,v])=>{if(SYNC_KEYS.includes(k)&&typeof v==='string'&&v.length<20000&&syncOk(k,v)){localStorage.setItem('njr_'+k,v);reload=true}})}
     closeSheet();toast(`✓ Copied ${P.filter(Boolean).length} preset${P.filter(Boolean).length===1?'':'s'} and ${F.length} favourite${F.length===1?'':'s'}`+(miss>0?` · ${miss} station${miss===1?' is':'s are'} no longer listed`:''),6000);
     if(reload)setTimeout(()=>location.reload(),1600);else render()};
   $('#sy_add').onclick=()=>run(false);$('#sy_rep').onclick=()=>run(true)}
