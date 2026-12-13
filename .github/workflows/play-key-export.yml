@@ -19,7 +19,7 @@ jobs:
       # Google's tool is checked against a known fingerprint BEFORE the signing key is touched (13 Dec security check).
       # If Google updates pepk.jar this fails: check the new version is really Google's, then update PEPK_SHA256.
       - name: Download and check PEPK
-        env: { PEPK_SHA256: '' }
+        env: { PEPK_SHA256: 'aaccc0774b240aa5304bdad2a49865e92f229ca73209ecb6eaafe75dc858e24e' }  # pepk.jar as downloaded 13 Dec 2026
         run: |
           curl -fsSL -o pepk.jar https://www.gstatic.com/play-apps-publisher-rapid/signing-tool/prod/pepk.jar
           got=$(sha256sum pepk.jar | cut -d' ' -f1); echo "pepk.jar SHA-256: $got"
