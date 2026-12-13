@@ -12,6 +12,10 @@ on:
         description: "Google Play build (Play's permission rules). Saved as a download on the run, NOT sent to testers."
         type: boolean
         default: false
+      play_beta:
+        description: "With Google Play build: for Play's beta (open testing) track — the app opens the Beta website"
+        type: boolean
+        default: false
 permissions:
   contents: write
   id-token: write
@@ -46,7 +50,7 @@ jobs:
           NJR_KS_PASS=$(printf '%s' "$NJR_KS_PASS" | tr -d '[:space:]'); export NJR_KS_PASS
           echo "Secret length after trimming: ${#NJR_KS_PASS} (should be 35)"
           if [ "${{ inputs.play }}" = "true" ]; then
-            gradle -p android assembleRelease bundleRelease -Pplay=true -PvCode=$((${{ github.run_number }} + 100)) --no-daemon --stacktrace
+            gradle -p android assembleRelease bundleRelease -Pplay=true -PplayBeta=${{ inputs.play_beta }} -PvCode=$((${{ github.run_number }} + 100)) --no-daemon --stacktrace
           else
             gradle -p android assembleRelease -PvCode=$((${{ github.run_number }} + 100)) --no-daemon --stacktrace
           fi
@@ -56,7 +60,7 @@ jobs:
         if: ${{ inputs.play }}
         uses: actions/upload-artifact@v4
         with:
-          name: nightjar-radio-play-${{ github.run_number }}
+          name: nightjar-radio-play${{ inputs.play_beta && '-beta' || '' }}-${{ github.run_number }}
           path: |
             android/app/build/outputs/bundle/release/app-release.aab
             android/app/build/outputs/apk/release/app-release.apk
