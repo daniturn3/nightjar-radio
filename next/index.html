@@ -801,7 +801,7 @@ html.a-big .a11yrows .hsw i::after{width:26px;height:26px}html.a-big .a11yrows .
 .ppbio dl{margin:0;display:grid;grid-template-columns:1fr;gap:1px}.ppbio dt{font:600 9px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#7d6b4b}
 .ppbio dd{margin:0 0 6px;font:600 14.5px var(--serif);color:#1d1a15}.ppbio dd small{font:400 11px var(--mono);color:#7d6b4b}
 .ppbar{height:6px;border-radius:3px;background:rgba(107,90,58,.18);margin:8px 0 14px;overflow:hidden}.ppbar i{display:block;height:100%;width:var(--p);background:linear-gradient(90deg,#b3261e,#1d4fa3)}
-.ppmrz{font:600 clamp(8px,2.45vw,11px)/1.7 var(--mono);letter-spacing:0;white-space:nowrap;overflow:hidden;color:#2a2620;background:rgba(255,255,255,.35);padding:8px 6px;border-radius:3px;margin-top:auto}
+.ppmrz{margin-top:14px!important;font:600 clamp(8px,2.45vw,11px)/1.7 var(--mono);letter-spacing:0;white-space:nowrap;overflow:hidden;color:#2a2620;background:rgba(255,255,255,.35);padding:8px 6px;border-radius:3px;margin-top:auto}
 .ppid{display:flex;flex-direction:column}
 .ppgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px 6px}
 .ppst{margin:0;display:flex;flex-direction:column;align-items:center;transform:translate(var(--dx),var(--dy)) rotate(var(--r));mix-blend-mode:multiply}
@@ -830,6 +830,14 @@ html.a-big .a11yrows .hsw i::after{width:26px;height:26px}html.a-big .a11yrows .
 .ppcl.big .ppsh{width:min(28vw,110px);height:min(28vw,110px)}.ppcl.big .ppsh path{stroke-width:2.2}.ppcl.big .ppck{position:absolute;top:0;left:8px;font-size:20px}
 .ppnat{display:flex;gap:12px;align-items:center;margin:16px 0 0;padding:10px 12px;border:1.5px dashed rgba(107,90,58,.45);border-radius:10px;color:#2a2620;font:400 13px 'Space Grotesk',sans-serif}
 .ppnf{font-size:30px;line-height:1}.ppnat b{display:block;font:600 15px var(--serif)}.ppnat small{display:block;font-size:11px;color:#7d6b4b;margin-top:2px}
+.ppen{margin:16px 0 10px}.ppbg{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:12px 6px}
+.ppb{display:flex;flex-direction:column;align-items:center;gap:4px;color:#7d6b4b;min-height:48px}.ppb i{font-style:normal;display:grid;place-items:center;width:54px;height:54px;border-radius:50%;font-size:24px;border:2px dashed rgba(107,90,58,.35);filter:grayscale(1);opacity:.4}
+.ppb span{font:600 9.5px/1.15 var(--mono);letter-spacing:.04em;text-transform:uppercase;text-align:center;opacity:.6}
+.ppb.got i{filter:none;opacity:1;border:3px double var(--ink);transform:rotate(var(--r));box-shadow:inset 0 0 0 3px rgba(255,255,255,.25)}.ppb.got span{color:var(--ink);opacity:1}
+.ppb:focus-visible{outline:2px solid #1d4fa3;outline-offset:2px;border-radius:8px}
+.ppsig{margin:18px 0 0;display:flex;flex-direction:column;gap:2px}.ppsig svg{width:170px;height:34px}.ppsig path{fill:none;stroke:#1d3a7a;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ppsig span{border-top:1px solid rgba(107,90,58,.5);padding-top:3px;font:400 9.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#7d6b4b}
+@media (max-width:820px){.pphd{padding-right:50px}}
 html.a-rm .ppcover{transition:none}/*@END*/
 </style>
 </head>
@@ -2413,6 +2421,21 @@ function ppStampSt(cc,ab,x,i){const v=PPR[cc]&&PPR[cc][ab];if(!v)return'';const 
       <g transform="translate(37 32) scale(${round?.46:.48})"><path d="${v.d}" fill="${ink}" fill-opacity=".16" stroke="${ink}" stroke-width="3.4" stroke-linejoin="round"/></g>
       <text x="60" y="${round?87:91}" font-size="8.2" font-weight="600" text-anchor="middle" fill="${ink}">${dt}</text><text x="60" y="${round?96:101}" font-size="6.4" letter-spacing="${round?.6:1.4}" text-anchor="middle" fill="${ink}">${round?'★ '+bot+' ★':bot+' · BY RADIO'}</text></g></svg>
     <figcaption>${sn}</figcaption></figure>`}
+/* Endorsements (Daniel 13 Dec): small badges on the identity page, worked out from the listening log and stamps (nothing stored). */
+function ppBadges(L,SS){const lg=S.log,hr=e=>new Date(e.t).getHours(),md=e=>{const d=new Date(e.t);return(d.getMonth()+1)*100+d.getDate()},real=e=>(e.s||0)>=300,tot=lg.reduce((a,e)=>a+(e.s||0),0);
+  const cons=new Set(L.map(x=>ppCon(x.cc)).filter(c=>c!=='xx')),us=Object.keys(SS).filter(k=>k.length===2).length,uk=['ENG','SCT','WLS','NIR'].filter(k=>SS[k]).length;
+  return[['owl','🌙','Night owl','Listen for 5 minutes or more between 2 and 5 am',lg.some(e=>real(e)&&hr(e)>=2&&hr(e)<5)],
+    ['early','🌅','Early bird','Listen for 5 minutes or more between 5 and 7 am',lg.some(e=>real(e)&&hr(e)>=5&&hr(e)<7)],
+    ['marathon','⏱️','Marathon','Listen to one station for 3 hours in one go',lg.some(e=>(e.s||0)>=10800)],
+    ['hours','🎧','100 hours','Listen for 100 hours in total',tot>=360000],
+    ['explorer','🧭','Explorer','Collect 10 country stamps',L.length>=10],
+    ['traveller','✈️','World traveller','Collect 25 country stamps',L.length>=25],
+    ['globe','🌍','Globetrotter','Collect a stamp on every continent',cons.size>=6],
+    ['home','🇬🇧','Home nations','Collect all four UK nations',uk>=4],
+    ['coast','🗽','Coast to coast','Collect 10 US states',us>=10],
+    ['xmas','🎄','Christmas Day','Listen on Christmas Day',lg.some(e=>real(e)&&md(e)===1225)],
+    ['ny','🎆','New Year','Listen as the New Year starts (midnight to 1 am, 1 January)',lg.some(e=>(e.s||0)>=60&&md(e)===101&&hr(e)<1)||lg.some(e=>md(e)===1231&&hr(e)===23&&e.t+(e.s||0)*1e3>new Date(new Date(e.t).getFullYear()+1,0,1).getTime())]]
+    .map(([id,ic,nm,how,got])=>({id,ic,nm,how,got:!!got}))}
 function ppMrz(list){const pad=(s,n)=>(s+'<'.repeat(n)).slice(0,n);const num='NJR'+String(list.length).padStart(3,'0')+String(ppHash(list.map(x=>x.cc).join(''))%1e4).padStart(4,'0');
   return[pad('P<NJRLISTENER<<RADIO<TRAVELLER',44),pad(num+'<'+(S.country||'XX')+'<'+list.map(x=>x.cc).join('').slice(0,30),44)]}
 const PPCON=[["eu", "Europe", "🏰", "GB IE AD AL AT BA BE BG BY CH CY CZ DE DK EE ES FI FO FR GG GI GR HR HU IM IS IT JE LI LT LU LV MC MD ME MK MT NL NO PL PT RO RS RU SE SI SK SM UA VA XK AX"], ["af", "Africa", "🦁", "AO BF BI BJ BW CD CI CM CV DZ EG ET GA GH GM GN KE LR LY MA MG ML MU MW MZ NA NE NG RE RW SC SD SL SN SO TG TN TZ UG ZA ZM ZW"], ["as", "Asia & Middle East", "🏯", "AE AF AM AZ BD BH BN BT CN GE HK ID IL IN IQ IR JO JP KG KH KR KW KZ LA LB LK MM MN MO MV MY NP OM PH PK PS QA SA SG SY TH TJ TM TR TW UZ VN YE"], ["na", "North & Central America", "🗽", "US CA MX BB BM BS BZ CR CU DM DO GL GT HN HT JM LC NI PA PR SV TT VC AW AI AG"], ["sa", "South America", "🦜", "AR BO BR CL CO EC GY PE PY SR UY VE"], ["oc", "Oceania", "🌊", "AU NZ FJ PG TO WS AS"]];
@@ -2465,6 +2488,9 @@ VIEWS.passport=(el)=>{for(const cc in PPREG)if(!PPR[cc])ppRLoad(cc).then(j=>{if(
             <dt>Date of issue</dt><dd>${first?ppDate(first.t):ppDate(Date.now())}</dd>
             <dt>Countries visited</dt><dd>${n} <small>of ${all}</small></dd><dt>Hours listened</dt><dd>${hrs}</dd></dl></div>
         <div class="ppbar" style="--p:${Math.min(100,n/all*100).toFixed(1)}%"><i></i></div>
+        ${(()=>{const B=ppBadges(L,SS),k=B.filter(b=>b.got).length;return`<div class="pphd ppen"><span>ENDORSEMENTS</span><span>${k} / ${B.length}</span></div>
+          <div class="ppbg">${B.map((b,i)=>`<button class="ppb${b.got?' got':''}" data-ppb="${i}" style="--r:${(ppHash(b.id)%17)-8}deg;--ink:${PPINK[ppHash(b.id)%PPINK.length]}" aria-label="${esc(b.nm)}: ${b.got?'earned':'not yet'}. ${esc(b.how)}"><i aria-hidden="true">${b.ic}</i><span>${esc(b.nm)}</span></button>`).join('')}</div>`})()}
+        <div class="ppsig"><svg viewBox="0 0 220 44" aria-hidden="true"><path d="M6 30c10-18 18-22 20-14s-8 20-2 18 14-24 20-22-4 20 2 18 10-14 16-14 2 12 8 10 12-16 20-16-6 14 2 14 14-8 22-8 10 6 18 4 20-10 30-10 14 6 24 4"/></svg><span>Holder's signature</span></div>
         <div class="ppmrz" aria-hidden="true">${esc(mrz[0])}<br>${esc(mrz[1])}</div>
       </section>
       ${contents}${conHtml}
@@ -2481,6 +2507,7 @@ VIEWS.passport=(el)=>{for(const cc in PPREG)if(!PPR[cc])ppRLoad(cc).then(j=>{if(
     el.querySelectorAll('[data-ppstep]').forEach(b=>b.addEventListener('click',()=>goPg(at()+ +b.dataset.ppstep)))}
   el.querySelector('[data-ppopen]')?.addEventListener('click',()=>{LS.set('ppOpen',true);const b=el.querySelector('.ppbook');b.classList.add('opening');setTimeout(()=>{if(view==='passport')render()},document.documentElement.classList.contains('a-rm')?0:650)});
   el.querySelector('[data-ppclose]')?.addEventListener('click',()=>{LS.set('ppOpen',false);render()});
+  {const B=ppBadges(L,SS);el.querySelectorAll('[data-ppb]').forEach(b=>b.addEventListener('click',()=>{const x=B[+b.dataset.ppb];if(x)toast(`${x.ic} ${x.nm} — ${x.got?'earned! ':''}${x.how}`)}))}
   el.querySelector('[data-ppnext]')?.addEventListener('click',async e=>{const b=e.currentTarget;const have=new Set(L.map(x=>x.cc));const left=COUNTRIES.map(c=>c[0]).filter(c=>!have.has(c));
     if(!left.length)return toast('🌍 You have every stamp! Amazing.');b.disabled=true;
     try{for(let k=0;k<5;k++){const cc=left[Math.floor(Math.random()*left.length)];const list=await stations({countrycode:cc},12).catch(()=>[]);const ok=list.filter(st=>!sanctioned(st));
