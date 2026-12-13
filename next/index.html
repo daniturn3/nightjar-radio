@@ -2355,6 +2355,18 @@ function ppReg(st){const cc=String(st&&st.cc||'').toUpperCase(),D=PPR[cc];if(!D)
   if(t&&D._n[t])return D._n[t];if(cc==='US'){const m=t.match(/(?:^|, ?)([a-z]{2})$/);if(m&&D._n[m[1]]&&m[1]!=='in'&&m[1]!=='or')return D._n[m[1]]}
   const la=+st.la,lo=+st.lo;if(st.la!=null&&st.lo!=null&&isFinite(la)&&isFinite(lo)&&(la||lo)){for(const[k,v]of Object.entries(D))if(v.g.some(r=>ppIn(lo,la,r)))return k}
   if(cc==='GB'){for(const k of['SCT','WLS','NIR','ENG'])if(PPGBP[k].test(t))return k;const nm=String(st.n||'').toLowerCase();for(const k of['SCT','WLS','NIR'])if(PPGBP[k].test(nm))return k}return''}
+/* One-time history fill (Daniel 13 Dec): looks up the UK/US stations in the listening log and adds their past time to the right
+   state/nation, or to the nationwide/not-sure box. Only time from before each part started counting is added, so nothing counts twice. */
+let ppFillRun=0;async function ppFill(){if(ppFillRun||LS.get('ppFillV',0)>=1||!PPR.US||!PPR.GB)return;ppFillRun=1;try{
+  const CUT={reg:{US:Date.UTC(2026,11,13,23,38),GB:Date.UTC(2026,11,13,23,42)},nat:Date.UTC(2026,11,13,23,48)};
+  const es=S.log.filter(e=>PPREG[String(e.cc||'').toUpperCase()]&&e.u&&(e.s||0)>0),ids=[...new Set(es.map(e=>e.u))],map={};
+  for(let i=0;i<ids.length;i+=40){const d=await rb('/json/stations/byuuid?uuids='+ids.slice(i,i+40).join(','),0).catch(()=>[]);(Array.isArray(d)?d:[]).forEach(x=>{const m=mk(x);if(m.u)map[m.u]=m})}
+  if(ids.length&&!Object.keys(map).length)throw 0;/* directory unreachable: try again next time */
+  const SS=LS.get('ppSt',{}),SR=LS.get('ppStProg',{}),NT=LS.get('ppNat',{});
+  for(const e of[...es].sort((a,b)=>a.t-b.t)){const cc=String(e.cc).toUpperCase(),st=map[e.u];if(!st)continue;const ab=ppReg(st);
+    if(ab){const sec=Math.max(0,Math.min(e.s,(CUT.reg[cc]-e.t)/1e3));if(!sec||SS[ab])continue;SR[ab]=(SR[ab]||0)+sec;if(SR[ab]>=PPNEED){SS[ab]={t:e.t+Math.max(0,sec-(SR[ab]-PPNEED))*1e3,n:e.n||'',u:e.u};delete SR[ab]}}
+    else{const sec=Math.max(0,Math.min(e.s,(CUT.nat-e.t)/1e3));if(!sec)continue;const z=NT[cc]||(NT[cc]={s:0,u:[]});z.s+=sec;if(!z.u.includes(e.u))z.u.push(e.u)}}
+  LS.set('ppSt',SS);LS.set('ppStProg',SR);LS.set('ppNat',NT);LS.set('ppFillV',1);if(view==='passport')render()}catch{}finally{ppFillRun=0}}
 function ppPillTxt(){try{if(!LS.get('tester',false)||!cur)return'';ppMig();const cc=String(cur.cc||'').toUpperCase();if(!/^[A-Z]{2}$/.test(cc))return'';
   if(LS.get('pass',{})[cc]){if(PPREG[cc]){const D=PPR[cc];if(!D)ppRLoad(cc);const ab=D?ppReg(cur):'';if(ab){if(LS.get('ppSt',{})[ab])return`🛂 ${flag(cc)} ${D[ab].n} · stamped`;
     return`🛂 ${flag(cc)} ${D[ab].n} stamp · ${Math.floor((LS.get('ppStProg',{})[ab]||0)/60)} / ${PPNEED/60} min`}}return`🛂 ${flag(cc)} ${cName(cc)} · stamped`}const m=Math.floor((LS.get('ppProg',{})[cc]||0)/60);return`🛂 ${flag(cc)} ${cName(cc)} stamp · ${m} / ${PPNEED/60} min`}catch{return''}}
@@ -2405,7 +2417,7 @@ function ppMrz(list){const pad=(s,n)=>(s+'<'.repeat(n)).slice(0,n);const num='NJ
   return[pad('P<NJRLISTENER<<RADIO<TRAVELLER',44),pad(num+'<'+(S.country||'XX')+'<'+list.map(x=>x.cc).join('').slice(0,30),44)]}
 const PPCON=[["eu", "Europe", "🏰", "GB IE AD AL AT BA BE BG BY CH CY CZ DE DK EE ES FI FO FR GG GI GR HR HU IM IS IT JE LI LT LU LV MC MD ME MK MT NL NO PL PT RO RS RU SE SI SK SM UA VA XK AX"], ["af", "Africa", "🦁", "AO BF BI BJ BW CD CI CM CV DZ EG ET GA GH GM GN KE LR LY MA MG ML MU MW MZ NA NE NG RE RW SC SD SL SN SO TG TN TZ UG ZA ZM ZW"], ["as", "Asia & Middle East", "🏯", "AE AF AM AZ BD BH BN BT CN GE HK ID IL IN IQ IR JO JP KG KH KR KW KZ LA LB LK MM MN MO MV MY NP OM PH PK PS QA SA SG SY TH TJ TM TR TW UZ VN YE"], ["na", "North & Central America", "🗽", "US CA MX BB BM BS BZ CR CU DM DO GL GT HN HT JM LC NI PA PR SV TT VC AW AI AG"], ["sa", "South America", "🦜", "AR BO BR CL CO EC GY PE PY SR UY VE"], ["oc", "Oceania", "🌊", "AU NZ FJ PG TO WS AS"]];
 const ppCon=cc=>{for(const c of PPCON)if((' '+c[3]+' ').includes(' '+cc+' '))return c[0];return'xx'};
-VIEWS.passport=(el)=>{for(const cc in PPREG)if(!PPR[cc])ppRLoad(cc).then(j=>{if(j&&view==='passport')render()});const L=ppData(),n=L.length,all=COUNTRIES.length,open=LS.get('ppOpen',false),first=L[0],hrs=Math.round(S.log.reduce((a,e)=>a+(e.s||0),0)/360)/10;
+VIEWS.passport=(el)=>{for(const cc in PPREG)if(!PPR[cc])ppRLoad(cc).then(j=>{if(j&&view==='passport')render()});ppFill();const L=ppData(),n=L.length,all=COUNTRIES.length,open=LS.get('ppOpen',false),first=L[0],hrs=Math.round(S.log.reduce((a,e)=>a+(e.s||0),0)/360)/10;
   const mrz=ppMrz(L),have=new Map(L.map(x=>[x.cc,x])),known=new Set(COUNTRIES.map(c=>c[0]));
   /* Continents: everything collectable there (app's country list + any extra place you've stamped), stamps in the order collected */
   const cons=[...PPCON,['xx','Other places','🧭','']].map(([id,name,ic,cs])=>{const list=cs.split(' ').filter(c=>known.has(c));L.forEach(x=>{if(ppCon(x.cc)===id&&!list.includes(x.cc))list.push(x.cc)});
