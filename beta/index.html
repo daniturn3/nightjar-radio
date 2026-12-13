@@ -2745,7 +2745,7 @@ let flown=false;function firstFly(){}
 $('#setbtn').innerHTML=ic('gear');
 document.addEventListener('click',e=>{const t=e.target;
   const tb=t.closest('#tabs button');if(tb)return go(tb.dataset.tab);
-  const sn=t.closest('[data-santa]');if(sn){if(NORAD.live&&NORAD.url){const st=santaSt();play(st,{list:[st],name:'NORAD Tracks Santa'})}else if(santaT()>xcdNow().getTime())toast('🎅 Santa’s getting ready at the North Pole — the elves are warming up the sleigh! His radio starts soon.');else{toast('NORAD’s Santa radio isn’t on air yet — opening the Santa map instead');sOpen('https://www.noradsanta.org/')}return}
+  const sn=t.closest('[data-santa]');if(sn){if(NORAD.live&&NORAD.url){const st=santaSt();play(st,{list:[st],name:'Santa Tracker'})}else if(santaT()>xcdNow().getTime())toast('🎅 Santa’s getting ready at the North Pole — the elves are warming up the sleigh! His radio starts soon.');else{toast('Santa’s radio isn’t on air yet — opening the Santa map instead');sOpen('https://www.noradsanta.org/')}return}
   const tg=t.closest('[data-tab-go]');if(tg)return go(tg.dataset.tabGo);
   const fv=t.closest('[data-fav]');if(fv){e.stopPropagation();const st=L[fv.dataset.fav]?.arr[fv.dataset.i];if(st)toggleFav(st,fv);return}
   const df=t.closest('[data-dfav]');if(df){toggleFav(dialList[df.dataset.dfav],df);return}
