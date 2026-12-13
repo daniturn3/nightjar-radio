@@ -25,16 +25,16 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0, pinned
         with: { repository: daniturn3/nightjar-radio-src, token: '${{ secrets.SRC_TOKEN }}', ref: "${{ inputs.src_ref || 'main' }}" }
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0, pinned
         with:
           path: pub
           sparse-checkout: |
             release-notes.md
             .github/verify.md
           sparse-checkout-cone-mode: false
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3  # v4.9.1, pinned
         with: { distribution: temurin, java-version: '17' }
       - uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a  # v4.4.3, pinned (job has the signing secret)
         with: { gradle-version: '8.11.1' }
@@ -58,7 +58,7 @@ jobs:
         run: test -f android/app/build/outputs/apk/release/app-release.apk
       - name: Keep the Google Play build as a download on this run
         if: ${{ inputs.play }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2, pinned
         with:
           name: nightjar-radio-play${{ inputs.play_beta && '-beta' || '' }}-${{ github.run_number }}
           path: |
@@ -66,7 +66,7 @@ jobs:
             android/app/build/outputs/apk/release/app-release.apk
       - name: Build record (lets anyone check the app was built here)
         if: ${{ !inputs.play }}
-        uses: actions/attest-build-provenance@v2
+        uses: actions/attest-build-provenance@e8998f949152b193b063cb0ec769d69d929409be  # v2.4.0, pinned
         with:
           subject-path: android/app/build/outputs/apk/release/app-release.apk
       - name: Publish TEST build (only testers get it — run "Publish app" to send it to Beta)
