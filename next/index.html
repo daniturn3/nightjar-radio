@@ -779,7 +779,7 @@ span.hsw{display:inline-block}.hsw input:focus-visible+i{outline:3px solid #9cc0
 .a11yrows .drow{min-height:48px;cursor:pointer;-webkit-tap-highlight-color:transparent}.a11yrows .drow span[id]{font-size:13px}.a11yrows .hsw{width:52px;height:30px}
 .a11yrows .hsw i{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.45)}.a11yrows .hsw i::after{width:24px;height:24px}.a11yrows .hsw input:checked+i::after{left:25px}
 html.a-big .a11yrows .hsw i::after{width:26px;height:26px}html.a-big .a11yrows .hsw input:checked+i::after{left:27px}
-/* listening passport (Test) */
+/*@TESTONLY*//* listening passport (Test) */
 #tabs [data-tab=passport]{--tc:#e2bf73}
 .ppbook{position:relative;margin:6px 0 14px;perspective:1400px}
 .ppcover{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:14px;width:min(100%,360px);aspect-ratio:88/125;margin:0 auto;padding:34px 20px 22px;border-radius:10px 18px 18px 10px;color:#e2bf73;
@@ -813,7 +813,7 @@ html.a-big .a11yrows .hsw i::after{width:26px;height:26px}html.a-big .a11yrows .
 .ppact{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center}
 .ppbtn{min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;background:linear-gradient(135deg,#e2bf73,#c9953f);color:#2a1d08;box-shadow:0 6px 18px rgba(226,191,115,.25)}.ppbtn.sec{background:none;color:var(--cream);border:1px solid var(--line);box-shadow:none}.ppbtn:disabled{opacity:.6}.ppbtn:focus-visible{outline:2px solid #e2bf73;outline-offset:3px}.ppnote{text-align:center;margin:10px 0 0}
 @media (min-width:820px){.pppg{flex-basis:calc(50% - 7px)}.ppmrz{font-size:11px}.ppcover{width:340px}}
-html.a-rm .ppcover{transition:none}
+html.a-rm .ppcover{transition:none}/*@END*/
 </style>
 </head>
 <body>
@@ -837,7 +837,7 @@ html.a-rm .ppcover{transition:none}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* Keys also copied into the Android app's own storage, so they survive the phone clearing web data. */
-const KEEP=['pass','tester','chan','songs','eq','bday','country','presets','favs','homeOrder','homeHide','npMode','theme','skin','svol','alarmTag'];
+const KEEP=['tester','chan','songs','eq','bday','country','presets','favs','homeOrder','homeHide','npMode','theme','skin','svol','alarmTag'];
 try{const N=window.NJR;if(N&&N.kept){const k=JSON.parse(N.kept()||'{}');Object.keys(k).forEach(x=>{if(KEEP.includes(x)&&localStorage.getItem('njr_'+x)==null&&k[x]!=null)localStorage.setItem('njr_'+x,k[x])});njrRoute()}}catch{}
 const LS={get(k,d){try{const v=localStorage.getItem('njr_'+k);return v==null?d:JSON.parse(v)}catch{return d}},set(k,v){try{const j=JSON.stringify(v);localStorage.setItem('njr_'+k,j);if(KEEP.includes(k)&&window.NJR&&window.NJR.keep)window.NJR.keep(k,j)}catch{}}};
 let devNow=null,devCC=null,devAllCC=false;const TODAY=()=>devNow?new Date(devNow):new Date();
@@ -1371,7 +1371,7 @@ stUse(x=>x.o++);{let t=Date.now();setInterval(()=>{const n=Date.now(),g=Math.min
 setTimeout(statsSend,8000);setInterval(statsSend,3*36e5);
 /* Listening time by the clock (hidden pages only get timers about once a minute, so +5 a tick undercounted).
    In app builds that log every play natively (playsAll), the app's exact time is added by pullPlays instead. */
-{let lt=Date.now(),ls=0;setInterval(()=>{const n=Date.now(),g=Math.min(90,(n-lt)/1e3);lt=n;if(!playing||!sess)return;ppCheck();
+{let lt=Date.now(),ls=0;setInterval(()=>{const n=Date.now(),g=Math.min(90,(n-lt)/1e3);lt=n;if(!playing||!sess)return;/*@TESTONLY*/ppCheck();/*@END*/
   try{if(NAT&&NAT.playsAll&&NAT.playsAll())return}catch{}sess.s=Math.round(sess.s+g);if(n-ls>6e4){ls=n;save('log')}},5000)}
 /* sleep timer */
 let sleepAt=0,sleepFade=false,sleepF=0;setInterval(()=>{if(!sleepAt)return;const left=sleepAt-Date.now();if(left<=0){sleepAt=0;if(NAT){renderNPctl();return}let v=au.volume;sleepFade=true;clearInterval(sleepF);sleepF=setInterval(()=>{v-=.05;if(v<=0){clearInterval(sleepF);sleepF=0;au.pause();au.volume=stVol(cur);sleepFade=false;toast('Sleep timer — goodnight 🌙')}else au.volume=v},300)}renderNPctl()},1000);
@@ -1379,7 +1379,7 @@ let sleepAt=0,sleepFade=false,sleepF=0;setInterval(()=>{if(!sleepAt)return;const
 function sleepStop(){if(sleepF){clearInterval(sleepF);sleepF=0}if(sleepFade){sleepFade=false;try{au.volume=stVol(cur)}catch{}}}
 
 /* ---------- views ---------- */
-const TABS=[['home','home'],['dial','dial'],['sport','ball'],['search','search'],['library','lib'],['passport','pass']];
+const TABS=[['home','home'],['dial','dial'],['sport','ball'],['search','search'],['library','lib']];/*@TESTONLY*/if(LS.get('tester',false))TABS.push(['passport','pass']);/*@END*/
 let view='home',renderTok=0;const VIEWS={};
 $('#tabs').innerHTML=TABS.map(([t,i])=>`<button data-tab="${t}" aria-label="${({home:'Home',dial:'Radio dial',library:'Favourites and library',search:'Search',sport:'Sport',globe:'Globe',passport:'Listening passport'})[t]||t}">${ic(i)}<span class="tl" aria-hidden="true">${({home:'Home',dial:'Dial',library:'Library',search:'Search',sport:'Sport',globe:'Globe',passport:'Passport'})[t]||t}</span></button>`).join('');
 /* Leaving Home adds one history step, so Back (phone browser, or the app's Back button) returns to Home instead of leaving the app. */
@@ -2300,7 +2300,7 @@ VIEWS.sport=async(el,tok)=>{const cn=(COUNTRIES.find(c=>c[0]===S.country)||[S.co
   stations({tag:'sports'},40).then(r=>{r=r.filter(spOk).slice(0,20);if(tok===renderTok&&$('#spww'))$('#spww').innerHTML=r.length?cards(r,'Sports radio worldwide'):'<div class="empty">Nothing here right now.</div>';mark()}).catch(()=>{if($('#spww'))$('#spww').innerHTML=errBox()})};
 function libStats(){const wk=Date.now()-7*864e5,secs=S.log.filter(e=>e.t>wk).reduce((a,e)=>a+e.s,0),h=secs/3600,ps=S.presets.filter(Boolean).length;
   return`<div class="lstats"><div style="--a:#ffd166"><b>${S.favs.length}</b><span>favourite${S.favs.length===1?'':'s'}</span></div><div style="--a:#86d9a8"><b>${ps}<small>/6</small></b><span>presets</span></div><div style="--a:#86b4ff"><b>${h>=10?Math.round(h):h>=1?h.toFixed(1):Math.round(secs/60)}<small>${h>=1?'h':'m'}</small></b><span>this week</span></div></div>`}
-/* Listening passport (Test, 13 Dec 2026, Daniel): one ink stamp for every country you've listened to (30 s or more).
+/*@TESTONLY*//* Listening passport (Test, 13 Dec 2026, Daniel): one ink stamp for every country you've listened to (30 s or more).
    Kept only on this phone (LS pass = {CC:{t first heard, n station, u uuid}}); also rebuilt from the listening log. Nothing is sent anywhere. */
 const PPINK=['#b3261e','#1d4fa3','#2e7d32','#6a1b9a','#33302c','#c0571a','#0e7c86','#8a2b5a'];
 const ppHash=s=>{let h=2166136261;for(const c of String(s))h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
@@ -2310,7 +2310,7 @@ function ppData(){const P=LS.get('pass',{}),mins={};let ch=0;
     const p=P[cc];if(!p){P[cc]={t:e.t,n:e.n||'',u:e.u||''};ch=1}else if(e.t<p.t){P[cc]={t:e.t,n:e.n||p.n,u:e.u||p.u};ch=1}}
   if(ch)LS.set('pass',P);return Object.entries(P).filter(([cc])=>/^[A-Z]{2}$/.test(cc)).map(([cc,p])=>({cc,t:+p.t||Date.now(),n:String(p.n||''),m:Math.round((mins[cc]||0)/60)})).sort((a,b)=>a.t-b.t)}
 /* Called every 5 s while playing: 30 s into a station from a new country → stamp + toast (works in the app too, where the log fills later). */
-function ppCheck(){try{if(!sess||!playing||Date.now()-sess.t<3e4)return;const cc=String(sess.cc||'').toUpperCase();if(!/^[A-Z]{2}$/.test(cc))return;const P=LS.get('pass',{});if(P[cc])return;
+function ppCheck(){try{if(!LS.get('tester',false)||!sess||!playing||Date.now()-sess.t<3e4)return;const cc=String(sess.cc||'').toUpperCase();if(!/^[A-Z]{2}$/.test(cc))return;const P=LS.get('pass',{});if(P[cc])return;
   P[cc]={t:sess.t,n:sess.n||'',u:sess.u||''};LS.set('pass',P);const k=Object.keys(P).length;toast(`🛂 New passport stamp: ${flag(cc)} ${cName(cc)} · ${k} countr${k===1?'y':'ies'}`);if(view==='passport')render()}catch{}}
 function ppStamp(x,i){const h=ppHash(x.cc+x.t),ink=PPINK[h%PPINK.length],rot=(h>>3)%27-13,shape=(h>>8)%4,id='pp'+i,nm=esc(cName(x.cc).toUpperCase().slice(0,22)),dt=ppDate(x.t),
     sn=esc(x.n.length>24?x.n.slice(0,23)+'…':x.n),fl=flag(x.cc),dx=((h>>12)%15)-7,dy=((h>>16)%13)-6;
@@ -2376,8 +2376,7 @@ VIEWS.passport=(el)=>{const L=ppData(),n=L.length,all=COUNTRIES.length,open=LS.g
     if(!left.length)return toast('🌍 You have every stamp! Amazing.');b.disabled=true;
     try{for(let k=0;k<5;k++){const cc=left[Math.floor(Math.random()*left.length)];const list=await stations({countrycode:cc},12).catch(()=>[]);const ok=list.filter(st=>!sanctioned(st));
         if(ok.length){const st=ok[Math.floor(Math.random()*Math.min(6,ok.length))];toast(`✈️ Off to ${flag(cc)} ${cName(cc)} — listen for 30 seconds to get the stamp`);play(st,{list:ok,name:'Passport · '+cName(cc)});return}}
-      toast('Couldn’t find a station just now — try again')}finally{b.disabled=false}})};
-
+      toast('Couldn’t find a station just now — try again')}finally{b.disabled=false}})};/*@END*/
 VIEWS.library=(el)=>{setTimeout(alarmWire,0);const rc=recapH();el.innerHTML=`<div class="hero"><div class="mono">Your stations</div><h1>Library<b>.</b></h1></div>
   ${libStats()}
   ${scard(sec('Wake-up radio',alarmH(),NAT?'Wake up to a station, fading in gently':'','⏰'),'⏰','#ffb36b','#ff7a59')}
