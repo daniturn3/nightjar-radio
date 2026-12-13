@@ -822,6 +822,8 @@ html.a-big .a11yrows .hsw i::after{width:26px;height:26px}html.a-big .a11yrows .
 .ppii{font-size:20px}.ppin{font:600 15px var(--serif)}.ppin .ppbar{display:block;margin:5px 0 0;height:4px}.ppix b{font:600 16px var(--serif)}.ppix b small{font:400 11px var(--mono);color:#7d6b4b}
 .pppn{font:400 11px var(--mono);color:#7d6b4b}.ppix button:focus-visible{outline:2px solid #1d4fa3;outline-offset:2px}
 .ppdots{align-items:center;gap:14px;font:400 12px var(--mono);color:var(--mut)}.ppdots button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);font-size:22px;line-height:1;color:var(--cream)}
+.pppill{text-align:center;margin:4px auto 10px;width:max-content;max-width:100%;padding:5px 12px;border-radius:999px;font-size:12.5px;color:#e2bf73;background:rgba(226,191,115,.1);border:1px solid rgba(226,191,115,.25)}
+.ppway{margin:14px 0 0;display:flex;flex-direction:column;gap:3px;font:400 12.5px 'Space Grotesk',sans-serif;color:#2a2620}.ppway b{font:600 9px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#7d6b4b}
 html.a-rm .ppcover{transition:none}/*@END*/
 </style>
 </head>
@@ -1380,7 +1382,7 @@ stUse(x=>x.o++);{let t=Date.now();setInterval(()=>{const n=Date.now(),g=Math.min
 setTimeout(statsSend,8000);setInterval(statsSend,3*36e5);
 /* Listening time by the clock (hidden pages only get timers about once a minute, so +5 a tick undercounted).
    In app builds that log every play natively (playsAll), the app's exact time is added by pullPlays instead. */
-{let lt=Date.now(),ls=0;setInterval(()=>{const n=Date.now(),g=Math.min(90,(n-lt)/1e3);lt=n;if(!playing||!sess)return;/*@TESTONLY*/ppCheck();/*@END*/
+{let lt=Date.now(),ls=0;setInterval(()=>{const n=Date.now(),g=Math.min(90,(n-lt)/1e3);lt=n;if(!playing||!sess)return;/*@TESTONLY*/ppCheck(g);/*@END*/
   try{if(NAT&&NAT.playsAll&&NAT.playsAll())return}catch{}sess.s=Math.round(sess.s+g);if(n-ls>6e4){ls=n;save('log')}},5000)}
 /* sleep timer */
 let sleepAt=0,sleepFade=false,sleepF=0;setInterval(()=>{if(!sleepAt)return;const left=sleepAt-Date.now();if(left<=0){sleepAt=0;if(NAT){renderNPctl();return}let v=au.volume;sleepFade=true;clearInterval(sleepF);sleepF=setInterval(()=>{v-=.05;if(v<=0){clearInterval(sleepF);sleepF=0;au.pause();au.volume=stVol(cur);sleepFade=false;toast('Sleep timer — goodnight 🌙')}else au.volume=v},300)}renderNPctl()},1000);
@@ -2315,12 +2317,21 @@ const PPINK=['#b3261e','#1d4fa3','#2e7d32','#6a1b9a','#33302c','#c0571a','#0e7c8
 const ppHash=s=>{let h=2166136261;for(const c of String(s))h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
 const ppDate=t=>{const d=new Date(t);return String(d.getDate()).padStart(2,'0')+' '+['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'][d.getMonth()]+' '+d.getFullYear()};
 function ppData(){const P=LS.get('pass',{}),mins={};let ch=0;
-  for(const e of S.log){const cc=String(e.cc||'').toUpperCase();if(!/^[A-Z]{2}$/.test(cc))continue;mins[cc]=(mins[cc]||0)+(e.s||0);if((e.s||0)<30)continue;
-    const p=P[cc];if(!p){P[cc]={t:e.t,n:e.n||'',u:e.u||''};ch=1}else if(e.t<p.t){P[cc]={t:e.t,n:e.n||p.n,u:e.u||p.u};ch=1}}
+  const best={};for(const e of S.log){const cc=String(e.cc||'').toUpperCase();if(!/^[A-Z]{2}$/.test(cc))continue;mins[cc]=(mins[cc]||0)+(e.s||0);
+    if(!P[cc]&&mins[cc]>=PPNEED&&!best[cc])best[cc]={t:e.t,n:e.n||'',u:e.u||''}}/* backup: 30 min in the log also earns it */
+  for(const cc in best){P[cc]=best[cc];ch=1}
   if(ch)LS.set('pass',P);return Object.entries(P).filter(([cc])=>/^[A-Z]{2}$/.test(cc)).map(([cc,p])=>({cc,t:+p.t||Date.now(),n:String(p.n||''),m:Math.round((mins[cc]||0)/60)})).sort((a,b)=>a.t-b.t)}
-/* Called every 5 s while playing: 30 s into a station from a new country → stamp + toast (works in the app too, where the log fills later). */
-function ppCheck(){try{if(!LS.get('tester',false)||!sess||!playing||Date.now()-sess.t<3e4)return;const cc=String(sess.cc||'').toUpperCase();if(!/^[A-Z]{2}$/.test(cc))return;const P=LS.get('pass',{});if(P[cc])return;
-  P[cc]={t:sess.t,n:sess.n||'',u:sess.u||''};LS.set('pass',P);const k=Object.keys(P).length;toast(`🛂 New passport stamp: ${flag(cc)} ${cName(cc)} · ${k} countr${k===1?'y':'ies'}`);if(view==='passport')render()}catch{}}
+/* Called every 5 s while playing (g = seconds since the last tick, capped 90). A stamp needs PPNEED (30 min, Daniel 13 Dec) of playing time
+   in that country, added up across stations and visits (LS ppProg {CC:secs}); another country just pauses it. Small progress pill in the player. */
+const PPNEED=1800;
+function ppPillTxt(){try{if(!LS.get('tester',false)||!cur)return'';const cc=String(cur.cc||'').toUpperCase();if(!/^[A-Z]{2}$/.test(cc))return'';
+  if(LS.get('pass',{})[cc])return`🛂 ${flag(cc)} ${cName(cc)} · stamped`;const m=Math.floor((LS.get('ppProg',{})[cc]||0)/60);return`🛂 ${flag(cc)} ${cName(cc)} stamp · ${m} / ${PPNEED/60} min`}catch{return''}}
+function ppPillUp(){const e=$('#pppill');if(e)e.textContent=ppPillTxt()}
+function ppCheck(g){try{if(!LS.get('tester',false)||!sess||!playing)return;const cc=String(sess.cc||'').toUpperCase();if(!/^[A-Z]{2}$/.test(cc))return;const P=LS.get('pass',{});if(P[cc])return ppPillUp();
+  const R=LS.get('ppProg',{});R[cc]=(R[cc]||0)+Math.max(0,Math.min(90,+g||0));
+  if(R[cc]>=PPNEED){P[cc]={t:Date.now(),n:sess.n||'',u:sess.u||''};delete R[cc];LS.set('pass',P);const k=Object.keys(P).length;
+    toast(`🛂 New passport stamp: ${flag(cc)} ${cName(cc)} · ${k} countr${k===1?'y':'ies'}`);if(view==='passport')render()}
+  LS.set('ppProg',R);ppPillUp()}catch{}}
 function ppStamp(x,i){const h=ppHash(x.cc+x.t),ink=PPINK[h%PPINK.length],rot=(h>>3)%27-13,shape=(h>>8)%4,id='pp'+i,nm=esc(cName(x.cc).toUpperCase().slice(0,22)),dt=ppDate(x.t),
     sn=esc(x.n.length>24?x.n.slice(0,23)+'…':x.n),fl=flag(x.cc),dx=((h>>12)%15)-7,dy=((h>>16)%13)-6;
   const ring=shape===0?`<circle cx="60" cy="60" r="56" fill="none" stroke="${ink}" stroke-width="3.2"/><circle cx="60" cy="60" r="41" fill="none" stroke="${ink}" stroke-width="1.4"/>
@@ -2361,7 +2372,9 @@ VIEWS.passport=(el)=>{const L=ppData(),n=L.length,all=COUNTRIES.length,open=LS.g
       <div class="ppgrid">${pg.map((x,j)=>ppStamp(x,c.id+i*6+j)).join('')}</div></section>`).join('')}).join('');
   const contents=`<section class="pppg ppidx" aria-label="Contents"><div class="pphd"><span>CONTENTS</span><span>2</span></div><h3 class="ppct">Countries to collect</h3>
     <ol class="ppix">${cons.map(c=>`<li><button data-ppgo="${conPg[c.id]}"><span class="ppii">${c.ic}</span><span class="ppin">${esc(c.name)}<span class="ppbar" style="--p:${(c.st.length/c.list.length*100).toFixed(1)}%"><i></i></span></span><b>${c.st.length}<small>/${c.list.length}</small></b><span class="pppn">p.${conPg[c.id]+1}</span></button></li>`).join('')}</ol>
-    ${n?'':`<p class="ppempty sm">Listen to a station from another country for 30 seconds and it gets stamped in this passport.</p>`}</section>`;
+    ${(()=>{const R=LS.get('ppProg',{}),w=Object.entries(R).filter(([c,v])=>!have.has(c)&&v>=60).sort((a,b)=>b[1]-a[1]).slice(0,4);
+      return w.length?`<p class="ppway"><b>On the way</b>${w.map(([c,v])=>`<span>${flag(c)} ${esc(cName(c))} · ${Math.floor(v/60)} / ${PPNEED/60} min</span>`).join('')}</p>`:''})()}
+    ${n?'':`<p class="ppempty sm">Listen to stations from a country for 30 minutes in total and it gets stamped in this passport.</p>`}</section>`;
   const totalPg=pgNo;
   el.innerHTML=`<div class="hero"><div class="mono">Your travels by radio</div><h1>Passport<b>.</b></h1></div>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="ppInk" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.6" result="d"/><feTurbulence type="fractalNoise" baseFrequency=".35" numOctaves="2" seed="3" result="m"/><feColorMatrix in="m" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.4 2.25" result="a"/><feComposite in="d" in2="a" operator="in"/></filter></svg>
@@ -2401,7 +2414,7 @@ VIEWS.passport=(el)=>{const L=ppData(),n=L.length,all=COUNTRIES.length,open=LS.g
   el.querySelector('[data-ppnext]')?.addEventListener('click',async e=>{const b=e.currentTarget;const have=new Set(L.map(x=>x.cc));const left=COUNTRIES.map(c=>c[0]).filter(c=>!have.has(c));
     if(!left.length)return toast('🌍 You have every stamp! Amazing.');b.disabled=true;
     try{for(let k=0;k<5;k++){const cc=left[Math.floor(Math.random()*left.length)];const list=await stations({countrycode:cc},12).catch(()=>[]);const ok=list.filter(st=>!sanctioned(st));
-        if(ok.length){const st=ok[Math.floor(Math.random()*Math.min(6,ok.length))];toast(`✈️ Off to ${flag(cc)} ${cName(cc)} — listen for 30 seconds to get the stamp`);play(st,{list:ok,name:'Passport · '+cName(cc)});return}}
+        if(ok.length){const st=ok[Math.floor(Math.random()*Math.min(6,ok.length))];toast(`✈️ Off to ${flag(cc)} ${cName(cc)} — stay 30 minutes for the stamp`);play(st,{list:ok,name:'Passport · '+cName(cc)});return}}
       toast('Couldn’t find a station just now — try again')}finally{b.disabled=false}})};/*@END*/
 VIEWS.library=(el)=>{setTimeout(alarmWire,0);const rc=recapH();el.innerHTML=`<div class="hero"><div class="mono">Your stations</div><h1>Library<b>.</b></h1></div>
   ${libStats()}
@@ -2467,7 +2480,7 @@ function renderNP(){if(!npOpen||!cur)return;const pi=S.presets.findIndex(p=>p&&p
   ${radioH(pi,L0,pos)}${npQ()}
   ${S.skin==='modern'?'':`<div class="npt"><div class="npinfo"><h2>${esc(cur.n)}</h2><div class="rsong" id="rsong">${song?'♪ '+esc(song):''}</div></div></div>`}
   <div class="ctrls"><button class="ib" data-act="prev" aria-label="Previous station">${ic('prev')}</button><button class="bigplay" data-act="toggle" id="npbig" aria-label="Play or pause">${playing||buffering?icf('pause'):icf('play')}</button><button class="ib" data-act="next" aria-label="Next station">${ic('next')}</button></div>
-  <div class="npx"><button data-act="favcur" class="${isFav(cur)?'on':''}">${isFav(cur)?icf('star'):ic('star')}<span>Favourite</span></button><button data-act="topreset">${ic('plus')}<span>Preset</span></button><button data-act="sleep" class="${sleepAt?'on':''}" id="bsleep">${ic('timer')}<span>${sleepAt?Math.ceil((sleepAt-Date.now())/6e4)+' min':'Sleep'}</span></button><button data-act="npmore" class="${cast.on?'on':''}"><b class="dots">•••</b><span>More</span></button></div>
+  ${''/*@TESTONLY*/+(ppPillTxt()?`<div class="pppill" id="pppill">${esc(ppPillTxt())}</div>`:'')/*@END*/}<div class="npx"><button data-act="favcur" class="${isFav(cur)?'on':''}">${isFav(cur)?icf('star'):ic('star')}<span>Favourite</span></button><button data-act="topreset">${ic('plus')}<span>Preset</span></button><button data-act="sleep" class="${sleepAt?'on':''}" id="bsleep">${ic('timer')}<span>${sleepAt?Math.ceil((sleepAt-Date.now())/6e4)+' min':'Sleep'}</span></button><button data-act="npmore" class="${cast.on?'on':''}"><b class="dots">•••</b><span>More</span></button></div>
   <div class="vol">${ic('vol')}<input type="range" min="0" max="1" step="0.01" value="${stVol(cur)}" id="volr"></div><div class="volnote" id="volnote"></div><div class="npmark mono">radio.churr.co.uk</div>
 `;
   $('#volr').oninput=e=>{const v=+e.target.value;applyVol(v);S.vol=v;save('vol');if(cur){S.svol[cur.u]=v;const k=Object.keys(S.svol);if(k.length>300)delete S.svol[k[0]];LS.set('svol',S.svol);const n=$('#volnote');if(n){n.textContent='Volume remembered for '+cur.n;n.classList.add('on');clearTimeout(window.vnT);window.vnT=setTimeout(()=>n.classList.remove('on'),2200)}}};
