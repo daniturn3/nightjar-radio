@@ -779,6 +779,41 @@ span.hsw{display:inline-block}.hsw input:focus-visible+i{outline:3px solid #9cc0
 .a11yrows .drow{min-height:48px;cursor:pointer;-webkit-tap-highlight-color:transparent}.a11yrows .drow span[id]{font-size:13px}.a11yrows .hsw{width:52px;height:30px}
 .a11yrows .hsw i{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.45)}.a11yrows .hsw i::after{width:24px;height:24px}.a11yrows .hsw input:checked+i::after{left:25px}
 html.a-big .a11yrows .hsw i::after{width:26px;height:26px}html.a-big .a11yrows .hsw input:checked+i::after{left:27px}
+/* listening passport (Test) */
+#tabs [data-tab=passport]{--tc:#e2bf73}
+.ppbook{position:relative;margin:6px 0 14px;perspective:1400px}
+.ppcover{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:14px;width:min(100%,360px);aspect-ratio:88/125;margin:0 auto;padding:34px 20px 22px;border-radius:10px 18px 18px 10px;color:#e2bf73;
+  background:radial-gradient(120% 90% at 30% 20%,rgba(255,255,255,.08),transparent 60%),repeating-linear-gradient(45deg,rgba(0,0,0,.08) 0 2px,transparent 2px 5px),linear-gradient(160deg,#5a1626,#3a0d18 70%);
+  box-shadow:inset 10px 0 14px -8px rgba(0,0,0,.6),inset 0 0 0 1px rgba(226,191,115,.18),0 18px 40px rgba(0,0,0,.45);transform-origin:left center;transition:transform .65s cubic-bezier(.3,.7,.3,1),opacity .65s}
+.ppcover::before{content:'';position:absolute;inset:10px 10px 10px 16px;border:1px solid rgba(226,191,115,.35);border-radius:6px 12px 12px 6px;pointer-events:none}
+.ppcover{position:relative}.ppbook.opening .ppcover{transform:rotateY(-110deg);opacity:.2}
+.ppcv-t{font:600 22px/1.15 var(--serif);letter-spacing:.22em;text-align:center;text-shadow:0 1px 0 rgba(0,0,0,.5),0 0 12px rgba(226,191,115,.25)}
+.ppcrest{width:46%;filter:drop-shadow(0 1px 0 rgba(0,0,0,.5))}.ppcv-b{font:600 13px var(--mono);letter-spacing:.32em}
+.ppcv-h{font-size:12px;color:#f3e3bf;opacity:.75}
+.pppages{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 10px;scrollbar-width:none;outline-offset:4px}.pppages::-webkit-scrollbar{display:none}
+.pppg{flex:0 0 min(100%,380px);scroll-snap-align:center;min-height:440px;padding:16px 16px 14px;border-radius:6px 14px 14px 6px;color:#2a2620;position:relative;overflow:hidden;
+  background:repeating-radial-gradient(circle at 30% 40%,rgba(120,150,190,.10) 0 1px,transparent 1px 7px),repeating-radial-gradient(circle at 80% 70%,rgba(190,140,120,.09) 0 1px,transparent 1px 9px),linear-gradient(170deg,#f6efdc,#eadfc4);
+  box-shadow:inset 12px 0 16px -12px rgba(80,60,20,.45),0 10px 28px rgba(0,0,0,.4)}
+.pppg::after{content:'NIGHTJAR';position:absolute;right:-30px;bottom:40px;font:600 64px var(--serif);color:rgba(140,110,60,.07);transform:rotate(-90deg);transform-origin:right bottom;pointer-events:none}
+.pphd{display:flex;justify-content:space-between;font:600 10px var(--mono);letter-spacing:.16em;color:#6b5a3a;border-bottom:1px solid rgba(107,90,58,.3);padding-bottom:7px;margin-bottom:12px}
+.ppbio{display:grid;grid-template-columns:96px 1fr;gap:14px}.ppph{aspect-ratio:3/4;border-radius:4px;background:linear-gradient(#cfd8e6,#b6c2d6);display:grid;place-items:center;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+.ppph img{width:70%;border-radius:14px;filter:saturate(.8)}
+.ppbio dl{margin:0;display:grid;grid-template-columns:1fr;gap:1px}.ppbio dt{font:600 9px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#7d6b4b}
+.ppbio dd{margin:0 0 6px;font:600 14.5px var(--serif);color:#1d1a15}.ppbio dd small{font:400 11px var(--mono);color:#7d6b4b}
+.ppbar{height:6px;border-radius:3px;background:rgba(107,90,58,.18);margin:8px 0 14px;overflow:hidden}.ppbar i{display:block;height:100%;width:var(--p);background:linear-gradient(90deg,#b3261e,#1d4fa3)}
+.ppmrz{font:600 clamp(8px,2.45vw,11px)/1.7 var(--mono);letter-spacing:0;white-space:nowrap;overflow:hidden;color:#2a2620;background:rgba(255,255,255,.35);padding:8px 6px;border-radius:3px;margin-top:auto}
+.ppid{display:flex;flex-direction:column}
+.ppgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px 6px}
+.ppst{margin:0;display:flex;flex-direction:column;align-items:center;transform:translate(var(--dx),var(--dy)) rotate(var(--r));mix-blend-mode:multiply}
+.ppst svg{width:100%;max-width:136px;overflow:visible}.ppst text{font-family:'JetBrains Mono',monospace}
+.ppst figcaption{font:italic 400 11px var(--serif);color:#5b4e38;text-align:center;line-height:1.2;max-width:140px;margin-top:-2px}
+.ppst figcaption i{display:block;font:400 9.5px var(--mono);font-style:normal;color:#8b7a5b}
+.ppempty{grid-column:1/-1;text-align:center;margin:90px 10px 0;font:italic 15px/1.5 var(--serif);color:#6b5a3a}
+.ppdots{display:flex;justify-content:center;gap:6px;margin:-4px 0 10px}.ppdots i{width:7px;height:7px;border-radius:50%;background:var(--dim)}.ppdots i.on{background:#e2bf73}
+.ppact{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center}
+.ppbtn{min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;background:linear-gradient(135deg,#e2bf73,#c9953f);color:#2a1d08;box-shadow:0 6px 18px rgba(226,191,115,.25)}.ppbtn.sec{background:none;color:var(--cream);border:1px solid var(--line);box-shadow:none}.ppbtn:disabled{opacity:.6}.ppbtn:focus-visible{outline:2px solid #e2bf73;outline-offset:3px}.ppnote{text-align:center;margin:10px 0 0}
+@media (min-width:820px){.pppg{flex-basis:calc(50% - 7px)}.ppmrz{font-size:11px}.ppcover{width:340px}}
+html.a-rm .ppcover{transition:none}
 </style>
 </head>
 <body>
@@ -802,7 +837,7 @@ html.a-big .a11yrows .hsw i::after{width:26px;height:26px}html.a-big .a11yrows .
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* Keys also copied into the Android app's own storage, so they survive the phone clearing web data. */
-const KEEP=['tester','chan','songs','eq','bday','country','presets','favs','homeOrder','homeHide','npMode','theme','skin','svol','alarmTag'];
+const KEEP=['pass','tester','chan','songs','eq','bday','country','presets','favs','homeOrder','homeHide','npMode','theme','skin','svol','alarmTag'];
 try{const N=window.NJR;if(N&&N.kept){const k=JSON.parse(N.kept()||'{}');Object.keys(k).forEach(x=>{if(KEEP.includes(x)&&localStorage.getItem('njr_'+x)==null&&k[x]!=null)localStorage.setItem('njr_'+x,k[x])});njrRoute()}}catch{}
 const LS={get(k,d){try{const v=localStorage.getItem('njr_'+k);return v==null?d:JSON.parse(v)}catch{return d}},set(k,v){try{const j=JSON.stringify(v);localStorage.setItem('njr_'+k,j);if(KEEP.includes(k)&&window.NJR&&window.NJR.keep)window.NJR.keep(k,j)}catch{}}};
 let devNow=null,devCC=null,devAllCC=false;const TODAY=()=>devNow?new Date(devNow):new Date();
@@ -812,7 +847,7 @@ const P={ball:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7.5l3.4 2.5-1.3 4h-4.2l-1
  play:'M8 5.5v13l10.5-6.5z',pause:'M7.5 5h3v14h-3zM13.5 5h3v14h-3z',prev:'M6 5v14M19 5.5v13L8.5 12z',next:'M18 5v14M5 5.5v13L15.5 12z',star:'M12 3.5l2.6 5.3 5.9.8-4.3 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.3-4.1 5.9-.8z',
  down:'M6 9l6 6 6-6',x:'M6 6l12 12M18 6 6 18',gear:'M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM19.4 13.5l1.6 1.2-1.5 2.6-1.9-.6a7 7 0 0 1-1.9 1.1l-.4 2h-3l-.4-2a7 7 0 0 1-1.9-1.1l-1.9.6-1.5-2.6 1.6-1.2a7 7 0 0 1 0-2.2L3 10.1l1.5-2.6 1.9.6a7 7 0 0 1 1.9-1.1l.4-2h3l.4 2a7 7 0 0 1 1.9 1.1l1.9-.6 1.5 2.6-1.6 1.2a7 7 0 0 1 0 2.2z',
  moon:'M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z',car:'M5 16.5h14v-4.2l-1.8-4.6a1.5 1.5 0 0 0-1.4-1H8.2a1.5 1.5 0 0 0-1.4 1L5 12.3zM5 12.3h14M6.5 16.5V19M17.5 16.5V19',timer:'M12 8v5l3 2M12 4a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zM10 2h4',cast:'M2 16.1A5 5 0 0 1 5.9 20M2 12.05A9 9 0 0 1 9.95 20M2 8V6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-6M2 20h.01',share:'M18 8a3 3 0 1 0-2.8-4M6 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 22a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM8.6 13.5l6.8 3.9M15.4 6.6 8.6 10.5',
- shuffle:'M3 7h3.5c4 0 6 10 10 10H21M18 14l3 3-3 3M3 17h3.5c1.6 0 2.8-1.6 3.8-3.6M14 8.6C15 7.6 15.8 7 16.5 7H21M18 4l3 3-3 3',vol:'M4 9.5h3.5L12 6v12l-4.5-3.5H4zM16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11',plus:'M12 5v14M5 12h14',dl:'M12 4v11M7 10.5l5 5 5-5M5 20h14',ul:'M12 20V9M7 13.5l5-5 5 5M5 4h14',globe:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18'};
+ shuffle:'M3 7h3.5c4 0 6 10 10 10H21M18 14l3 3-3 3M3 17h3.5c1.6 0 2.8-1.6 3.8-3.6M14 8.6C15 7.6 15.8 7 16.5 7H21M18 4l3 3-3 3',vol:'M4 9.5h3.5L12 6v12l-4.5-3.5H4zM16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11',plus:'M12 5v14M5 12h14',dl:'M12 4v11M7 10.5l5 5 5-5M5 20h14',ul:'M12 20V9M7 13.5l5-5 5 5M5 4h14',pass:'M6.5 3h11a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM12 7.5a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM9 17h6',globe:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18'};
 const ic=n=>`<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${P[n]}" ${['play','pause','star'].includes(n)&&n!=='star'?'fill="currentColor" stroke="none"':''}/></svg>`;
 const icf=n=>`<svg class="i" viewBox="0 0 24 24"><path d="${P[n]}" fill="currentColor"/></svg>`;
 function detectCountry(){const TZ={'Europe/London':'GB','Europe/Belfast':'GB','Europe/Guernsey':'GG','Europe/Jersey':'JE','Europe/Isle_of_Man':'IM','Europe/Dublin':'IE','Europe/Paris':'FR','Europe/Berlin':'DE','Europe/Madrid':'ES','Atlantic/Canary':'ES','Europe/Rome':'IT','Europe/Amsterdam':'NL','Europe/Brussels':'BE','Europe/Lisbon':'PT','Europe/Stockholm':'SE','Europe/Oslo':'NO','Europe/Copenhagen':'DK','Europe/Helsinki':'FI','Europe/Warsaw':'PL','Europe/Vienna':'AT','Europe/Zurich':'CH','Europe/Athens':'GR','Europe/Istanbul':'TR','Europe/Prague':'CZ','Europe/Budapest':'HU','Europe/Bucharest':'RO','Europe/Kyiv':'UA','Europe/Kiev':'UA','Atlantic/Reykjavik':'IS','Europe/Malta':'MT','Asia/Nicosia':'CY',
@@ -1215,7 +1250,9 @@ function wsgFeeds(u,nm){const h=u.hostname.toLowerCase(),p=u.pathname;let m;cons
   if(/(ors-shoutcast\.at|orf\.at|\.ors\.at)$/.test(h)&&(m=p.toLowerCase().match(/^(?:\/out\/u)?\/(oe1|oe3|fm4|wie|noe|bgl|ooe|sbg|stm|ktn|tir|vbg)(?:[-_/.]|$)/)))return[['orf','https://audioapi.orf.at/'+m[1]+'/api/json/4.0/live']];
   if(h==='edge.iono.fm'&&(m=p.match(/^\/xice\/([A-Za-z0-9-]+?)(?:_(?:low|medium|high|hq|lq))?(?:\.[a-z0-9]+)?$/i)))return[['iono','https://edge.iono.fm/xmetadata/'+m[1]]];
   return[]}
-function wsgSources(st){const out=[];const bb=bbcId(st.url,st.n);if(bb)out.push(['bbc','https://rms.api.bbc.co.uk/v2/services/'+bb+'/segments/latest']);let u,m;try{u=new URL(st.url)}catch{return out}if(bb)return out;out.push(...wsgFeeds(u,st.n));if(u.protocol!=='https:')return out;const o=u.origin,p=u.pathname,h=u.hostname;
+function wsgSources(st){const out=[];const bb=bbcId(st.url,st.n);if(bb)out.push(['bbc','https://rms.api.bbc.co.uk/v2/services/'+bb+'/segments/latest']);let u,m;try{u=new URL(st.url)}catch{return out}if(bb)return out;
+  const ba=bauerSt(st.url);if(ba)return[['bauer','https://listenapi.planetradio.co.uk/api9.2/nowplaying/'+ba[0]]];/* Rayo/Bauer: browsers can't read it, so it always goes through the songs relay */
+  out.push(...wsgFeeds(u,st.n));if(u.protocol!=='https:')return out;const o=u.origin,p=u.pathname,h=u.hostname;
   if(/(^|\.)radio\.co$/i.test(h)&&(m=p.match(/^\/(s[0-9a-f]{6,})(\/|$)/i)))out.push(['rco','https://public.radio.co/stations/'+m[1]+'/status']);
   if(/^stream\.laut\.fm$/i.test(h)&&(m=p.match(/^\/([^/?]+)/)))out.push(['laut','https://api.laut.fm/station/'+m[1]+'/current_song']);
   if(/(^|\.)somafm\.com$/i.test(h)&&(m=p.match(/^\/([a-z0-9]+?)(?:-\d+-[a-z0-9]+)?(?:\.[a-z0-9]+)?(?:\/|$)/i)))out.push(['soma','https://somafm.com/songs/'+m[1].toLowerCase()+'.json']);
@@ -1223,16 +1260,34 @@ function wsgSources(st){const out=[];const bb=bbcId(st.url,st.n);if(bb)out.push(
   out.push(['ice',o+'/status-json.xsl'],['sc2',o+'/stats?sid=1&json=1']);
   /* last resort: the song title inside the stream itself, where the server lets browsers read it (e.g. Heart, Capital, Smooth, Classic FM) */
   if(!/\.m3u8($|\?)/i.test(p))out.push(['icy',st.url]);return out}
-async function wsgTry([k,url],st){try{const c=new AbortController(),to=setTimeout(()=>c.abort(),5000);const r=await fetch(url,{signal:c.signal,cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',...(k==='icy'?{headers:{'Icy-MetaData':'1'}}:{})});clearTimeout(to);
-    if(k==='icy'){/* read up to the first metadata block, then hang up (a few KB) */const mi=+r.headers.get('icy-metaint');if(!r.ok||!(mi>0&&mi<=65536)||!r.body){c.abort();return null}
+/* Songs relay (Test, 13 Dec 2026): most stations' song feeds (and the title inside the stream) can't be read by browsers (CORS).
+   Our own Cloudflare Worker (tools/scores-worker.js, route /np on scores.churr.co.uk) fetches them and passes back only the feed answer
+   or {t:"Artist - Title"}. Used only when the direct way is blocked; relay down → direct only for 10 minutes. */
+var NPR='https://scores.churr.co.uk/np',nprOff=0;const NPR_ONLY=new Set(['bauer','rp','kexp']);
+async function nprFetch(k,url){if(Date.now()<nprOff)return null;const c=new AbortController(),to=setTimeout(()=>c.abort(),9000);
+  try{const r=await fetch(NPR+'?k='+encodeURIComponent(k)+'&u='+encodeURIComponent(url),{signal:c.signal,cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'});
+    if(r.status>=500&&r.status!==502||r.status===429||r.status===403)nprOff=Date.now()+6e5;return r}catch{nprOff=Date.now()+6e5;return null}finally{clearTimeout(to)}}
+async function wsgTry([k,url],st){if(NPR_ONLY.has(k)||(k==='icy'&&!/^https:/i.test(url)))return wsgRelay(k,url,st);const d=await wsgTry0([k,url],st);
+  if(d===WSG_BLOCK)return wsgRelay(k,url,st);return d}
+const WSG_BLOCK={};
+function ukMs(t){const m=String(t||'').match(/^(\d{4})-(\d\d)-(\d\d)[ T](\d\d):(\d\d):(\d\d)/);if(!m)return 0;const g=Date.UTC(+m[1],m[2]-1,+m[3],+m[4],+m[5],+m[6]);
+  try{const p=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'}).formatToParts(new Date(g)).map(x=>[x.type,x.value]));
+    return g-(Date.UTC(+p.year,p.month-1,+p.day,+p.hour,+p.minute,+p.second)-g)}catch{return g}}
+async function wsgRelay(k,url,st){const r=await nprFetch(k,url);if(!r)return null;if(r.status===404)return k==='iono'?'':null;if(!r.ok)return null;
+  if(k==='icy'){try{const j=await r.json();return typeof j.t==='string'?j.t:null}catch{return null}}return wsgParse(k,await r.text(),st)}
+async function wsgTry0([k,url],st){let r;const c=new AbortController(),to=setTimeout(()=>c.abort(),5000);try{r=await fetch(url,{signal:c.signal,cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',...(k==='icy'?{headers:{'Icy-MetaData':'1'}}:{})})}catch(e){clearTimeout(to);return e&&e.name==='AbortError'?null:WSG_BLOCK}clearTimeout(to);try{
+    if(k==='icy'){/* read up to the first metadata block, then hang up (a few KB); no readable metaint = the server hides it from browsers → relay */const mi=+r.headers.get('icy-metaint');if(!r.ok||!(mi>0&&mi<=65536)||!r.body){c.abort();return r.ok?WSG_BLOCK:null}
       const rd=r.body.getReader(),t2=setTimeout(()=>c.abort(),8000);let buf=new Uint8Array(0);try{while(buf.length<mi+1+4080){const{value,done}=await rd.read();if(done)break;const nb=new Uint8Array(buf.length+value.length);nb.set(buf);nb.set(value,buf.length);buf=nb;if(buf.length>mi&&buf.length>=mi+1+buf[mi]*16)break}}catch{}finally{clearTimeout(t2);c.abort()}
       if(buf.length<=mi)return null;const ml=buf[mi]*16;if(!ml)return'';const meta=new TextDecoder().decode(buf.slice(mi+1,mi+1+ml)).replace(/\0+$/,'');const x=meta.match(/StreamTitle='(.*?)';/);return x?x[1].trim():''}
     if(!r.ok)return k==='iono'&&r.status===404?'':null;let tx;if(k==='zeno'){/* live feed that stays open: first "data:" line, then hang up */const rd=r.body.getReader(),dc=new TextDecoder();let b='';const t2=setTimeout(()=>c.abort(),8000);
-      try{while(!/^data:.*$/m.test(b)&&b.length<2e4){const{value,done}=await rd.read();if(done)break;b+=dc.decode(value,{stream:true})}}finally{clearTimeout(t2);c.abort()}const d=b.match(/^data:(.*)$/m);if(!d)return null;tx=d[1].trim()}else tx=await r.text();const at=(a,t)=>a&&t?a+' - '+t:t||'';
+      try{while(!/^data:.*$/m.test(b)&&b.length<2e4){const{value,done}=await rd.read();if(done)break;b+=dc.decode(value,{stream:true})}}finally{clearTimeout(t2);c.abort()}const d=b.match(/^data:(.*)$/m);if(!d)return null;tx=d[1].trim()}else tx=await r.text();return wsgParse(k,tx,st)}catch{}return null}
+function wsgParse(k,tx,st){try{const at=(a,t)=>a&&t?a+' - '+t:t||'';
+    if(k==='zeno'&&/^data:/.test(tx))tx=tx.replace(/^data:/,'').trim();
     if(k==='triton'){if(!/<nowplaying-info[\s>]/.test(tx))return null;const pr=n=>{const x=tx.match(new RegExp('<property name="'+n+'"[^>]*>(?:<!\\[CDATA\\[)?([\\s\\S]*?)(?:]]>)?</property>'));return x?x[1].replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;|&apos;/g,"'").trim():''};
       const s0=+pr('cue_time_start'),d=+pr('cue_time_duration');if(s0&&Date.now()>s0+(d>0&&d<=18e5?d:6e5)+6e4)return'';return at(pr('track_artist_name'),pr('cue_title'))}
     if(k==='snet'){if(!tx.includes('<'))return null;const tg=n=>{const x=tx.match(new RegExp('<'+n+'[^>]*>(?:<!\\[CDATA\\[)?([\\s\\S]*?)(?:]]>)?</'+n+'>','i'));return x?x[1].replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;|&apos;/g,"'").trim():null};const t=tg('title')??tg('song');return t===null?null:at(tg('artist'),t)}
     const j=JSON.parse(tx);
+    if(k==='bauer'){const e=ukMs(j&&j.EventFinish);if((j&&j.EventType||'S')!=='S'||(e&&Date.now()>e+2e4))return'';return j?at(j.ArtistName,j.TrackTitle):''}
     if(k==='orf'){const nw=Date.now();for(const b of(Array.isArray(j)?j:[]))for(const x of(b.items||[]))if(x.type==='M'&&x.start<=nw+5e3&&nw<=x.end+15e3)return at(x.interpreter,x.title);return''}
     if(k==='rp')return j?at(j.artist,j.title):'';
     if(k==='kexp'){const r=j&&j.results&&j.results[0];if(!r||r.play_type!=='trackplay')return'';const a=Date.parse(r.airdate);if(a&&Date.now()-a>9e5)return'';return at(r.artist,r.song)}
@@ -1316,7 +1371,7 @@ stUse(x=>x.o++);{let t=Date.now();setInterval(()=>{const n=Date.now(),g=Math.min
 setTimeout(statsSend,8000);setInterval(statsSend,3*36e5);
 /* Listening time by the clock (hidden pages only get timers about once a minute, so +5 a tick undercounted).
    In app builds that log every play natively (playsAll), the app's exact time is added by pullPlays instead. */
-{let lt=Date.now(),ls=0;setInterval(()=>{const n=Date.now(),g=Math.min(90,(n-lt)/1e3);lt=n;if(!playing||!sess)return;
+{let lt=Date.now(),ls=0;setInterval(()=>{const n=Date.now(),g=Math.min(90,(n-lt)/1e3);lt=n;if(!playing||!sess)return;ppCheck();
   try{if(NAT&&NAT.playsAll&&NAT.playsAll())return}catch{}sess.s=Math.round(sess.s+g);if(n-ls>6e4){ls=n;save('log')}},5000)}
 /* sleep timer */
 let sleepAt=0,sleepFade=false,sleepF=0;setInterval(()=>{if(!sleepAt)return;const left=sleepAt-Date.now();if(left<=0){sleepAt=0;if(NAT){renderNPctl();return}let v=au.volume;sleepFade=true;clearInterval(sleepF);sleepF=setInterval(()=>{v-=.05;if(v<=0){clearInterval(sleepF);sleepF=0;au.pause();au.volume=stVol(cur);sleepFade=false;toast('Sleep timer — goodnight 🌙')}else au.volume=v},300)}renderNPctl()},1000);
@@ -1324,9 +1379,9 @@ let sleepAt=0,sleepFade=false,sleepF=0;setInterval(()=>{if(!sleepAt)return;const
 function sleepStop(){if(sleepF){clearInterval(sleepF);sleepF=0}if(sleepFade){sleepFade=false;try{au.volume=stVol(cur)}catch{}}}
 
 /* ---------- views ---------- */
-const TABS=[['home','home'],['dial','dial'],['sport','ball'],['search','search'],['library','lib']];
+const TABS=[['home','home'],['dial','dial'],['sport','ball'],['search','search'],['library','lib'],['passport','pass']];
 let view='home',renderTok=0;const VIEWS={};
-$('#tabs').innerHTML=TABS.map(([t,i])=>`<button data-tab="${t}" aria-label="${({home:'Home',dial:'Radio dial',library:'Favourites and library',search:'Search',sport:'Sport',globe:'Globe'})[t]||t}">${ic(i)}<span class="tl" aria-hidden="true">${({home:'Home',dial:'Dial',library:'Library',search:'Search',sport:'Sport',globe:'Globe'})[t]||t}</span></button>`).join('');
+$('#tabs').innerHTML=TABS.map(([t,i])=>`<button data-tab="${t}" aria-label="${({home:'Home',dial:'Radio dial',library:'Favourites and library',search:'Search',sport:'Sport',globe:'Globe',passport:'Listening passport'})[t]||t}">${ic(i)}<span class="tl" aria-hidden="true">${({home:'Home',dial:'Dial',library:'Library',search:'Search',sport:'Sport',globe:'Globe',passport:'Passport'})[t]||t}</span></button>`).join('');
 /* Leaving Home adds one history step, so Back (phone browser, or the app's Back button) returns to Home instead of leaving the app. */
 let tabHist=false;
 addEventListener('keydown',e=>{const t=e.target;if(document.documentElement.classList.contains('tv'))return;if((e.key==='Enter'||e.key===' ')&&t&&t.getAttribute&&t.getAttribute('role')==='button'&&t.tagName!=='BUTTON'&&!e.repeat){e.preventDefault();t.click()}});
@@ -2245,6 +2300,84 @@ VIEWS.sport=async(el,tok)=>{const cn=(COUNTRIES.find(c=>c[0]===S.country)||[S.co
   stations({tag:'sports'},40).then(r=>{r=r.filter(spOk).slice(0,20);if(tok===renderTok&&$('#spww'))$('#spww').innerHTML=r.length?cards(r,'Sports radio worldwide'):'<div class="empty">Nothing here right now.</div>';mark()}).catch(()=>{if($('#spww'))$('#spww').innerHTML=errBox()})};
 function libStats(){const wk=Date.now()-7*864e5,secs=S.log.filter(e=>e.t>wk).reduce((a,e)=>a+e.s,0),h=secs/3600,ps=S.presets.filter(Boolean).length;
   return`<div class="lstats"><div style="--a:#ffd166"><b>${S.favs.length}</b><span>favourite${S.favs.length===1?'':'s'}</span></div><div style="--a:#86d9a8"><b>${ps}<small>/6</small></b><span>presets</span></div><div style="--a:#86b4ff"><b>${h>=10?Math.round(h):h>=1?h.toFixed(1):Math.round(secs/60)}<small>${h>=1?'h':'m'}</small></b><span>this week</span></div></div>`}
+/* Listening passport (Test, 13 Dec 2026, Daniel): one ink stamp for every country you've listened to (30 s or more).
+   Kept only on this phone (LS pass = {CC:{t first heard, n station, u uuid}}); also rebuilt from the listening log. Nothing is sent anywhere. */
+const PPINK=['#b3261e','#1d4fa3','#2e7d32','#6a1b9a','#33302c','#c0571a','#0e7c86','#8a2b5a'];
+const ppHash=s=>{let h=2166136261;for(const c of String(s))h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
+const ppDate=t=>{const d=new Date(t);return String(d.getDate()).padStart(2,'0')+' '+['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'][d.getMonth()]+' '+d.getFullYear()};
+function ppData(){const P=LS.get('pass',{}),mins={};let ch=0;
+  for(const e of S.log){const cc=String(e.cc||'').toUpperCase();if(!/^[A-Z]{2}$/.test(cc))continue;mins[cc]=(mins[cc]||0)+(e.s||0);if((e.s||0)<30)continue;
+    const p=P[cc];if(!p){P[cc]={t:e.t,n:e.n||'',u:e.u||''};ch=1}else if(e.t<p.t){P[cc]={t:e.t,n:e.n||p.n,u:e.u||p.u};ch=1}}
+  if(ch)LS.set('pass',P);return Object.entries(P).filter(([cc])=>/^[A-Z]{2}$/.test(cc)).map(([cc,p])=>({cc,t:+p.t||Date.now(),n:String(p.n||''),m:Math.round((mins[cc]||0)/60)})).sort((a,b)=>a.t-b.t)}
+/* Called every 5 s while playing: 30 s into a station from a new country → stamp + toast (works in the app too, where the log fills later). */
+function ppCheck(){try{if(!sess||!playing||Date.now()-sess.t<3e4)return;const cc=String(sess.cc||'').toUpperCase();if(!/^[A-Z]{2}$/.test(cc))return;const P=LS.get('pass',{});if(P[cc])return;
+  P[cc]={t:sess.t,n:sess.n||'',u:sess.u||''};LS.set('pass',P);const k=Object.keys(P).length;toast(`🛂 New passport stamp: ${flag(cc)} ${cName(cc)} · ${k} countr${k===1?'y':'ies'}`);if(view==='passport')render()}catch{}}
+function ppStamp(x,i){const h=ppHash(x.cc+x.t),ink=PPINK[h%PPINK.length],rot=(h>>3)%27-13,shape=(h>>8)%4,id='pp'+i,nm=esc(cName(x.cc).toUpperCase().slice(0,22)),dt=ppDate(x.t),
+    sn=esc(x.n.length>24?x.n.slice(0,23)+'…':x.n),fl=flag(x.cc),dx=((h>>12)%15)-7,dy=((h>>16)%13)-6;
+  const ring=shape===0?`<circle cx="60" cy="60" r="56" fill="none" stroke="${ink}" stroke-width="3.2"/><circle cx="60" cy="60" r="41" fill="none" stroke="${ink}" stroke-width="1.4"/>
+      <path id="${id}a" d="M60 60m-48 0a48 48 0 1 1 96 0" fill="none"/><path id="${id}b" d="M60 60m-49 0a49 49 0 1 0 98 0" fill="none"/>
+      <text font-size="${nm.length>16?7.4:nm.length>12?8.6:10.5}" font-weight="600" letter-spacing="${nm.length>16?.6:1.5}" fill="${ink}"><textPath href="#${id}a" startOffset="50%" text-anchor="middle">${nm}</textPath></text>
+      <text font-size="7.4" letter-spacing="1.2" fill="${ink}" dominant-baseline="hanging"><textPath href="#${id}b" startOffset="50%" text-anchor="middle">★ ARRIVED BY RADIO ★</textPath></text>
+      <text x="60" y="58" font-size="24" text-anchor="middle" dominant-baseline="middle">${fl}</text><text x="60" y="80" font-size="9" font-weight="600" text-anchor="middle" fill="${ink}" class="ppm">${dt}</text>`
+    :shape===1?`<rect x="5" y="18" width="110" height="84" rx="9" fill="none" stroke="${ink}" stroke-width="3.2"/><rect x="11" y="24" width="98" height="72" rx="5" fill="none" stroke="${ink}" stroke-width="1.2" stroke-dasharray="3 2"/>
+      <text x="60" y="38" font-size="10" font-weight="600" letter-spacing="1.2" text-anchor="middle" fill="${ink}"${nm.length>12?' textLength="92" lengthAdjust="spacingAndGlyphs"':''}>${nm}</text>
+      <text x="29" y="64" font-size="19" text-anchor="middle" dominant-baseline="middle">${fl}</text>
+      <text x="76" y="58" font-size="7.5" letter-spacing="1" text-anchor="middle" fill="${ink}" class="ppm">ADMITTED</text><text x="77" y="71" font-size="8" font-weight="600" text-anchor="middle" fill="${ink}" class="ppm">${dt}</text>
+      <text x="60" y="90" font-size="7" letter-spacing=".8" text-anchor="middle" fill="${ink}" class="ppm">VIA THE AIRWAVES</text>`
+    :shape===2?`<ellipse cx="60" cy="60" rx="57" ry="42" fill="none" stroke="${ink}" stroke-width="3.2"/><ellipse cx="60" cy="60" rx="50" ry="35" fill="none" stroke="${ink}" stroke-width="1.2"/>
+      <text x="60" y="41" font-size="9.8" font-weight="600" letter-spacing="1.2" text-anchor="middle" fill="${ink}"${nm.length>11?' textLength="80" lengthAdjust="spacingAndGlyphs"':''}>${nm}</text>
+      <line x1="22" y1="47" x2="98" y2="47" stroke="${ink}" stroke-width="1"/><text x="60" y="62" font-size="19" text-anchor="middle" dominant-baseline="middle">${fl}</text>
+      <line x1="22" y1="75" x2="98" y2="75" stroke="${ink}" stroke-width="1"/><text x="60" y="86" font-size="8.6" font-weight="600" text-anchor="middle" fill="${ink}" class="ppm">${dt}</text>`
+    :`<path d="M36 6h48l30 30v48l-30 30H36L6 84V36z" fill="none" stroke="${ink}" stroke-width="3.2"/><path d="M39 13h42l26 26v42l-26 26H39L13 81V39z" fill="none" stroke="${ink}" stroke-width="1.2"/>
+      <text x="60" y="34" font-size="7.4" letter-spacing="1.3" text-anchor="middle" fill="${ink}" class="ppm">ENTRY · RADIO</text>
+      <text x="60" y="48" font-size="10" font-weight="600" letter-spacing="1.1" text-anchor="middle" fill="${ink}"${nm.length>10?' textLength="76" lengthAdjust="spacingAndGlyphs"':''}>${nm}</text>
+      <text x="60" y="68" font-size="20" text-anchor="middle" dominant-baseline="middle">${fl}</text><text x="60" y="91" font-size="8.6" font-weight="600" text-anchor="middle" fill="${ink}" class="ppm">${dt}</text>`;
+  return`<figure class="ppst" style="--r:${rot}deg;--dx:${dx}px;--dy:${dy}px" aria-label="${esc(cName(x.cc))} stamp, first heard ${dt}${x.n?' on '+esc(x.n):''}">
+    <svg viewBox="0 0 120 120" aria-hidden="true"><g filter="url(#ppInk)" font-family="'JetBrains Mono',monospace">${ring}</g></svg>
+    <figcaption>${sn}${x.m?`<i>${x.m>=60?(x.m/60).toFixed(x.m>=600?0:1)+' h':x.m+' min'}</i>`:''}</figcaption></figure>`}
+function ppMrz(list){const pad=(s,n)=>(s+'<'.repeat(n)).slice(0,n);const num='NJR'+String(list.length).padStart(3,'0')+String(ppHash(list.map(x=>x.cc).join(''))%1e4).padStart(4,'0');
+  return[pad('P<NJRLISTENER<<RADIO<TRAVELLER',44),pad(num+'<'+(S.country||'XX')+'<'+list.map(x=>x.cc).join('').slice(0,30),44)]}
+VIEWS.passport=(el)=>{const L=ppData(),n=L.length,all=COUNTRIES.length,open=LS.get('ppOpen',false),first=L[0],hrs=Math.round(S.log.reduce((a,e)=>a+(e.s||0),0)/360)/10;
+  const pages=[];for(let i=0;i<Math.max(1,Math.ceil(n/6));i++)pages.push(L.slice(i*6,i*6+6));const mrz=ppMrz(L);
+  el.innerHTML=`<div class="hero"><div class="mono">Your travels by radio</div><h1>Passport<b>.</b></h1></div>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="ppInk" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.6" result="d"/><feTurbulence type="fractalNoise" baseFrequency=".35" numOctaves="2" seed="3" result="m"/><feColorMatrix in="m" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.4 2.25" result="a"/><feComposite in="d" in2="a" operator="in"/></filter></svg>
+  <div class="ppbook${open?' open':''}">
+    <button class="ppcover" data-ppopen aria-label="Open your passport" ${open?'hidden':''}>
+      <span class="ppcv-t">LISTENING<br>PASSPORT</span>
+      <svg class="ppcrest" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+        <circle cx="60" cy="60" r="52"/><circle cx="60" cy="60" r="46" stroke-width="1"/>
+        <path d="M70 34a24 24 0 1 0 14 34 20 20 0 1 1-14-34z" fill="currentColor" stroke="none"/>
+        <path d="M30 86c8-4 14-4 20-1M70 85c6-3 12-3 20 1M44 94c10-4 22-4 32 0" stroke-width="1.6"/>
+        <path d="M37 50c-3 4-3 10 0 14M31 46c-5 7-5 15 0 22" stroke-width="1.6"/></g>
+        ${[...Array(12)].map((_,i)=>{const a=i/12*Math.PI*2;return`<circle cx="${(60+52*Math.cos(a)).toFixed(1)}" cy="${(60+52*Math.sin(a)).toFixed(1)}" r="2" fill="currentColor"/>`}).join('')}</svg>
+      <span class="ppcv-b">NIGHTJAR RADIO</span><span class="ppcv-h">Tap to open · ${n} stamp${n===1?'':'s'}</span></button>
+    <div class="pppages" ${open?'':'hidden'} tabindex="0" aria-label="Passport pages, swipe for more">
+      <section class="pppg ppid" aria-label="Identity page">
+        <div class="pphd"><span>NIGHTJAR RADIO</span><span>LISTENING PASSPORT</span></div>
+        <div class="ppbio"><div class="ppph"><img src="icon-192.png" alt=""></div>
+          <dl><dt>Surname</dt><dd>LISTENER</dd><dt>Given names</dt><dd>RADIO TRAVELLER</dd>
+            <dt>Home country</dt><dd>${flag(S.country)} ${esc(cName(S.country||'GB'))}</dd>
+            <dt>Date of issue</dt><dd>${first?ppDate(first.t):ppDate(Date.now())}</dd>
+            <dt>Countries visited</dt><dd>${n} <small>of ${all}</small></dd><dt>Hours listened</dt><dd>${hrs}</dd></dl></div>
+        <div class="ppbar" style="--p:${Math.min(100,n/all*100).toFixed(1)}%"><i></i></div>
+        <div class="ppmrz" aria-hidden="true">${esc(mrz[0])}<br>${esc(mrz[1])}</div>
+      </section>
+      ${pages.map((pg,i)=>`<section class="pppg ppvisa" aria-label="Stamps page ${i+1}"><div class="pphd"><span>VISAS · STAMPS</span><span>${i+2}</span></div>
+        <div class="ppgrid">${pg.map((x,j)=>ppStamp(x,i*6+j)).join('')}${pg.length?'':`<p class="ppempty">No stamps yet.<br>Listen to a station from another country for 30 seconds and it gets stamped here.</p>`}</div></section>`).join('')}
+    </div></div>
+  <div class="ppdots" ${open?'':'hidden'}>${[0,...pages.map((_,i)=>i+1)].map(i=>`<i${i?'':' class="on"'}></i>`).join('')}</div>
+  <div class="ppact"><button class="ppbtn" data-ppnext>🛂 Get a new stamp</button>${open?'<button class="ppbtn sec" data-ppclose>Close passport</button>':''}</div>
+  <p class="sm dim ppnote">${n?`${all-n} countries still to collect. `:''}Stamps are kept on this device only.</p>`;
+  const pp=el.querySelector('.pppages'),dots=[...el.querySelectorAll('.ppdots i')];
+  if(pp)pp.addEventListener('scroll',()=>{const i=Math.round(pp.scrollLeft/Math.max(1,pp.firstElementChild.offsetWidth+14));dots.forEach((d,k)=>d.classList.toggle('on',k===i))},{passive:true});
+  el.querySelector('[data-ppopen]')?.addEventListener('click',()=>{LS.set('ppOpen',true);const b=el.querySelector('.ppbook');b.classList.add('opening');setTimeout(()=>{if(view==='passport')render()},document.documentElement.classList.contains('a-rm')?0:650)});
+  el.querySelector('[data-ppclose]')?.addEventListener('click',()=>{LS.set('ppOpen',false);render()});
+  el.querySelector('[data-ppnext]')?.addEventListener('click',async e=>{const b=e.currentTarget;const have=new Set(L.map(x=>x.cc));const left=COUNTRIES.map(c=>c[0]).filter(c=>!have.has(c));
+    if(!left.length)return toast('🌍 You have every stamp! Amazing.');b.disabled=true;
+    try{for(let k=0;k<5;k++){const cc=left[Math.floor(Math.random()*left.length)];const list=await stations({countrycode:cc},12).catch(()=>[]);const ok=list.filter(st=>!sanctioned(st));
+        if(ok.length){const st=ok[Math.floor(Math.random()*Math.min(6,ok.length))];toast(`✈️ Off to ${flag(cc)} ${cName(cc)} — listen for 30 seconds to get the stamp`);play(st,{list:ok,name:'Passport · '+cName(cc)});return}}
+      toast('Couldn’t find a station just now — try again')}finally{b.disabled=false}})};
+
 VIEWS.library=(el)=>{setTimeout(alarmWire,0);const rc=recapH();el.innerHTML=`<div class="hero"><div class="mono">Your stations</div><h1>Library<b>.</b></h1></div>
   ${libStats()}
   ${scard(sec('Wake-up radio',alarmH(),NAT?'Wake up to a station, fading in gently':'','⏰'),'⏰','#ffb36b','#ff7a59')}
