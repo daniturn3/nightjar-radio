@@ -818,6 +818,7 @@ html.a-big .a11yrows .hsw i::after{width:26px;height:26px}html.a-big .a11yrows .
 .ppst.spc figcaption{color:#7a5615}.ppspc{display:block;font:600 9.5px/1.2 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:#a8781f;margin-bottom:2px}
 .ppmapw{margin:14px -6px 6px}.ppmapw svg{display:block;width:100%;height:auto}.ppmapw path{fill:#e6d8b6;stroke:#b9a679;stroke-width:.35;cursor:pointer}
 .ppmapw .ppsea{fill:#f3ead3;stroke:#9c8a63;stroke-width:.8;cursor:default}.ppmapw .got{fill:#8a2d3b;stroke:#5e1d27}.ppmapw circle.got{stroke:#fff8e6;stroke-width:1;cursor:pointer}
+.ppsofar{font:500 9px var(--mono);color:#8a2d3b;margin-left:4px;white-space:nowrap}
 .ppmapl{margin:4px 0 0;font:400 11px var(--mono);color:#7d6b4b;text-align:center}
 .ppys{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 10px}.ppys p{margin:0;text-align:center;font:400 10.5px/1.3 var(--mono);color:#7d6b4b;text-transform:uppercase;letter-spacing:.04em}
 .ppys b{display:block;font:600 30px/1.1 var(--serif);color:#8a2d3b;letter-spacing:0;text-transform:none}
@@ -2498,6 +2499,7 @@ const ppSpcCap=sp=>sp?`<b class="ppspc">${esc(sp[1])}</b>`:'';
 function ppBestRun(lg){let best=[0,''],cur=0,u=null,end=0,nm='';for(const e of[...lg].filter(e=>e.u&&(e.s||0)>0).sort((a,b)=>a.t-b.t)){
   if(e.u===u&&e.t-end<6e5){cur+=e.s;end=Math.max(end,e.t+e.s*1e3)}else{cur=e.s;u=e.u;nm=e.n||'';end=e.t+e.s*1e3}if(cur>best[0])best=[cur,nm]}return best}
 /* World map page (Daniel 14 Dec): stamped countries inked on a small world map (the globe's own Natural Earth outlines, d3 from geo.js). */
+const ppPrgNow=()=>LS.get('ppProg',{});
 const PPDOT={IC:[28.3,-15.8],EA:[35.6,-4.2],QM:[32.7,-16.9],QZ:[38.6,-28],GP:[16.2,-61.5],MQ:[14.6,-61],CW:[12.2,-69],AW:[12.5,-70],KY:[19.3,-81.3],BQ:[12.2,-68.3],
   VI:[18.3,-64.9],AI:[18.2,-63.1],VG:[18.4,-64.6],GU:[13.4,144.8],AS:[-14.3,-170.7],NC:[-21.3,165.6],PF:[-17.6,-149.4],GF:[4,-53],FK:[-51.7,-59.5],YT:[-12.8,45.2]};
 /* Cover globe (Daniel 14 Dec): gold-foil globe, embossed — a dark copy below-right and a light copy above-left under the foil layer
@@ -2516,7 +2518,7 @@ function ppCoverGlobe(){if(ppGlobeC)return ppGlobeC;if(!window.d3?.geoOrthograph
     <use href="#ppGlb" fill="#2a0810" stroke="#2a0810" transform="translate(.9 1.1)" opacity=".75"/>
     <use href="#ppGlb" fill="#ffeec0" stroke="#ffeec0" transform="translate(-.55 -.6)" opacity=".45"/>
     <use href="#ppGlb" fill="url(#ppFoil)" stroke="url(#ppFoil)"/></svg>`}
-let ppMapC=null;
+let ppMapC=null,PRG=null;
 function ppMapSvg(have){if(!window.d3?.geoNaturalEarth1||!window.topojson||!window.WORLD)return'';
   if(!ppMapC){const W=window.WORLD,F=topojson.feature(W,W.objects.countries).features,rev={};for(const cc in CT){const k=ISO[cc]||CT[cc].n;if(k&&!rev[k])rev[k]=cc}
     const pj=d3.geoNaturalEarth1().fitExtent([[3,3],[357,185]],{type:'Sphere'}),pa=d3.geoPath(pj);
@@ -2661,7 +2663,7 @@ function ppMrz(list){const pad=(s,n)=>(s+'<'.repeat(n)).slice(0,n);const num='NJ
   const nm=ppName().toUpperCase().normalize('NFD').replace(/[^A-Z ]/g,'').trim().replace(/\s+/g,'<');return[pad('P<NJRLISTENER<<'+(nm||'RADIO<TRAVELLER'),44),pad(num+'<'+(S.country||'XX')+'<'+list.map(x=>x.cc).join('').slice(0,30),44)]}
 const PPCON=[["eu", "Europe", "🏰", "GB IE AD AL AT BA BE BG BY CH CY CZ DE DK EE ES FI FO FR GG GI GR HR HU IM IS IT JE LI LT LU LV MC MD ME MK MT NL NO PL PT RO RS RU SE SI SK SM UA VA XK AX QZ"], ["af", "Africa", "🦁", "AO BF BI BJ BW CD CI CM CV DZ EG ET GA GH GM GN KE LR LY MA MG ML MU MW MZ NA NE NG RE RW SC SD SL SN SO TG TN TZ UG ZA ZM ZW IC EA QM YT KM ER CG CF LS TD"], ["as", "Asia & Middle East", "🏯", "AE AF AM AZ BD BH BN BT CN GE HK ID IL IN IQ IR JO JP KG KH KR KW KZ LA LB LK MM MN MO MV MY NP OM PH PK PS QA SA SG SY TH TJ TM TR TW UZ VN YE KP"], ["na", "North & Central America", "🗽", "US CA MX BB BM BS BZ CR CU DM DO GL GT HN HT JM LC NI PA PR SV TT VC AW AI AG GP MQ CW KY BQ VI VG GD KN"], ["sa", "South America", "🦜", "AR BO BR CL CO EC GY PE PY SR UY VE GF FK"], ["oc", "Oceania", "🌊", "AU NZ FJ PG TO WS AS GU NC PF VU"]];
 const ppCon=cc=>{for(const c of PPCON)if((' '+c[3]+' ').includes(' '+cc+' '))return c[0];return'xx'};
-VIEWS.passport=(el)=>{for(const cc in PPREG)if(!PPR[cc])ppRLoad(cc).then(j=>{if(j&&view==='passport')render()});ppFill();const L=ppData(),n=L.length,all=COUNTRIES.length+PPX.length,open=true,first=L[0],hrs=Math.round(S.log.reduce((a,e)=>a+(e.s||0),0)/360)/10;
+VIEWS.passport=(el)=>{PRG=null;for(const cc in PPREG)if(!PPR[cc])ppRLoad(cc).then(j=>{if(j&&view==='passport')render()});ppFill();const L=ppData(),n=L.length,all=COUNTRIES.length+PPX.length,open=true,first=L[0],hrs=Math.round(S.log.reduce((a,e)=>a+(e.s||0),0)/360)/10;
   const mrz=ppMrz(L),have=new Map(L.map(x=>[x.cc,x])),known=ppKnown();
   /* Continents: everything collectable there (app's country list + any extra place you've stamped), stamps in the order collected */
   const cons=[...PPCON,['xx','Other places','🧭','']].map(([id,name,ic,cs])=>{const list=cs.split(' ').filter(c=>known.has(c));L.forEach(x=>{if(ppCon(x.cc)===id&&!list.includes(x.cc))list.push(x.cc)});
@@ -2679,7 +2681,7 @@ VIEWS.passport=(el)=>{for(const cc in PPREG)if(!PPR[cc])ppRLoad(cc).then(j=>{if(
   const conHtml=cons.map(c=>{const got=c.st.length,sp=[];for(let i=0;i<Math.ceil(got/6);i++)sp.push(c.st.slice(i*6,i*6+6));
     const title=`<section class="pppg ppcon" data-con="${c.id}" aria-label="${esc(c.name)}: ${got} of ${c.list.length} collected"><div class="pphd"><span>${esc(c.name.toUpperCase())}</span>${PN}</div>
       <h3 class="ppct">${c.ic} ${esc(c.name)}</h3><p class="ppcn"><b>${got}</b> / ${c.list.length} collected</p><div class="ppbar" style="--p:${(got/c.list.length*100).toFixed(1)}%"><i></i></div>
-      <ul class="ppcl${c.list.length>30?' sm':''}">${c.list.map(cc=>`<li class="${have.has(cc)?'got':''}"><span class="ppck" aria-hidden="true">${have.has(cc)?'✓':''}</span>${ppFl(cc)} <s>${esc(ppNm(cc))}</s>${have.has(cc)?'<span class="vh"> (collected)</span>':''}</li>`).join('')}</ul></section>`;
+      <ul class="ppcl${c.list.length>30?' sm':''}">${c.list.map(cc=>`<li class="${have.has(cc)?'got':''}"><span class="ppck" aria-hidden="true">${have.has(cc)?'✓':''}</span>${ppFl(cc)} <s>${esc(ppNm(cc))}</s>${have.has(cc)?'<span class="vh"> (collected)</span>':((PRG||(PRG=ppPrgNow()))[cc]>=60?`<small class="ppsofar">${Math.floor(PRG[cc]/60)}/30 min</small>`:'')}</li>`).join('')}</ul></section>`;
     const usx=regs.filter(g=>g.R.con===c.id).map(regHtml).join('');
     return title+sp.map((pg,i)=>`<section class="pppg ppvisa" aria-label="${esc(c.name)} stamps page ${i+1}"><div class="pphd"><span>${esc(c.name.toUpperCase())} · STAMPS</span>${PN}</div>
       <div class="ppgrid">${pg.map((x,j)=>ppStamp(x,c.id+i*6+j)).join('')}</div></section>`).join('')+usx}).join('');
@@ -2741,7 +2743,7 @@ VIEWS.passport=(el)=>{for(const cc in PPREG)if(!PPR[cc])ppRLoad(cc).then(j=>{if(
     const i=g.querySelector('#ppnmi');i.focus();const save=v=>{LS.set('ppName',String(v||'').replace(/[<>]/g,'').trim().slice(0,30));render()};
     i.addEventListener('keydown',e=>{if(e.key==='Enter')save(i.value);if(e.key==='Escape')render()});g.querySelector('[data-ppnsave]').addEventListener('click',()=>save(i.value));g.querySelector('[data-ppnclr]')?.addEventListener('click',()=>save(''))});
   el.querySelector('.ppmapw')?.addEventListener('click',e=>{const t=e.target.closest('[data-cc]');if(!t)return;const cc=t.dataset.cc,x=L.find(y=>y.cc===cc);
-    toast(x?`${ppFl(cc)} ${ppNm(cc)} · stamped ${ppDate(x.t)}`:`${ppFl(cc)} ${ppNm(cc)} · not stamped yet`)});
+    toast(x?`${ppFl(cc)} ${ppNm(cc)} · stamped ${ppDate(x.t)}`:`${ppFl(cc)} ${ppNm(cc)} · not stamped yet${(ppPrgNow()[cc]||0)>=60?' · '+Math.floor(ppPrgNow()[cc]/60)+' of 30 min so far':''}`)});
   {const B=ppBadges(L,SS);el.querySelectorAll('[data-ppb]').forEach(b=>b.addEventListener('click',()=>{const x=B[+b.dataset.ppb];if(x)toast(`${x.ic} ${x.nm} — ${x.sec?'secret endorsement found! ':x.got?'earned! ':''}${x.how}`)}))}
   el.querySelector('[data-ppnext]')?.addEventListener('click',async e=>{const b=e.currentTarget;const have=new Set(L.map(x=>x.cc));const left=COUNTRIES.map(c=>c[0]).concat(PPXD).filter(c=>!have.has(c));
     if(!left.length)return toast('🌍 You have every stamp! Amazing.');b.disabled=true;
