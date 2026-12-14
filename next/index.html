@@ -794,6 +794,8 @@ html.a-big .a11yrows .hsw i::after{width:26px;height:26px}html.a-big .a11yrows .
 .pppg{flex:0 0 min(100%,380px);scroll-snap-align:center;min-height:440px;padding:16px 16px 14px;border-radius:6px 14px 14px 6px;color:#2a2620;position:relative;overflow:hidden;
   background:repeating-radial-gradient(circle at 30% 40%,rgba(120,150,190,.10) 0 1px,transparent 1px 7px),repeating-radial-gradient(circle at 80% 70%,rgba(190,140,120,.09) 0 1px,transparent 1px 9px),linear-gradient(170deg,#f6efdc,#eadfc4);
   box-shadow:inset 12px 0 16px -12px rgba(80,60,20,.45),0 10px 28px rgba(0,0,0,.4)}
+.pppg.ppcvpg{background:none;box-shadow:none;padding:0;display:flex;align-items:stretch;overflow:visible}.pppg.ppcvpg::after{content:none}
+.pppg.ppcvpg{align-self:flex-start;min-height:0}.ppcvpg .ppcover{width:100%;aspect-ratio:88/125;margin:0;border:0;cursor:pointer}
 .pppg::after{content:'NIGHTJAR';position:absolute;right:-30px;bottom:40px;font:600 64px var(--serif);color:rgba(140,110,60,.07);transform:rotate(-90deg);transform-origin:right bottom;pointer-events:none}
 .pphd{display:flex;justify-content:space-between;font:600 10px var(--mono);letter-spacing:.16em;color:#6b5a3a;border-bottom:1px solid rgba(107,90,58,.3);padding-bottom:7px;margin-bottom:12px}
 .ppbio{display:grid;grid-template-columns:96px 1fr;gap:14px}.ppph{aspect-ratio:3/4;border-radius:4px;background:linear-gradient(#cfd8e6,#b6c2d6);display:grid;place-items:center;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
@@ -1441,7 +1443,7 @@ $('#tabs').innerHTML=TABS.map(([t,i])=>`<button data-tab="${t}" aria-label="${({
 /* Leaving Home adds one history step, so Back (phone browser, or the app's Back button) returns to Home instead of leaving the app. */
 let tabHist=false;
 addEventListener('keydown',e=>{const t=e.target;if(document.documentElement.classList.contains('tv'))return;if((e.key==='Enter'||e.key===' ')&&t&&t.getAttribute&&t.getAttribute('role')==='button'&&t.tagName!=='BUTTON'&&!e.repeat){e.preventDefault();t.click()}});
-function go(v,pop){const was=view;view=v;/*@TESTONLY*/if(v==='passport'&&was!=='passport'&&!window.ppForce)try{LS.set('ppOpen',false)}catch{};window.ppForce=0;/*@END*/$$('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===v));window.scrollTo(0,0);render();
+function go(v,pop){const was=view;view=v;/*@TESTONLY*/if(v==='passport'&&was!=='passport'&&!window.ppForce)window.ppAt=0;window.ppForce=0;/*@END*/$$('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===v));window.scrollTo(0,0);render();
   if(pop)return;try{if(v!=='home'&&was==='home'&&!tabHist){history.pushState({tab:1},'');tabHist=true}else if(v==='home'&&tabHist){tabHist=false;skipPop++;history.back()}}catch{}}
 function render(){const tok=++renderTok;document.body.dataset.view=view;VIEWS[view]($('#view'),tok)}
 const sec=(t,body,sub='',n='')=>`<section class="sec"><div class="sh"><h2>${n?`<i>${n}</i>`:''}${t}</h2>${sub?`<p>${sub}</p>`:''}</div>${body}</section>`;
@@ -2618,7 +2620,7 @@ function ppMrz(list){const pad=(s,n)=>(s+'<'.repeat(n)).slice(0,n);const num='NJ
   const nm=ppName().toUpperCase().normalize('NFD').replace(/[^A-Z ]/g,'').trim().replace(/\s+/g,'<');return[pad('P<NJRLISTENER<<'+(nm||'RADIO<TRAVELLER'),44),pad(num+'<'+(S.country||'XX')+'<'+list.map(x=>x.cc).join('').slice(0,30),44)]}
 const PPCON=[["eu", "Europe", "🏰", "GB IE AD AL AT BA BE BG BY CH CY CZ DE DK EE ES FI FO FR GG GI GR HR HU IM IS IT JE LI LT LU LV MC MD ME MK MT NL NO PL PT RO RS RU SE SI SK SM UA VA XK AX QZ"], ["af", "Africa", "🦁", "AO BF BI BJ BW CD CI CM CV DZ EG ET GA GH GM GN KE LR LY MA MG ML MU MW MZ NA NE NG RE RW SC SD SL SN SO TG TN TZ UG ZA ZM ZW IC EA QM YT"], ["as", "Asia & Middle East", "🏯", "AE AF AM AZ BD BH BN BT CN GE HK ID IL IN IQ IR JO JP KG KH KR KW KZ LA LB LK MM MN MO MV MY NP OM PH PK PS QA SA SG SY TH TJ TM TR TW UZ VN YE"], ["na", "North & Central America", "🗽", "US CA MX BB BM BS BZ CR CU DM DO GL GT HN HT JM LC NI PA PR SV TT VC AW AI AG GP MQ CW KY BQ VI VG"], ["sa", "South America", "🦜", "AR BO BR CL CO EC GY PE PY SR UY VE GF FK"], ["oc", "Oceania", "🌊", "AU NZ FJ PG TO WS AS GU NC PF"]];
 const ppCon=cc=>{for(const c of PPCON)if((' '+c[3]+' ').includes(' '+cc+' '))return c[0];return'xx'};
-VIEWS.passport=(el)=>{for(const cc in PPREG)if(!PPR[cc])ppRLoad(cc).then(j=>{if(j&&view==='passport')render()});ppFill();const L=ppData(),n=L.length,all=COUNTRIES.length+PPX.length,open=LS.get('ppOpen',false),first=L[0],hrs=Math.round(S.log.reduce((a,e)=>a+(e.s||0),0)/360)/10;
+VIEWS.passport=(el)=>{for(const cc in PPREG)if(!PPR[cc])ppRLoad(cc).then(j=>{if(j&&view==='passport')render()});ppFill();const L=ppData(),n=L.length,all=COUNTRIES.length+PPX.length,open=true,first=L[0],hrs=Math.round(S.log.reduce((a,e)=>a+(e.s||0),0)/360)/10;
   const mrz=ppMrz(L),have=new Map(L.map(x=>[x.cc,x])),known=ppKnown();
   /* Continents: everything collectable there (app's country list + any extra place you've stamped), stamps in the order collected */
   const cons=[...PPCON,['xx','Other places','🧭','']].map(([id,name,ic,cs])=>{const list=cs.split(' ').filter(c=>known.has(c));L.forEach(x=>{if(ppCon(x.cc)===id&&!list.includes(x.cc))list.push(x.cc)});
@@ -2648,7 +2650,9 @@ VIEWS.passport=(el)=>{for(const cc in PPREG)if(!PPR[cc])ppRLoad(cc).then(j=>{if(
   el.innerHTML=`<div class="hero"><div class="mono">Your travels by radio</div><h1>Passport<b>.</b></h1></div>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="ppInk" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.6" result="d"/><feTurbulence type="fractalNoise" baseFrequency=".35" numOctaves="2" seed="3" result="m"/><feColorMatrix in="m" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.4 2.25" result="a"/><feComposite in="d" in2="a" operator="in"/></filter><filter id="ppPen"><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="1" seed="4" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.1 1.25" result="a"/><feComposite in="SourceGraphic" in2="a" operator="in"/></filter></svg>
   <div class="ppbook${open?' open':''}">
-    <button class="ppcover" data-ppopen aria-label="Open your passport" ${open?'hidden':''}>
+    <div class="pppages" tabindex="0" aria-label="Passport pages, swipe for more">
+      <section class="pppg ppcvpg" aria-label="Front cover">
+      <button class="ppcover" data-ppopen aria-label="Front cover. Open your passport">
       <span class="ppcv-t">LISTENING<br>PASSPORT</span>
       ${ppCoverGlobe()||`<svg class="ppcrest" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
         <circle cx="60" cy="60" r="52"/><circle cx="60" cy="60" r="46" stroke-width="1"/>
@@ -2656,8 +2660,8 @@ VIEWS.passport=(el)=>{for(const cc in PPREG)if(!PPR[cc])ppRLoad(cc).then(j=>{if(
         <path d="M30 86c8-4 14-4 20-1M70 85c6-3 12-3 20 1M44 94c10-4 22-4 32 0" stroke-width="1.6"/>
         <path d="M37 50c-3 4-3 10 0 14M31 46c-5 7-5 15 0 22" stroke-width="1.6"/></g>
         ${[...Array(12)].map((_,i)=>{const a=i/12*Math.PI*2;return`<circle cx="${(60+52*Math.cos(a)).toFixed(1)}" cy="${(60+52*Math.sin(a)).toFixed(1)}" r="2" fill="currentColor"/>`}).join('')}</svg>`}
-      <span class="ppcv-b">NIGHTJAR RADIO</span><span class="ppcv-h">Tap to open · ${n} stamp${n===1?'':'s'}</span></button>
-    <div class="pppages" ${open?'':'hidden'} tabindex="0" aria-label="Passport pages, swipe for more">
+      <span class="ppcv-b">NIGHTJAR RADIO</span><span class="ppcv-h">Tap or swipe to open · ${n} stamp${n===1?'':'s'}</span></button>
+      </section>
       <section class="pppg ppid" aria-label="Identity page">
         <div class="pphd"><span>NIGHTJAR RADIO</span><span>LISTENING PASSPORT</span></div>
         <div class="ppbio"><div class="ppph"><svg class="ppme" viewBox="0 0 90 120" role="img" aria-label="Passport photo"><path d="M45 11C32 11 24 19 23.5 32L23 48C20.5 47 18.5 49 19 53L20 61C20.6 64.5 23 66 25.5 65C27 72 30 78 34 82.5L34 91C28 95.5 15 100.5 0 106L0 120L90 120L90 106C75 100.5 62 95.5 56 91L56 82.5C60 78 63 72 64.5 65C67 66 69.4 64.5 70 61L71 53C71.5 49 69.5 47 67 48L66.6 36C66.8 31 66 27.5 64 25.5C65 23.5 64.6 21 62.5 19.5C59 14 53 11 45 11Z" fill="#828387"/></svg>${ppSeal()}</div>
@@ -2679,17 +2683,18 @@ VIEWS.passport=(el)=>{for(const cc in PPREG)if(!PPR[cc])ppRLoad(cc).then(j=>{if(
           <p class="ppcn"><b>${hv.size}</b> / ${all} stamped</p><div class="ppmapw">${sv||'<p class="ppempty sm">Map loading…</p>'}</div><p class="ppmapl">Tap a country to see it. Small islands show as dots.</p></section>`})()}${conHtml}
     </div></div>
   <div class="ppdots" ${open?'':'hidden'}><button data-ppstep="-1" aria-label="Previous page">‹</button><span id="pppgl"></span><button data-ppstep="1" aria-label="Next page">›</button></div>
-  <div class="ppact"><button class="ppbtn" data-ppnext>🛂 Get a new stamp</button>${open?'<button class="ppbtn sec" data-ppclose>Close passport</button>':''}</div>
+  <div class="ppact"><button class="ppbtn" data-ppnext>🛂 Get a new stamp</button></div>
   <p class="sm dim ppnote">${n?`${all-n} countries still to collect. `:''}Stamps are kept on this device only.</p>`;
   const pp=el.querySelector('.pppages'),pw=()=>Math.max(1,pp.firstElementChild.offsetWidth+14),at=()=>Math.round(pp.scrollLeft/pw());
   if(pp){const pgs=[...pp.querySelectorAll('.pppg')];totalPg=pgs.length;pgs.forEach((g,i)=>{const x=g.querySelector('.pppno');if(x)x.textContent=i+1;if(g.dataset.con){const f=el.querySelector(`[data-pfor="${g.dataset.con}"]`);if(f){f.textContent='p.'+(i+1);f.parentElement.dataset.ppgo=i}}});
     const l=$('#pppgl');if(l)l.textContent=`Page 1 of ${totalPg}`}
   const smooth=document.documentElement.classList.contains('a-rm')?'auto':'smooth',goPg=i=>pp.scrollTo({left:Math.max(0,Math.min(totalPg-1,i))*pw(),behavior:smooth});
-  if(pp){pp.addEventListener('scroll',()=>{const l=$('#pppgl');if(l)l.textContent=`Page ${at()+1} of ${totalPg}`},{passive:true});
+  if(pp){if(window.ppAt>0){pp.scrollLeft=window.ppAt*pw();const l=$('#pppgl');if(l)l.textContent=`Page ${window.ppAt+1} of ${totalPg}`}
+    pp.addEventListener('scroll',()=>{window.ppAt=at();const l=$('#pppgl');if(l)l.textContent=`Page ${at()+1} of ${totalPg}`},{passive:true});
     el.querySelectorAll('[data-ppgo]').forEach(b=>b.addEventListener('click',()=>goPg(+b.dataset.ppgo)));
     el.querySelectorAll('[data-ppstep]').forEach(b=>b.addEventListener('click',()=>goPg(at()+ +b.dataset.ppstep)))}
-  el.querySelector('[data-ppopen]')?.addEventListener('click',()=>{LS.set('ppOpen',true);const b=el.querySelector('.ppbook');b.classList.add('opening');setTimeout(()=>{if(view==='passport')render()},document.documentElement.classList.contains('a-rm')?0:650)});
-  el.querySelector('[data-ppclose]')?.addEventListener('click',()=>{LS.set('ppOpen',false);render()});
+  el.querySelector('[data-ppopen]')?.addEventListener('click',()=>goPg(1));
+  
   el.querySelector('[data-ppname]')?.addEventListener('click',()=>{const g=el.querySelector('.ppsig');if(!g)return;
     g.innerHTML=`<label class="ppnml">Your name (kept on this phone only)<input id="ppnmi" maxlength="30" autocomplete="given-name" value="${esc(ppName())}"></label><div class="ppnma"><button class="ppbtn" data-ppnsave>Sign</button>${ppName()?'<button class="ppbtn sec" data-ppnclr>Remove</button>':''}</div>`;
     const i=g.querySelector('#ppnmi');i.focus();const save=v=>{LS.set('ppName',String(v||'').replace(/[<>]/g,'').trim().slice(0,30));render()};
