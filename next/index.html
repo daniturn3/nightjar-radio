@@ -2454,11 +2454,16 @@ function ppStampSt(cc,ab,x,i){const v=PPR[cc]&&PPR[cc][ab];if(!v)return'';const 
       <text x="60" y="${round?87:91}" font-size="8.2" font-weight="600" text-anchor="middle" fill="${ink}">${dt}</text><text x="60" y="${round?96:101}" font-size="6.4" letter-spacing="${round?.6:1.4}" text-anchor="middle" fill="${ink}">${round?'★ '+bot+' ★':bot+' · BY RADIO'}</text></g></svg>
     <figcaption>${sn}</figcaption></figure>`}
 /* Endorsements (Daniel 13 Dec): small badges on the identity page, worked out from the listening log and stamps (nothing stored). */
+/* Longest stretch on one station (Daniel 14 Dec): the log splits a listen at every pause/reconnect, so pieces of the same station with
+   gaps under 10 minutes are joined. Cached per log length. */
+let ppRunC=['',0];function ppRun(){const lg=S.log,key=lg.length+':'+((lg[lg.length-1]||{}).s||0);if(ppRunC[0]===key)return ppRunC[1];let best=0,cur=0,u=null,end=0;
+  for(const e of[...lg].filter(e=>e.u&&(e.s||0)>0).sort((a,b)=>a.t-b.t)){if(e.u===u&&e.t-end<6e5){cur+=e.s;end=Math.max(end,e.t+e.s*1e3)}else{cur=e.s;u=e.u;end=e.t+e.s*1e3}best=Math.max(best,cur)}
+  ppRunC=[key,best];return best}
 function ppBadges(L,SS){const lg=S.log,hr=e=>new Date(e.t).getHours(),md=e=>{const d=new Date(e.t);return(d.getMonth()+1)*100+d.getDate()},real=e=>(e.s||0)>=300,tot=lg.reduce((a,e)=>a+(e.s||0),0);
   const cons=new Set(L.map(x=>ppCon(x.cc)).filter(c=>c!=='xx')),us=Object.keys(SS).filter(k=>k.length===2).length,uk=['ENG','SCT','WLS','NIR'].filter(k=>SS[k]).length;
   return[['owl','🌙','Night owl','Listen for 5 minutes or more between 2 and 5 am',lg.some(e=>real(e)&&hr(e)>=2&&hr(e)<5)],
     ['early','🌅','Early bird','Listen for 5 minutes or more between 5 and 7 am',lg.some(e=>real(e)&&hr(e)>=5&&hr(e)<7)],
-    ['marathon','⏱️','Marathon','Listen to one station for 3 hours in one go',lg.some(e=>(e.s||0)>=10800)],
+    ['marathon','⏱️','Marathon',`Listen to one station for 3 hours in one go — breaks under 10 minutes are fine (best so far: ${Math.floor(ppRun()/3600)} h ${Math.floor(ppRun()%3600/60)} min)`,ppRun()>=10800],
     ['hours','🎧','100 hours','Listen for 100 hours in total',tot>=360000],
     ['explorer','🧭','Explorer','Collect 10 country stamps',L.length>=10],
     ['traveller','✈️','World traveller','Collect 25 country stamps',L.length>=25],
