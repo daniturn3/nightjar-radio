@@ -2352,7 +2352,7 @@ const PPINK=['#b3261e','#1d4fa3','#2e7d32','#6a1b9a','#33302c','#c0571a','#0e7c8
 const ppHash=s=>{let h=2166136261;for(const c of String(s))h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
 const ppDate=t=>{const d=new Date(t);return String(d.getDate()).padStart(2,'0')+' '+['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'][d.getMonth()]+' '+d.getFullYear()};
 function ppData(){ppMig();const P=LS.get('pass',{}),mins={};let ch=0;
-  const best={};for(const e of S.log){const cc=String(e.cc||'').toUpperCase();if(!/^[A-Z]{2}$/.test(cc))continue;mins[cc]=(mins[cc]||0)+(e.s||0);
+  const best={};for(const e of S.log){const cc=String(e.cc||'').toUpperCase();if(!/^[A-Z]{2}$/.test(cc))continue;mins[cc]=(mins[cc]||0)+(e.s||0);if(cc==='ES'&&PPICR.test(e.n||''))mins.IC=(mins.IC||0)+(e.s||0);
     if(!P[cc]&&mins[cc]>=PPNEED&&!best[cc])best[cc]={t:e.t,n:e.n||'',u:e.u||''}}/* backup: 30 min in the log also earns it */
   for(const cc in best){P[cc]=best[cc];ch=1}
   if(ch)LS.set('pass',P);return Object.entries(P).filter(([cc])=>/^[A-Z]{2}$/.test(cc)).map(([cc,p])=>({cc,t:+p.t||Date.now(),n:String(p.n||''),m:Math.round((mins[cc]||0)/60)})).sort((a,b)=>a.t-b.t)}
@@ -2361,7 +2361,20 @@ function ppData(){ppMig();const P=LS.get('pass',{}),mins={};let ch=0;
 const PPNEED=1800;
 /* One-time recheck (Daniel 13 Dec): stamps earned under the old 30-second rule are redone from the listening log —
    ≥30 min in a country keeps the stamp (dated when it passed 30 min, station that got it there); less → stamp removed, minutes kept as progress. */
-let ppMigDone=0;function ppMig(){if(ppMigDone)return;ppMigDone=1;try{if(LS.get('ppRule',0)>=2)return;const tot={},at={},P={},R=LS.get('ppProg',{});
+/* Canary Islands (Daniel 14 Dec): own stamp in Africa (code IC, like Réunion), while the time also counts for Spain.
+   The directory lists them as ES, so they're spotted by region, map position or a Canaries place in the name. */
+const PPX=['IC'],ppKnown=()=>new Set(COUNTRIES.map(c=>c[0]).concat(PPX)),PPICR=/canari|canary|tenerife|las palmas|lanzarote|fuerteventura|gran canaria|maspalomas|la gomera|el hierro|\bla palma\b/i;
+function ppIC(st){if(!st||String(st.cc||'').toUpperCase()!=='ES')return false;if(PPICR.test((st.rg||'')+' '+(st.n||'')))return true;
+  const la=+st.la,lo=+st.lo;return!!(la&&lo&&la>27.4&&la<29.6&&lo>-18.4&&lo<-13.2)}
+function ppAddCC(cc,g,st){const P=LS.get('pass',{});if(P[cc])return;const R=LS.get('ppProg',{});R[cc]=(R[cc]||0)+Math.max(0,Math.min(90,+g||0));
+  if(R[cc]>=PPNEED){P[cc]={t:Date.now(),n:st.n||'',u:st.u||''};delete R[cc];LS.set('pass',P);LS.set('ppProg',R);const k=Object.keys(P).length;
+    toast(`🛂 New passport stamp: ${flag(cc)} ${cName(cc)} · ${k} stamps`);ppEarn('c:'+cc);return}LS.set('ppProg',R)}
+/* Once: past Spanish listening on Canaries stations (by name — the log keeps no region) goes towards the Canaries stamp, silently. */
+function ppIcFill(){try{if(LS.get('ppIcV',0))return;LS.set('ppIcV',1);const P=LS.get('pass',{});if(P.IC)return;let tot=0,at=null;
+  for(const e of[...S.log].sort((x,y)=>x.t-y.t)){if(String(e.cc||'').toUpperCase()!=='ES'||!PPICR.test(e.n||''))continue;tot+=e.s||0;
+    if(tot>=PPNEED&&!at)at={t:e.t+Math.max(0,(e.s||0)-(tot-PPNEED))*1e3,n:e.n||'',u:e.u||''}}
+  if(at){P.IC=at;LS.set('pass',P)}else if(tot>0){const R=LS.get('ppProg',{});R.IC=Math.max(R.IC||0,tot);LS.set('ppProg',R)}}catch{}}
+let ppMigDone=0;function ppMig(){if(ppMigDone)return;ppMigDone=1;setTimeout(ppIcFill,0);try{if(LS.get('ppRule',0)>=2)return;const tot={},at={},P={},R=LS.get('ppProg',{});
   for(const e of[...S.log].sort((x,y)=>x.t-y.t)){const cc=String(e.cc||'').toUpperCase();if(!/^[A-Z]{2}$/.test(cc))continue;tot[cc]=(tot[cc]||0)+(e.s||0);
     if(tot[cc]>=PPNEED&&!at[cc])at[cc]={t:e.t+Math.max(0,(e.s||0)-(tot[cc]-PPNEED))*1e3,n:e.n||'',u:e.u||''}}
   for(const cc in tot){if(at[cc])P[cc]=at[cc];else if(tot[cc]>0)R[cc]=Math.max(R[cc]||0,tot[cc])}
@@ -2399,6 +2412,7 @@ let ppFillRun=0;async function ppFill(){if(ppFillRun||LS.get('ppFillV',0)>=2||!P
     else{const sec=Math.max(0,Math.min(e.s,(CUT.nat-e.t)/1e3));if(!sec)continue;const z=NT[cc]||(NT[cc]={s:0,u:[]});z.s+=sec;if(!z.u.includes(e.u))z.u.push(e.u)}}
   LS.set('ppSt',SS);LS.set('ppStProg',SR);LS.set('ppNat',NT);LS.set('ppFillV',2);if(view==='passport'&&!ppStampBusy)render()}catch{}finally{ppFillRun=0}}
 function ppPillTxt(){try{if(!LS.get('tester',false)||!cur)return'';ppMig();const cc=String(cur.cc||'').toUpperCase();if(!/^[A-Z]{2}$/.test(cc))return'';
+  if(cc==='ES'&&LS.get('pass',{}).ES&&ppIC(cur)){const P=LS.get('pass',{});return P.IC?`🛂 ${flag('IC')} Canary Islands · stamped`:`🛂 ${flag('IC')} Canary Islands stamp · ${Math.floor((LS.get('ppProg',{}).IC||0)/60)} / ${PPNEED/60} min`}
   if(LS.get('pass',{})[cc]){if(PPREG[cc]){const D=PPR[cc];if(!D)ppRLoad(cc);const ab=D?ppReg(cur):'';if(ab){if(LS.get('ppSt',{})[ab])return`🛂 ${flag(cc)} ${D[ab].n} · stamped`;
     return`🛂 ${flag(cc)} ${D[ab].n} stamp · ${Math.floor((LS.get('ppStProg',{})[ab]||0)/60)} / ${PPNEED/60} min`}}return`🛂 ${flag(cc)} ${cName(cc)} · stamped`}const m=Math.floor((LS.get('ppProg',{})[cc]||0)/60);return`🛂 ${flag(cc)} ${cName(cc)} stamp · ${m} / ${PPNEED/60} min`}catch{return''}}
 function ppPillUp(){const e=$('#pppill');if(e)e.textContent=ppPillTxt()}
@@ -2406,7 +2420,7 @@ function ppCheck(g){try{if(!LS.get('tester',false)||!sess||!playing)return;ppMig
   if(PPREG[cc]&&cur&&cur.u===sess.u){const D=PPR[cc];if(!D)ppRLoad(cc);else{const ab=ppReg(cur),SS=LS.get('ppSt',{});if(!ab){const NT=LS.get('ppNat',{}),z=NT[cc]||(NT[cc]={s:0,u:[]});z.s+=Math.max(0,Math.min(90,+g||0));if(!z.u.includes(cur.u)){z.u.push(cur.u);if(z.u.length>500)z.u.shift()}LS.set('ppNat',NT)}
     if(ab&&!SS[ab]){const SR=LS.get('ppStProg',{});SR[ab]=(SR[ab]||0)+Math.max(0,Math.min(90,+g||0));
     if(SR[ab]>=PPNEED){SS[ab]={t:Date.now(),n:sess.n||'',u:sess.u||''};delete SR[ab];LS.set('ppSt',SS);const k=Object.keys(D).filter(x=>SS[x]).length;toast(`🛂 New ${cc==='US'?'state':'nation'} stamp: ${D[ab].n} · ${k} of ${Object.keys(D).length}`);ppEarn('r:'+ab)}
-    LS.set('ppStProg',SR)}}}const P=LS.get('pass',{});if(P[cc])return ppPillUp();
+    LS.set('ppStProg',SR)}}}if(cc==='ES'&&cur&&cur.u===sess.u&&ppIC(cur))ppAddCC('IC',g,sess);const P=LS.get('pass',{});if(P[cc])return ppPillUp();
   const R=LS.get('ppProg',{});R[cc]=(R[cc]||0)+Math.max(0,Math.min(90,+g||0));
   if(R[cc]>=PPNEED){P[cc]={t:Date.now(),n:sess.n||'',u:sess.u||''};delete R[cc];LS.set('pass',P);const k=Object.keys(P).length;
     toast(`🛂 New passport stamp: ${flag(cc)} ${cName(cc)} · ${k} countr${k===1?'y':'ies'}`);LS.set('ppProg',R);ppEarn('c:'+cc);return}
@@ -2497,13 +2511,13 @@ function ppBadges(L,SS){const lg=S.log,hr=e=>new Date(e.t).getHours(),md=e=>{con
     ['coast','🗽','Coast to coast','Collect 10 US states',us>=10],
     ...[['eu','🏰','Grand tour of Europe'],['af','🦁','African safari'],['as','🏯','Asian odyssey'],['na','🚗','Americas road trip'],['sa','🦜','South American adventure'],['oc','🌊','Island hopper']]
       .map(([c,ic,nm])=>{/* Daniel 14 Dec: earned only when EVERY country on the continent's checklist is stamped */
-        const con=PPCON.find(x=>x[0]===c)||[c,c,'',''],known=new Set(COUNTRIES.map(x=>x[0])),all=con[3].split(' ').filter(cc=>known.has(cc)),have=new Set(L.map(x=>x.cc)),k=all.filter(cc=>have.has(cc)).length;
+        const con=PPCON.find(x=>x[0]===c)||[c,c,'',''],known=ppKnown(),all=con[3].split(' ').filter(cc=>known.has(cc)),have=new Set(L.map(x=>x.cc)),k=all.filter(cc=>have.has(cc)).length;
         return['c_'+c,ic,nm,`Collect every country in ${con[1]} (${k} of ${all.length} so far)`,all.length>0&&k>=all.length]}),
     ['xmas','🎄','Christmas Day','Listen on Christmas Day',lg.some(e=>real(e)&&md(e)===1225)],
     ['ny','🎆','New Year','Listen as the New Year starts (midnight to 1 am, 1 January)',lg.some(e=>(e.s||0)>=60&&md(e)===101&&hr(e)<1)||lg.some(e=>md(e)===1231&&hr(e)===23&&e.t+(e.s||0)*1e3>new Date(new Date(e.t).getFullYear()+1,0,1).getTime())]]
     .map(([id,ic,nm,how,got])=>({id,ic,nm,how,got:!!got})).concat(ppSecret(L),(()=>{/* Daniel 14 Dec: final badge — the whole passport complete
       (every country on the checklists + all US states + all UK nations, when the outline files are loaded) */
-      const known=new Set(COUNTRIES.map(x=>x[0])),all=[...new Set(PPCON.flatMap(c=>c[3].split(' ')).filter(cc=>known.has(cc)))],have=new Set(L.map(x=>x.cc));
+      const known=ppKnown(),all=[...new Set(PPCON.flatMap(c=>c[3].split(' ')).filter(cc=>known.has(cc)))],have=new Set(L.map(x=>x.cc));
       let k=all.filter(cc=>have.has(cc)).length,n=all.length;for(const cc in PPREG){const D=PPR[cc];if(!D)continue;const ks=Object.keys(D);n+=ks.length;k+=ks.filter(r=>SS[r]).length}
       return[{id:'all',ic:'🏆',nm:'World collector',how:`Collect every stamp in the passport: all countries, US states and UK nations (${k} of ${n} so far)`,got:Object.keys(PPREG).every(cc=>PPR[cc])&&k>=n,gold:1}]})())}
 /* Holder's name (Daniel 14 Dec): typed once in the passport, kept only on this device (LS ppName, max 30 characters). */
@@ -2514,10 +2528,10 @@ const PPSEAL=`<svg class="ppseal" viewBox="0 0 120 120" aria-hidden="true"><g fi
   <path d="M66 40a20 20 0 1 0 12 28 17 17 0 1 1-12-28z" fill="#a8781f" stroke="none"/><path d="M38 78c7-3 12-3 17-1M64 77c5-2 10-2 17 1" stroke-width="1.6" stroke-linecap="round"/><path d="M42 54c-2 3-2 8 0 11" stroke-width="1.6" stroke-linecap="round"/></g></svg>`;
 function ppMrz(list){const pad=(s,n)=>(s+'<'.repeat(n)).slice(0,n);const num='NJR'+String(list.length).padStart(3,'0')+String(ppHash(list.map(x=>x.cc).join(''))%1e4).padStart(4,'0');
   const nm=ppName().toUpperCase().normalize('NFD').replace(/[^A-Z ]/g,'').trim().replace(/\s+/g,'<');return[pad('P<NJRLISTENER<<'+(nm||'RADIO<TRAVELLER'),44),pad(num+'<'+(S.country||'XX')+'<'+list.map(x=>x.cc).join('').slice(0,30),44)]}
-const PPCON=[["eu", "Europe", "🏰", "GB IE AD AL AT BA BE BG BY CH CY CZ DE DK EE ES FI FO FR GG GI GR HR HU IM IS IT JE LI LT LU LV MC MD ME MK MT NL NO PL PT RO RS RU SE SI SK SM UA VA XK AX"], ["af", "Africa", "🦁", "AO BF BI BJ BW CD CI CM CV DZ EG ET GA GH GM GN KE LR LY MA MG ML MU MW MZ NA NE NG RE RW SC SD SL SN SO TG TN TZ UG ZA ZM ZW"], ["as", "Asia & Middle East", "🏯", "AE AF AM AZ BD BH BN BT CN GE HK ID IL IN IQ IR JO JP KG KH KR KW KZ LA LB LK MM MN MO MV MY NP OM PH PK PS QA SA SG SY TH TJ TM TR TW UZ VN YE"], ["na", "North & Central America", "🗽", "US CA MX BB BM BS BZ CR CU DM DO GL GT HN HT JM LC NI PA PR SV TT VC AW AI AG"], ["sa", "South America", "🦜", "AR BO BR CL CO EC GY PE PY SR UY VE"], ["oc", "Oceania", "🌊", "AU NZ FJ PG TO WS AS"]];
+const PPCON=[["eu", "Europe", "🏰", "GB IE AD AL AT BA BE BG BY CH CY CZ DE DK EE ES FI FO FR GG GI GR HR HU IM IS IT JE LI LT LU LV MC MD ME MK MT NL NO PL PT RO RS RU SE SI SK SM UA VA XK AX"], ["af", "Africa", "🦁", "AO BF BI BJ BW CD CI CM CV DZ EG ET GA GH GM GN KE LR LY MA MG ML MU MW MZ NA NE NG RE RW SC SD SL SN SO TG TN TZ UG ZA ZM ZW IC"], ["as", "Asia & Middle East", "🏯", "AE AF AM AZ BD BH BN BT CN GE HK ID IL IN IQ IR JO JP KG KH KR KW KZ LA LB LK MM MN MO MV MY NP OM PH PK PS QA SA SG SY TH TJ TM TR TW UZ VN YE"], ["na", "North & Central America", "🗽", "US CA MX BB BM BS BZ CR CU DM DO GL GT HN HT JM LC NI PA PR SV TT VC AW AI AG"], ["sa", "South America", "🦜", "AR BO BR CL CO EC GY PE PY SR UY VE"], ["oc", "Oceania", "🌊", "AU NZ FJ PG TO WS AS"]];
 const ppCon=cc=>{for(const c of PPCON)if((' '+c[3]+' ').includes(' '+cc+' '))return c[0];return'xx'};
-VIEWS.passport=(el)=>{for(const cc in PPREG)if(!PPR[cc])ppRLoad(cc).then(j=>{if(j&&view==='passport')render()});ppFill();const L=ppData(),n=L.length,all=COUNTRIES.length,open=LS.get('ppOpen',false),first=L[0],hrs=Math.round(S.log.reduce((a,e)=>a+(e.s||0),0)/360)/10;
-  const mrz=ppMrz(L),have=new Map(L.map(x=>[x.cc,x])),known=new Set(COUNTRIES.map(c=>c[0]));
+VIEWS.passport=(el)=>{for(const cc in PPREG)if(!PPR[cc])ppRLoad(cc).then(j=>{if(j&&view==='passport')render()});ppFill();const L=ppData(),n=L.length,all=COUNTRIES.length+PPX.length,open=LS.get('ppOpen',false),first=L[0],hrs=Math.round(S.log.reduce((a,e)=>a+(e.s||0),0)/360)/10;
+  const mrz=ppMrz(L),have=new Map(L.map(x=>[x.cc,x])),known=ppKnown();
   /* Continents: everything collectable there (app's country list + any extra place you've stamped), stamps in the order collected */
   const cons=[...PPCON,['xx','Other places','🧭','']].map(([id,name,ic,cs])=>{const list=cs.split(' ').filter(c=>known.has(c));L.forEach(x=>{if(ppCon(x.cc)===id&&!list.includes(x.cc))list.push(x.cc)});
     list.sort((a,b)=>cName(a).localeCompare(cName(b)));return{id,name,ic,list,st:L.filter(x=>ppCon(x.cc)===id)}}).filter(c=>c.list.length);
