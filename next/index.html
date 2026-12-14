@@ -855,6 +855,8 @@ html.a-big .a11yrows .hsw i::after{width:26px;height:26px}html.a-big .a11yrows .
 .ppb.ppinked{animation:ppinkb .9s ease-out}@keyframes ppinkb{0%{opacity:0;transform:scale(1.3)}35%{opacity:1}100%{transform:scale(1)}}
 .ppthud{animation:ppthud .3s ease-out}@keyframes ppthud{0%{transform:translateY(0)}30%{transform:translateY(3px)}60%{transform:translateY(-1px)}100%{transform:none}}
 .ppglow{outline:3px solid #e2bf73;outline-offset:6px;border-radius:50%}
+.ppb.gold{grid-column:1/-1}.ppb.gold i{width:72px;height:72px;font-size:34px}.ppb.gold span{font-size:11px}
+.ppb.gold.got i{border:4px double #b8862b;background:radial-gradient(circle at 35% 30%,#fff3c4,#e2bf73 55%,#b8862b);box-shadow:0 0 0 3px rgba(226,191,115,.35),0 4px 14px rgba(184,134,43,.45)}.ppb.gold.got span{color:#8a6416}
 html.a-rm .ppcover{transition:none}/*@END*/
 </style>
 </head>
@@ -2469,7 +2471,11 @@ function ppBadges(L,SS){const lg=S.log,hr=e=>new Date(e.t).getHours(),md=e=>{con
         return['c_'+c,ic,nm,`Collect every country in ${con[1]} (${k} of ${all.length} so far)`,all.length>0&&k>=all.length]}),
     ['xmas','🎄','Christmas Day','Listen on Christmas Day',lg.some(e=>real(e)&&md(e)===1225)],
     ['ny','🎆','New Year','Listen as the New Year starts (midnight to 1 am, 1 January)',lg.some(e=>(e.s||0)>=60&&md(e)===101&&hr(e)<1)||lg.some(e=>md(e)===1231&&hr(e)===23&&e.t+(e.s||0)*1e3>new Date(new Date(e.t).getFullYear()+1,0,1).getTime())]]
-    .map(([id,ic,nm,how,got])=>({id,ic,nm,how,got:!!got}))}
+    .map(([id,ic,nm,how,got])=>({id,ic,nm,how,got:!!got})).concat((()=>{/* Daniel 14 Dec: final badge — the whole passport complete
+      (every country on the checklists + all US states + all UK nations, when the outline files are loaded) */
+      const known=new Set(COUNTRIES.map(x=>x[0])),all=[...new Set(PPCON.flatMap(c=>c[3].split(' ')).filter(cc=>known.has(cc)))],have=new Set(L.map(x=>x.cc));
+      let k=all.filter(cc=>have.has(cc)).length,n=all.length;for(const cc in PPREG){const D=PPR[cc];if(!D)continue;const ks=Object.keys(D);n+=ks.length;k+=ks.filter(r=>SS[r]).length}
+      return[{id:'all',ic:'🏆',nm:'World collector',how:`Collect every stamp in the passport: all countries, US states and UK nations (${k} of ${n} so far)`,got:Object.keys(PPREG).every(cc=>PPR[cc])&&k>=n,gold:1}]})())}
 /* Holder's name (Daniel 14 Dec): typed once in the passport, kept only on this device (LS ppName, max 30 characters). */
 const ppName=()=>String(LS.get('ppName','')||'').replace(/[<>]/g,'').trim().slice(0,30);
 /* Issuing office seal: gold ink, overlapping the photo's corner like a real passport. Crest = the cover's moon and waves. */
@@ -2529,7 +2535,7 @@ VIEWS.passport=(el)=>{for(const cc in PPREG)if(!PPR[cc])ppRLoad(cc).then(j=>{if(
             <dt>Countries visited</dt><dd>${n} <small>of ${all}</small></dd><dt>Hours listened</dt><dd>${hrs}</dd></dl></div>
         <div class="ppbar" style="--p:${Math.min(100,n/all*100).toFixed(1)}%"><i></i></div>
         ${(()=>{const B=ppBadges(L,SS),k=B.filter(b=>b.got).length;return`<div class="pphd ppen"><span>ENDORSEMENTS</span><span>${k} / ${B.length}</span></div>
-          <div class="ppbg">${B.map((b,i)=>`<button class="ppb${b.got?' got':''}" data-ppb="${i}" data-ppk="b:${b.id}" style="--r:${(ppHash(b.id)%17)-8}deg;--ink:${PPINK[ppHash(b.id)%PPINK.length]}" aria-label="${esc(b.nm)}: ${b.got?'earned':'not yet'}. ${esc(b.how)}"><i aria-hidden="true">${b.ic}</i><span>${esc(b.nm)}</span></button>`).join('')}</div>`})()}
+          <div class="ppbg">${B.map((b,i)=>`<button class="ppb${b.got?' got':''}${b.gold?' gold':''}" data-ppb="${i}" data-ppk="b:${b.id}" style="--r:${(ppHash(b.id)%17)-8}deg;--ink:${PPINK[ppHash(b.id)%PPINK.length]}" aria-label="${esc(b.nm)}: ${b.got?'earned':'not yet'}. ${esc(b.how)}"><i aria-hidden="true">${b.ic}</i><span>${esc(b.nm)}</span></button>`).join('')}</div>`})()}
         <div class="ppsig">${ppName()?`<b class="ppsign">${esc(ppName())}</b>`:'<svg viewBox="0 0 220 44" aria-hidden="true"><path d="M6 30c10-18 18-22 20-14s-8 20-2 18 14-24 20-22-4 20 2 18 10-14 16-14 2 12 8 10 12-16 20-16-6 14 2 14 14-8 22-8 10 6 18 4 20-10 30-10 14 6 24 4"/></svg>'}<span>Holder's signature<button class="ppnmb" data-ppname>${ppName()?'✎ Change name':'✎ Add your name'}</button></span></div>
         <div class="ppmrz" aria-hidden="true">${esc(mrz[0])}<br>${esc(mrz[1])}</div>
       </section>
