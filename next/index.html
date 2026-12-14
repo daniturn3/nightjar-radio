@@ -844,6 +844,17 @@ html.a-big .a11yrows .hsw i::after{width:26px;height:26px}html.a-big .a11yrows .
 .ppsig span{display:flex;justify-content:space-between;align-items:center;gap:8px}.ppnmb{font:600 11px 'Space Grotesk',sans-serif;letter-spacing:0;text-transform:none;color:#1d4fa3;min-height:32px;padding:0 4px}
 .ppnml{display:flex;flex-direction:column;gap:6px;font:400 12px 'Space Grotesk',sans-serif;color:#5b4e38}.ppnml input{font:italic 400 20px var(--serif);padding:8px 10px;border:1px solid rgba(107,90,58,.5);border-radius:8px;background:rgba(255,255,255,.6);color:#1d1a15}
 .ppnma{display:flex;gap:8px;margin-top:8px}.ppnma .ppbtn{min-height:44px;padding:0 18px}.ppnma .ppbtn.sec{color:#5b4e38;border-color:rgba(107,90,58,.5)}
+.pppg{position:relative}.pphide{opacity:0!important}
+.ppstamper{position:fixed;width:118px;height:167px;margin:-160px 0 0 -59px;z-index:9000;pointer-events:none;transform:translateY(-140px) rotate(-8deg) scale(1.15);opacity:0;filter:drop-shadow(0 14px 14px rgba(0,0,0,.35))}
+.ppstamper svg{width:100%;height:100%}
+.ppstamper.go{animation:ppstamp 1.6s cubic-bezier(.3,.6,.3,1) forwards}
+@keyframes ppstamp{0%{transform:translateY(-160px) rotate(-8deg) scale(1.15);opacity:0}18%{opacity:1}34%{transform:translateY(-70px) rotate(-3deg) scale(1.08)}
+  38%{transform:translateY(0) rotate(0) scale(1,.92)}46%{transform:translateY(-4px) rotate(0) scale(1)}62%{transform:translateY(0) rotate(0)}
+  82%{transform:translateY(-150px) rotate(6deg) scale(1.1);opacity:1}100%{transform:translateY(-200px) rotate(8deg) scale(1.1);opacity:0}}
+.ppinked{animation:ppink .9s ease-out}@keyframes ppink{0%{opacity:0;transform:translate(var(--dx,0),var(--dy,0)) rotate(var(--r,0deg)) scale(1.25);filter:blur(1.5px)}35%{opacity:1;filter:none}100%{transform:translate(var(--dx,0),var(--dy,0)) rotate(var(--r,0deg)) scale(1)}}
+.ppb.ppinked{animation:ppinkb .9s ease-out}@keyframes ppinkb{0%{opacity:0;transform:scale(1.3)}35%{opacity:1}100%{transform:scale(1)}}
+.ppthud{animation:ppthud .3s ease-out}@keyframes ppthud{0%{transform:translateY(0)}30%{transform:translateY(3px)}60%{transform:translateY(-1px)}100%{transform:none}}
+.ppglow{outline:3px solid #e2bf73;outline-offset:6px;border-radius:50%}
 html.a-rm .ppcover{transition:none}/*@END*/
 </style>
 </head>
@@ -2382,7 +2393,7 @@ let ppFillRun=0;async function ppFill(){if(ppFillRun||LS.get('ppFillV',0)>=2||!P
   for(const e of[...es].sort((a,b)=>a.t-b.t)){const cc=String(e.cc).toUpperCase(),st=map[e.u];if(!st)continue;const ab=ppReg(st);
     if(ab){const sec=Math.max(0,Math.min(e.s,(CUT.reg[cc]-e.t)/1e3));if(!sec||SS[ab])continue;SR[ab]=(SR[ab]||0)+sec;if(SR[ab]>=PPNEED){SS[ab]={t:e.t+Math.max(0,sec-(SR[ab]-PPNEED))*1e3,n:e.n||'',u:e.u};delete SR[ab]}}
     else{const sec=Math.max(0,Math.min(e.s,(CUT.nat-e.t)/1e3));if(!sec)continue;const z=NT[cc]||(NT[cc]={s:0,u:[]});z.s+=sec;if(!z.u.includes(e.u))z.u.push(e.u)}}
-  LS.set('ppSt',SS);LS.set('ppStProg',SR);LS.set('ppNat',NT);LS.set('ppFillV',2);if(view==='passport')render()}catch{}finally{ppFillRun=0}}
+  LS.set('ppSt',SS);LS.set('ppStProg',SR);LS.set('ppNat',NT);LS.set('ppFillV',2);if(view==='passport'&&!ppStampBusy)render()}catch{}finally{ppFillRun=0}}
 function ppPillTxt(){try{if(!LS.get('tester',false)||!cur)return'';ppMig();const cc=String(cur.cc||'').toUpperCase();if(!/^[A-Z]{2}$/.test(cc))return'';
   if(LS.get('pass',{})[cc]){if(PPREG[cc]){const D=PPR[cc];if(!D)ppRLoad(cc);const ab=D?ppReg(cur):'';if(ab){if(LS.get('ppSt',{})[ab])return`🛂 ${flag(cc)} ${D[ab].n} · stamped`;
     return`🛂 ${flag(cc)} ${D[ab].n} stamp · ${Math.floor((LS.get('ppStProg',{})[ab]||0)/60)} / ${PPNEED/60} min`}}return`🛂 ${flag(cc)} ${cName(cc)} · stamped`}const m=Math.floor((LS.get('ppProg',{})[cc]||0)/60);return`🛂 ${flag(cc)} ${cName(cc)} stamp · ${m} / ${PPNEED/60} min`}catch{return''}}
@@ -2390,12 +2401,23 @@ function ppPillUp(){const e=$('#pppill');if(e)e.textContent=ppPillTxt()}
 function ppCheck(g){try{if(!LS.get('tester',false)||!sess||!playing)return;ppMig();const cc=String(sess.cc||'').toUpperCase();if(!/^[A-Z]{2}$/.test(cc))return;
   if(PPREG[cc]&&cur&&cur.u===sess.u){const D=PPR[cc];if(!D)ppRLoad(cc);else{const ab=ppReg(cur),SS=LS.get('ppSt',{});if(!ab){const NT=LS.get('ppNat',{}),z=NT[cc]||(NT[cc]={s:0,u:[]});z.s+=Math.max(0,Math.min(90,+g||0));if(!z.u.includes(cur.u)){z.u.push(cur.u);if(z.u.length>500)z.u.shift()}LS.set('ppNat',NT)}
     if(ab&&!SS[ab]){const SR=LS.get('ppStProg',{});SR[ab]=(SR[ab]||0)+Math.max(0,Math.min(90,+g||0));
-    if(SR[ab]>=PPNEED){SS[ab]={t:Date.now(),n:sess.n||'',u:sess.u||''};delete SR[ab];LS.set('ppSt',SS);const k=Object.keys(D).filter(x=>SS[x]).length;toast(`🛂 New ${cc==='US'?'state':'nation'} stamp: ${D[ab].n} · ${k} of ${Object.keys(D).length}`);if(view==='passport')render()}
+    if(SR[ab]>=PPNEED){SS[ab]={t:Date.now(),n:sess.n||'',u:sess.u||''};delete SR[ab];LS.set('ppSt',SS);const k=Object.keys(D).filter(x=>SS[x]).length;toast(`🛂 New ${cc==='US'?'state':'nation'} stamp: ${D[ab].n} · ${k} of ${Object.keys(D).length}`);ppEarn('r:'+ab)}
     LS.set('ppStProg',SR)}}}const P=LS.get('pass',{});if(P[cc])return ppPillUp();
   const R=LS.get('ppProg',{});R[cc]=(R[cc]||0)+Math.max(0,Math.min(90,+g||0));
   if(R[cc]>=PPNEED){P[cc]={t:Date.now(),n:sess.n||'',u:sess.u||''};delete R[cc];LS.set('pass',P);const k=Object.keys(P).length;
-    toast(`🛂 New passport stamp: ${flag(cc)} ${cName(cc)} · ${k} countr${k===1?'y':'ies'}`);if(view==='passport')render()}
-  LS.set('ppProg',R);ppPillUp()}catch{}}
+    toast(`🛂 New passport stamp: ${flag(cc)} ${cName(cc)} · ${k} countr${k===1?'y':'ies'}`);LS.set('ppProg',R);ppEarn('c:'+cc);return}
+  LS.set('ppProg',R);ppPillUp()}catch{}finally{ppBadgeCheck()}}
+/* Stamper (Daniel 14 Dec): a newly earned stamp/badge is queued (LS ppNew) and the passport opens at its page, where a rubber stamper
+   comes down and stamps it. Waits while a sheet is open, a text box is focused or the app is in the background. */
+function ppEarn(k){const q=LS.get('ppNew',[]);if(!q.includes(k)){q.push(k);LS.set('ppNew',q.slice(-12))}ppGoNew()}
+function ppGoNew(){try{if(!LS.get('tester',false)||!LS.get('ppNew',[]).length||document.hidden)return;const ae=document.activeElement;
+  if(ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName))return;if($('#sheet.on'))return;if(typeof closeNP==='function'&&$('#np.on'))closeNP();
+  LS.set('ppOpen',true);if(view==='passport'){if(!ppStampBusy)render()}else go('passport')}catch{}}
+let ppStampBusy=0,ppBTick=0;
+function ppBadgeCheck(){try{if(!LS.get('tester',false)||++ppBTick%6)return;const B=ppBadges(ppData(),LS.get('ppSt',{})),got=B.filter(b=>b.got).map(b=>b.id),seen=LS.get('ppBseen',null);
+  if(!seen){LS.set('ppBseen',got);return}const nw=got.filter(id=>!seen.includes(id));if(!nw.length)return;LS.set('ppBseen',seen.concat(nw));
+  nw.forEach(id=>{const b=B.find(x=>x.id===id);toast(`${b.ic} New endorsement: ${b.nm}`);ppEarn('b:'+id)})}catch{}}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(ppGoNew,800)});
 function ppStamp(x,i){const h=ppHash(x.cc+x.t),ink=PPINK[h%PPINK.length],rot=(h>>3)%27-13,shape=(h>>8)%4,id='pp'+i,nm=esc(cName(x.cc).toUpperCase().slice(0,22)),dt=ppDate(x.t),
     sn=esc(x.n.length>24?x.n.slice(0,23)+'…':x.n),fl=flag(x.cc),dx=((h>>12)%15)-7,dy=((h>>16)%13)-6;
   const ring=shape===0?`<circle cx="60" cy="60" r="56" fill="none" stroke="${ink}" stroke-width="3.2"/><circle cx="60" cy="60" r="41" fill="none" stroke="${ink}" stroke-width="1.4"/>
@@ -2416,14 +2438,14 @@ function ppStamp(x,i){const h=ppHash(x.cc+x.t),ink=PPINK[h%PPINK.length],rot=(h>
       <text x="60" y="34" font-size="7.4" letter-spacing="1.3" text-anchor="middle" fill="${ink}" class="ppm">ENTRY · RADIO</text>
       <text x="60" y="48" font-size="10" font-weight="600" letter-spacing="1.1" text-anchor="middle" fill="${ink}"${nm.length>10?' textLength="76" lengthAdjust="spacingAndGlyphs"':''}>${nm}</text>
       <text x="60" y="68" font-size="20" text-anchor="middle" dominant-baseline="middle">${fl}</text><text x="60" y="91" font-size="8.6" font-weight="600" text-anchor="middle" fill="${ink}" class="ppm">${dt}</text>`;
-  return`<figure class="ppst" style="--r:${rot}deg;--dx:${dx}px;--dy:${dy}px" aria-label="${esc(cName(x.cc))} stamp, first heard ${dt}${x.n?' on '+esc(x.n):''}">
+  return`<figure class="ppst" data-ppk="c:${x.cc}" style="--r:${rot}deg;--dx:${dx}px;--dy:${dy}px" aria-label="${esc(cName(x.cc))} stamp, first heard ${dt}${x.n?' on '+esc(x.n):''}">
     <svg viewBox="0 0 120 120" aria-hidden="true"><g filter="url(#ppInk)" font-family="'JetBrains Mono',monospace">${ring}</g></svg>
     <figcaption>${sn}${x.m?`<i>${x.m>=60?(x.m/60).toFixed(x.m>=600?0:1)+' h':x.m+' min'}</i>`:''}</figcaption></figure>`}
 function ppStampSt(cc,ab,x,i){const v=PPR[cc]&&PPR[cc][ab];if(!v)return'';const bot=PPREG[cc].bot;const h=ppHash(ab+x.t),ink=PPINK[h%PPINK.length],rot=(h>>3)%23-11,dx=((h>>12)%13)-6,dy=((h>>16)%11)-5,round=(h>>8)%2,
     nm=esc(v.n.toUpperCase()),dt=ppDate(x.t),sn=esc(x.n.length>24?x.n.slice(0,23)+'…':x.n);
   const frame=round?`<circle cx="60" cy="60" r="56" fill="none" stroke="${ink}" stroke-width="3"/><circle cx="60" cy="60" r="51" fill="none" stroke="${ink}" stroke-width="1" stroke-dasharray="2.5 2"/>`
     :`<rect x="5" y="5" width="110" height="110" rx="12" fill="none" stroke="${ink}" stroke-width="3"/><rect x="10" y="10" width="100" height="100" rx="8" fill="none" stroke="${ink}" stroke-width="1"/>`;
-  return`<figure class="ppst" style="--r:${rot}deg;--dx:${dx}px;--dy:${dy}px" aria-label="${esc(v.n)} stamp, ${dt}${x.n?' on '+esc(x.n):''}">
+  return`<figure class="ppst" data-ppk="r:${ab}" style="--r:${rot}deg;--dx:${dx}px;--dy:${dy}px" aria-label="${esc(v.n)} stamp, ${dt}${x.n?' on '+esc(x.n):''}">
     <svg viewBox="0 0 120 120" aria-hidden="true"><g filter="url(#ppInk)" font-family="'JetBrains Mono',monospace">${frame}
       <text x="60" y="27" font-size="9.5" font-weight="600" letter-spacing="1" text-anchor="middle" fill="${ink}"${nm.length>11?' textLength="'+(round?72:84)+'" lengthAdjust="spacingAndGlyphs"':''}>${nm}</text>
       <g transform="translate(37 32) scale(${round?.46:.48})"><path d="${v.d}" fill="${ink}" fill-opacity=".16" stroke="${ink}" stroke-width="3.4" stroke-linejoin="round"/></g>
@@ -2503,7 +2525,7 @@ VIEWS.passport=(el)=>{for(const cc in PPREG)if(!PPR[cc])ppRLoad(cc).then(j=>{if(
             <dt>Countries visited</dt><dd>${n} <small>of ${all}</small></dd><dt>Hours listened</dt><dd>${hrs}</dd></dl></div>
         <div class="ppbar" style="--p:${Math.min(100,n/all*100).toFixed(1)}%"><i></i></div>
         ${(()=>{const B=ppBadges(L,SS),k=B.filter(b=>b.got).length;return`<div class="pphd ppen"><span>ENDORSEMENTS</span><span>${k} / ${B.length}</span></div>
-          <div class="ppbg">${B.map((b,i)=>`<button class="ppb${b.got?' got':''}" data-ppb="${i}" style="--r:${(ppHash(b.id)%17)-8}deg;--ink:${PPINK[ppHash(b.id)%PPINK.length]}" aria-label="${esc(b.nm)}: ${b.got?'earned':'not yet'}. ${esc(b.how)}"><i aria-hidden="true">${b.ic}</i><span>${esc(b.nm)}</span></button>`).join('')}</div>`})()}
+          <div class="ppbg">${B.map((b,i)=>`<button class="ppb${b.got?' got':''}" data-ppb="${i}" data-ppk="b:${b.id}" style="--r:${(ppHash(b.id)%17)-8}deg;--ink:${PPINK[ppHash(b.id)%PPINK.length]}" aria-label="${esc(b.nm)}: ${b.got?'earned':'not yet'}. ${esc(b.how)}"><i aria-hidden="true">${b.ic}</i><span>${esc(b.nm)}</span></button>`).join('')}</div>`})()}
         <div class="ppsig">${ppName()?`<b class="ppsign">${esc(ppName())}</b>`:'<svg viewBox="0 0 220 44" aria-hidden="true"><path d="M6 30c10-18 18-22 20-14s-8 20-2 18 14-24 20-22-4 20 2 18 10-14 16-14 2 12 8 10 12-16 20-16-6 14 2 14 14-8 22-8 10 6 18 4 20-10 30-10 14 6 24 4"/></svg>'}<span>Holder's signature<button class="ppnmb" data-ppname>${ppName()?'✎ Change name':'✎ Add your name'}</button></span></div>
         <div class="ppmrz" aria-hidden="true">${esc(mrz[0])}<br>${esc(mrz[1])}</div>
       </section>
@@ -2530,7 +2552,26 @@ VIEWS.passport=(el)=>{for(const cc in PPREG)if(!PPR[cc])ppRLoad(cc).then(j=>{if(
     if(!left.length)return toast('🌍 You have every stamp! Amazing.');b.disabled=true;
     try{for(let k=0;k<5;k++){const cc=left[Math.floor(Math.random()*left.length)];const list=await stations({countrycode:cc},12).catch(()=>[]);const ok=list.filter(st=>!sanctioned(st));
         if(ok.length){const st=ok[Math.floor(Math.random()*Math.min(6,ok.length))];toast(`✈️ Off to ${flag(cc)} ${cName(cc)} — stay 30 minutes for the stamp`);play(st,{list:ok,name:'Passport · '+cName(cc)});return}}
-      toast('Couldn’t find a station just now — try again')}finally{b.disabled=false}})};/*@END*/
+      toast('Couldn’t find a station just now — try again')}finally{b.disabled=false}});
+  if(pp&&open)setTimeout(()=>ppPlayNew(el,pp,goPg),450)};
+function ppPlayNew(el,pp,goPg){const q=LS.get('ppNew',[]);if(!q.length||ppStampBusy||view!=='passport'||!pp.isConnected)return;
+  if(Object.keys(PPREG).some(c=>!PPR[c]))return;/* outline files still loading: the redraw after they arrive starts it */
+  const k=q[0],t=el.querySelector(`[data-ppk="${k}"]`),lost=()=>!t.isConnected,done=()=>{if(t&&lost()){ppStampBusy=0;return}LS.set('ppNew',LS.get('ppNew',[]).filter(x=>x!==k));ppStampBusy=0;if(LS.get('ppNew',[]).length)setTimeout(()=>ppPlayNew(el,pp,goPg),900)};
+  if(!t){done();return}ppStampBusy=1;const pg=t.closest('.pppg'),idx=[...pp.querySelectorAll('.pppg')].indexOf(pg);goPg(idx);
+  const rm=document.documentElement.classList.contains('a-rm')||document.body.classList.contains('calm');
+  if(rm){setTimeout(()=>{t.classList.add('ppglow');setTimeout(()=>{t.classList.remove('ppglow');done()},1600)},300);return}
+  t.classList.add('pphide');
+  const stampIt=()=>{if(lost()){ppStampBusy=0;return}const tr=t.getBoundingClientRect(),s=document.createElement('div');s.className='ppstamper';s.setAttribute('aria-hidden','true');
+    s.style.left=(tr.left+tr.width/2)+'px';s.style.top=(tr.top+Math.min(tr.height,tr.width)/2)+'px';
+    s.innerHTML=`<svg viewBox="0 0 120 170"><defs><linearGradient id="pphw" x1="0" x2="1"><stop offset="0" stop-color="#6b3d1f"/><stop offset=".5" stop-color="#a0663a"/><stop offset="1" stop-color="#5a321a"/></linearGradient></defs>
+      <ellipse cx="60" cy="26" rx="24" ry="22" fill="url(#pphw)"/><rect x="50" y="40" width="20" height="62" rx="6" fill="url(#pphw)"/><path d="M22 112q0-10 10-10h56q10 0 10 10v18H22z" fill="#3a3530"/>
+      <rect x="18" y="128" width="84" height="16" rx="4" fill="#2a2724"/><rect x="20" y="142" width="80" height="8" rx="2" fill="#b3261e" opacity=".85"/><ellipse cx="54" cy="18" rx="8" ry="5" fill="#fff" opacity=".25"/></svg>`;
+    document.body.appendChild(s);requestAnimationFrame(()=>s.classList.add('go'));
+    setTimeout(()=>{t.classList.remove('pphide');t.classList.add('ppinked');pg.classList.add('ppthud');try{NAT&&NAT.vibrate&&NAT.vibrate(30)}catch{}try{navigator.vibrate&&navigator.vibrate(25)}catch{}},620);
+    setTimeout(()=>pg.classList.remove('ppthud'),900);
+    setTimeout(()=>{s.remove();t.classList.remove('ppinked');done()},1700)};
+  setTimeout(()=>{if(lost()){ppStampBusy=0;return}const r=t.getBoundingClientRect(),off=r.top+r.height/2-innerHeight*.5;
+    if(r.top<170||r.bottom>innerHeight-110){scrollBy({top:off,behavior:'smooth'});setTimeout(stampIt,500)}else stampIt()},550)}/*@END*/
 VIEWS.library=(el)=>{setTimeout(alarmWire,0);const rc=recapH();el.innerHTML=`<div class="hero"><div class="mono">Your stations</div><h1>Library<b>.</b></h1></div>
   ${libStats()}
   ${scard(sec('Wake-up radio',alarmH(),NAT?'Wake up to a station, fading in gently':'','⏰'),'⏰','#ffb36b','#ff7a59')}
