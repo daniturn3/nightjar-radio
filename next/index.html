@@ -2352,7 +2352,7 @@ const PPINK=['#b3261e','#1d4fa3','#2e7d32','#6a1b9a','#33302c','#c0571a','#0e7c8
 const ppHash=s=>{let h=2166136261;for(const c of String(s))h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
 const ppDate=t=>{const d=new Date(t);return String(d.getDate()).padStart(2,'0')+' '+['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'][d.getMonth()]+' '+d.getFullYear()};
 function ppData(){ppMig();const P=LS.get('pass',{}),mins={};let ch=0;
-  const best={};for(const e of S.log){const cc=String(e.cc||'').toUpperCase();if(!/^[A-Z]{2}$/.test(cc))continue;mins[cc]=(mins[cc]||0)+(e.s||0);if(cc==='ES'&&PPICR.test(e.n||''))mins.IC=(mins.IC||0)+(e.s||0);
+  const best={};for(const e of S.log){const cc=String(e.cc||'').toUpperCase();if(!/^[A-Z]{2}$/.test(cc))continue;mins[cc]=(mins[cc]||0)+(e.s||0);for(const k in PPSPLIT)if(PPSPLIT[k].p===cc&&PPSPLIT[k].re.test(e.n||''))mins[k]=(mins[k]||0)+(e.s||0);
     if(!P[cc]&&mins[cc]>=PPNEED&&!best[cc])best[cc]={t:e.t,n:e.n||'',u:e.u||''}}/* backup: 30 min in the log also earns it */
   for(const cc in best){P[cc]=best[cc];ch=1}
   if(ch)LS.set('pass',P);return Object.entries(P).filter(([cc])=>/^[A-Z]{2}$/.test(cc)).map(([cc,p])=>({cc,t:+p.t||Date.now(),n:String(p.n||''),m:Math.round((mins[cc]||0)/60)})).sort((a,b)=>a.t-b.t)}
@@ -2363,18 +2363,33 @@ const PPNEED=1800;
    ≥30 min in a country keeps the stamp (dated when it passed 30 min, station that got it there); less → stamp removed, minutes kept as progress. */
 /* Canary Islands (Daniel 14 Dec): own stamp in Africa (code IC, like Réunion), while the time also counts for Spain.
    The directory lists them as ES, so they're spotted by region, map position or a Canaries place in the name. */
-const PPX=['IC'],ppKnown=()=>new Set(COUNTRIES.map(c=>c[0]).concat(PPX)),PPICR=/canari|canary|tenerife|las palmas|lanzarote|fuerteventura|gran canaria|maspalomas|la gomera|el hierro|\bla palma\b/i;
-function ppIC(st){if(!st||String(st.cc||'').toUpperCase()!=='ES')return false;if(PPICR.test((st.rg||'')+' '+(st.n||'')))return true;
-  const la=+st.la,lo=+st.lo;return!!(la&&lo&&la>27.4&&la<29.6&&lo>-18.4&&lo<-13.2)}
+/* Split-off places (Daniel 14 Dec): islands/cities the directory files under another country get their own stamp on their real
+   continent, while the time still counts for the parent country too. Codes: IC Canary Islands, EA Ceuta & Melilla (both real emoji
+   flags), QM Madeira, QZ Azores (no emoji flag → Portugal's). Spotted by region text, name, or map position. */
+const PPSPLIT={IC:{p:'ES',re:/canari|canary|tenerife|las palmas|lanzarote|fuerteventura|gran canaria|maspalomas|la gomera|el hierro|\bla palma\b/i,box:[[27.4,29.6,-18.4,-13.2]]},
+  EA:{p:'ES',re:/\bceuta\b|\bmelilla\b/i,box:[[35.82,35.93,-5.4,-5.26],[35.26,35.33,-2.98,-2.91]]},
+  QM:{p:'PT',re:/madeira|funchal|porto santo/i,box:[[32.3,33.2,-17.4,-16.2]]},
+  QZ:{p:'PT',re:/a[çc]ores|azores|ponta delgada|angra do hero|terceira|s[ãa]o miguel/i,box:[[36.8,40.1,-31.6,-24.7]]}};
+const PPXN={EA:'Ceuta & Melilla',QM:'Madeira',QZ:'Azores'},PPXF={QM:'🇵🇹',QZ:'🇵🇹'};
+/* Places the directory lists on their own (Daniel 14 Dec) but the app's country list doesn't have — added to the checklists (≥3 stations). */
+const PPXD=['GP','MQ','CW','AW','KY','BQ','VI','AI','VG','GU','AS','NC','PF','GF','FK','YT'];
+const PPX=Object.keys(PPSPLIT).concat(PPXD),ppKnown=()=>new Set(COUNTRIES.map(c=>c[0]).concat(PPX)),
+  ppNm=cc=>PPXN[cc]||cName(cc),ppFl=cc=>PPXF[cc]||flag(cc);
+function ppSplit(st){if(!st)return'';const cc=String(st.cc||'').toUpperCase(),t=(st.rg||'')+' '+(st.n||''),la=+st.la,lo=+st.lo;
+  for(const k in PPSPLIT){const X=PPSPLIT[k];if(X.p!==cc)continue;if(X.re.test(t))return k;if(la&&lo&&X.box.some(b=>la>b[0]&&la<b[1]&&lo>b[2]&&lo<b[3]))return k}return''}
+const ppIC=st=>ppSplit(st)==='IC';
 function ppAddCC(cc,g,st){const P=LS.get('pass',{});if(P[cc])return;const R=LS.get('ppProg',{});R[cc]=(R[cc]||0)+Math.max(0,Math.min(90,+g||0));
   if(R[cc]>=PPNEED){P[cc]={t:Date.now(),n:st.n||'',u:st.u||''};delete R[cc];LS.set('pass',P);LS.set('ppProg',R);const k=Object.keys(P).length;
-    toast(`🛂 New passport stamp: ${flag(cc)} ${cName(cc)} · ${k} stamps`);ppEarn('c:'+cc);return}LS.set('ppProg',R)}
-/* Once: past Spanish listening on Canaries stations (by name — the log keeps no region) goes towards the Canaries stamp, silently. */
-function ppIcFill(){try{if(LS.get('ppIcV',0))return;LS.set('ppIcV',1);const P=LS.get('pass',{});if(P.IC)return;let tot=0,at=null;
-  for(const e of[...S.log].sort((x,y)=>x.t-y.t)){if(String(e.cc||'').toUpperCase()!=='ES'||!PPICR.test(e.n||''))continue;tot+=e.s||0;
-    if(tot>=PPNEED&&!at)at={t:e.t+Math.max(0,(e.s||0)-(tot-PPNEED))*1e3,n:e.n||'',u:e.u||''}}
-  if(at){P.IC=at;LS.set('pass',P)}else if(tot>0){const R=LS.get('ppProg',{});R.IC=Math.max(R.IC||0,tot);LS.set('ppProg',R)}}catch{}}
-let ppMigDone=0;function ppMig(){if(ppMigDone)return;ppMigDone=1;setTimeout(ppIcFill,0);try{if(LS.get('ppRule',0)>=2)return;const tot={},at={},P={},R=LS.get('ppProg',{});
+    toast(`🛂 New passport stamp: ${ppFl(cc)} ${ppNm(cc)} · ${k} stamps`);ppEarn('c:'+cc);return}LS.set('ppProg',R)}
+/* Once per place: past listening on its stations (by NAME — the log keeps no region) goes towards its stamp, silently.
+   IC was filled on its own earlier (LS ppIcV), so it's skipped here. */
+function ppSplitFill(){try{const done=LS.get('ppSpV',[]);if(LS.get('ppIcV',0)&&!done.includes('IC'))done.push('IC');const P=LS.get('pass',{}),R=LS.get('ppProg',{});let ch=0;
+  for(const k in PPSPLIT){if(done.includes(k))continue;done.push(k);ch=1;if(P[k])continue;const X=PPSPLIT[k];let tot=0,at=null;
+    for(const e of[...S.log].sort((x,y)=>x.t-y.t)){if(String(e.cc||'').toUpperCase()!==X.p||!X.re.test(e.n||''))continue;tot+=e.s||0;
+      if(tot>=PPNEED&&!at)at={t:e.t+Math.max(0,(e.s||0)-(tot-PPNEED))*1e3,n:e.n||'',u:e.u||''}}
+    if(at)P[k]=at;else if(tot>0)R[k]=Math.max(R[k]||0,tot)}
+  if(ch){LS.set('pass',P);LS.set('ppProg',R);LS.set('ppSpV',done)}}catch{}}
+let ppMigDone=0;function ppMig(){if(ppMigDone)return;ppMigDone=1;setTimeout(ppSplitFill,0);try{if(LS.get('ppRule',0)>=2)return;const tot={},at={},P={},R=LS.get('ppProg',{});
   for(const e of[...S.log].sort((x,y)=>x.t-y.t)){const cc=String(e.cc||'').toUpperCase();if(!/^[A-Z]{2}$/.test(cc))continue;tot[cc]=(tot[cc]||0)+(e.s||0);
     if(tot[cc]>=PPNEED&&!at[cc])at[cc]={t:e.t+Math.max(0,(e.s||0)-(tot[cc]-PPNEED))*1e3,n:e.n||'',u:e.u||''}}
   for(const cc in tot){if(at[cc])P[cc]=at[cc];else if(tot[cc]>0)R[cc]=Math.max(R[cc]||0,tot[cc])}
@@ -2412,18 +2427,18 @@ let ppFillRun=0;async function ppFill(){if(ppFillRun||LS.get('ppFillV',0)>=2||!P
     else{const sec=Math.max(0,Math.min(e.s,(CUT.nat-e.t)/1e3));if(!sec)continue;const z=NT[cc]||(NT[cc]={s:0,u:[]});z.s+=sec;if(!z.u.includes(e.u))z.u.push(e.u)}}
   LS.set('ppSt',SS);LS.set('ppStProg',SR);LS.set('ppNat',NT);LS.set('ppFillV',2);if(view==='passport'&&!ppStampBusy)render()}catch{}finally{ppFillRun=0}}
 function ppPillTxt(){try{if(!LS.get('tester',false)||!cur)return'';ppMig();const cc=String(cur.cc||'').toUpperCase();if(!/^[A-Z]{2}$/.test(cc))return'';
-  if(cc==='ES'&&LS.get('pass',{}).ES&&ppIC(cur)){const P=LS.get('pass',{});return P.IC?`🛂 ${flag('IC')} Canary Islands · stamped`:`🛂 ${flag('IC')} Canary Islands stamp · ${Math.floor((LS.get('ppProg',{}).IC||0)/60)} / ${PPNEED/60} min`}
-  if(LS.get('pass',{})[cc]){if(PPREG[cc]){const D=PPR[cc];if(!D)ppRLoad(cc);const ab=D?ppReg(cur):'';if(ab){if(LS.get('ppSt',{})[ab])return`🛂 ${flag(cc)} ${D[ab].n} · stamped`;
-    return`🛂 ${flag(cc)} ${D[ab].n} stamp · ${Math.floor((LS.get('ppStProg',{})[ab]||0)/60)} / ${PPNEED/60} min`}}return`🛂 ${flag(cc)} ${cName(cc)} · stamped`}const m=Math.floor((LS.get('ppProg',{})[cc]||0)/60);return`🛂 ${flag(cc)} ${cName(cc)} stamp · ${m} / ${PPNEED/60} min`}catch{return''}}
+  {const sp=ppSplit(cur);if(sp&&LS.get('pass',{})[cc]){const P=LS.get('pass',{});return P[sp]?`🛂 ${ppFl(sp)} ${ppNm(sp)} · stamped`:`🛂 ${ppFl(sp)} ${ppNm(sp)} stamp · ${Math.floor((LS.get('ppProg',{})[sp]||0)/60)} / ${PPNEED/60} min`}}
+  if(LS.get('pass',{})[cc]){if(PPREG[cc]){const D=PPR[cc];if(!D)ppRLoad(cc);const ab=D?ppReg(cur):'';if(ab){if(LS.get('ppSt',{})[ab])return`🛂 ${ppFl(cc)} ${D[ab].n} · stamped`;
+    return`🛂 ${ppFl(cc)} ${D[ab].n} stamp · ${Math.floor((LS.get('ppStProg',{})[ab]||0)/60)} / ${PPNEED/60} min`}}return`🛂 ${ppFl(cc)} ${ppNm(cc)} · stamped`}const m=Math.floor((LS.get('ppProg',{})[cc]||0)/60);return`🛂 ${ppFl(cc)} ${ppNm(cc)} stamp · ${m} / ${PPNEED/60} min`}catch{return''}}
 function ppPillUp(){const e=$('#pppill');if(e)e.textContent=ppPillTxt()}
 function ppCheck(g){try{if(!LS.get('tester',false)||!sess||!playing)return;ppMig();const cc=String(sess.cc||'').toUpperCase();if(!/^[A-Z]{2}$/.test(cc))return;
   if(PPREG[cc]&&cur&&cur.u===sess.u){const D=PPR[cc];if(!D)ppRLoad(cc);else{const ab=ppReg(cur),SS=LS.get('ppSt',{});if(!ab){const NT=LS.get('ppNat',{}),z=NT[cc]||(NT[cc]={s:0,u:[]});z.s+=Math.max(0,Math.min(90,+g||0));if(!z.u.includes(cur.u)){z.u.push(cur.u);if(z.u.length>500)z.u.shift()}LS.set('ppNat',NT)}
     if(ab&&!SS[ab]){const SR=LS.get('ppStProg',{});SR[ab]=(SR[ab]||0)+Math.max(0,Math.min(90,+g||0));
     if(SR[ab]>=PPNEED){SS[ab]={t:Date.now(),n:sess.n||'',u:sess.u||''};delete SR[ab];LS.set('ppSt',SS);const k=Object.keys(D).filter(x=>SS[x]).length;toast(`🛂 New ${cc==='US'?'state':'nation'} stamp: ${D[ab].n} · ${k} of ${Object.keys(D).length}`);ppEarn('r:'+ab)}
-    LS.set('ppStProg',SR)}}}if(cc==='ES'&&cur&&cur.u===sess.u&&ppIC(cur))ppAddCC('IC',g,sess);const P=LS.get('pass',{});if(P[cc])return ppPillUp();
+    LS.set('ppStProg',SR)}}}if(cur&&cur.u===sess.u){const sp=ppSplit(cur);if(sp)ppAddCC(sp,g,sess)}const P=LS.get('pass',{});if(P[cc])return ppPillUp();
   const R=LS.get('ppProg',{});R[cc]=(R[cc]||0)+Math.max(0,Math.min(90,+g||0));
   if(R[cc]>=PPNEED){P[cc]={t:Date.now(),n:sess.n||'',u:sess.u||''};delete R[cc];LS.set('pass',P);const k=Object.keys(P).length;
-    toast(`🛂 New passport stamp: ${flag(cc)} ${cName(cc)} · ${k} countr${k===1?'y':'ies'}`);LS.set('ppProg',R);ppEarn('c:'+cc);return}
+    toast(`🛂 New passport stamp: ${ppFl(cc)} ${ppNm(cc)} · ${k} countr${k===1?'y':'ies'}`);LS.set('ppProg',R);ppEarn('c:'+cc);return}
   LS.set('ppProg',R);ppPillUp()}catch{}finally{ppBadgeCheck()}}
 /* Stamper (Daniel 14 Dec): a newly earned stamp/badge is queued (LS ppNew) and the passport opens at its page, where a rubber stamper
    comes down and stamps it. Waits while a sheet is open, a text box is focused or the app is in the background. */
@@ -2436,8 +2451,8 @@ function ppBadgeCheck(){try{if(!LS.get('tester',false)||++ppBTick%6)return;const
   if(!seen){LS.set('ppBseen',got);return}const nw=got.filter(id=>!seen.includes(id));if(!nw.length)return;LS.set('ppBseen',seen.concat(nw));
   nw.forEach(id=>{const b=B.find(x=>x.id===id);toast(`${b.ic} ${b.sec?'Secret endorsement found':'New endorsement'}: ${b.nm}`);ppEarn('b:'+id)})}catch{}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(ppGoNew,800)});
-function ppStamp(x,i){const h=ppHash(x.cc+x.t),ink=PPINK[h%PPINK.length],rot=(h>>3)%27-13,shape=(h>>8)%4,id='pp'+i,nm=esc(cName(x.cc).toUpperCase().slice(0,22)),dt=ppDate(x.t),
-    sn=esc(x.n.length>24?x.n.slice(0,23)+'…':x.n),fl=flag(x.cc),dx=((h>>12)%15)-7,dy=((h>>16)%13)-6;
+function ppStamp(x,i){const h=ppHash(x.cc+x.t),ink=PPINK[h%PPINK.length],rot=(h>>3)%27-13,shape=(h>>8)%4,id='pp'+i,nm=esc(ppNm(x.cc).toUpperCase().slice(0,22)),dt=ppDate(x.t),
+    sn=esc(x.n.length>24?x.n.slice(0,23)+'…':x.n),fl=ppFl(x.cc),dx=((h>>12)%15)-7,dy=((h>>16)%13)-6;
   const ring=shape===0?`<circle cx="60" cy="60" r="56" fill="none" stroke="${ink}" stroke-width="3.2"/><circle cx="60" cy="60" r="41" fill="none" stroke="${ink}" stroke-width="1.4"/>
       <path id="${id}a" d="M60 60m-48 0a48 48 0 1 1 96 0" fill="none"/><path id="${id}b" d="M60 60m-49 0a49 49 0 1 0 98 0" fill="none"/>
       <text font-size="${nm.length>16?7.4:nm.length>12?8.6:10.5}" font-weight="600" letter-spacing="${nm.length>16?.6:1.5}" fill="${ink}"><textPath href="#${id}a" startOffset="50%" text-anchor="middle">${nm}</textPath></text>
@@ -2456,7 +2471,7 @@ function ppStamp(x,i){const h=ppHash(x.cc+x.t),ink=PPINK[h%PPINK.length],rot=(h>
       <text x="60" y="34" font-size="7.4" letter-spacing="1.3" text-anchor="middle" fill="${ink}" class="ppm">ENTRY · RADIO</text>
       <text x="60" y="48" font-size="10" font-weight="600" letter-spacing="1.1" text-anchor="middle" fill="${ink}"${nm.length>10?' textLength="76" lengthAdjust="spacingAndGlyphs"':''}>${nm}</text>
       <text x="60" y="68" font-size="20" text-anchor="middle" dominant-baseline="middle">${fl}</text><text x="60" y="91" font-size="8.6" font-weight="600" text-anchor="middle" fill="${ink}" class="ppm">${dt}</text>`;
-  return`<figure class="ppst" data-ppk="c:${x.cc}" style="--r:${rot}deg;--dx:${dx}px;--dy:${dy}px" aria-label="${esc(cName(x.cc))} stamp, first heard ${dt}${x.n?' on '+esc(x.n):''}">
+  return`<figure class="ppst" data-ppk="c:${x.cc}" style="--r:${rot}deg;--dx:${dx}px;--dy:${dy}px" aria-label="${esc(ppNm(x.cc))} stamp, first heard ${dt}${x.n?' on '+esc(x.n):''}">
     <svg viewBox="0 0 120 120" aria-hidden="true"><g filter="url(#ppInk)" font-family="'JetBrains Mono',monospace">${ring}</g></svg>
     <figcaption>${sn}${x.m?`<i>${x.m>=60?(x.m/60).toFixed(x.m>=600?0:1)+' h':x.m+' min'}</i>`:''}</figcaption></figure>`}
 function ppStampSt(cc,ab,x,i){const v=PPR[cc]&&PPR[cc][ab];if(!v)return'';const bot=PPREG[cc].bot;const h=ppHash(ab+x.t),ink=PPINK[h%PPINK.length],rot=(h>>3)%23-11,dx=((h>>12)%13)-6,dy=((h>>16)%11)-5,round=(h>>8)%2,
@@ -2528,33 +2543,33 @@ const PPSEAL=`<svg class="ppseal" viewBox="0 0 120 120" aria-hidden="true"><g fi
   <path d="M66 40a20 20 0 1 0 12 28 17 17 0 1 1-12-28z" fill="#a8781f" stroke="none"/><path d="M38 78c7-3 12-3 17-1M64 77c5-2 10-2 17 1" stroke-width="1.6" stroke-linecap="round"/><path d="M42 54c-2 3-2 8 0 11" stroke-width="1.6" stroke-linecap="round"/></g></svg>`;
 function ppMrz(list){const pad=(s,n)=>(s+'<'.repeat(n)).slice(0,n);const num='NJR'+String(list.length).padStart(3,'0')+String(ppHash(list.map(x=>x.cc).join(''))%1e4).padStart(4,'0');
   const nm=ppName().toUpperCase().normalize('NFD').replace(/[^A-Z ]/g,'').trim().replace(/\s+/g,'<');return[pad('P<NJRLISTENER<<'+(nm||'RADIO<TRAVELLER'),44),pad(num+'<'+(S.country||'XX')+'<'+list.map(x=>x.cc).join('').slice(0,30),44)]}
-const PPCON=[["eu", "Europe", "🏰", "GB IE AD AL AT BA BE BG BY CH CY CZ DE DK EE ES FI FO FR GG GI GR HR HU IM IS IT JE LI LT LU LV MC MD ME MK MT NL NO PL PT RO RS RU SE SI SK SM UA VA XK AX"], ["af", "Africa", "🦁", "AO BF BI BJ BW CD CI CM CV DZ EG ET GA GH GM GN KE LR LY MA MG ML MU MW MZ NA NE NG RE RW SC SD SL SN SO TG TN TZ UG ZA ZM ZW IC"], ["as", "Asia & Middle East", "🏯", "AE AF AM AZ BD BH BN BT CN GE HK ID IL IN IQ IR JO JP KG KH KR KW KZ LA LB LK MM MN MO MV MY NP OM PH PK PS QA SA SG SY TH TJ TM TR TW UZ VN YE"], ["na", "North & Central America", "🗽", "US CA MX BB BM BS BZ CR CU DM DO GL GT HN HT JM LC NI PA PR SV TT VC AW AI AG"], ["sa", "South America", "🦜", "AR BO BR CL CO EC GY PE PY SR UY VE"], ["oc", "Oceania", "🌊", "AU NZ FJ PG TO WS AS"]];
+const PPCON=[["eu", "Europe", "🏰", "GB IE AD AL AT BA BE BG BY CH CY CZ DE DK EE ES FI FO FR GG GI GR HR HU IM IS IT JE LI LT LU LV MC MD ME MK MT NL NO PL PT RO RS RU SE SI SK SM UA VA XK AX QZ"], ["af", "Africa", "🦁", "AO BF BI BJ BW CD CI CM CV DZ EG ET GA GH GM GN KE LR LY MA MG ML MU MW MZ NA NE NG RE RW SC SD SL SN SO TG TN TZ UG ZA ZM ZW IC EA QM YT"], ["as", "Asia & Middle East", "🏯", "AE AF AM AZ BD BH BN BT CN GE HK ID IL IN IQ IR JO JP KG KH KR KW KZ LA LB LK MM MN MO MV MY NP OM PH PK PS QA SA SG SY TH TJ TM TR TW UZ VN YE"], ["na", "North & Central America", "🗽", "US CA MX BB BM BS BZ CR CU DM DO GL GT HN HT JM LC NI PA PR SV TT VC AW AI AG GP MQ CW KY BQ VI VG"], ["sa", "South America", "🦜", "AR BO BR CL CO EC GY PE PY SR UY VE GF FK"], ["oc", "Oceania", "🌊", "AU NZ FJ PG TO WS AS GU NC PF"]];
 const ppCon=cc=>{for(const c of PPCON)if((' '+c[3]+' ').includes(' '+cc+' '))return c[0];return'xx'};
 VIEWS.passport=(el)=>{for(const cc in PPREG)if(!PPR[cc])ppRLoad(cc).then(j=>{if(j&&view==='passport')render()});ppFill();const L=ppData(),n=L.length,all=COUNTRIES.length+PPX.length,open=LS.get('ppOpen',false),first=L[0],hrs=Math.round(S.log.reduce((a,e)=>a+(e.s||0),0)/360)/10;
   const mrz=ppMrz(L),have=new Map(L.map(x=>[x.cc,x])),known=ppKnown();
   /* Continents: everything collectable there (app's country list + any extra place you've stamped), stamps in the order collected */
   const cons=[...PPCON,['xx','Other places','🧭','']].map(([id,name,ic,cs])=>{const list=cs.split(' ').filter(c=>known.has(c));L.forEach(x=>{if(ppCon(x.cc)===id&&!list.includes(x.cc))list.push(x.cc)});
-    list.sort((a,b)=>cName(a).localeCompare(cName(b)));return{id,name,ic,list,st:L.filter(x=>ppCon(x.cc)===id)}}).filter(c=>c.list.length);
+    list.sort((a,b)=>ppNm(a).localeCompare(ppNm(b)));return{id,name,ic,list,st:L.filter(x=>ppCon(x.cc)===id)}}).filter(c=>c.list.length);
   /* Page numbers are filled in after drawing (pppn spans), so extra sections like US states don't upset them. */
   const PN='<span class="pppno"></span>',SS=LS.get('ppSt',{}),SR=LS.get('ppStProg',{});
   const regs=Object.entries(PPREG).filter(([cc])=>PPR[cc]).map(([cc,R])=>{const D=PPR[cc],ks=Object.keys(D).sort((a,b)=>D[a].n.localeCompare(D[b].n));return{cc,R,D,ks,got:ks.filter(k=>SS[k]).sort((a,b)=>SS[a].t-SS[b].t)}});
-  const regHtml=g=>{const few=g.ks.length<=8;let h=`<section class="pppg ppcon" data-con="r${g.cc}" aria-label="${g.R.title}: ${g.got.length} of ${g.ks.length} collected"><div class="pphd"><span>${esc(cName(g.cc).toUpperCase())} · ${g.R.title.split(' ')[1].toUpperCase()}</span>${PN}</div>
-      <h3 class="ppct">${flag(g.cc)} ${g.R.title}</h3><p class="ppcn"><b>${g.got.length}</b> / ${g.ks.length} collected</p><div class="ppbar" style="--p:${(g.got.length/g.ks.length*100).toFixed(1)}%"><i></i></div>
+  const regHtml=g=>{const few=g.ks.length<=8;let h=`<section class="pppg ppcon" data-con="r${g.cc}" aria-label="${g.R.title}: ${g.got.length} of ${g.ks.length} collected"><div class="pphd"><span>${esc(ppNm(g.cc).toUpperCase())} · ${g.R.title.split(' ')[1].toUpperCase()}</span>${PN}</div>
+      <h3 class="ppct">${ppFl(g.cc)} ${g.R.title}</h3><p class="ppcn"><b>${g.got.length}</b> / ${g.ks.length} collected</p><div class="ppbar" style="--p:${(g.got.length/g.ks.length*100).toFixed(1)}%"><i></i></div>
       <ul class="ppcl${few?' big':' sm'}">${g.ks.map(k=>`<li class="${SS[k]?'got':''}"><span class="ppck" aria-hidden="true">${SS[k]?'✓':''}</span><svg class="ppsh" viewBox="0 0 100 100" aria-hidden="true"><path d="${g.D[k].d}"/></svg><s>${esc(g.D[k].n)}</s>${SS[k]?'<span class="vh"> (collected)</span>':(SR[k]>=60?`<i class="pppr">${Math.floor(SR[k]/60)}m</i>`:'')}</li>`).join('')}</ul>${(()=>{const z=LS.get('ppNat',{})[g.cc]||{s:0,u:[]};
         const m=Math.floor(z.s/60),nu=z.u.length,t=!nu?'Nothing yet — '+(g.cc==='GB'?'stations like Kerrang or Radio 2':'national stations')+' will show here':(m>=60?Math.floor(m/60)+' h '+(m%60)+' min':m+' min');
-        return`<div class="ppnat"><span class="ppnf" aria-hidden="true">${flag(g.cc)}</span><span><b>${g.cc==='GB'?'UK-wide':'Nationwide'} or not sure where</b>${nu?nu+' station'+(nu===1?'':'s')+' · ':''}${t}<small>These count towards your ${esc(cName(g.cc))} stamp but not a ${g.cc==='GB'?'nation':'state'}.</small></span></div>`})()}</section>`;
+        return`<div class="ppnat"><span class="ppnf" aria-hidden="true">${ppFl(g.cc)}</span><span><b>${g.cc==='GB'?'UK-wide':'Nationwide'} or not sure where</b>${nu?nu+' station'+(nu===1?'':'s')+' · ':''}${t}<small>These count towards your ${esc(ppNm(g.cc))} stamp but not a ${g.cc==='GB'?'nation':'state'}.</small></span></div>`})()}</section>`;
     for(let i=0;i<Math.ceil(g.got.length/6);i++)h+=`<section class="pppg ppvisa" aria-label="${g.R.title} stamps page ${i+1}"><div class="pphd"><span>${g.R.title.toUpperCase()} · STAMPS</span>${PN}</div>
       <div class="ppgrid">${g.got.slice(i*6,i*6+6).map((k,j)=>ppStampSt(g.cc,k,SS[k],g.cc+i*6+j)).join('')}</div></section>`;return h};
   const conHtml=cons.map(c=>{const got=c.st.length,sp=[];for(let i=0;i<Math.ceil(got/6);i++)sp.push(c.st.slice(i*6,i*6+6));
     const title=`<section class="pppg ppcon" data-con="${c.id}" aria-label="${esc(c.name)}: ${got} of ${c.list.length} collected"><div class="pphd"><span>${esc(c.name.toUpperCase())}</span>${PN}</div>
       <h3 class="ppct">${c.ic} ${esc(c.name)}</h3><p class="ppcn"><b>${got}</b> / ${c.list.length} collected</p><div class="ppbar" style="--p:${(got/c.list.length*100).toFixed(1)}%"><i></i></div>
-      <ul class="ppcl${c.list.length>30?' sm':''}">${c.list.map(cc=>`<li class="${have.has(cc)?'got':''}"><span class="ppck" aria-hidden="true">${have.has(cc)?'✓':''}</span>${flag(cc)} <s>${esc(cName(cc))}</s>${have.has(cc)?'<span class="vh"> (collected)</span>':''}</li>`).join('')}</ul></section>`;
+      <ul class="ppcl${c.list.length>30?' sm':''}">${c.list.map(cc=>`<li class="${have.has(cc)?'got':''}"><span class="ppck" aria-hidden="true">${have.has(cc)?'✓':''}</span>${ppFl(cc)} <s>${esc(ppNm(cc))}</s>${have.has(cc)?'<span class="vh"> (collected)</span>':''}</li>`).join('')}</ul></section>`;
     const usx=regs.filter(g=>g.R.con===c.id).map(regHtml).join('');
     return title+sp.map((pg,i)=>`<section class="pppg ppvisa" aria-label="${esc(c.name)} stamps page ${i+1}"><div class="pphd"><span>${esc(c.name.toUpperCase())} · STAMPS</span>${PN}</div>
       <div class="ppgrid">${pg.map((x,j)=>ppStamp(x,c.id+i*6+j)).join('')}</div></section>`).join('')+usx}).join('');
   const conRow=(id,ic,name,got,tot)=>`<li><button data-ppgo="${id}"><span class="ppii">${ic}</span><span class="ppin">${esc(name)}<span class="ppbar" style="--p:${(got/tot*100).toFixed(1)}%"><i></i></span></span><b>${got}<small>/${tot}</small></b><span class="pppn" data-pfor="${id}"></span></button></li>`;
   const contents=`<section class="pppg ppidx" aria-label="Contents"><div class="pphd"><span>CONTENTS</span>${PN}</div><h3 class="ppct">Countries to collect</h3>
-    <ol class="ppix">${cons.map(c=>conRow(c.id,c.ic,c.name,c.st.length,c.list.length)+regs.filter(g=>g.R.con===c.id).map(g=>conRow('r'+g.cc,flag(g.cc),g.R.title+' (bonus)',g.got.length,g.ks.length).replace('<li>','<li class="ppsub">')).join('')).join('')}</ol>
+    <ol class="ppix">${cons.map(c=>conRow(c.id,c.ic,c.name,c.st.length,c.list.length)+regs.filter(g=>g.R.con===c.id).map(g=>conRow('r'+g.cc,ppFl(g.cc),g.R.title+' (bonus)',g.got.length,g.ks.length).replace('<li>','<li class="ppsub">')).join('')).join('')}</ol>
     ${n?'':`<p class="ppempty sm">Listen to stations from a country for 30 minutes in total and it gets stamped in this passport.</p>`}</section>`;
   let totalPg=1;
   el.innerHTML=`<div class="hero"><div class="mono">Your travels by radio</div><h1>Passport<b>.</b></h1></div>
@@ -2574,7 +2589,7 @@ VIEWS.passport=(el)=>{for(const cc in PPREG)if(!PPR[cc])ppRLoad(cc).then(j=>{if(
         <div class="pphd"><span>NIGHTJAR RADIO</span><span>LISTENING PASSPORT</span></div>
         <div class="ppbio"><div class="ppph"><img src="icon-192.png" alt="">${PPSEAL}</div>
           <dl><dt>Surname</dt><dd>LISTENER</dd><dt>Given names</dt><dd>${ppName()?esc(ppName().toUpperCase()):'RADIO TRAVELLER'}</dd>
-            <dt>Home country</dt><dd>${flag(S.country)} ${esc(cName(S.country||'GB'))}</dd>
+            <dt>Home country</dt><dd>${ppFl(S.country)} ${esc(ppNm(S.country||'GB'))}</dd>
             <dt>Date of issue</dt><dd>${first?ppDate(first.t):ppDate(Date.now())}</dd>
             <dt>Countries visited</dt><dd>${n} <small>of ${all}</small></dd><dt>Hours listened</dt><dd>${hrs}</dd></dl></div>
         <div class="ppbar" style="--p:${Math.min(100,n/all*100).toFixed(1)}%"><i></i></div>
@@ -2605,10 +2620,10 @@ VIEWS.passport=(el)=>{for(const cc in PPREG)if(!PPR[cc])ppRLoad(cc).then(j=>{if(
     const i=g.querySelector('#ppnmi');i.focus();const save=v=>{LS.set('ppName',String(v||'').replace(/[<>]/g,'').trim().slice(0,30));render()};
     i.addEventListener('keydown',e=>{if(e.key==='Enter')save(i.value);if(e.key==='Escape')render()});g.querySelector('[data-ppnsave]').addEventListener('click',()=>save(i.value));g.querySelector('[data-ppnclr]')?.addEventListener('click',()=>save(''))});
   {const B=ppBadges(L,SS);el.querySelectorAll('[data-ppb]').forEach(b=>b.addEventListener('click',()=>{const x=B[+b.dataset.ppb];if(x)toast(`${x.ic} ${x.nm} — ${x.sec?'secret endorsement found! ':x.got?'earned! ':''}${x.how}`)}))}
-  el.querySelector('[data-ppnext]')?.addEventListener('click',async e=>{const b=e.currentTarget;const have=new Set(L.map(x=>x.cc));const left=COUNTRIES.map(c=>c[0]).filter(c=>!have.has(c));
+  el.querySelector('[data-ppnext]')?.addEventListener('click',async e=>{const b=e.currentTarget;const have=new Set(L.map(x=>x.cc));const left=COUNTRIES.map(c=>c[0]).concat(PPXD).filter(c=>!have.has(c));
     if(!left.length)return toast('🌍 You have every stamp! Amazing.');b.disabled=true;
     try{for(let k=0;k<5;k++){const cc=left[Math.floor(Math.random()*left.length)];const list=await stations({countrycode:cc},12).catch(()=>[]);const ok=list.filter(st=>!sanctioned(st));
-        if(ok.length){const st=ok[Math.floor(Math.random()*Math.min(6,ok.length))];toast(`✈️ Off to ${flag(cc)} ${cName(cc)} — stay 30 minutes for the stamp`);play(st,{list:ok,name:'Passport · '+cName(cc)});return}}
+        if(ok.length){const st=ok[Math.floor(Math.random()*Math.min(6,ok.length))];toast(`✈️ Off to ${ppFl(cc)} ${ppNm(cc)} — stay 30 minutes for the stamp`);play(st,{list:ok,name:'Passport · '+ppNm(cc)});return}}
       toast('Couldn’t find a station just now — try again')}finally{b.disabled=false}});
   if(pp&&open)setTimeout(()=>ppPlayNew(el,pp,goPg),450)};
 function ppPlayNew(el,pp,goPg){const q=LS.get('ppNew',[]);if(!q.length||ppStampBusy||view!=='passport'||!pp.isConnected)return;
