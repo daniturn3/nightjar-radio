@@ -2463,6 +2463,8 @@ function ppBadges(L,SS){const lg=S.log,hr=e=>new Date(e.t).getHours(),md=e=>{con
     ['globe','🌍','Globetrotter','Collect a stamp on every continent',cons.size>=6],
     ['home','🇬🇧','Home nations','Collect all four UK nations',uk>=4],
     ['coast','🗽','Coast to coast','Collect 10 US states',us>=10],
+    ...[['eu','🏰','Grand tour of Europe',10],['af','🦁','African safari',5],['as','🏯','Asian odyssey',5],['na','🚗','Americas road trip',5],['sa','🦜','South American adventure',5],['oc','🌊','Island hopper',3]]
+      .map(([c,ic,nm,n])=>{const name=(PPCON.find(x=>x[0]===c)||[])[1]||c,k=L.filter(x=>ppCon(x.cc)===c).length;return['c_'+c,ic,nm,`Collect ${n} country stamps in ${name} (${Math.min(k,n)} of ${n} so far)`,k>=n]}),
     ['xmas','🎄','Christmas Day','Listen on Christmas Day',lg.some(e=>real(e)&&md(e)===1225)],
     ['ny','🎆','New Year','Listen as the New Year starts (midnight to 1 am, 1 January)',lg.some(e=>(e.s||0)>=60&&md(e)===101&&hr(e)<1)||lg.some(e=>md(e)===1231&&hr(e)===23&&e.t+(e.s||0)*1e3>new Date(new Date(e.t).getFullYear()+1,0,1).getTime())]]
     .map(([id,ic,nm,how,got])=>({id,ic,nm,how,got:!!got}))}
