@@ -797,7 +797,7 @@ html.a-big .a11yrows .hsw i::after{width:26px;height:26px}html.a-big .a11yrows .
 .pppg::after{content:'NIGHTJAR';position:absolute;right:-30px;bottom:40px;font:600 64px var(--serif);color:rgba(140,110,60,.07);transform:rotate(-90deg);transform-origin:right bottom;pointer-events:none}
 .pphd{display:flex;justify-content:space-between;font:600 10px var(--mono);letter-spacing:.16em;color:#6b5a3a;border-bottom:1px solid rgba(107,90,58,.3);padding-bottom:7px;margin-bottom:12px}
 .ppbio{display:grid;grid-template-columns:96px 1fr;gap:14px}.ppph{aspect-ratio:3/4;border-radius:4px;background:linear-gradient(#cfd8e6,#b6c2d6);display:grid;place-items:center;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
-.ppph img{width:70%;border-radius:14px;filter:saturate(.8)}
+.ppph img{width:70%;border-radius:14px;filter:saturate(.8)}.ppph .ppme{width:86%;height:auto;align-self:end;margin-top:auto;display:block}
 .ppbio dl{margin:0;display:grid;grid-template-columns:1fr;gap:1px}.ppbio dt{font:600 9px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#7d6b4b}
 .ppbio dd{margin:0 0 6px;font:600 14.5px var(--serif);color:#1d1a15}.ppbio dd small{font:400 11px var(--mono);color:#7d6b4b}
 .ppbar{height:6px;border-radius:3px;background:rgba(107,90,58,.18);margin:8px 0 14px;overflow:hidden}.ppbar i{display:block;height:100%;width:var(--p);background:linear-gradient(90deg,#b3261e,#1d4fa3)}
@@ -2607,9 +2607,13 @@ function ppBadges(L,SS){const lg=S.log,hr=e=>new Date(e.t).getHours(),md=e=>{con
 /* Holder's name (Daniel 14 Dec): typed once in the passport, kept only on this device (LS ppName, max 30 characters). */
 const ppName=()=>String(LS.get('ppName','')||'').replace(/[<>]/g,'').trim().slice(0,30);
 /* Issuing office seal: gold ink, overlapping the photo's corner like a real passport. Crest = the cover's moon and waves. */
-const PPSEAL=`<svg class="ppseal" viewBox="0 0 120 120" aria-hidden="true"><g filter="url(#ppInk)" fill="none" stroke="#a8781f"><circle cx="60" cy="60" r="55" stroke-width="3"/><circle cx="60" cy="60" r="40" stroke-width="1.4"/>
+/* Seal (Daniel 14 Dec): gold ink ring with the same globe as the cover (moon crest until geo.js has loaded). */
+let ppSealC='';function ppSeal(){if(ppSealC)return ppSealC;let mid='<path d="M66 40a20 20 0 1 0 12 28 17 17 0 1 1-12-28z" fill="#a8781f" stroke="none"/><path d="M38 78c7-3 12-3 17-1M64 77c5-2 10-2 17 1" stroke-width="1.6" stroke-linecap="round"/><path d="M42 54c-2 3-2 8 0 11" stroke-width="1.6" stroke-linecap="round"/>';
+  if(window.d3?.geoOrthographic&&window.topojson&&window.WORLD){const W=window.WORLD,pj=d3.geoOrthographic().rotate([-8,-28,-12]).scale(29).translate([60,60]).clipAngle(90),pa=d3.geoPath(pj);
+    mid=`<path d="${pa({type:'Sphere'})}" stroke-width="1.8"/><path d="${pa(d3.geoGraticule().step([30,30])())}" stroke-width=".6"/><path d="${pa(topojson.merge(W,W.objects.countries.geometries))}" fill="#a8781f" stroke="none"/>`;ppSealC=1}
+  const svg=`<svg class="ppseal" viewBox="0 0 120 120" aria-hidden="true"><g filter="url(#ppInk)" fill="none" stroke="#a8781f"><circle cx="60" cy="60" r="55" stroke-width="3"/><circle cx="60" cy="60" r="40" stroke-width="1.4"/>
   <path id="ppsl" d="M60 60m-47 0a47 47 0 1 1 94 0a47 47 0 1 1-94 0"/><text fill="#a8781f" stroke="none" font-family="'JetBrains Mono',monospace" font-size="9.6" font-weight="600" letter-spacing="1.6"><textPath href="#ppsl" startOffset="0">NIGHTJAR RADIO · ISSUING OFFICE ·</textPath></text>
-  <path d="M66 40a20 20 0 1 0 12 28 17 17 0 1 1-12-28z" fill="#a8781f" stroke="none"/><path d="M38 78c7-3 12-3 17-1M64 77c5-2 10-2 17 1" stroke-width="1.6" stroke-linecap="round"/><path d="M42 54c-2 3-2 8 0 11" stroke-width="1.6" stroke-linecap="round"/></g></svg>`;
+  ${mid}</g></svg>`;if(ppSealC)ppSealC=svg;return svg}
 function ppMrz(list){const pad=(s,n)=>(s+'<'.repeat(n)).slice(0,n);const num='NJR'+String(list.length).padStart(3,'0')+String(ppHash(list.map(x=>x.cc).join(''))%1e4).padStart(4,'0');
   const nm=ppName().toUpperCase().normalize('NFD').replace(/[^A-Z ]/g,'').trim().replace(/\s+/g,'<');return[pad('P<NJRLISTENER<<'+(nm||'RADIO<TRAVELLER'),44),pad(num+'<'+(S.country||'XX')+'<'+list.map(x=>x.cc).join('').slice(0,30),44)]}
 const PPCON=[["eu", "Europe", "🏰", "GB IE AD AL AT BA BE BG BY CH CY CZ DE DK EE ES FI FO FR GG GI GR HR HU IM IS IT JE LI LT LU LV MC MD ME MK MT NL NO PL PT RO RS RU SE SI SK SM UA VA XK AX QZ"], ["af", "Africa", "🦁", "AO BF BI BJ BW CD CI CM CV DZ EG ET GA GH GM GN KE LR LY MA MG ML MU MW MZ NA NE NG RE RW SC SD SL SN SO TG TN TZ UG ZA ZM ZW IC EA QM YT"], ["as", "Asia & Middle East", "🏯", "AE AF AM AZ BD BH BN BT CN GE HK ID IL IN IQ IR JO JP KG KH KR KW KZ LA LB LK MM MN MO MV MY NP OM PH PK PS QA SA SG SY TH TJ TM TR TW UZ VN YE"], ["na", "North & Central America", "🗽", "US CA MX BB BM BS BZ CR CU DM DO GL GT HN HT JM LC NI PA PR SV TT VC AW AI AG GP MQ CW KY BQ VI VG"], ["sa", "South America", "🦜", "AR BO BR CL CO EC GY PE PY SR UY VE GF FK"], ["oc", "Oceania", "🌊", "AU NZ FJ PG TO WS AS GU NC PF"]];
@@ -2656,7 +2660,12 @@ VIEWS.passport=(el)=>{for(const cc in PPREG)if(!PPR[cc])ppRLoad(cc).then(j=>{if(
     <div class="pppages" ${open?'':'hidden'} tabindex="0" aria-label="Passport pages, swipe for more">
       <section class="pppg ppid" aria-label="Identity page">
         <div class="pphd"><span>NIGHTJAR RADIO</span><span>LISTENING PASSPORT</span></div>
-        <div class="ppbio"><div class="ppph"><img src="icon-192.png" alt="">${PPSEAL}</div>
+        <div class="ppbio"><div class="ppph"><svg class="ppme" viewBox="0 0 90 120" role="img" aria-label="Passport photo: a radio traveller"><defs><linearGradient id="ppmeS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a5a73"/><stop offset="1" stop-color="#2f3b50"/></linearGradient></defs>
+  <path d="M8 120c2-24 15-34 37-34s35 10 37 34z" fill="url(#ppmeS)"/><path d="M37 86l8 12 8-12" fill="#e9eef6" opacity=".85"/>
+  <path d="M38 74h14v13c-3 3-11 3-14 0z" fill="#3d4b62"/><ellipse cx="45" cy="54" rx="17" ry="21" fill="url(#ppmeS)"/>
+  <path d="M26 54a19 21 0 0 1 38 0" fill="none" stroke="#1f2838" stroke-width="4" stroke-linecap="round"/>
+  <rect x="21" y="50" width="9" height="15" rx="4" fill="#1f2838"/><rect x="60" y="50" width="9" height="15" rx="4" fill="#1f2838"/>
+  <g fill="none" stroke="#8a2d3b" stroke-width="1.6" stroke-linecap="round" opacity=".7"><path d="M74 48a9 9 0 0 1 0 18"/><path d="M79 43a16 16 0 0 1 0 28"/></g></svg>${ppSeal()}</div>
           <dl><dt>Surname</dt><dd>LISTENER</dd><dt>Given names</dt><dd>${ppName()?esc(ppName().toUpperCase()):'RADIO TRAVELLER'}</dd>
             <dt>Home country</dt><dd>${ppFl(S.country)} ${esc(ppNm(S.country||'GB'))}</dd>
             <dt>Date of issue</dt><dd>${first?ppDate(first.t):ppDate(Date.now())}</dd>
