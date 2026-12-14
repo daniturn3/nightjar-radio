@@ -842,11 +842,11 @@ html.a-big .a11yrows .hsw i::after{width:26px;height:26px}html.a-big .a11yrows .
 .ppnat{display:flex;gap:12px;align-items:center;margin:16px 0 0;padding:10px 12px;border:1.5px dashed rgba(107,90,58,.45);border-radius:10px;color:#2a2620;font:400 13px 'Space Grotesk',sans-serif}
 .ppnf{font-size:30px;line-height:1}.ppnat b{display:block;font:600 15px var(--serif)}.ppnat small{display:block;font-size:11px;color:#7d6b4b;margin-top:2px}
 .ppen{margin:16px 0 10px}.ppbg{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:12px 6px}
-.ppb{display:flex;flex-direction:column;align-items:center;gap:4px;color:#7d6b4b;min-height:48px}.ppb i{font-style:normal;display:grid;place-items:center;width:54px;height:54px;border-radius:50%;font-size:24px;border:2px dashed rgba(107,90,58,.35);filter:grayscale(1);opacity:.4}
+.ppb{display:flex;flex-direction:column;align-items:center;gap:4px;color:#7d6b4b;min-height:48px}.ppb i{font-style:normal;display:block;width:64px;height:64px;color:#9c8c6c;opacity:.45}.ppb i svg{display:block;width:100%;height:100%;overflow:visible}
 .ppb span{font:600 9.5px/1.15 var(--mono);letter-spacing:.04em;text-transform:uppercase;text-align:center;opacity:.6}
-.ppb.got i{filter:none;opacity:1;border:3px double var(--ink);transform:rotate(var(--r));box-shadow:inset 0 0 0 3px rgba(255,255,255,.25)}.ppb.got span{color:var(--ink);opacity:1}
+.ppb.got i{opacity:1;color:var(--ink);transform:rotate(var(--r))}.ppb.got span{color:var(--ink);opacity:1}
 .ppb:focus-visible{outline:2px solid #1d4fa3;outline-offset:2px;border-radius:8px}
-.ppb.sec.got i{border-style:dotted;border-width:3px}
+
 .ppsech{margin-top:22px}.ppsecn{margin:10px 0 0;text-align:center;font:600 10.5px/1.3 var(--mono);letter-spacing:.05em;color:#7d6b4b;opacity:.85}.ppsecn b{color:#8a2d3b}
 .ppsig{margin:18px 0 0;display:flex;flex-direction:column;gap:2px}.ppsig svg{width:170px;height:34px}.ppsig svg{filter:url(#ppPen)}.ppsig path{fill:none;stroke:#1b3c9e;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .ppsig span{border-top:1px solid rgba(107,90,58,.5);padding-top:3px;font:400 9.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#7d6b4b}
@@ -868,8 +868,8 @@ html.a-big .a11yrows .hsw i::after{width:26px;height:26px}html.a-big .a11yrows .
 .ppb.ppinked{animation:ppinkb .9s ease-out}@keyframes ppinkb{0%{opacity:0;transform:scale(1.3)}35%{opacity:1}100%{transform:scale(1)}}
 .ppthud{animation:ppthud .3s ease-out}@keyframes ppthud{0%{transform:translateY(0)}30%{transform:translateY(3px)}60%{transform:translateY(-1px)}100%{transform:none}}
 .ppglow{outline:3px solid #e2bf73;outline-offset:6px;border-radius:50%}
-.ppb.gold{grid-column:1/-1}.ppb.gold i{width:72px;height:72px;font-size:34px}.ppb.gold span{font-size:11px}
-.ppb.gold.got i{border:4px double #b8862b;background:radial-gradient(circle at 35% 30%,#fff3c4,#e2bf73 55%,#b8862b);box-shadow:0 0 0 3px rgba(226,191,115,.35),0 4px 14px rgba(184,134,43,.45)}.ppb.gold.got span{color:#8a6416}
+.ppb.gold{grid-column:1/-1}.ppb.gold i{width:84px;height:84px}.ppb.gold span{font-size:11px}
+.ppb.gold.got i{color:#a8781f}.ppb.gold.got span{color:#8a6416}
 html.a-rm .ppcover{transition:none}/*@END*/
 </style>
 </head>
@@ -2584,6 +2584,47 @@ function ppSecret(L){const lg=S.log.filter(e=>e.u&&(e.s||0)>0),dk=e=>{const d=ne
     ['s_spook','🎃','Spooky','Listened on Halloween night',lg.some(e=>{const d=new Date(e.t);return d.getMonth()===9&&d.getDate()===31&&d.getHours()>=18&&e.s>=300})],
     ['s_100','💯','Century','Listened to 100 different stations',new Set(lg.map(e=>e.u)).size>=100]]
     .map(([id,ic,nm,how,got])=>({id,ic,nm,how,got:!!got,sec:1}))}
+const PPBI={
+owl:'<path d="M11 14l3-6 3 4h6l3-4 3 6v12c0 6-4 10-9 10s-9-4-9-10z"/><circle cx="16" cy="18" r="3.4"/><circle cx="24" cy="18" r="3.4"/><path d="M19 22l1 2.5 1-2.5M15 29q5 3 10 0M16 33q4 2 8 0"/>',
+early:'<path d="M9 27h22M12 31h16M15 35h10M12 27a8 8 0 0 1 16 0M20 10v4M10 15l3 3M30 15l-3 3M6 23h3M31 23h3"/>',
+marathon:'<circle cx="20" cy="23" r="11"/><path d="M17 8h6M20 8v4M29 13l2-2M20 23v-6M20 23l4 3"/>',
+hours:'<path d="M9 25v-4a11 11 0 0 1 22 0v4"/><rect x="7" y="24" width="6" height="10" rx="2.5"/><rect x="27" y="24" width="6" height="10" rx="2.5"/>',
+explorer:'<circle cx="20" cy="21" r="13"/><path d="M20 10v2M20 30v2M9 21h2M29 21h2"/><path d="M24.5 16.5l-3 6.5-6 3 3-6.5z"/>',
+traveller:'<path d="M6 25l4-1 5 3 6-2-6-10 3-1 10 9 6-2c2-1 3 1 1 2l-20 8-8-3z"/><path d="M8 35h24"/>',
+globe:'<circle cx="20" cy="21" r="12"/><ellipse cx="20" cy="21" rx="5" ry="12"/><path d="M8 21h24M10 15h20M10 27h20"/>',
+home:'<path d="M20 6l12 4v10c0 8-6 13-12 15-6-2-12-7-12-15V10z"/><path d="M20 6v29M8 20h24"/>',
+coast:'<path d="M20 7l3.5 8.5 9 .5-7 6 2.5 9L20 26l-8 5 2.5-9-7-6 9-.5z"/>',
+c_eu:'<path d="M8 34V18h4v3h3v-3h4v3h2v-3h4v3h3v-3h4v16z"/><path d="M17 34v-7a3 3 0 0 1 6 0v7M13 12l2-5 2 5M27 12l-2-5-2 5"/>',
+c_af:'<path d="M6 32h28"/><circle cx="28" cy="13" r="4"/><path d="M19 32V20M19 20c-6 0-10-3-11-5 4 1 7 0 11-1 4 1 8 2 12 1-1 2-6 5-12 5zM15 32l2-4M23 32l-2-4"/>',
+c_as:'<path d="M20 5v3M10 13l10-5 10 5zM13 13v5M27 13v5M8 21l12-4 12 4zM12 21v6M28 21v6M6 30l14-4 14 4zM10 30v5h20v-5"/>',
+c_na:'<path d="M6 27v-4l4-1 3-6h13l4 6 4 1v4z"/><circle cx="12" cy="28" r="3"/><circle cx="28" cy="28" r="3"/><path d="M14 22h12"/>',
+c_sa:'<path d="M4 33l10-17 5 7 5-12 12 22z"/><path d="M21 16l3 2 3-3"/><path d="M27 8q2-2 4 0M31 6q2-2 4 0"/>',
+c_oc:'<path d="M5 28c4-8 9-12 15-12 5 0 8 3 8 7-3-2-7-2-9 1 4 0 7 2 8 4"/><path d="M5 33q4-3 8 0t8 0 8 0 6 0"/>',
+xmas:'<path d="M20 6l2 3h-4zM20 9l-7 9h4l-6 8h5l-6 8h20l-6-8h5l-6-8h4z"/><path d="M18 34v3h4v-3"/>',
+ny:'<path d="M20 34V20M20 20l-7-7M20 20l7-7M20 20V9M20 20l-9 2M20 20l9 2"/><circle cx="12" cy="11" r="1.2"/><circle cx="28" cy="11" r="1.2"/><circle cx="20" cy="7" r="1.2"/><circle cx="9" cy="23" r="1.2"/><circle cx="31" cy="23" r="1.2"/>',
+all:'<path d="M13 8h14v8a7 7 0 0 1-14 0z"/><path d="M13 11H8c0 5 3 7 5 7M27 11h5c0 5-3 7-5 7M20 23v5M14 34h12M16 28h8v6h-8z"/>',
+s_surf:'<rect x="6" y="12" width="28" height="18" rx="3"/><circle cx="14" cy="21" r="5"/><path d="M14 21l3-2.5"/><path d="M23 17h7M23 21h7M23 25h7M12 12l-4-6M28 12l4-6"/>',
+s_tz:'<circle cx="14" cy="18" r="8"/><path d="M14 13v5l3 2"/><circle cx="27" cy="25" r="8"/><path d="M27 20v5l-3 2"/>',
+s_loyal:'<path d="M20 33S7 25 7 16a6.5 6.5 0 0 1 13-2 6.5 6.5 0 0 1 13 2c0 9-13 17-13 17z"/><path d="M13 17a4 4 0 0 1 4-4"/>',
+s_roll:'<path d="M20 35c-7 0-11-5-11-11 0-7 6-10 6-17 4 3 6 6 6 9 2-1 3-3 3-5 4 3 7 8 7 13 0 6-4 11-11 11z"/><path d="M20 35c-3 0-5-2-5-5 0-4 5-6 5-9 2 3 5 5 5 9 0 3-2 5-5 5z"/>',
+s_jolly:'<path d="M8 30c2-12 8-20 17-20 4 0 6 3 6 6"/><circle cx="31" cy="19" r="2.8"/><path d="M6 30h22v4H6z"/>',
+s_loud:'<path d="M22 4L10 22h9l-3 14 14-19h-9z"/>',
+s_shift:'<path d="M25 8a12 12 0 1 0 8 19 10 10 0 1 1-8-19z"/><path d="M10 9l1 2 2 1-2 1-1 2-1-2-2-1 2-1zM30 30l.7 1.5 1.5.7-1.5.7-.7 1.5-.7-1.5-1.5-.7 1.5-.7z"/>',
+s_down:'<path d="M8 30L20 9l12 21-5 2-7-12-7 12z"/>',
+s_isle:'<path d="M5 33q15-6 30 0"/><path d="M19 30c0-7 1-12 3-17"/><path d="M22 13c-5-3-10-2-13 1 4-1 8 0 13-1zM22 13c4-4 9-4 12-1-4 0-8 0-12 1zM22 13c1-4 0-7-3-9 0 3 1 6 3 9zM22 13c3 0 6 3 7 6-3-2-5-4-7-6z"/>',
+s_abc:'<path d="M5 30l5-16 5 16M7 25h6M18 14h4a4 4 0 0 1 0 8h-4zM18 22h5a4 4 0 0 1 0 8h-5zM18 14v16M37 16a7 7 0 1 0 0 12"/>',
+s_sun:'<path d="M8 22v-6a3 3 0 0 1 3-3h18a3 3 0 0 1 3 3v6"/><path d="M5 22a3 3 0 0 1 6 0v3h18v-3a3 3 0 0 1 6 0v8H5zM9 30v4M31 30v4"/>',
+s_spook:'<ellipse cx="20" cy="23" rx="13" ry="11"/><path d="M20 12v-4c0-2 2-3 4-3M14 21l3-3 3 3zM20 21l3-3 3 3zM13 27q7 4 14 0"/><path d="M20 12c-3 3-3 19 0 22M20 12c3 3 3 19 0 22"/>',
+s_100:'<path d="M5 14l4-2v18M15 21a4.5 8 0 1 0 9 0 4.5 8 0 1 0-9 0M26 21a4.5 8 0 1 0 9 0 4.5 8 0 1 0-9 0M7 34h28"/>'};
+/* Endorsement badges (Daniel 14 Dec: "custom design, fit the passport"): an ink roundel like the stamps — rough-ink double ring,
+   "ENDORSED"/"SECRET" arc, three stars, a hand-drawn line icon (PPBI) in the badge's ink. Not yet earned = faint dashed outline. */
+function ppBadgeSvg(b){const ic=PPBI[b.id]||PPBI.globe,top=b.gold?'WORLD COLLECTOR':b.sec?'✦ SECRET ✦':'ENDORSED',id='ppbt'+b.id;
+  return`<svg viewBox="0 0 100 100" aria-hidden="true"><defs><path id="${id}" d="M50 50m-35 0a35 35 0 1 1 70 0"/></defs><g${b.got?' filter="url(#ppInk)"':''}>
+    <circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-width="${b.got?3:2}"${b.got?(b.sec?' stroke-dasharray="1.5 4" stroke-linecap="round"':''):' stroke-dasharray="5 4"'}/>
+    <circle cx="50" cy="50" r="${b.got?41.5:44}" fill="none" stroke="currentColor" stroke-width="${b.got?1:0}"/><circle cx="50" cy="50" r="29" fill="none" stroke="currentColor" stroke-width="1.3"/>
+    <text font-family="'JetBrains Mono',monospace" font-weight="700" font-size="${b.gold?8:9}" letter-spacing="1.8" fill="currentColor"><textPath href="#${id}" startOffset="50%" text-anchor="middle">${top}</textPath></text>
+    <text x="50" y="89" font-size="8" text-anchor="middle" fill="currentColor">★ ★ ★</text>
+    <g transform="translate(27 26) scale(1.15)" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${ic}</g></g></svg>`}
 function ppBadges(L,SS){const lg=S.log,hr=e=>new Date(e.t).getHours(),md=e=>{const d=new Date(e.t);return(d.getMonth()+1)*100+d.getDate()},real=e=>(e.s||0)>=300,tot=lg.reduce((a,e)=>a+(e.s||0),0);
   const cons=new Set(L.map(x=>ppCon(x.cc)).filter(c=>c!=='xx')),us=Object.keys(SS).filter(k=>k.length===2).length,uk=['ENG','SCT','WLS','NIR'].filter(k=>SS[k]).length;
   return[['owl','🌙','Night owl','Listen for 5 minutes or more between 2 and 5 am',lg.some(e=>real(e)&&hr(e)>=2&&hr(e)<5)],
@@ -2671,9 +2712,9 @@ VIEWS.passport=(el)=>{for(const cc in PPREG)if(!PPR[cc])ppRLoad(cc).then(j=>{if(
             <dt>Countries visited</dt><dd>${n} <small>of ${all}</small></dd><dt>Hours listened</dt><dd>${hrs}</dd></dl></div>
         <div class="ppbar" style="--p:${Math.min(100,n/all*100).toFixed(1)}%"><i></i></div>
         ${(()=>{const B=ppBadges(L,SS),R=B.filter(b=>!b.sec),X=B.filter(b=>b.sec),k=R.filter(b=>b.got).length,kx=X.filter(b=>b.got).length;return`<div class="pphd ppen"><span>ENDORSEMENTS</span><span>${k} / ${R.length}</span></div>
-          <div class="ppbg">${B.map((b,i)=>b.sec?'':`<button class="ppb${b.got?' got':''}${b.gold?' gold':''}${b.sec?' sec':''}" data-ppb="${i}" data-ppk="b:${b.id}" style="--r:${(ppHash(b.id)%17)-8}deg;--ink:${PPINK[ppHash(b.id)%PPINK.length]}" aria-label="${esc(b.nm)}: ${b.got?'earned':'not yet'}. ${esc(b.how)}"><i aria-hidden="true">${b.ic}</i><span>${esc(b.nm)}</span></button>`).join('')}</div>
+          <div class="ppbg">${B.map((b,i)=>b.sec?'':`<button class="ppb${b.got?' got':''}${b.gold?' gold':''}${b.sec?' sec':''}" data-ppb="${i}" data-ppk="b:${b.id}" style="--r:${(ppHash(b.id)%17)-8}deg;--ink:${PPINK[ppHash(b.id)%PPINK.length]}" aria-label="${esc(b.nm)}: ${b.got?'earned':'not yet'}. ${esc(b.how)}"><i aria-hidden="true">${ppBadgeSvg(b)}</i><span>${esc(b.nm)}</span></button>`).join('')}</div>
           <div class="pphd ppen ppsech"><span>✦ SECRET ENDORSEMENTS</span><span>${kx} / ${X.length}</span></div>
-          ${kx?`<div class="ppbg">${B.map((b,i)=>!b.sec||!b.got?'':`<button class="ppb${b.got?' got':''}${b.gold?' gold':''}${b.sec?' sec':''}" data-ppb="${i}" data-ppk="b:${b.id}" style="--r:${(ppHash(b.id)%17)-8}deg;--ink:${PPINK[ppHash(b.id)%PPINK.length]}" aria-label="${esc(b.nm)}: ${b.got?'earned':'not yet'}. ${esc(b.how)}"><i aria-hidden="true">${b.ic}</i><span>${esc(b.nm)}</span></button>`).join('')}</div>`:''}
+          ${kx?`<div class="ppbg">${B.map((b,i)=>!b.sec||!b.got?'':`<button class="ppb${b.got?' got':''}${b.gold?' gold':''}${b.sec?' sec':''}" data-ppb="${i}" data-ppk="b:${b.id}" style="--r:${(ppHash(b.id)%17)-8}deg;--ink:${PPINK[ppHash(b.id)%PPINK.length]}" aria-label="${esc(b.nm)}: ${b.got?'earned':'not yet'}. ${esc(b.how)}"><i aria-hidden="true">${ppBadgeSvg(b)}</i><span>${esc(b.nm)}</span></button>`).join('')}</div>`:''}
           <p class="ppsecn">${kx<X.length?`🔒 ${X.length-kx} still hidden · keep listening…`:'All found!'}</p>`})()}
         <div class="ppsig">${ppName()?`<b class="ppsign">${esc(ppName())}</b>`:'<svg viewBox="0 0 220 44" aria-hidden="true"><path d="M6 30c10-18 18-22 20-14s-8 20-2 18 14-24 20-22-4 20 2 18 10-14 16-14 2 12 8 10 12-16 20-16-6 14 2 14 14-8 22-8 10 6 18 4 20-10 30-10 14 6 24 4"/></svg>'}<span>Holder's signature<button class="ppnmb" data-ppname>${ppName()?'✎ Change name':'✎ Add your name'}</button></span></div>
         <div class="ppmrz" aria-hidden="true">${esc(mrz[0])}<br>${esc(mrz[1])}</div>
