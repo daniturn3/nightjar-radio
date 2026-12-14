@@ -813,6 +813,15 @@ html.a-big .a11yrows .hsw i::after{width:26px;height:26px}html.a-big .a11yrows .
 .ppact{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center}
 .ppbtn{min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;background:linear-gradient(135deg,#e2bf73,#c9953f);color:#2a1d08;box-shadow:0 6px 18px rgba(226,191,115,.25)}.ppbtn.sec{background:none;color:var(--cream);border:1px solid var(--line);box-shadow:none}.ppbtn:disabled{opacity:.6}.ppbtn:focus-visible{outline:2px solid #e2bf73;outline-offset:3px}.ppnote{text-align:center;margin:10px 0 0}
 @media (min-width:820px){.pppg{flex-basis:calc(50% - 7px)}.ppmrz{font-size:11px}.ppcover{width:340px}}
+.ppst.spc figcaption{color:#7a5615}.ppspc{display:block;font:600 9.5px/1.2 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:#a8781f;margin-bottom:2px}
+.ppmapw{margin:14px -6px 6px}.ppmapw svg{display:block;width:100%;height:auto}.ppmapw path{fill:#e6d8b6;stroke:#b9a679;stroke-width:.35;cursor:pointer}
+.ppmapw .ppsea{fill:#f3ead3;stroke:#9c8a63;stroke-width:.8;cursor:default}.ppmapw .got{fill:#8a2d3b;stroke:#5e1d27}.ppmapw circle.got{stroke:#fff8e6;stroke-width:1;cursor:pointer}
+.ppmapl{margin:4px 0 0;font:400 11px var(--mono);color:#7d6b4b;text-align:center}
+.ppys{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 10px}.ppys p{margin:0;text-align:center;font:400 10.5px/1.3 var(--mono);color:#7d6b4b;text-transform:uppercase;letter-spacing:.04em}
+.ppys b{display:block;font:600 30px/1.1 var(--serif);color:#8a2d3b;letter-spacing:0;text-transform:none}
+.ppyf{margin:6px 0;font-size:22px;line-height:1.4;letter-spacing:2px;text-align:center}.ppyl{margin:0 0 8px;text-align:center;font:400 11px var(--mono);color:#7d6b4b}
+.ppyd{display:grid;grid-template-columns:auto 1fr;gap:8px 12px;margin:14px 0 0;align-items:baseline}.ppyd dt{font:600 10px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#7d6b4b}
+.ppyd dd{margin:0;font:500 15px/1.3 var(--serif);color:#1d1a15}.ppyd small{display:block;font:400 11px var(--mono);color:#7d6b4b}
 .ppct{font:600 22px var(--serif);margin:4px 0 2px;color:#1d1a15}.ppcn{margin:0;font:400 12px var(--mono);color:#7d6b4b}.ppcn b{font:600 18px var(--serif);color:#1d1a15}
 .ppcl{list-style:none;margin:4px 0 0;padding:0;columns:2;column-gap:12px;font:400 12.5px/1.25 'Space Grotesk',sans-serif;color:#2a2620}.ppcl.sm{font-size:11px}
 .ppcl li{break-inside:avoid;padding:2px 0;display:flex;gap:4px;align-items:baseline}.ppcl s{text-decoration:none}.ppck{width:12px;flex:none;color:#b3261e;font-weight:700}
@@ -883,7 +892,8 @@ html.a-rm .ppcover{transition:none}/*@END*/
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* Keys also copied into the Android app's own storage, so they survive the phone clearing web data. */
-const KEEP=['tester','chan','songs','eq','bday','country','presets','favs','homeOrder','homeHide','npMode','theme','skin','svol','alarmTag'];
+const KEEP=['tester','chan','songs','eq','bday','country','presets','favs','homeOrder','homeHide','npMode','theme','skin','svol','alarmTag',
+  /* passport (Daniel 14 Dec: safety copy in the app so a web-data wipe can't lose stamps) */'pass','ppProg','ppSt','ppStProg','ppNat','ppName','ppBseen','ppRule','ppFillV','ppIcV','ppSpV'];
 try{const N=window.NJR;if(N&&N.kept){const k=JSON.parse(N.kept()||'{}');Object.keys(k).forEach(x=>{if(KEEP.includes(x)&&localStorage.getItem('njr_'+x)==null&&k[x]!=null)localStorage.setItem('njr_'+x,k[x])});njrRoute()}}catch{}
 const LS={get(k,d){try{const v=localStorage.getItem('njr_'+k);return v==null?d:JSON.parse(v)}catch{return d}},set(k,v){try{const j=JSON.stringify(v);localStorage.setItem('njr_'+k,j);if(KEEP.includes(k)&&window.NJR&&window.NJR.keep)window.NJR.keep(k,j)}catch{}}};
 let devNow=null,devCC=null,devAllCC=false;const TODAY=()=>devNow?new Date(devNow):new Date();
@@ -2451,7 +2461,7 @@ function ppBadgeCheck(){try{if(!LS.get('tester',false)||++ppBTick%6)return;const
   if(!seen){LS.set('ppBseen',got);return}const nw=got.filter(id=>!seen.includes(id));if(!nw.length)return;LS.set('ppBseen',seen.concat(nw));
   nw.forEach(id=>{const b=B.find(x=>x.id===id);toast(`${b.ic} ${b.sec?'Secret endorsement found':'New endorsement'}: ${b.nm}`);ppEarn('b:'+id)})}catch{}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(ppGoNew,800)});
-function ppStamp(x,i){const h=ppHash(x.cc+x.t),ink=PPINK[h%PPINK.length],rot=(h>>3)%27-13,shape=(h>>8)%4,id='pp'+i,nm=esc(ppNm(x.cc).toUpperCase().slice(0,22)),dt=ppDate(x.t),
+function ppStamp(x,i){const h=ppHash(x.cc+x.t),sp=ppSpecial(x.t),ink=sp?PPGOLD:PPINK[h%PPINK.length],rot=(h>>3)%27-13,shape=(h>>8)%4,id='pp'+i,nm=esc(ppNm(x.cc).toUpperCase().slice(0,22)),dt=ppDate(x.t),
     sn=esc(x.n.length>24?x.n.slice(0,23)+'…':x.n),fl=ppFl(x.cc),dx=((h>>12)%15)-7,dy=((h>>16)%13)-6;
   const ring=shape===0?`<circle cx="60" cy="60" r="56" fill="none" stroke="${ink}" stroke-width="3.2"/><circle cx="60" cy="60" r="41" fill="none" stroke="${ink}" stroke-width="1.4"/>
       <path id="${id}a" d="M60 60m-48 0a48 48 0 1 1 96 0" fill="none"/><path id="${id}b" d="M60 60m-49 0a49 49 0 1 0 98 0" fill="none"/>
@@ -2471,19 +2481,62 @@ function ppStamp(x,i){const h=ppHash(x.cc+x.t),ink=PPINK[h%PPINK.length],rot=(h>
       <text x="60" y="34" font-size="7.4" letter-spacing="1.3" text-anchor="middle" fill="${ink}" class="ppm">ENTRY · RADIO</text>
       <text x="60" y="48" font-size="10" font-weight="600" letter-spacing="1.1" text-anchor="middle" fill="${ink}"${nm.length>10?' textLength="76" lengthAdjust="spacingAndGlyphs"':''}>${nm}</text>
       <text x="60" y="68" font-size="20" text-anchor="middle" dominant-baseline="middle">${fl}</text><text x="60" y="91" font-size="8.6" font-weight="600" text-anchor="middle" fill="${ink}" class="ppm">${dt}</text>`;
-  return`<figure class="ppst" data-ppk="c:${x.cc}" style="--r:${rot}deg;--dx:${dx}px;--dy:${dy}px" aria-label="${esc(ppNm(x.cc))} stamp, first heard ${dt}${x.n?' on '+esc(x.n):''}">
-    <svg viewBox="0 0 120 120" aria-hidden="true"><g filter="url(#ppInk)" font-family="'JetBrains Mono',monospace">${ring}</g></svg>
-    <figcaption>${sn}${x.m?`<i>${x.m>=60?(x.m/60).toFixed(x.m>=600?0:1)+' h':x.m+' min'}</i>`:''}</figcaption></figure>`}
-function ppStampSt(cc,ab,x,i){const v=PPR[cc]&&PPR[cc][ab];if(!v)return'';const bot=PPREG[cc].bot;const h=ppHash(ab+x.t),ink=PPINK[h%PPINK.length],rot=(h>>3)%23-11,dx=((h>>12)%13)-6,dy=((h>>16)%11)-5,round=(h>>8)%2,
+  return`<figure class="ppst${sp?' spc':''}" data-ppk="c:${x.cc}" style="--r:${rot}deg;--dx:${dx}px;--dy:${dy}px" aria-label="${esc(ppNm(x.cc))} ${sp?sp[1]+' ':''}stamp, first heard ${dt}${x.n?' on '+esc(x.n):''}">
+    <svg viewBox="0 0 120 120" aria-hidden="true"><g filter="url(#ppInk)" font-family="'JetBrains Mono',monospace">${ring}</g>${ppSpcMark(sp)}</svg>
+    <figcaption>${ppSpcCap(sp)}${sn}${x.m?`<i>${x.m>=60?(x.m/60).toFixed(x.m>=600?0:1)+' h':x.m+' min'}</i>`:''}</figcaption></figure>`}
+/* Special-day stamps (Daniel 14 Dec): a stamp earned on Christmas Day, New Year, World Radio Day, your birthday etc. is inked in gold
+   with a little mark. Worked out from the stamp's date, nothing stored. */
+const PPSPC={'12-24':['🎅','Christmas Eve'],'12-25':['🎄','Christmas Day'],'12-31':['🥂','New Year’s Eve'],'01-01':['🎆','New Year’s Day'],'02-13':['📻','World Radio Day'],
+  '02-14':['💝','Valentine’s Day'],'02-29':['🐸','Leap day'],'10-31':['🎃','Halloween']},PPGOLD='#a8781f';
+function ppSpecial(t){if(!t)return null;const d=new Date(+t),md=String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  if(S.bday&&S.bday===md)return['🎂','Your birthday'];return PPSPC[md]||null}
+const ppSpcMark=sp=>sp?`<text x="104" y="17" font-size="15" text-anchor="middle" dominant-baseline="middle">${sp[0]}</text>`:'';
+const ppSpcCap=sp=>sp?`<b class="ppspc">${esc(sp[1])}</b>`:'';
+/* Best unbroken run on one station within a slice of the log (same joining rule as ppRun) → [secs, station name]. */
+function ppBestRun(lg){let best=[0,''],cur=0,u=null,end=0,nm='';for(const e of[...lg].filter(e=>e.u&&(e.s||0)>0).sort((a,b)=>a.t-b.t)){
+  if(e.u===u&&e.t-end<6e5){cur+=e.s;end=Math.max(end,e.t+e.s*1e3)}else{cur=e.s;u=e.u;nm=e.n||'';end=e.t+e.s*1e3}if(cur>best[0])best=[cur,nm]}return best}
+/* World map page (Daniel 14 Dec): stamped countries inked on a small world map (the globe's own Natural Earth outlines, d3 from geo.js). */
+const PPDOT={IC:[28.3,-15.8],EA:[35.6,-4.2],QM:[32.7,-16.9],QZ:[38.6,-28],GP:[16.2,-61.5],MQ:[14.6,-61],CW:[12.2,-69],AW:[12.5,-70],KY:[19.3,-81.3],BQ:[12.2,-68.3],
+  VI:[18.3,-64.9],AI:[18.2,-63.1],VG:[18.4,-64.6],GU:[13.4,144.8],AS:[-14.3,-170.7],NC:[-21.3,165.6],PF:[-17.6,-149.4],GF:[4,-53],FK:[-51.7,-59.5],YT:[-12.8,45.2]};
+let ppMapC=null;
+function ppMapSvg(have){if(!window.d3?.geoNaturalEarth1||!window.topojson||!window.WORLD)return'';
+  if(!ppMapC){const W=window.WORLD,F=topojson.feature(W,W.objects.countries).features,rev={};for(const cc in CT){const k=ISO[cc]||CT[cc].n;if(k&&!rev[k])rev[k]=cc}
+    const pj=d3.geoNaturalEarth1().fitExtent([[3,3],[357,185]],{type:'Sphere'}),pa=d3.geoPath(pj);
+    ppMapC={pj,sph:pa({type:'Sphere'}),f:F.map(f=>({cc:rev[f.id]||rev[f.properties?.name]||'',d:pa(f)})).filter(x=>x.d)}}
+  const on=new Set(ppMapC.f.map(x=>x.cc));
+  const dots=[...have].filter(cc=>!on.has(cc)).map(cc=>{const ll=PPDOT[cc]||CT[cc]?.ll;if(!ll)return'';const xy=ppMapC.pj([ll[1],ll[0]]);if(!xy)return'';
+    return`<circle cx="${xy[0].toFixed(1)}" cy="${xy[1].toFixed(1)}" r="3.4" class="got" data-cc="${cc}"/>`}).join('');
+  return`<svg viewBox="0 0 360 188" role="img" aria-label="World map with ${have.size} stamped places"><path d="${ppMapC.sph}" class="ppsea"/>
+    ${ppMapC.f.map(x=>`<path d="${x.d}"${x.cc?` data-cc="${x.cc}"`:''}${have.has(x.cc)?' class="got"':''}/>`).join('')}${dots}</svg>`}
+/* End-of-year page (Daniel 14 Dec): from 31 Dec to the end of January, a "<year> travels" page after the identity page. */
+function ppYearHtml(L,PN){const now=xcdNow(),m=now.getMonth(),d=now.getDate();if(!(m===11&&d===31)&&m!==0)return'';const Y=m===11?now.getFullYear():now.getFullYear()-1;
+  const a=new Date(Y,0,1).getTime(),b=new Date(Y+1,0,1).getTime(),lg=S.log.filter(e=>e.t>=a&&e.t<b),inY=t=>t>=a&&t<b;
+  const st=L.filter(x=>inY(x.t)),SS=LS.get('ppSt',{}),rg=Object.entries(SS).filter(([,v])=>inY(+v.t)),secs=lg.reduce((s,e)=>s+(e.s||0),0);
+  const by={},mon=Array(12).fill(0);for(const e of lg){by[e.u]=by[e.u]||{n:e.n||'',s:0};by[e.u].s+=e.s||0;mon[new Date(e.t).getMonth()]+=e.s||0}
+  const top=Object.values(by).sort((x,y)=>y.s-x.s)[0],run=ppBestRun(lg),bm=mon.indexOf(Math.max(...mon)),seen=LS.get('ppBseen',[])||[];
+  const B=ppBadges(L,SS),nb=seen.length?B.find(x=>x.id===seen[seen.length-1]):null,hm=s=>s>=3600?Math.floor(s/3600)+' h '+Math.floor(s%3600/60)+' min':Math.round(s/60)+' min';
+  const MN=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  return`<section class="pppg ppyr" aria-label="${Y} travels"><div class="pphd"><span>${Y} · TRAVELS</span>${PN}</div>
+    <h3 class="ppct">Your ${Y} by radio</h3>
+    <div class="ppys"><p><b>${st.length}</b>new stamp${st.length===1?'':'s'}</p><p><b>${Math.round(secs/3600)}</b>hours listened</p><p><b>${Object.keys(by).length}</b>stations heard</p></div>
+    ${st.length?`<p class="ppyf" aria-label="Stamped in ${Y}">${st.map(x=>`<span title="${esc(ppNm(x.cc))}">${ppFl(x.cc)}</span>`).join('')}</p>`:''}
+    ${rg.length?`<p class="ppyl">${rg.length} ${rg.length===1?'state or nation':'states and nations'} too</p>`:''}
+    <dl class="ppyd">${top?`<dt>Most played</dt><dd>${esc(top.n)} <small>${hm(top.s)}</small></dd>`:''}
+      ${run[0]?`<dt>Longest listen</dt><dd>${esc(run[1])} <small>${hm(run[0])}</small></dd>`:''}
+      ${secs?`<dt>Busiest month</dt><dd>${MN[bm]}</dd>`:''}
+      ${st.length?`<dt>First stamp</dt><dd>${ppFl(st[0].cc)} ${esc(ppNm(st[0].cc))} <small>${ppDate(st[0].t)}</small></dd>`:''}
+      ${nb?`<dt>Newest endorsement</dt><dd>${nb.ic} ${esc(nb.nm)}</dd>`:''}</dl>
+    ${secs?'':`<p class="ppempty sm">No listening logged in ${Y} yet.</p>`}</section>`}
+function ppStampSt(cc,ab,x,i){const v=PPR[cc]&&PPR[cc][ab];if(!v)return'';const bot=PPREG[cc].bot;const h=ppHash(ab+x.t),sp=ppSpecial(x.t),ink=sp?PPGOLD:PPINK[h%PPINK.length],rot=(h>>3)%23-11,dx=((h>>12)%13)-6,dy=((h>>16)%11)-5,round=(h>>8)%2,
     nm=esc(v.n.toUpperCase()),dt=ppDate(x.t),sn=esc(x.n.length>24?x.n.slice(0,23)+'…':x.n);
   const frame=round?`<circle cx="60" cy="60" r="56" fill="none" stroke="${ink}" stroke-width="3"/><circle cx="60" cy="60" r="51" fill="none" stroke="${ink}" stroke-width="1" stroke-dasharray="2.5 2"/>`
     :`<rect x="5" y="5" width="110" height="110" rx="12" fill="none" stroke="${ink}" stroke-width="3"/><rect x="10" y="10" width="100" height="100" rx="8" fill="none" stroke="${ink}" stroke-width="1"/>`;
-  return`<figure class="ppst" data-ppk="r:${ab}" style="--r:${rot}deg;--dx:${dx}px;--dy:${dy}px" aria-label="${esc(v.n)} stamp, ${dt}${x.n?' on '+esc(x.n):''}">
+  return`<figure class="ppst${sp?' spc':''}" data-ppk="r:${ab}" style="--r:${rot}deg;--dx:${dx}px;--dy:${dy}px" aria-label="${esc(v.n)} stamp, ${dt}${x.n?' on '+esc(x.n):''}">
     <svg viewBox="0 0 120 120" aria-hidden="true"><g filter="url(#ppInk)" font-family="'JetBrains Mono',monospace">${frame}
       <text x="60" y="27" font-size="9.5" font-weight="600" letter-spacing="1" text-anchor="middle" fill="${ink}"${nm.length>11?' textLength="'+(round?72:84)+'" lengthAdjust="spacingAndGlyphs"':''}>${nm}</text>
       <g transform="translate(37 32) scale(${round?.46:.48})"><path d="${v.d}" fill="${ink}" fill-opacity=".16" stroke="${ink}" stroke-width="3.4" stroke-linejoin="round"/></g>
-      <text x="60" y="${round?87:91}" font-size="8.2" font-weight="600" text-anchor="middle" fill="${ink}">${dt}</text><text x="60" y="${round?96:101}" font-size="6.4" letter-spacing="${round?.6:1.4}" text-anchor="middle" fill="${ink}">${round?'★ '+bot+' ★':bot+' · BY RADIO'}</text></g></svg>
-    <figcaption>${sn}</figcaption></figure>`}
+      <text x="60" y="${round?87:91}" font-size="8.2" font-weight="600" text-anchor="middle" fill="${ink}">${dt}</text><text x="60" y="${round?96:101}" font-size="6.4" letter-spacing="${round?.6:1.4}" text-anchor="middle" fill="${ink}">${round?'★ '+bot+' ★':bot+' · BY RADIO'}</text></g>${ppSpcMark(sp)}</svg>
+    <figcaption>${ppSpcCap(sp)}${sn}</figcaption></figure>`}
 /* Endorsements (Daniel 13 Dec): small badges on the identity page, worked out from the listening log and stamps (nothing stored). */
 /* Longest stretch on one station (Daniel 14 Dec): the log splits a listen at every pause/reconnect, so pieces of the same station with
    gaps under 10 minutes are joined. Cached per log length. */
@@ -2601,7 +2654,9 @@ VIEWS.passport=(el)=>{for(const cc in PPREG)if(!PPR[cc])ppRLoad(cc).then(j=>{if(
         <div class="ppsig">${ppName()?`<b class="ppsign">${esc(ppName())}</b>`:'<svg viewBox="0 0 220 44" aria-hidden="true"><path d="M6 30c10-18 18-22 20-14s-8 20-2 18 14-24 20-22-4 20 2 18 10-14 16-14 2 12 8 10 12-16 20-16-6 14 2 14 14-8 22-8 10 6 18 4 20-10 30-10 14 6 24 4"/></svg>'}<span>Holder's signature<button class="ppnmb" data-ppname>${ppName()?'✎ Change name':'✎ Add your name'}</button></span></div>
         <div class="ppmrz" aria-hidden="true">${esc(mrz[0])}<br>${esc(mrz[1])}</div>
       </section>
-      ${contents}${conHtml}
+      ${ppYearHtml(L,PN)}${contents}${(()=>{const hv=new Set(L.map(x=>x.cc)),sv=ppMapSvg(hv);if(!sv&&!window.d3)setTimeout(()=>{if(view==='passport'&&window.d3&&!ppStampBusy)render()},1500);
+        return`<section class="pppg ppmap" aria-label="World map: ${hv.size} places stamped"><div class="pphd"><span>WORLD MAP</span>${PN}</div><h3 class="ppct">Where you’ve been</h3>
+          <p class="ppcn"><b>${hv.size}</b> / ${all} stamped</p><div class="ppmapw">${sv||'<p class="ppempty sm">Map loading…</p>'}</div><p class="ppmapl">Tap a country to see it. Small islands show as dots.</p></section>`})()}${conHtml}
     </div></div>
   <div class="ppdots" ${open?'':'hidden'}><button data-ppstep="-1" aria-label="Previous page">‹</button><span id="pppgl"></span><button data-ppstep="1" aria-label="Next page">›</button></div>
   <div class="ppact"><button class="ppbtn" data-ppnext>🛂 Get a new stamp</button>${open?'<button class="ppbtn sec" data-ppclose>Close passport</button>':''}</div>
@@ -2619,6 +2674,8 @@ VIEWS.passport=(el)=>{for(const cc in PPREG)if(!PPR[cc])ppRLoad(cc).then(j=>{if(
     g.innerHTML=`<label class="ppnml">Your name (kept on this phone only)<input id="ppnmi" maxlength="30" autocomplete="given-name" value="${esc(ppName())}"></label><div class="ppnma"><button class="ppbtn" data-ppnsave>Sign</button>${ppName()?'<button class="ppbtn sec" data-ppnclr>Remove</button>':''}</div>`;
     const i=g.querySelector('#ppnmi');i.focus();const save=v=>{LS.set('ppName',String(v||'').replace(/[<>]/g,'').trim().slice(0,30));render()};
     i.addEventListener('keydown',e=>{if(e.key==='Enter')save(i.value);if(e.key==='Escape')render()});g.querySelector('[data-ppnsave]').addEventListener('click',()=>save(i.value));g.querySelector('[data-ppnclr]')?.addEventListener('click',()=>save(''))});
+  el.querySelector('.ppmapw')?.addEventListener('click',e=>{const t=e.target.closest('[data-cc]');if(!t)return;const cc=t.dataset.cc,x=L.find(y=>y.cc===cc);
+    toast(x?`${ppFl(cc)} ${ppNm(cc)} · stamped ${ppDate(x.t)}`:`${ppFl(cc)} ${ppNm(cc)} · not stamped yet`)});
   {const B=ppBadges(L,SS);el.querySelectorAll('[data-ppb]').forEach(b=>b.addEventListener('click',()=>{const x=B[+b.dataset.ppb];if(x)toast(`${x.ic} ${x.nm} — ${x.sec?'secret endorsement found! ':x.got?'earned! ':''}${x.how}`)}))}
   el.querySelector('[data-ppnext]')?.addEventListener('click',async e=>{const b=e.currentTarget;const have=new Set(L.map(x=>x.cc));const left=COUNTRIES.map(c=>c[0]).concat(PPXD).filter(c=>!have.has(c));
     if(!left.length)return toast('🌍 You have every stamp! Amazing.');b.disabled=true;
@@ -3028,6 +3085,7 @@ function devSheet(){const y=new Date().getFullYear(),iso=d=>{const x=new Date(d)
   <button class="mi" data-dev="${at(xm,20)}">🕯️ Christmas evening <span class="dim">· 8pm</span></button>
   <button class="mi" data-dev="${iso(new Date(xm.getFullYear(),10,16))}">🎄 Christmas Radio starts</button>
   ${bd?`<button class="mi" data-dev="${iso(new Date(y,+bd.slice(0,2)-1,+bd.slice(3)))}">🎂 Your birthday</button>`:''}
+  <button class="mi" data-dev="${iso(new Date(y,11,31))}">📘 Passport: end-of-year page (31 Dec)</button>
   <button class="mi" id="dev_all">📅 Every event — pick any to preview <span class="dim">›</span></button>
   <button class="mi" id="dev_st">🧪 Run the full self-test <span class="dim">· about 5 minutes</span></button>
   <button class="mi" id="dev_af">🙃 Preview the April Fools joke <span class="dim">· Android app</span></button>
