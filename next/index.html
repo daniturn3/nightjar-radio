@@ -788,7 +788,7 @@ html.a-big .a11yrows .hsw i::after{width:26px;height:26px}html.a-big .a11yrows .
 .ppcover::before{content:'';position:absolute;inset:10px 10px 10px 16px;border:1px solid rgba(226,191,115,.35);border-radius:6px 12px 12px 6px;pointer-events:none}
 .ppcover{position:relative}.ppbook.opening .ppcover{transform:rotateY(-110deg);opacity:.2}
 .ppcv-t{font:600 22px/1.15 var(--serif);letter-spacing:.22em;text-align:center;text-shadow:0 1px 0 rgba(0,0,0,.5),0 0 12px rgba(226,191,115,.25)}
-.ppcrest{width:46%;filter:drop-shadow(0 1px 0 rgba(0,0,0,.5))}.ppcv-b{font:600 13px var(--mono);letter-spacing:.32em}
+.ppcrest{width:46%;filter:drop-shadow(0 1px 0 rgba(0,0,0,.5))}.ppcrest.ppglobe{width:62%;filter:none}.ppcv-b{font:600 13px var(--mono);letter-spacing:.32em}
 .ppcv-h{font-size:12px;color:#f3e3bf;opacity:.75}
 .pppages{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 10px;scrollbar-width:none;outline-offset:4px}.pppages::-webkit-scrollbar{display:none}
 .pppg{flex:0 0 min(100%,380px);scroll-snap-align:center;min-height:440px;padding:16px 16px 14px;border-radius:6px 14px 14px 6px;color:#2a2620;position:relative;overflow:hidden;
@@ -2498,6 +2498,22 @@ function ppBestRun(lg){let best=[0,''],cur=0,u=null,end=0,nm='';for(const e of[.
 /* World map page (Daniel 14 Dec): stamped countries inked on a small world map (the globe's own Natural Earth outlines, d3 from geo.js). */
 const PPDOT={IC:[28.3,-15.8],EA:[35.6,-4.2],QM:[32.7,-16.9],QZ:[38.6,-28],GP:[16.2,-61.5],MQ:[14.6,-61],CW:[12.2,-69],AW:[12.5,-70],KY:[19.3,-81.3],BQ:[12.2,-68.3],
   VI:[18.3,-64.9],AI:[18.2,-63.1],VG:[18.4,-64.6],GU:[13.4,144.8],AS:[-14.3,-170.7],NC:[-21.3,165.6],PF:[-17.6,-149.4],GF:[4,-53],FK:[-51.7,-59.5],YT:[-12.8,45.2]};
+/* Cover globe (Daniel 14 Dec): gold-foil globe, embossed — a dark copy below-right and a light copy above-left under the foil layer
+   make it look pressed into the cover. Real coastlines (geo.js, 110m), tilted to show Europe, Africa and the Atlantic. */
+let ppGlobeC='';
+function ppCoverGlobe(){if(ppGlobeC)return ppGlobeC;if(!window.d3?.geoOrthographic||!window.topojson||!window.WORLD)return'';
+  const W=window.WORLD,pj=d3.geoOrthographic().rotate([-8,-28,-12]).scale(50).translate([70,72]).clipAngle(90),pa=d3.geoPath(pj),
+    land=pa(topojson.merge(W,W.objects.countries.geometries)),grat=pa(d3.geoGraticule().step([20,20])()),sph=pa({type:'Sphere'});
+  const g=`<g id="ppGlb"><circle cx="70" cy="72" r="54.5" fill="none" stroke-width="1"/><path d="${sph}" fill="none" stroke-width="2.6"/>
+    <path d="${grat}" fill="none" stroke-width=".55"/><path d="${land}" stroke-width=".5" stroke-linejoin="round"/>
+    <g fill="none" stroke-width="2" stroke-linecap="round"><path d="M112 22a14 14 0 0 1 8 10"/><path d="M117 14a24 24 0 0 1 12 17"/><path d="M122 6a34 34 0 0 1 16 24"/></g>
+    <g fill="none" stroke-width="2" stroke-linecap="round"><path d="M28 122a14 14 0 0 1-8-10"/><path d="M23 130a24 24 0 0 1-12-17"/><path d="M18 138a34 34 0 0 1-16-24"/></g></g>`;
+  return ppGlobeC=`<svg class="ppcrest ppglobe" viewBox="0 0 140 142" aria-hidden="true"><defs><linearGradient id="ppFoil" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#f6e2a0"/><stop offset=".45" stop-color="#d9b45e"/><stop offset=".7" stop-color="#f1d27f"/><stop offset="1" stop-color="#a77c2c"/></linearGradient>${g}</defs>
+    <circle cx="70" cy="72" r="52" fill="rgba(0,0,0,.16)"/>
+    <use href="#ppGlb" fill="#2a0810" stroke="#2a0810" transform="translate(.9 1.1)" opacity=".75"/>
+    <use href="#ppGlb" fill="#ffeec0" stroke="#ffeec0" transform="translate(-.55 -.6)" opacity=".45"/>
+    <use href="#ppGlb" fill="url(#ppFoil)" stroke="url(#ppFoil)"/></svg>`}
 let ppMapC=null;
 function ppMapSvg(have){if(!window.d3?.geoNaturalEarth1||!window.topojson||!window.WORLD)return'';
   if(!ppMapC){const W=window.WORLD,F=topojson.feature(W,W.objects.countries).features,rev={};for(const cc in CT){const k=ISO[cc]||CT[cc].n;if(k&&!rev[k])rev[k]=cc}
@@ -2630,12 +2646,12 @@ VIEWS.passport=(el)=>{for(const cc in PPREG)if(!PPR[cc])ppRLoad(cc).then(j=>{if(
   <div class="ppbook${open?' open':''}">
     <button class="ppcover" data-ppopen aria-label="Open your passport" ${open?'hidden':''}>
       <span class="ppcv-t">LISTENING<br>PASSPORT</span>
-      <svg class="ppcrest" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+      ${ppCoverGlobe()||`<svg class="ppcrest" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
         <circle cx="60" cy="60" r="52"/><circle cx="60" cy="60" r="46" stroke-width="1"/>
         <path d="M70 34a24 24 0 1 0 14 34 20 20 0 1 1-14-34z" fill="currentColor" stroke="none"/>
         <path d="M30 86c8-4 14-4 20-1M70 85c6-3 12-3 20 1M44 94c10-4 22-4 32 0" stroke-width="1.6"/>
         <path d="M37 50c-3 4-3 10 0 14M31 46c-5 7-5 15 0 22" stroke-width="1.6"/></g>
-        ${[...Array(12)].map((_,i)=>{const a=i/12*Math.PI*2;return`<circle cx="${(60+52*Math.cos(a)).toFixed(1)}" cy="${(60+52*Math.sin(a)).toFixed(1)}" r="2" fill="currentColor"/>`}).join('')}</svg>
+        ${[...Array(12)].map((_,i)=>{const a=i/12*Math.PI*2;return`<circle cx="${(60+52*Math.cos(a)).toFixed(1)}" cy="${(60+52*Math.sin(a)).toFixed(1)}" r="2" fill="currentColor"/>`}).join('')}</svg>`}
       <span class="ppcv-b">NIGHTJAR RADIO</span><span class="ppcv-h">Tap to open · ${n} stamp${n===1?'':'s'}</span></button>
     <div class="pppages" ${open?'':'hidden'} tabindex="0" aria-label="Passport pages, swipe for more">
       <section class="pppg ppid" aria-label="Identity page">
