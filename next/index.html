@@ -1441,7 +1441,7 @@ $('#tabs').innerHTML=TABS.map(([t,i])=>`<button data-tab="${t}" aria-label="${({
 /* Leaving Home adds one history step, so Back (phone browser, or the app's Back button) returns to Home instead of leaving the app. */
 let tabHist=false;
 addEventListener('keydown',e=>{const t=e.target;if(document.documentElement.classList.contains('tv'))return;if((e.key==='Enter'||e.key===' ')&&t&&t.getAttribute&&t.getAttribute('role')==='button'&&t.tagName!=='BUTTON'&&!e.repeat){e.preventDefault();t.click()}});
-function go(v,pop){const was=view;view=v;$$('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===v));window.scrollTo(0,0);render();
+function go(v,pop){const was=view;view=v;/*@TESTONLY*/if(v==='passport'&&was!=='passport'&&!window.ppForce)try{LS.set('ppOpen',false)}catch{};window.ppForce=0;/*@END*/$$('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===v));window.scrollTo(0,0);render();
   if(pop)return;try{if(v!=='home'&&was==='home'&&!tabHist){history.pushState({tab:1},'');tabHist=true}else if(v==='home'&&tabHist){tabHist=false;skipPop++;history.back()}}catch{}}
 function render(){const tok=++renderTok;document.body.dataset.view=view;VIEWS[view]($('#view'),tok)}
 const sec=(t,body,sub='',n='')=>`<section class="sec"><div class="sh"><h2>${n?`<i>${n}</i>`:''}${t}</h2>${sub?`<p>${sub}</p>`:''}</div>${body}</section>`;
@@ -2455,7 +2455,7 @@ function ppCheck(g){try{if(!LS.get('tester',false)||!sess||!playing)return;ppMig
 function ppEarn(k){const q=LS.get('ppNew',[]);if(!q.includes(k)){q.push(k);LS.set('ppNew',q.slice(-12))}ppGoNew()}
 function ppGoNew(){try{if(!LS.get('tester',false)||!LS.get('ppNew',[]).length||document.hidden)return;const ae=document.activeElement;
   if(ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName))return;if($('#sheet.on'))return;if(typeof closeNP==='function'&&$('#np.on'))closeNP();
-  LS.set('ppOpen',true);if(view==='passport'){if(!ppStampBusy)render()}else go('passport')}catch{}}
+  LS.set('ppOpen',true);if(view==='passport'){if(!ppStampBusy)render()}else{window.ppForce=1;go('passport')}}catch{}}
 let ppStampBusy=0,ppBTick=0;
 function ppBadgeCheck(){try{if(!LS.get('tester',false)||++ppBTick%6)return;const B=ppBadges(ppData(),LS.get('ppSt',{})),got=B.filter(b=>b.got).map(b=>b.id),seen=LS.get('ppBseen',null);
   if(!seen){LS.set('ppBseen',got);return}const nw=got.filter(id=>!seen.includes(id));if(!nw.length)return;LS.set('ppBseen',seen.concat(nw));
