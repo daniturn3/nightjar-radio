@@ -2634,8 +2634,8 @@ function ppBadges(L,SS){const lg=S.log,hr=e=>new Date(e.t).getHours(),md=e=>{con
     ['explorer','🧭','Explorer','Collect 10 country stamps',L.length>=10],
     ['traveller','✈️','World traveller','Collect 25 country stamps',L.length>=25],
     ['globe','🌍','Globetrotter','Collect a stamp on every continent',cons.size>=6],
-    ['home','🇬🇧','Home nations','Collect all four UK nations',uk>=4],
-    ['coast','🗽','Coast to coast','Collect 10 US states',us>=10],
+    ['home','🇬🇧','Four nations','Collect all four nations of the UK: England, Scotland, Wales and Northern Ireland',uk>=4],
+    ['coast','🗽','Coast to coast','Collect 10 states of the USA',us>=10],
     ...[['eu','🏰','Grand tour of Europe'],['af','🦁','African safari'],['as','🏯','Asian odyssey'],['na','🚗','Americas road trip'],['sa','🦜','South American adventure'],['oc','🌊','Island hopper']]
       .map(([c,ic,nm])=>{/* Daniel 14 Dec: earned only when EVERY country on the continent's checklist is stamped */
         const con=PPCON.find(x=>x[0]===c)||[c,c,'',''],known=ppKnown(),all=con[3].split(' ').filter(cc=>known.has(cc)),have=new Set(L.map(x=>x.cc)),k=all.filter(cc=>have.has(cc)).length;
