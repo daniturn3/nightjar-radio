@@ -2627,7 +2627,9 @@ function ppBadgeSvg(b){const ic=PPBI[b.id]||PPBI.globe,top=b.gold?'WORLD COLLECT
     <g transform="translate(27 26) scale(1.15)" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${ic}</g></g></svg>`}
 function ppBadges(L,SS){const lg=S.log,hr=e=>new Date(e.t).getHours(),md=e=>{const d=new Date(e.t);return(d.getMonth()+1)*100+d.getDate()},real=e=>(e.s||0)>=300,tot=lg.reduce((a,e)=>a+(e.s||0),0);
   const cons=new Set(L.map(x=>ppCon(x.cc)).filter(c=>c!=='xx')),us=Object.keys(SS).filter(k=>k.length===2).length,uk=['ENG','SCT','WLS','NIR'].filter(k=>SS[k]).length;
-  return[['marathon','⏱️','Marathon',`Listen to one station for 3 hours in one go — breaks under 10 minutes are fine (best so far: ${Math.floor(ppRun()/3600)} h ${Math.floor(ppRun()%3600/60)} min)`,ppRun()>=10800],
+  return[['owl','🌙','Night owl','Listen for 5 minutes or more between 2 and 5 am',lg.some(e=>real(e)&&hr(e)>=2&&hr(e)<5)],
+    ['early','🌅','Early bird','Listen for 5 minutes or more between 5 and 7 am',lg.some(e=>real(e)&&hr(e)>=5&&hr(e)<7)],
+    ['marathon','⏱️','Marathon',`Listen to one station for 3 hours in one go — breaks under 10 minutes are fine (best so far: ${Math.floor(ppRun()/3600)} h ${Math.floor(ppRun()%3600/60)} min)`,ppRun()>=10800],
     ['hours','🎧','100 hours','Listen for 100 hours in total',tot>=360000],
     ['explorer','🧭','Explorer','Collect 10 country stamps',L.length>=10],
     ['traveller','✈️','World traveller','Collect 25 country stamps',L.length>=25],
