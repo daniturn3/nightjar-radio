@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-05",
+"updated": "2026-12-14",
 "source": "https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.csv",
 "hosts": [
 "abcex.io",
@@ -46,6 +46,7 @@
 "CHW0026": "Radiological Chemical and Biological Defence Troops of the Ministry of Defence of the Russian Federation",
 "CTD0006": "28 Radio",
 "CYB0098": "Media Land LLC",
+"CYB0130": "Centre for Radio-Electronic Intelligence by Means of Communication (TsRRSS)",
 "LIB0004": "Libyan Jamahirya Broadcasting Corporation",
 "RUS1082": "RADIOAVTOMATIKA LLC",
 "RUS1102": "TV-NOVOSTI",
