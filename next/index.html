@@ -835,6 +835,8 @@ html.a-big .a11yrows .hsw i::after{width:26px;height:26px}html.a-big .a11yrows .
 .ppb span{font:600 9.5px/1.15 var(--mono);letter-spacing:.04em;text-transform:uppercase;text-align:center;opacity:.6}
 .ppb.got i{filter:none;opacity:1;border:3px double var(--ink);transform:rotate(var(--r));box-shadow:inset 0 0 0 3px rgba(255,255,255,.25)}.ppb.got span{color:var(--ink);opacity:1}
 .ppb:focus-visible{outline:2px solid #1d4fa3;outline-offset:2px;border-radius:8px}
+.ppb.sec span::before{content:'✦ ';color:#a8781f}.ppb.sec.got i{border-style:dotted;border-width:3px}
+.ppsecn{margin:12px 0 0;text-align:center;font:600 10.5px/1.3 var(--mono);letter-spacing:.05em;color:#7d6b4b;opacity:.85}.ppsecn b{color:#8a2d3b}
 .ppsig{margin:18px 0 0;display:flex;flex-direction:column;gap:2px}.ppsig svg{width:170px;height:34px}.ppsig svg{filter:url(#ppPen)}.ppsig path{fill:none;stroke:#1b3c9e;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .ppsig span{border-top:1px solid rgba(107,90,58,.5);padding-top:3px;font:400 9.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#7d6b4b}
 @media (max-width:820px){.pphd{padding-right:50px}}
@@ -2418,7 +2420,7 @@ function ppGoNew(){try{if(!LS.get('tester',false)||!LS.get('ppNew',[]).length||d
 let ppStampBusy=0,ppBTick=0;
 function ppBadgeCheck(){try{if(!LS.get('tester',false)||++ppBTick%6)return;const B=ppBadges(ppData(),LS.get('ppSt',{})),got=B.filter(b=>b.got).map(b=>b.id),seen=LS.get('ppBseen',null);
   if(!seen){LS.set('ppBseen',got);return}const nw=got.filter(id=>!seen.includes(id));if(!nw.length)return;LS.set('ppBseen',seen.concat(nw));
-  nw.forEach(id=>{const b=B.find(x=>x.id===id);toast(`${b.ic} New endorsement: ${b.nm}`);ppEarn('b:'+id)})}catch{}}
+  nw.forEach(id=>{const b=B.find(x=>x.id===id);toast(`${b.ic} ${b.sec?'Secret endorsement found':'New endorsement'}: ${b.nm}`);ppEarn('b:'+id)})}catch{}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(ppGoNew,800)});
 function ppStamp(x,i){const h=ppHash(x.cc+x.t),ink=PPINK[h%PPINK.length],rot=(h>>3)%27-13,shape=(h>>8)%4,id='pp'+i,nm=esc(cName(x.cc).toUpperCase().slice(0,22)),dt=ppDate(x.t),
     sn=esc(x.n.length>24?x.n.slice(0,23)+'…':x.n),fl=flag(x.cc),dx=((h>>12)%15)-7,dy=((h>>16)%13)-6;
@@ -2459,6 +2461,29 @@ function ppStampSt(cc,ab,x,i){const v=PPR[cc]&&PPR[cc][ab];if(!v)return'';const 
 let ppRunC=['',0];function ppRun(){const lg=S.log,key=lg.length+':'+((lg[lg.length-1]||{}).s||0);if(ppRunC[0]===key)return ppRunC[1];let best=0,cur=0,u=null,end=0;
   for(const e of[...lg].filter(e=>e.u&&(e.s||0)>0).sort((a,b)=>a.t-b.t)){if(e.u===u&&e.t-end<6e5){cur+=e.s;end=Math.max(end,e.t+e.s*1e3)}else{cur=e.s;u=e.u;end=e.t+e.s*1e3}best=Math.max(best,cur)}
   ppRunC=[key,best];return best}
+/* Secret endorsements (Daniel 14 Dec): hidden until earned — even Daniel doesn't know the list. Only the count shows ("n of N found").
+   Worked out live from S.log + stamps like the others; ppBadgeCheck stamps them with the stamper. */
+function ppSecret(L){const lg=S.log.filter(e=>e.u&&(e.s||0)>0),dk=e=>{const d=new Date(e.t);return d.getFullYear()*1e4+(d.getMonth()+1)*100+d.getDate()},hr=e=>new Date(e.t).getHours(),wd=e=>new Date(e.t).getDay();
+  const byDay={};for(const e of lg){const k=dk(e),D=byDay[k]||(byDay[k]={st:new Set(),cc:{},s:0,sun:wd(e)===0});D.st.add(e.u);D.s+=e.s;if(e.cc)D.cc[e.cc]=(D.cc[e.cc]||0)+e.s}
+  const days=Object.keys(byDay).map(Number).sort((a,b)=>a-b),dn=k=>{const d=new Date(Math.floor(k/1e4),Math.floor(k/100)%100-1,k%100);return Math.round(d.getTime()/864e5)};
+  let run=1,best=0;days.forEach((k,i)=>{if(byDay[k].s<300)return;const prev=days.slice(0,i).reverse().find(x=>byDay[x].s>=300);run=prev!==undefined&&dn(k)-dn(prev)===1?run+1:1;best=Math.max(best,run)});
+  const stDays={};for(const e of lg)if(e.s>=300)(stDays[e.u]||(stDays[e.u]=new Set())).add(dk(e));
+  const hrsOf=re=>lg.filter(e=>re.test((e.tg||'')+' '+(e.n||''))).reduce((a,e)=>a+e.s,0),have=new Set(L.map(x=>x.cc)),letters=new Set(lg.map(e=>(e.n||'').trim().charAt(0).toUpperCase()).filter(c=>/[A-Z]/.test(c)));
+  const ISL='IS MT CY JM FJ MV MU SC CV BS BB TT LK PH JP NZ MG CU DO HT IM JE GG FO BM TW'.split(' ');
+  return[['s_surf','🎛️','Channel surfer','Listened to 15 different stations in one day',Object.values(byDay).some(D=>D.st.size>=15)],
+    ['s_tz','🕰️','Time zone hopper','Listened in 5 different countries in one day (5 minutes each)',Object.values(byDay).some(D=>Object.values(D.cc).filter(x=>x>=300).length>=5)],
+    ['s_loyal','💛','Loyal listener','Came back to the same station on 7 different days',Object.values(stDays).some(x=>x.size>=7)],
+    ['s_roll','🔥','On a roll','Listened 7 days in a row',best>=7],
+    ['s_jolly','🎅','Full of Christmas spirit','10 hours of Christmas radio',hrsOf(/christmas|xmas|navidad|weihnacht|no[eë]l|natale|jul\b/i)>=36000],
+    ['s_loud','🤘','Turn it up to 11','10 hours of rock and metal',hrsOf(/rock|metal|punk|kerrang|grunge/i)>=36000],
+    ['s_shift','🌌','Night shift','5 hours of listening between midnight and 5 am',lg.filter(e=>hr(e)<5).reduce((a,e)=>a+e.s,0)>=18000],
+    ['s_down','🦘','Down under','Stamps from both Australia and New Zealand',have.has('AU')&&have.has('NZ')],
+    ['s_isle','🏝️','Castaway','Stamps from 4 island nations',ISL.filter(c=>have.has(c)).length>=4],
+    ['s_abc','🔤','Alphabet soup','Stations starting with 20 different letters',letters.size>=20],
+    ['s_sun','🛋️','Lazy Sunday','4 hours of radio on one Sunday',Object.values(byDay).some(D=>D.sun&&D.s>=14400)],
+    ['s_spook','🎃','Spooky','Listened on Halloween night',lg.some(e=>{const d=new Date(e.t);return d.getMonth()===9&&d.getDate()===31&&d.getHours()>=18&&e.s>=300})],
+    ['s_100','💯','Century','Listened to 100 different stations',new Set(lg.map(e=>e.u)).size>=100]]
+    .map(([id,ic,nm,how,got])=>({id,ic,nm,how,got:!!got,sec:1}))}
 function ppBadges(L,SS){const lg=S.log,hr=e=>new Date(e.t).getHours(),md=e=>{const d=new Date(e.t);return(d.getMonth()+1)*100+d.getDate()},real=e=>(e.s||0)>=300,tot=lg.reduce((a,e)=>a+(e.s||0),0);
   const cons=new Set(L.map(x=>ppCon(x.cc)).filter(c=>c!=='xx')),us=Object.keys(SS).filter(k=>k.length===2).length,uk=['ENG','SCT','WLS','NIR'].filter(k=>SS[k]).length;
   return[['owl','🌙','Night owl','Listen for 5 minutes or more between 2 and 5 am',lg.some(e=>real(e)&&hr(e)>=2&&hr(e)<5)],
@@ -2476,7 +2501,7 @@ function ppBadges(L,SS){const lg=S.log,hr=e=>new Date(e.t).getHours(),md=e=>{con
         return['c_'+c,ic,nm,`Collect every country in ${con[1]} (${k} of ${all.length} so far)`,all.length>0&&k>=all.length]}),
     ['xmas','🎄','Christmas Day','Listen on Christmas Day',lg.some(e=>real(e)&&md(e)===1225)],
     ['ny','🎆','New Year','Listen as the New Year starts (midnight to 1 am, 1 January)',lg.some(e=>(e.s||0)>=60&&md(e)===101&&hr(e)<1)||lg.some(e=>md(e)===1231&&hr(e)===23&&e.t+(e.s||0)*1e3>new Date(new Date(e.t).getFullYear()+1,0,1).getTime())]]
-    .map(([id,ic,nm,how,got])=>({id,ic,nm,how,got:!!got})).concat((()=>{/* Daniel 14 Dec: final badge — the whole passport complete
+    .map(([id,ic,nm,how,got])=>({id,ic,nm,how,got:!!got})).concat(ppSecret(L),(()=>{/* Daniel 14 Dec: final badge — the whole passport complete
       (every country on the checklists + all US states + all UK nations, when the outline files are loaded) */
       const known=new Set(COUNTRIES.map(x=>x[0])),all=[...new Set(PPCON.flatMap(c=>c[3].split(' ')).filter(cc=>known.has(cc)))],have=new Set(L.map(x=>x.cc));
       let k=all.filter(cc=>have.has(cc)).length,n=all.length;for(const cc in PPREG){const D=PPR[cc];if(!D)continue;const ks=Object.keys(D);n+=ks.length;k+=ks.filter(r=>SS[r]).length}
@@ -2539,8 +2564,9 @@ VIEWS.passport=(el)=>{for(const cc in PPREG)if(!PPR[cc])ppRLoad(cc).then(j=>{if(
             <dt>Date of issue</dt><dd>${first?ppDate(first.t):ppDate(Date.now())}</dd>
             <dt>Countries visited</dt><dd>${n} <small>of ${all}</small></dd><dt>Hours listened</dt><dd>${hrs}</dd></dl></div>
         <div class="ppbar" style="--p:${Math.min(100,n/all*100).toFixed(1)}%"><i></i></div>
-        ${(()=>{const B=ppBadges(L,SS),k=B.filter(b=>b.got).length;return`<div class="pphd ppen"><span>ENDORSEMENTS</span><span>${k} / ${B.length}</span></div>
-          <div class="ppbg">${B.map((b,i)=>`<button class="ppb${b.got?' got':''}${b.gold?' gold':''}" data-ppb="${i}" data-ppk="b:${b.id}" style="--r:${(ppHash(b.id)%17)-8}deg;--ink:${PPINK[ppHash(b.id)%PPINK.length]}" aria-label="${esc(b.nm)}: ${b.got?'earned':'not yet'}. ${esc(b.how)}"><i aria-hidden="true">${b.ic}</i><span>${esc(b.nm)}</span></button>`).join('')}</div>`})()}
+        ${(()=>{const B=ppBadges(L,SS),R=B.filter(b=>!b.sec),X=B.filter(b=>b.sec),k=R.filter(b=>b.got).length,kx=X.filter(b=>b.got).length;return`<div class="pphd ppen"><span>ENDORSEMENTS</span><span>${k} / ${R.length}</span></div>
+          <div class="ppbg">${B.map((b,i)=>b.sec&&!b.got?'':`<button class="ppb${b.got?' got':''}${b.gold?' gold':''}${b.sec?' sec':''}" data-ppb="${i}" data-ppk="b:${b.id}" style="--r:${(ppHash(b.id)%17)-8}deg;--ink:${PPINK[ppHash(b.id)%PPINK.length]}" aria-label="${esc(b.nm)}: ${b.got?'earned':'not yet'}. ${esc(b.how)}"><i aria-hidden="true">${b.ic}</i><span>${esc(b.nm)}</span></button>`).join('')}</div>
+          <p class="ppsecn">🔒 Secret endorsements found: <b>${kx}</b> of ${X.length}${kx<X.length?' · keep listening…':' · all found!'}</p>`})()}
         <div class="ppsig">${ppName()?`<b class="ppsign">${esc(ppName())}</b>`:'<svg viewBox="0 0 220 44" aria-hidden="true"><path d="M6 30c10-18 18-22 20-14s-8 20-2 18 14-24 20-22-4 20 2 18 10-14 16-14 2 12 8 10 12-16 20-16-6 14 2 14 14-8 22-8 10 6 18 4 20-10 30-10 14 6 24 4"/></svg>'}<span>Holder's signature<button class="ppnmb" data-ppname>${ppName()?'✎ Change name':'✎ Add your name'}</button></span></div>
         <div class="ppmrz" aria-hidden="true">${esc(mrz[0])}<br>${esc(mrz[1])}</div>
       </section>
@@ -2562,7 +2588,7 @@ VIEWS.passport=(el)=>{for(const cc in PPREG)if(!PPR[cc])ppRLoad(cc).then(j=>{if(
     g.innerHTML=`<label class="ppnml">Your name (kept on this phone only)<input id="ppnmi" maxlength="30" autocomplete="given-name" value="${esc(ppName())}"></label><div class="ppnma"><button class="ppbtn" data-ppnsave>Sign</button>${ppName()?'<button class="ppbtn sec" data-ppnclr>Remove</button>':''}</div>`;
     const i=g.querySelector('#ppnmi');i.focus();const save=v=>{LS.set('ppName',String(v||'').replace(/[<>]/g,'').trim().slice(0,30));render()};
     i.addEventListener('keydown',e=>{if(e.key==='Enter')save(i.value);if(e.key==='Escape')render()});g.querySelector('[data-ppnsave]').addEventListener('click',()=>save(i.value));g.querySelector('[data-ppnclr]')?.addEventListener('click',()=>save(''))});
-  {const B=ppBadges(L,SS);el.querySelectorAll('[data-ppb]').forEach(b=>b.addEventListener('click',()=>{const x=B[+b.dataset.ppb];if(x)toast(`${x.ic} ${x.nm} — ${x.got?'earned! ':''}${x.how}`)}))}
+  {const B=ppBadges(L,SS);el.querySelectorAll('[data-ppb]').forEach(b=>b.addEventListener('click',()=>{const x=B[+b.dataset.ppb];if(x)toast(`${x.ic} ${x.nm} — ${x.sec?'secret endorsement found! ':x.got?'earned! ':''}${x.how}`)}))}
   el.querySelector('[data-ppnext]')?.addEventListener('click',async e=>{const b=e.currentTarget;const have=new Set(L.map(x=>x.cc));const left=COUNTRIES.map(c=>c[0]).filter(c=>!have.has(c));
     if(!left.length)return toast('🌍 You have every stamp! Amazing.');b.disabled=true;
     try{for(let k=0;k<5;k++){const cc=left[Math.floor(Math.random()*left.length)];const list=await stations({countrycode:cc},12).catch(()=>[]);const ok=list.filter(st=>!sanctioned(st));
