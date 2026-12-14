@@ -2356,31 +2356,33 @@ let ppMigDone=0;function ppMig(){if(ppMigDone)return;ppMigDone=1;try{if(LS.get('
    loaded only when needed. Region from the station's 'state' text, then its map position, then (UK) place/station-name hints.
    Stamps share LS ppSt / ppStProg: US keys are 2 letters (TX), UK keys 3 letters (SCT), so they never clash. */
 const PPREG={US:{f:'passport/us-states.json',con:'na',title:'US states',bot:'USA'},GB:{f:'passport/gb-nations.json',con:'eu',title:'UK nations',bot:'UK'}};
-const PPR={},ppRP={};
+const PPR={},ppRP={};let PPRX={},ppRXP=null;/* passport/regions.json: station → nation/state worked out offline (name, place, call sign, web address) */
+function ppRXLoad(){return ppRXP||(ppRXP=fetch('passport/regions.json').then(r=>r.json()).then(j=>{PPRX=j.r||{}}).catch(()=>{ppRXP=null}))}
 const PPGBP={SCT:/\b(scotland|scottish|alba|glasgow|edinburgh|aberdeen(shire)?|dundee|inverness|stirling|perth(shire)?|highlands?|fife|ayrshire|lanarkshire|lothian|borders|argyll|moray|dumfries|galloway|orkney|shetland|hebrides|falkirk|paisley|renfrewshire|angus|clyde|forth|tay)\b/,
   WLS:/\b(wales|welsh|cymru|cymraeg|cardiff|caerdydd|swansea|newport|wrexham|gwynedd|powys|ceredigion|pembrokeshire|carmarthen(shire)?|anglesey|ynys mon|conwy|denbighshire|flintshire|monmouthshire|bridgend|rhondda|caerphilly|merthyr|llanelli|aberystwyth|bangor)\b/,
   NIR:/\b(northern ireland|ulster|belfast|derry|londonderry|foyle|antrim|armagh|fermanagh|tyrone|newry|lisburn|coleraine|ballymena)\b/,
   ENG:/\b(england|english|london|manchester|birmingham|liverpool|merseyside|leeds|sheffield|yorkshire|bristol|newcastle|tyne|kent|essex|surrey|sussex|devon|cornwall|dorset|somerset|hampshire|norfolk|suffolk|cambridge(shire)?|oxford(shire)?|lancashire|cumbria|durham|northumberland|lincolnshire|nottingham(shire)?|leicester(shire)?|derby(shire)?|stafford(shire)?|cheshire|shropshire|worcester(shire)?|gloucester(shire)?|wiltshire|berkshire|buckingham(shire)?|hertford(shire)?|bedford(shire)?|northampton(shire)?|warwick(shire)?|midlands|brighton|southampton|portsmouth|plymouth|coventry|bradford|hull|stoke|reading|milton keynes|isle of wight)\b/};
-function ppRLoad(cc){const R=PPREG[cc];if(!R)return Promise.resolve(null);return ppRP[cc]||(ppRP[cc]=fetch(R.f).then(r=>r.json()).then(j=>{const d=j.s,N={};for(const[k,v]of Object.entries(d)){N[k.toLowerCase()]=k;N[v.n.toLowerCase()]=k}
+function ppRLoad(cc){const R=PPREG[cc];if(!R)return Promise.resolve(null);return ppRP[cc]||(ppRP[cc]=ppRXLoad().then(()=>fetch(R.f)).then(r=>r.json()).then(j=>{const d=j.s,N={};for(const[k,v]of Object.entries(d)){N[k.toLowerCase()]=k;N[v.n.toLowerCase()]=k}
   if(cc==='US')Object.assign(N,{'washington dc':'DC','washington d.c.':'DC','d.c.':'DC','district of columbia':'DC'});if(cc==='GB')Object.assign(N,{cymru:'WLS',ni:'NIR',ulster:'NIR'});
   Object.defineProperty(d,'_n',{value:N});return PPR[cc]=d}).catch(()=>{delete ppRP[cc];return null}))}
 const ppIn=(x,y,r)=>{let c=false;for(let i=0,j=r.length-1;i<r.length;j=i++){const[a,b]=r[i],[d,e]=r[j];if((b>y)!==(e>y)&&x<(d-a)*(y-b)/(e-b)+a)c=!c}return c};
-function ppReg(st){const cc=String(st&&st.cc||'').toUpperCase(),D=PPR[cc];if(!D)return'';const t=String(st.rg||'').trim().toLowerCase().replace(/\s+/g,' ').replace(/,? (usa|us|united states|uk|united kingdom|great britain|gb)$/,'');
+function ppReg(st){const cc=String(st&&st.cc||'').toUpperCase(),D=PPR[cc];if(!D)return'';const x=PPRX[st.u];if(x&&D[x])return x;const t=String(st.rg||'').trim().toLowerCase().replace(/\s+/g,' ').replace(/,? (usa|us|united states|uk|united kingdom|great britain|gb)$/,'');
   if(t&&D._n[t])return D._n[t];if(cc==='US'){const m=t.match(/(?:^|, ?)([a-z]{2})$/);if(m&&D._n[m[1]]&&m[1]!=='in'&&m[1]!=='or')return D._n[m[1]]}
   const la=+st.la,lo=+st.lo;if(st.la!=null&&st.lo!=null&&isFinite(la)&&isFinite(lo)&&(la||lo)){for(const[k,v]of Object.entries(D))if(v.g.some(r=>ppIn(lo,la,r)))return k}
   if(cc==='GB'){for(const k of['SCT','WLS','NIR','ENG'])if(PPGBP[k].test(t))return k;const nm=String(st.n||'').toLowerCase();for(const k of['SCT','WLS','NIR'])if(PPGBP[k].test(nm))return k}return''}
 /* One-time history fill (Daniel 13 Dec): looks up the UK/US stations in the listening log and adds their past time to the right
    state/nation, or to the nationwide/not-sure box. Only time from before each part started counting is added, so nothing counts twice. */
-let ppFillRun=0;async function ppFill(){if(ppFillRun||LS.get('ppFillV',0)>=1||!PPR.US||!PPR.GB)return;ppFillRun=1;try{
-  const CUT={reg:{US:Date.UTC(2026,11,13,23,38),GB:Date.UTC(2026,11,13,23,42)},nat:Date.UTC(2026,11,13,23,48)};
+let ppFillRun=0;async function ppFill(){if(ppFillRun||LS.get('ppFillV',0)>=2||!PPR.US||!PPR.GB)return;ppFillRun=1;try{
+  /* v2 (14 Dec, better place lookup): rebuilds states/nations + nationwide box from the WHOLE log up to now, replacing what was counted before */
+  const now=Date.now(),CUT={reg:{US:now,GB:now},nat:now};
   const es=S.log.filter(e=>PPREG[String(e.cc||'').toUpperCase()]&&e.u&&(e.s||0)>0),ids=[...new Set(es.map(e=>e.u))],map={};
   for(let i=0;i<ids.length;i+=40){const d=await rb('/json/stations/byuuid?uuids='+ids.slice(i,i+40).join(','),0).catch(()=>[]);(Array.isArray(d)?d:[]).forEach(x=>{const m=mk(x);if(m.u)map[m.u]=m})}
   if(ids.length&&!Object.keys(map).length)throw 0;/* directory unreachable: try again next time */
-  const SS=LS.get('ppSt',{}),SR=LS.get('ppStProg',{}),NT=LS.get('ppNat',{});
+  const SS={},SR={},NT={};
   for(const e of[...es].sort((a,b)=>a.t-b.t)){const cc=String(e.cc).toUpperCase(),st=map[e.u];if(!st)continue;const ab=ppReg(st);
     if(ab){const sec=Math.max(0,Math.min(e.s,(CUT.reg[cc]-e.t)/1e3));if(!sec||SS[ab])continue;SR[ab]=(SR[ab]||0)+sec;if(SR[ab]>=PPNEED){SS[ab]={t:e.t+Math.max(0,sec-(SR[ab]-PPNEED))*1e3,n:e.n||'',u:e.u};delete SR[ab]}}
     else{const sec=Math.max(0,Math.min(e.s,(CUT.nat-e.t)/1e3));if(!sec)continue;const z=NT[cc]||(NT[cc]={s:0,u:[]});z.s+=sec;if(!z.u.includes(e.u))z.u.push(e.u)}}
-  LS.set('ppSt',SS);LS.set('ppStProg',SR);LS.set('ppNat',NT);LS.set('ppFillV',1);if(view==='passport')render()}catch{}finally{ppFillRun=0}}
+  LS.set('ppSt',SS);LS.set('ppStProg',SR);LS.set('ppNat',NT);LS.set('ppFillV',2);if(view==='passport')render()}catch{}finally{ppFillRun=0}}
 function ppPillTxt(){try{if(!LS.get('tester',false)||!cur)return'';ppMig();const cc=String(cur.cc||'').toUpperCase();if(!/^[A-Z]{2}$/.test(cc))return'';
   if(LS.get('pass',{})[cc]){if(PPREG[cc]){const D=PPR[cc];if(!D)ppRLoad(cc);const ab=D?ppReg(cur):'';if(ab){if(LS.get('ppSt',{})[ab])return`🛂 ${flag(cc)} ${D[ab].n} · stamped`;
     return`🛂 ${flag(cc)} ${D[ab].n} stamp · ${Math.floor((LS.get('ppStProg',{})[ab]||0)/60)} / ${PPNEED/60} min`}}return`🛂 ${flag(cc)} ${cName(cc)} · stamped`}const m=Math.floor((LS.get('ppProg',{})[cc]||0)/60);return`🛂 ${flag(cc)} ${cName(cc)} stamp · ${m} / ${PPNEED/60} min`}catch{return''}}
