@@ -1,0 +1,16 @@
+name: tmp stream check
+on: push
+permissions: {contents: write}
+jobs:
+  c:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          for u in "https://s48.myradiostream.com:8001/listen.mp3" "https://nl.digitalrm.pt:8266/stream" "https://stream.zeno.fm/z6kdmhgwcmktv" "http://95.154.196.37:34636/;stream.mp3" "https://stream.zeno.fm/zfx0odof2p5tv"; do
+            rm -f t.bin h.txt
+            r=$(curl -s --max-time 8 -o t.bin -A "VLC/3.0.20 LibVLC/3.0.20" -L -D h.txt -w "%{http_code} %{url_effective}" "$u")
+            echo "$u => $r bytes=$(stat -c%s t.bin 2>/dev/null) $(grep -iE '^(content-type|icy-name|icy-genre|icy-url)' h.txt | tr -d '\r' | tr '\n' ' ')" >> out.txt
+          done
+          cat out.txt
+          git config user.name daniturn3; git config user.email daniturn3@users.noreply.github.com
+          git checkout --orphan res; git rm -rfq --cached . ; git add out.txt; git commit -qm res; git push -f origin res:tmp-st-res
