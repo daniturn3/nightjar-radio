@@ -724,7 +724,7 @@ html.ios #sheet{padding-bottom:calc(16px + env(safe-area-inset-bottom))}
   html.dsk body[data-view=home] #view>.hero,html.dsk body[data-view=home] #view>#hsotd{grid-column:1/-1;grid-row:auto;align-self:auto}
 }
 
-.f1c{display:inline-block;width:4px;height:18px;border-radius:2px;flex:none;margin-right:2px}.fxres.f1h{margin:0 0 4px;opacity:.8}.f1wx{margin-top:8px;font-size:12px;line-height:1.45;opacity:.78}
+.f1c{display:inline-block;width:4px;height:18px;border-radius:2px;flex:none;margin-right:2px}.fxres.f1h{margin:0 0 4px;opacity:.8}.f1wx{margin-top:8px;font-size:12px;line-height:1.45;opacity:.78}.f1dl{margin-top:6px;font-size:11.5px;line-height:1.4;opacity:.62}
 /* Accessibility (Settings → Accessibility) */
 
 html.a-hc{--mut:#dcdfea;--dim:#b9bdcc;--line:rgba(234,242,255,.32)}html.a-hc .card,html.a-hc .sec,html.a-hc .sheet,html.a-hc .pill,html.a-hc .chip{border-color:rgba(234,242,255,.35)!important}
@@ -2072,6 +2072,8 @@ async function f1Wx(m){const[k,,a,b]=m,now=Date.now()/1e3;if(now<b+1500)return n
     if(w){f1WxC[k]=w;const ks=Object.keys(f1WxC);if(ks.length>60)delete f1WxC[ks[0]];LS.set('f1wx',f1WxC)}return w}catch{return null}}
 const f1Wl=e=>{const w=e.wx,p=[];if(e.cir)p.push('📍 '+esc(e.cir));if(w){if(w[0]!=null)p.push('🌡️ '+Math.round(w[0])+'°C air');if(w[1]!=null)p.push(Math.round(w[1])+'°C track');p.push(w[2]?'🌧️ Wet':'☀️ Dry');if(w[3]!=null)p.push('💨 '+w[3]+' km/h')}
   return p.length?`<div class="f1wx">${p.join(' · ')}</div>`:''};
+/* Daniel 16 Dec: say F1 results are delayed (OpenF1 free data arrives ~30 min after a session; no live timing) */
+const f1Note=(e,sp)=>sp!=='f1'||e.k!=='solo'||e.pod?'':`<div class="f1dl">⏱ ${e.s==='post'?'Full results usually appear about 30 min after the session ends':'No live timing · results appear about 30 min after the session ends'}</div>`;
 const f1Time=v=>{v=+v;const h=Math.floor(v/3600),m=Math.floor(v%3600/60),s=(v%60).toFixed(3).padStart(6,'0');return(h?h+':'+String(m).padStart(2,'0'):m)+':'+s};
 const f1Gap=r=>r[6]||(r[0]===1?(r[5]===''?'':f1Time(r[5])):typeof r[5]==='number'?'+'+r[5].toFixed(3):String(r[5]||''));
 const espnState=st=>/POSTPONED|CANCELED|CANCELLED|SUSPENDED|DELAYED/.test(st?.name||'')?'off':st?.state||'pre';
@@ -2208,7 +2210,7 @@ function fxCard(e,sp){const [ic,nm]=SPORTS[sp]||['🏅','Sport'],lv=e.s==='in';
   let body,tag='';/* season years add nothing on a today/tomorrow card: "…tour of India 2026/27" → "…tour of India" */const lgN=String(e.lg||nm).replace(/\s*(?:\d{4}\/\d{2,4}|\d{4}-\d{2,4}|(?<![\w-])(?:19|20)\d{2})(?=\s*$|\s*[-–·,)])/g,'').trim()||nm;
   if(e.k==='board')body=(e.rows||[]).slice(0,3).map(r=>`<div class="fxtm"><em>${esc(r[0])}</em>${fxFl(r[3])}<span>${esc(r[1])}</span><b>${esc(r[2]??'')}</b></div>`).join('')||`<div class="fxres">${esc(e.ttl||'')}</div>`;
   else if(e.k==='solo'&&e.pod)body=`<div class="fxres f1h">${esc(e.ttl||'')}</div>`+e.pod.map(r=>`<div class="fxtm"><em>${r[0]}</em><i class="f1c" style="background:#${r[4]||'5a6070'}" title="${esc(r[3])}"></i><span title="${esc(r[3])}">${esc(r[2])}</span><b>${esc(f1Gap(r))}</b></div>`).join('')+f1Wl(e);
-  else if(e.k==='solo')body=`<div class="fxtm"><span class="big">${esc(e.ttl||'')}</span></div>${e.res?`<div class="fxres">${fxFl(e.fl)}${esc(e.res)}${f1Team(e.tm)}</div>`:''}${e.cir||e.wx?f1Wl(e):''}`;
+  else if(e.k==='solo')body=`<div class="fxtm"><span class="big">${esc(e.ttl||'')}</span></div>${e.res?`<div class="fxres">${fxFl(e.fl)}${esc(e.res)}${f1Team(e.tm)}</div>`:''}${e.cir||e.wx?f1Wl(e):''}${f1Note(e,sp)}`;
   else{const sc=e.s==='in'||e.s==='post',hw=e.s==='post'&&+e.hs>+e.as,aw=e.s==='post'&&+e.as>+e.hs;
     const H=fxShort(e.h),A=fxShort(e.a);tag=H.t&&H.t===A.t?H.t:'';
     const row=(n,s,l,c,b,w,lo,c2)=>{const x=fxShort(n);return`<div class="fxtm${lo?' lo':''}">${fxBadge(l,c,b,n,c2,sp)}<span${w?' class="w"':''} title="${esc(n)}">${esc(x.n)}${x.t&&x.t!==tag?` <small class="fxag">${esc(x.t)}</small>`:''}</span>${sc&&s!==''?`<b>${esc(s)}</b>`:''}</div>`};
