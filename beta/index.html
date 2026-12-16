@@ -2055,11 +2055,19 @@ const f1J=async q=>{const r=await fetch(F1O+q);if(r.status===404)return[];if(!r.
 function f1Pack(res,drv){const D={};drv.forEach(d=>D[d.driver_number]=d);const last=v=>Array.isArray(v)?v.filter(x=>x!=null).pop():v;
   return res.filter(x=>x.position>=1&&x.position<=3).sort((a,b)=>a.position-b.position).map(x=>{const d=D[x.driver_number]||{},g=x.position===1?last(x.duration):last(x.gap_to_leader);
     return[x.position,d.name_acronym||'',d.last_name||d.broadcast_name||'#'+x.driver_number,d.team_name||'',/^[0-9a-f]{6}$/i.test(d.team_colour||'')?d.team_colour:'',g==null?'':g,x.dsq?'DSQ':x.dnf?'DNF':x.dns?'DNS':'']})}
-async function f1Sessions(y){if(f1Ses[y])return f1Ses[y];const c=LS.get('f1s'+y,null);if(c&&Date.now()-c.at<216e5)return f1Ses[y]=c.l;
-  const l=await f1Q('y='+y,async()=>(await f1J('sessions?year='+y)).filter(x=>!x.is_cancelled).map(x=>[x.session_key,x.session_name,Date.parse(x.date_start)/1e3|0,Date.parse(x.date_end)/1e3|0]));
-  if(Array.isArray(l))LS.set('f1s'+y,{at:Date.now(),l});return f1Ses[y]=l||[]}
+async function f1Sessions(y){if(f1Ses[y])return f1Ses[y];const c=LS.get('f1s2'+y,null);if(c&&Date.now()-c.at<216e5)return f1Ses[y]=c.l;
+  const l=await f1Q('y='+y,async()=>{const M={};(await f1J('meetings?year='+y).catch(()=>[])).forEach(m=>M[m.meeting_key]=m.meeting_name);return(await f1J('sessions?year='+y)).filter(x=>!x.is_cancelled).map(x=>[x.session_key,x.session_name,Date.parse(x.date_start)/1e3|0,Date.parse(x.date_end)/1e3|0,M[x.meeting_key]||''])});
+  if(Array.isArray(l))LS.set('f1s2'+y,{at:Date.now(),l});return f1Ses[y]=l||[]}
+/* F1 timetable + results from OpenF1 first (Daniel 16 Dec); ESPN fills in the live leader and the winner until OpenF1's results are in,
+   and is the whole fallback when OpenF1 can't be reached. Sessions OpenF1 lists that ESPN doesn't (e.g. testing days) get cards too. */
+async function f1Load(){const esp=fxOther('f1',[0,1]).catch(()=>null);let l=null;try{l=await f1Sessions(new Date().getUTCFullYear())}catch{}
+  const E=await esp;if(!l||!l.length){if(E)return E;throw 0}
+  const now=Date.now(),a=dayRange(0)[0],b=dayRange(1)[1],ev=[];
+  for(const x of l){const t=x[2]*1e3,te=x[3]*1e3;if(te<a||t>=b)continue;const s=now<t?'pre':now<te?'in':'post',m=(E||[]).find(e=>Math.abs(e.t-t)<54e5);
+    ev.push({k:'solo',id:'of'+x[0],ok:x[0],t,lg:x[4]||m?.lg||'Formula 1',ttl:x[1],s:m&&m.s==='in'&&s!=='pre'?'in':s,res:m?.res||'',fl:m?.fl||'',tm:m?.tm||''})}
+  return ev.length?ev:(E||[])}
 async function f1Enrich(o){if(!o||f1Busy)return;const evs=(o.ev||[]).filter(e=>e.k==='solo'&&e.s==='post'&&!e.pod);if(!evs.length)return;f1Busy=1;let ch=0;
-  try{for(const e of evs){const t=e.t/1e3,l=await f1Sessions(new Date(e.t).getUTCFullYear()),m=l.find(x=>Math.abs(x[2]-t)<5400);
+  try{for(const e of evs){const t=e.t/1e3,l=await f1Sessions(new Date(e.t).getUTCFullYear()),m=e.ok?l.find(x=>x[0]===e.ok):l.find(x=>Math.abs(x[2]-t)<5400);
       if(!m||Date.now()/1e3<m[3]+1500)continue;let p=f1Pod[m[0]];
       if(!p){const j=await f1Q('s='+m[0],async()=>{const res=await f1J('session_result?session_key='+m[0]+'&position%3C=3');return{r:res.length?f1Pack(res,await f1J('drivers?session_key='+m[0])):[]}});
         if(j&&Array.isArray(j.r)&&j.r.length){p=j.r;f1Pod[m[0]]=p;const ks=Object.keys(f1Pod);if(ks.length>60)delete f1Pod[ks[0]];LS.set('f1pod',f1Pod)}}
@@ -2096,7 +2104,7 @@ async function fxOther(sp,days){if(sp==='cricket'){const c=await fxCricket();if(
 async function fxLoad(force,sp=fxSport){const key=sp==='soccer'?'fx':'fx_'+sp,k=S.country+'|'+ymd(new Date())+'|n3'/* n3: league slug lk for the country filter (10 Dec) */,c0=LS.get(key,null),c=c0&&c0.k===k?c0:null,live=c&&c.ev.some(e=>e.s==='in'),age=c?Date.now()-c.at:1e12;
   const need=fxDay?[0,1]:[0],have=c?c.days||[0]:[],miss=need.filter(n=>!have.includes(n)),stale=force||age>(live?120e3:600e3);
   if(c&&!stale&&(!miss.length||SOLOP[sp]))return c;if(fxBusy[sp])return fxBusy[sp];const get=stale?need:miss;
-  fxBusy[sp]=(async()=>{let ev,src='ESPN';try{ev=sp==='soccer'?await fxEspn(S.country,get):await fxOther(sp,SOLOP[sp]?[0,1]:get)}catch{try{ev=sp==='soccer'?await fxDb(S.country,get):null;src='TheSportsDB'}catch{ev=null}}
+  fxBusy[sp]=(async()=>{let ev,src='ESPN';try{ev=sp==='soccer'?await fxEspn(S.country,get):sp==='f1'?await f1Load():await fxOther(sp,SOLOP[sp]?[0,1]:get)}catch{try{ev=sp==='soccer'?await fxDb(S.country,get):null;src='TheSportsDB'}catch{ev=null}}
     fxBusy[sp]=null;if(!ev)return c?Object.assign({},c,{stale:1}):null;
     if(c&&!stale&&!SOLOP[sp])ev=ev.concat(c.ev);const seen=new Set();ev=ev.filter(e=>e.t&&!seen.has(e.id)&&seen.add(e.id));
     const o={k,at:stale||!c?Date.now():c.at,days:SOLOP[sp]?[0,1]:stale||!c?get:[...new Set(have.concat(get))],src,ev};LS.set(key,o);return o})();return fxBusy[sp]}
