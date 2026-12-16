@@ -2259,7 +2259,7 @@ async function f1Load(){const esp=fxOther('f1',[0,1]).catch(()=>null);let l=null
   for(const x of l){const t=x[2]*1e3,te=x[3]*1e3;if(te<a||t>=b)continue;const s=now<t?'pre':now<te?'in':'post',m=(E||[]).find(e=>Math.abs(e.t-t)<54e5);
     ev.push({k:'solo',id:'of'+x[0],ok:x[0],cir:x[5]||'',t,lg:x[4]||m?.lg||'Formula 1',ttl:x[1],s:m&&m.s==='in'&&s!=='pre'?'in':s,res:m?.res||'',fl:m?.fl||'',tm:m?.tm||''})}
   return ev.length?ev:(E||[])}
-async function f1Enrich(o){if(!o||f1Busy)return;const evs=(o.ev||[]).filter(e=>e.k==='solo'&&e.s!=='pre'&&e.s!=='off'&&(!e.pod&&e.s==='post'||!e.wx||e.s==='in'));if(!evs.length)return;f1Busy=1;let ch=0;
+async function f1Enrich(o){if(!o||f1Busy)return;const evs=(o.ev||[]).filter(e=>e.k==='solo'&&e.s==='post'&&(!e.pod||!e.wx));if(!evs.length)return;f1Busy=1;let ch=0;
   try{for(const e of evs){const t=e.t/1e3,l=await f1Sessions(new Date(e.t).getUTCFullYear()),m=e.ok?l.find(x=>x[0]===e.ok):l.find(x=>Math.abs(x[2]-t)<5400);
       if(!m)continue;if(m[5]&&!e.cir){e.cir=m[5];ch=1}
       const w=await f1Wx(m);if(w){e.wx=w;ch=1}
@@ -2267,14 +2267,15 @@ async function f1Enrich(o){if(!o||f1Busy)return;const evs=(o.ev||[]).filter(e=>e
       if(!p){const j=await f1Q('s='+m[0],async()=>{const res=await f1J('session_result?session_key='+m[0]+'&position%3C=3');return{r:res.length?f1Pack(res,await f1J('drivers?session_key='+m[0])):[]}});
         if(j&&Array.isArray(j.r)&&j.r.length){p=j.r;f1Pod[m[0]]=p;const ks=Object.keys(f1Pod);if(ks.length>60)delete f1Pod[ks[0]];LS.set('f1pod',f1Pod)}}
       if(p){e.pod=p;ch=1}}}catch{}f1Busy=0;if(ch)fxCarPaint()}
-/* Track + weather (Daniel 16 Dec): OpenF1 weather readings for the session — averages once it's over (kept), the latest reading while it's on. */
+/* Track + weather (Daniel 16 Dec): OpenF1 weather averaged over a FINISHED session only — never live data (Daniel 16 Dec: "none of it should be live";
+   OpenF1's free API is for historical data). Asked for 25 min after the session ends, like the results. */
 const f1WxC=LS.get('f1wx',{});
-function f1WxPack(rows,a,b,now){rows=rows.filter(x=>x&&x.date).map(x=>({...x,t:Date.parse(x.date)/1e3})).sort((p,q)=>p.t-q.t);const live=now<b,inW=rows.filter(x=>x.t>=a&&x.t<=b),use=live?rows.slice(-1):(inW.length?inW:rows.slice(-15));
+function f1WxPack(rows,a,b){rows=rows.filter(x=>x&&x.date).map(x=>({...x,t:Date.parse(x.date)/1e3}));const inW=rows.filter(x=>x.t>=a&&x.t<=b),use=inW.length?inW:rows.slice(-15);
   if(!use.length)return null;const avg=k=>{const v=use.map(x=>+x[k]).filter(n=>isFinite(n));return v.length?v.reduce((p,q)=>p+q,0)/v.length:null},r1=n=>n==null?null:Math.round(n*10)/10,ws=avg('wind_speed'),h=avg('humidity');
   return[r1(avg('air_temperature')),r1(avg('track_temperature')),use.some(x=>+x.rainfall>0)?1:0,ws==null?null:Math.round(ws*3.6),h==null?null:Math.round(h)]}
-async function f1Wx(m){const[k,,a,b]=m,now=Date.now()/1e3;if(now<a)return null;if(f1WxC[k])return f1WxC[k];
-  try{const j=await f1Q('w='+k+'&a='+a+'&b='+b,async()=>({w:f1WxPack(await f1J('weather?session_key='+k),a,b,now)}));const w=j&&Array.isArray(j.w)?j.w:null;
-    if(w&&now>b+600){f1WxC[k]=w;const ks=Object.keys(f1WxC);if(ks.length>60)delete f1WxC[ks[0]];LS.set('f1wx',f1WxC)}return w}catch{return null}}
+async function f1Wx(m){const[k,,a,b]=m,now=Date.now()/1e3;if(now<b+1500)return null;if(f1WxC[k])return f1WxC[k];
+  try{const j=await f1Q('w='+k+'&a='+a+'&b='+b,async()=>({w:f1WxPack(await f1J('weather?session_key='+k),a,b)}));const w=j&&Array.isArray(j.w)?j.w:null;
+    if(w){f1WxC[k]=w;const ks=Object.keys(f1WxC);if(ks.length>60)delete f1WxC[ks[0]];LS.set('f1wx',f1WxC)}return w}catch{return null}}
 const f1Wl=e=>{const w=e.wx,p=[];if(e.cir)p.push('📍 '+esc(e.cir));if(w){if(w[0]!=null)p.push('🌡️ '+Math.round(w[0])+'°C air');if(w[1]!=null)p.push(Math.round(w[1])+'°C track');p.push(w[2]?'🌧️ Wet':'☀️ Dry');if(w[3]!=null)p.push('💨 '+w[3]+' km/h')}
   return p.length?`<div class="f1wx">${p.join(' · ')}</div>`:''};
 const f1Time=v=>{v=+v;const h=Math.floor(v/3600),m=Math.floor(v%3600/60),s=(v%60).toFixed(3).padStart(6,'0');return(h?h+':'+String(m).padStart(2,'0'):m)+':'+s};
