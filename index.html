@@ -2042,14 +2042,17 @@ function f1Pack(res,drv){const D={};drv.forEach(d=>D[d.driver_number]=d);const l
 async function f1Sessions(y){if(f1Ses[y])return f1Ses[y];const c=LS.get('f1s3'+y,null);if(c&&Date.now()-c.at<216e5)return f1Ses[y]=c.l;
   const l=await f1Q('y='+y,async()=>{const M={};(await f1J('meetings?year='+y).catch(()=>[])).forEach(m=>M[m.meeting_key]=m.meeting_name);return(await f1J('sessions?year='+y)).filter(x=>!x.is_cancelled).map(x=>[x.session_key,x.session_name,Date.parse(x.date_start)/1e3|0,Date.parse(x.date_end)/1e3|0,M[x.meeting_key]||'',x.circuit_short_name||''])});
   if(Array.isArray(l))LS.set('f1s3'+y,{at:Date.now(),l});return f1Ses[y]=l||[]}
-/* F1 timetable + results from OpenF1 first (Daniel 16 Dec); ESPN fills in the live leader and the winner until OpenF1's results are in,
-   and is the whole fallback when OpenF1 can't be reached. Sessions OpenF1 lists that ESPN doesn't (e.g. testing days) get cards too. */
+/* F1 timetable + results from OpenF1 first (Daniel 16 Dec). ESPN is ONLY a fallback for finished-session results (its winner line shows
+   while OpenF1 has no podium for that session); never live leaders. If OpenF1 can't be reached at all, ESPN's cards are used, minus live lines. Sessions OpenF1 lists that ESPN doesn't (e.g. testing days) get cards too. */
 async function f1Load(){const esp=fxOther('f1',[0,1]).catch(()=>null);let l=null;try{l=await f1Sessions(new Date().getUTCFullYear())}catch{}
-  const E=await esp;if(!l||!l.length){if(E)return E;throw 0}
+  /* Daniel 16 Dec: ESPN only gives FINISHED-session results, and only when OpenF1 has none — no live leaders at all */
+  const nolive=x=>x.map(e=>e.s==='post'?e:{...e,res:'',fl:'',tm:''});
+  const E=await esp;if(!l||!l.length){if(E)return nolive(E);throw 0}
   const now=Date.now(),a=dayRange(0)[0],b=dayRange(1)[1],ev=[];
   for(const x of l){const t=x[2]*1e3,te=x[3]*1e3;if(te<a||t>=b)continue;const s=now<t?'pre':now<te?'in':'post',m=(E||[]).find(e=>Math.abs(e.t-t)<54e5);
-    ev.push({k:'solo',id:'of'+x[0],ok:x[0],cir:x[5]||'',t,lg:x[4]||m?.lg||'Formula 1',ttl:x[1],s:m&&m.s==='in'&&s!=='pre'?'in':s,res:m?.res||'',fl:m?.fl||'',tm:m?.tm||''})}
-  return ev.length?ev:(E||[])}
+    const er=s==='post'&&m&&m.s==='post'?m:null;
+    ev.push({k:'solo',id:'of'+x[0],ok:x[0],cir:x[5]||'',t,lg:x[4]||m?.lg||'Formula 1',ttl:x[1],s,res:er?.res||'',fl:er?.fl||'',tm:er?.tm||''})}
+  return ev.length?ev:nolive(E||[])}
 async function f1Enrich(o){if(!o||f1Busy)return;const evs=(o.ev||[]).filter(e=>e.k==='solo'&&e.s==='post'&&(!e.pod||!e.wx));if(!evs.length)return;f1Busy=1;let ch=0;
   try{for(const e of evs){const t=e.t/1e3,l=await f1Sessions(new Date(e.t).getUTCFullYear()),m=e.ok?l.find(x=>x[0]===e.ok):l.find(x=>Math.abs(x[2]-t)<5400);
       if(!m)continue;if(m[5]&&!e.cir){e.cir=m[5];ch=1}
