@@ -2707,7 +2707,9 @@ function ppSecret(L){const lg=S.log.filter(e=>e.u&&(e.s||0)>0),dk=e=>{const d=ne
     ['s_down','🦘','Down under','Stamps from both Australia and New Zealand',have.has('AU')&&have.has('NZ')],
     ['s_isle','🏝️','Castaway','Stamps from 4 island nations',ISL.filter(c=>have.has(c)).length>=4],
     ['s_abc','🔤','Alphabet soup','Stations starting with 20 different letters',letters.size>=20],
-    ['s_100','💯','Century','Listened to 100 different stations',new Set(lg.map(e=>e.u)).size>=100]]
+    ['s_100','💯','Century','Listened to 100 different stations',new Set(lg.map(e=>e.u)).size>=100],
+    /* Daniel 16 Dec: the official TruckersFM (the station in Euro Truck Simulator) */
+    ['s_truck','🚚','Keep on truckin’','2 hours of TruckersFM',lg.filter(e=>/truckers\s*\.?\s*fm/i.test(e.n||'')).reduce((a,e)=>a+e.s,0)>=7200]]
     .map(([id,ic,nm,how,got])=>({id,ic,nm,how,got:!!got,sec:1}))}
 const PPBI={
 owl:'<path d="M11 14l3-6 3 4h6l3-4 3 6v12c0 6-4 10-9 10s-9-4-9-10z"/><circle cx="16" cy="18" r="3.4"/><circle cx="24" cy="18" r="3.4"/><path d="M19 22l1 2.5 1-2.5M15 29q5 3 10 0M16 33q4 2 8 0"/>',
@@ -2728,6 +2730,7 @@ c_oc:'<path d="M5 28c4-8 9-12 15-12 5 0 8 3 8 7-3-2-7-2-9 1 4 0 7 2 8 4"/><path 
 xmas:'<path d="M20 6l2 3h-4zM20 9l-7 9h4l-6 8h5l-6 8h20l-6-8h5l-6-8h4z"/><path d="M18 34v3h4v-3"/>',
 ny:'<path d="M20 34V20M20 20l-7-7M20 20l7-7M20 20V9M20 20l-9 2M20 20l9 2"/><circle cx="12" cy="11" r="1.2"/><circle cx="28" cy="11" r="1.2"/><circle cx="20" cy="7" r="1.2"/><circle cx="9" cy="23" r="1.2"/><circle cx="31" cy="23" r="1.2"/>',
 all:'<path d="M13 8h14v8a7 7 0 0 1-14 0z"/><path d="M13 11H8c0 5 3 7 5 7M27 11h5c0 5-3 7-5 7M20 23v5M14 34h12M16 28h8v6h-8z"/>',
+s_truck:'<path d="M5 27V14h17v13M22 18h7l5 5v4h-12"/><path d="M25 18v5h8"/><circle cx="11" cy="29" r="3"/><circle cx="28" cy="29" r="3"/><path d="M14 29h11M5 27h3M31 27h3M8 20h10"/>',
 s_surf:'<rect x="6" y="12" width="28" height="18" rx="3"/><circle cx="14" cy="21" r="5"/><path d="M14 21l3-2.5"/><path d="M23 17h7M23 21h7M23 25h7M12 12l-4-6M28 12l4-6"/>',
 s_tz:'<circle cx="14" cy="18" r="8"/><path d="M14 13v5l3 2"/><circle cx="27" cy="25" r="8"/><path d="M27 20v5l-3 2"/>',
 s_loyal:'<path d="M20 33S7 25 7 16a6.5 6.5 0 0 1 13-2 6.5 6.5 0 0 1 13 2c0 9-13 17-13 17z"/><path d="M13 17a4 4 0 0 1 4-4"/>',
