@@ -663,6 +663,53 @@ html.ios #sheet{padding-bottom:calc(16px + env(safe-area-inset-bottom))}
   #mini{left:max(132px,calc((100vw - 1900px) / 2 + 132px));right:max(44px,calc((100vw - 1900px) / 2 + 44px));max-width:1700px}
 }
 
+/* ---------- Computer layout (Daniel 16 Dec): web browser only (never the Android app), wide landscape screens.
+   Full sidebar with labels, content in one centred column, Home in a grid, Spotify-style player bar with a pop-out mini player. ---------- */
+#dside,.dsrch{display:none}
+@media (min-width:1100px) and (orientation:landscape){
+  html.dsk #dside{display:flex;flex-direction:column;position:fixed;left:0;top:0;bottom:0;width:232px;z-index:31;padding:22px 18px 0;box-sizing:border-box;background:rgba(9,11,22,.84);border-right:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+  html.dsk #dside .brand{margin:2px 6px 0}
+  html.dsk #dside .brand span{white-space:nowrap;font-size:21px}
+  html.dsk #dside .dget{margin:auto 0 18px;padding:14px 16px;border-radius:16px;background:color-mix(in srgb,var(--acc2) 9%,transparent);border:1px solid color-mix(in srgb,var(--acc2) 26%,transparent);color:var(--tx);text-decoration:none;font-size:12.5px;line-height:1.4}
+  html.dsk #dside .dget b{display:block;color:var(--acc2);font-size:14px;margin-bottom:3px}
+  html.dsk body.hasmini #dside .dget{margin-bottom:102px}
+  html.dsk header .brand{display:none}
+  html.dsk #tabs{left:18px;right:auto;top:86px;bottom:auto;transform:none;width:196px;max-width:none;margin:0;flex-direction:column;align-items:stretch;padding:0;gap:3px;background:none;border:0;box-shadow:none;border-radius:0;z-index:32;backdrop-filter:none;-webkit-backdrop-filter:none}
+  html.dsk #tabs button{display:flex;align-items:center;justify-content:flex-start;gap:14px;padding:11px 14px;border-radius:12px;flex:none}
+  html.dsk #tabs button .i{width:21px;height:21px}
+  html.dsk #tabs .tl{font-size:15px;font-weight:500;letter-spacing:0}
+  html.dsk #tabs button:hover:not(.on){background:color-mix(in srgb,var(--tx) 6%,transparent)}
+  html.dsk #app{max-width:none;margin:0 0 0 232px;padding-left:40px;padding-right:40px}
+  html.dsk header{margin:0 -40px;padding:14px 40px}
+  html.dsk .dsrch{display:flex;align-items:center;gap:10px;width:min(380px,32vw);height:44px;padding:0 18px;border-radius:999px;background:color-mix(in srgb,var(--tx) 5%,transparent);border:1px solid var(--line);color:var(--dim);font-size:14px;margin-right:6px}
+  html.dsk .dsrch:hover{border-color:color-mix(in srgb,var(--tx) 22%,transparent)}
+  html.dsk .dsrch .i{width:18px;height:18px}
+  html.dsk #view,html.dsk .foot{max-width:1180px;margin-left:auto;margin-right:auto}
+  html.dsk .hs,html.dsk .chips{margin-right:0;padding-right:0}
+  html.dsk body:not([data-view=home]) #view{max-width:1040px}
+  html.dsk body[data-view=home] #view{columns:auto;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);column-gap:24px;align-items:start}
+  html.dsk body[data-view=home] #view>*{grid-column:1/-1;min-width:0}
+  html.dsk body[data-view=home] #view>.hero{grid-column:1;grid-row:1}
+  html.dsk body[data-view=home] #view>#hsotd{grid-column:2;grid-row:1;align-self:end}
+  html.dsk body[data-view=home] #view:not(:has(>#hsotd))>.hero{grid-column:1/-1}
+  html.dsk .dcols{columns:2;column-gap:24px}
+  html.dsk .dcols>.sec{break-inside:avoid;-webkit-column-break-inside:avoid;display:inline-block;width:100%;vertical-align:top}
+  html.dsk.wk .dcols{columns:auto;display:flex;gap:24px;align-items:flex-start}
+  html.dsk .dcol{flex:1;min-width:0}
+  html.dsk #mini{left:232px;right:0;bottom:0;max-width:none;margin:0;height:84px;box-sizing:border-box;border-radius:0;border-width:1px 0 0;padding:12px 28px;gap:14px;background:rgba(12,14,28,.95);box-shadow:0 -12px 30px -18px #000}
+  html.dsk #mini .lg{width:56px;height:56px}
+  html.dsk #mini .meta{flex:0 1 340px;min-width:0}
+  html.dsk #mini .dmsp{flex:1}
+  html.dsk #mini .dmplay{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#ef6b5b,#5cc48a);color:#10131f}
+  html.dsk #mini .dmplay .i{width:22px;height:22px}
+  html.dsk #mini .dmvol{display:flex;align-items:center;gap:10px;width:190px;color:var(--mut)}
+  html.dsk #mini .dmvol input{flex:1;accent-color:#ef6b5b}
+  html.dsk #mini .ib:hover{background:color-mix(in srgb,var(--tx) 8%,transparent)}
+  html.dsk body.hasmini::after{display:none}
+  html.dsk body.hasmini #app{padding-bottom:120px}
+  html.dsk #toast{bottom:104px;left:232px}
+}
+
 /* Accessibility (Settings → Accessibility) */
 
 html.a-hc{--mut:#dcdfea;--dim:#b9bdcc;--line:rgba(234,242,255,.32)}html.a-hc .card,html.a-hc .sec,html.a-hc .sheet,html.a-hc .pill,html.a-hc .chip{border-color:rgba(234,242,255,.35)!important}
@@ -767,9 +814,10 @@ body.calm .sbk .sbsn,html.a-rm .sbk .sbsn{display:none}body.calm .sbk .sbtw,body
 <body>
 <div class="sky"><div class="aur a1"></div><div class="aur a2"></div><div class="aur a3"></div><div class="aur a4"></div><div class="stars"></div></div>
 <div id="app">
-  <header><div class="brand" id="brand"><img src="icon-192.png" alt=""><span>Nightjar <em>Radio</em></span><small style="display:none"></small></div><div class="sp"></div><button class="ib" data-act="a11y" aria-label="Accessibility" id="a11ybtn"><svg viewBox='0 0 24 24' width='22' height='22' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><circle cx='12' cy='4.5' r='1.6'/><path d='M5 8.5l7 1.5 7-1.5'/><path d='M12 10v5'/><path d='M8.5 21l3.5-6 3.5 6'/></svg></button><button class="ib" data-act="settings" aria-label="Settings" id="setbtn"></button></header>
+  <header><div class="brand" id="brand"><img src="icon-192.png" alt=""><span>Nightjar <em>Radio</em></span><small style="display:none"></small></div><div class="sp"></div><button class="dsrch" data-gotab="search" aria-label="Search stations"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Search stations, genres or places…</button><button class="ib" data-act="a11y" aria-label="Accessibility" id="a11ybtn"><svg viewBox='0 0 24 24' width='22' height='22' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><circle cx='12' cy='4.5' r='1.6'/><path d='M5 8.5l7 1.5 7-1.5'/><path d='M12 10v5'/><path d='M8.5 21l3.5-6 3.5 6'/></svg></button><button class="ib" data-act="settings" aria-label="Settings" id="setbtn"></button></header>
   <main id="view"></main>
 <footer class="foot"><img src="icon-192.png" alt=""><b>Nightjar <em>Radio</em></b><span>live radio after dark</span><br><a class="bmc" href="https://buymeacoffee.com/Daniturn3" target="_blank" rel="noopener">☕ Buy me a coffee</a><br><button class="footbug" data-act="bug">🐞 Report a problem</button><br><a class="footmail" href="mailto:contact@churr.co.uk" data-mail>✉ contact@churr.co.uk</a></footer></div>
+<div id="dside"><div class="brand" data-gotab="home"><img src="icon-192.png" alt=""><span>Nightjar <em>Radio</em></span></div><a class="dget" href="get/"><b>Get the Android app</b>Wake-up alarm, widgets and Android Auto</a></div>
 <div id="mini" hidden></div>
 <nav id="tabs"></nav>
 <section id="np" aria-label="Now playing" inert></section>
@@ -805,7 +853,10 @@ function detectCountry(){const TZ={'Europe/London':'GB','Europe/Belfast':'GB','E
 const S={bday:LS.get('bday',''),theme:LS.get('theme','auto'),sfx:LS.get('sfx',true),skin:LS.get('skin','modern'),svol:LS.get('svol',{}),bedMin:LS.get('bedMin',30),presets:LS.get('presets',[null,null,null,null,null,null]),favs:LS.get('favs',[]),recent:LS.get('recent',[]),log:LS.get('log',[]),country:(c=>typeof c==='string'&&/^[A-Z]{2}$/.test(c)?c:null)(LS.get('country',null))||detectCountry(),/* only a 2-letter code (13 Dec: a sync link could otherwise inject HTML) */
   vol:LS.get('vol',.9),last:LS.get('last',null),ldim:LS.get('ldim','auto'),playful:LS.get('playful','auto'),nightlight:LS.get('nightlight',false),staticfx:LS.get('staticfx',true),lastBackup:LS.get('lastBackup',0)};
 S.geo=LS.get('geo',null);S.gper=LS.get('gper','night');
-const NAT=window.NJR||null;let natList=[],natLoaded=false,natErr='',song='';
+const NAT=window.NJR||null;
+/* Computer layout (Daniel 16 Dec): browser only, wide landscape screen */
+const DSKQ=matchMedia('(min-width:1100px) and (orientation:landscape)'),DSK=()=>!NAT&&DSKQ.matches;
+document.documentElement.classList.toggle('dsk',DSK());let natList=[],natLoaded=false,natErr='',song='';
 const slim=x=>({u:x.u,n:x.n,url:x.url,fav:x.fav,cc:x.cc,c:x.c,tags:x.tags,hls:x.hls});
 const natSync=k=>{if(!NAT)return;try{const a=k==='presets'?S.presets.filter(Boolean):S[k];NAT.sync(k,JSON.stringify((a||[]).slice(0,40).map(slim)))}catch{}};
 const save=(...k)=>k.forEach(x=>{LS.set(x,S[x]);if(['presets','favs','recent'].includes(x))natSync(x);if((x==='presets'||x==='favs')&&view==='library'){const l=document.querySelector('.lstats');if(l)try{l.outerHTML=libStats()}catch{}}});
@@ -1098,7 +1149,7 @@ window.njrCast=e=>{const was=cast.on,wasPlay=cast.s==='playing';cast={on:!!e.on,
   if(cast.on){const wp=playing;playing=cast.s==='playing';buffering=cast.s==='buffering';if(playing&&!wp)logStart();if(!playing&&wp)logEnd()}
   if(!buffering)staticOff();setState();if(npOpen)renderNP()};
 const stVol=st=>st&&S.svol[st.u]!=null?S.svol[st.u]:S.vol;
-function applyVol(v){au.volume=v;if(NAT)NAT.setVolume(v);const r=$('#volr');if(r)r.value=v}
+function applyVol(v){au.volume=v;if(NAT)NAT.setVolume(v);const r=$('#volr');if(r)r.value=v;const q=$('#dmvol');if(q)q.value=v}
 function toggle(){if(!cur)return;if(NAT&&cast.on){NAT.castToggle();return}wantPlay=!(playing||buffering);if(NAT){if(playing||buffering){NAT.pause()}else if(natLoaded){buffering=true;setState();NAT.resume()}else play(cur);return}if(playing){au.pause()}else if(au.src&&au.src===auHref(cur.url)&&au.readyState>1){au.play().catch(()=>play(cur))}else play(cur)}
 function step(d){if(!cur)return;let L=list.length?list:S.presets.filter(Boolean);if(!L.length)L=S.recent;let i=L.findIndex(x=>x.u===cur.u);i=(i+d+L.length)%L.length;if(L[i].u===cur.u&&deadU===cur.u){skipDir=0;return}skipDir=d;play(L[i],{step:1});if(window.knobTurn)knobTurn(d)}
 window.njrNative=e=>{if(cast.on)return;const was=playing;if(e.n>0)natLoaded=true;
@@ -1279,7 +1330,15 @@ $('#tabs').innerHTML=TABS.map(([t,i])=>`<button data-tab="${t}" aria-label="${({
 let tabHist=false;
 function go(v,pop){const was=view;view=v;$$('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===v));window.scrollTo(0,0);render();
   if(pop)return;try{if(v!=='home'&&was==='home'&&!tabHist){history.pushState({tab:1},'');tabHist=true}else if(v==='home'&&tabHist){tabHist=false;skipPop++;history.back()}}catch{}}
-function render(){document.body.dataset.view=view;const tok=++renderTok;VIEWS[view]($('#view'),tok)}
+function render(){document.body.dataset.view=view;const tok=++renderTok;VIEWS[view]($('#view'),tok);if(view==='home')dskHome()}
+/* Computer layout: Home's sections after the mood chips go into two columns, each added to the shorter one */
+function dskHome(){if(!DSK())return;const v=$('#view'),ch=v.querySelector(':scope>.chips');if(!ch||v.querySelector(':scope>.dcols'))return;
+  const S2=[];let e=ch.nextElementSibling;while(e){if(e.matches('section.sec')&&!e.querySelector('.presets'))S2.push(e);e=e.nextElementSibling}if(S2.length<2)return;
+  const w=document.createElement('div');w.className='dcols';v.insertBefore(w,S2[0]);
+  /* Chrome/Firefox: CSS columns rebalance as sections fill in. Safari mis-paints the globe inside columns (4 Dec), so there: two boxes, each section to the shorter one. */
+  if(!document.documentElement.classList.contains('wk'))return w.append(...S2);
+  w.innerHTML='<div class="dcol"></div><div class="dcol"></div>';const c=[...w.children],h=[0,0];for(const x of S2){const k=h[0]<=h[1]?0:1;h[k]+=x.offsetHeight+24;c[k].append(x)}}
+DSKQ.addEventListener('change',()=>{document.documentElement.classList.toggle('dsk',DSK());render();renderMini()});
 const sec=(t,body,sub='',n='')=>`<section class="sec"><div class="sh"><h2>${n?`<i>${n}</i>`:''}${t}</h2>${sub?`<p>${sub}</p>`:''}</div>${body}</section>`;
 const skRows=n=>Array.from({length:n},()=>'<div class="sk" style="height:60px;margin:8px 0"></div>').join('');
 const skCards=()=>`<div class="hs">${Array.from({length:4},()=>'<div class="sk" style="flex:none;width:132px;height:172px"></div>').join('')}</div>`;
@@ -2176,7 +2235,36 @@ let miniHidden=LS.get('miniHidden',false);
 setInterval(()=>{if(sleepAt&&!document.hidden)renderMini()},30e3);
 const liveTxt=()=>reconn?'Reconnecting':buffering?'Tuning':cur&&deadU===cur.u?'Not answering':playing?'Live':'Paused';
 function renderMini(){const m=$('#mini');if(!cur||(miniHidden&&!playing&&!buffering)){m.hidden=true;document.body.classList.remove('hasmini');return}miniHidden=false;m.hidden=false;document.body.classList.add('hasmini');
-  m.innerHTML=`${lgo(cur)}<div class="meta"><b>${esc(cur.n)}</b><span><i class="live${deadU===cur.u&&!playing&&!buffering?' dead':''}">${liveTxt()}</i>${`<em class="ms">${cast.on?'📺 '+esc(cast.dev||'Casting'):song?'♪ '+esc(song):flag(cur.cc)+' '+esc(cur.tags[0]||cur.c||'')}</em>`}</span></div>${sleepAt>Date.now()?`<button class="msl" data-act="sleep" aria-label="Sleep timer: ${Math.ceil((sleepAt-Date.now())/6e4)} minutes left. Tap to change or turn off">💤 ${Math.ceil((sleepAt-Date.now())/6e4)}m</button>`:''}<button class="ib" data-act="favcur" aria-label="Favourite">${isFav(cur)?icf('star'):ic('star')}</button><button class="ib" data-act="toggle" aria-label="Play or pause">${playing||buffering?ic('pause'):ic('play')}</button>`}
+  if(DSK()){dskMini(m);pipRender();return}
+  m.innerHTML=`${lgo(cur)}<div class="meta"><b>${esc(cur.n)}</b><span><i class="live${deadU===cur.u&&!playing&&!buffering?' dead':''}">${liveTxt()}</i>${`<em class="ms">${cast.on?'📺 '+esc(cast.dev||'Casting'):song?'♪ '+esc(song):flag(cur.cc)+' '+esc(cur.tags[0]||cur.c||'')}</em>`}</span></div>${sleepAt>Date.now()?`<button class="msl" data-act="sleep" aria-label="Sleep timer: ${Math.ceil((sleepAt-Date.now())/6e4)} minutes left. Tap to change or turn off">💤 ${Math.ceil((sleepAt-Date.now())/6e4)}m</button>`:''}<button class="ib" data-act="favcur" aria-label="Favourite">${isFav(cur)?icf('star'):ic('star')}</button><button class="ib" data-act="toggle" aria-label="Play or pause">${playing||buffering?ic('pause'):ic('play')}</button>`;pipRender()}
+/* Computer player bar (Daniel 16 Dec, browser only): station, song, favourite, previous / play / next, volume, pop-out */
+function dskMini(m){const vs=stVol(cur);
+  m.innerHTML=`${lgo(cur)}<div class="meta"><b>${esc(cur.n)}</b><span><i class="live${deadU===cur.u&&!playing&&!buffering?' dead':''}">${liveTxt()}</i><em class="ms">${song?'♪ '+esc(song):flag(cur.cc)+' '+esc(cur.tags[0]||cur.c||'')}</em></span></div><button class="ib" data-act="favcur" aria-label="Favourite">${isFav(cur)?icf('star'):ic('star')}</button><span class="dmsp"></span><button class="ib" data-act="prev" aria-label="Previous station">${ic('prev')}</button><button class="ib dmplay" data-act="toggle" aria-label="Play or pause">${playing||buffering?icf('pause'):icf('play')}</button><button class="ib" data-act="next" aria-label="Next station">${ic('next')}</button><span class="dmsp"></span>${sleepAt>Date.now()?`<button class="msl" data-act="sleep" aria-label="Sleep timer">💤 ${Math.ceil((sleepAt-Date.now())/6e4)}m</button>`:''}<label class="dmvol">${ic('vol')}<input type="range" min="0" max="1" step="0.01" value="${vs}" id="dmvol" aria-label="Volume"></label>${'documentPictureInPicture' in window?`<button class="ib" data-act="popout" aria-label="Pop out a mini player" title="Pop out a mini player"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><rect x="12" y="11" width="7" height="6" rx="1" fill="currentColor" stroke="none"/></svg></button>`:''}`;
+  const r=$('#dmvol');['click','pointerdown','touchstart'].forEach(t=>r.addEventListener(t,e=>e.stopPropagation()));r.closest('label').addEventListener('click',e=>e.stopPropagation());
+  r.oninput=e=>{const v=+e.target.value;applyVol(v);S.vol=v;save('vol');if(cur){S.svol[cur.u]=v;LS.set('svol',S.svol)}}}
+/* Pop-out mini player: a small always-on-top window (Chrome/Edge Document Picture-in-Picture). Sound keeps playing in the main page. */
+let pipW=null;
+async function pipOpen(){if(!('documentPictureInPicture' in window))return toast('Your browser can’t pop out a player — try Chrome or Edge');
+  if(pipW){try{pipW.focus()}catch{}return}
+  try{pipW=await documentPictureInPicture.requestWindow({width:380,height:200})}catch{pipW=null;return toast('Couldn’t open the mini player')}
+  const d=pipW.document;d.title='Nightjar Radio';
+  const l=d.createElement('link');l.rel='stylesheet';l.href=new URL('fonts/fonts.css',document.baseURI).href;d.head.append(l);
+  const st=d.createElement('style');st.textContent=`*{box-sizing:border-box;margin:0}body{font-family:'Space Grotesk',system-ui,sans-serif;color:#f3ead8;background:radial-gradient(280px 170px at 0 0,rgba(226,87,75,.35),transparent 70%),radial-gradient(280px 170px at 100% 100%,rgba(92,196,138,.2),transparent 70%),#0c1122;height:100vh;overflow:hidden;user-select:none}
+.w{display:flex;flex-direction:column;justify-content:space-between;height:100vh;padding:16px}.top{display:flex;gap:14px;align-items:center;min-width:0}
+.t{width:72px;height:72px;border-radius:16px;flex:none;display:grid;place-items:center;font:italic 600 28px Fraunces,serif;color:#fff;overflow:hidden;position:relative}.t img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.k{font:500 10px 'JetBrains Mono',monospace;letter-spacing:2px;text-transform:uppercase;color:#9aa0b8}.k i{font-style:normal;color:#5cc48a}.k i.off{color:#e2574b}
+.n{font:italic 600 19px/1.15 Fraunces,serif;margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.s{font-size:12.5px;color:#b6b2c4;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c{display:flex;align-items:center;justify-content:center;gap:12px}button{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.14);background:none;color:#ddd6c8;display:grid;place-items:center;cursor:pointer;padding:0}button:hover{background:rgba(255,255,255,.08)}
+button.p{width:48px;height:48px;border:0;background:linear-gradient(135deg,#ef6b5b,#5cc48a);color:#10131f}button.f.on{color:#f0b24a}.sp{flex:1}svg{width:20px;height:20px}`;d.head.append(st);
+  d.body.innerHTML='<div class="w" id="pw"></div>';
+  d.body.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;
+    if(a==='t')toggle();else if(a==='n')step(1);else if(a==='b')step(-1);else if(a==='f'&&cur)toggleFav(cur,b);else if(a==='o'){window.focus();openNP()}});
+  pipW.addEventListener('pagehide',()=>{pipW=null});pipRender()}
+function pipRender(){if(!pipW)return;const w=pipW.document.getElementById('pw');if(!w)return;
+  if(!cur){w.innerHTML='<div class="top"><div class="n">Nothing playing</div></div>';return}
+  const h=hueOf(cur.n),on=playing||buffering;
+  w.innerHTML=`<div class="top"><div class="t" style="background:linear-gradient(135deg,hsl(${h} 62% 52%),hsl(${(h+40)%360} 58% 38%))">${initials(cur.n)}${cur.fav?`<img src="${esc(cur.fav)}" alt="" onerror="this.remove()">`:''}</div><div style="min-width:0"><div class="k"><i class="${deadU===cur.u&&!on?'off':''}">●</i> ${esc(liveTxt())} · ${flag(cur.cc)}</div><div class="n">${esc(cur.n)}</div><div class="s">${song?'♪ '+esc(song):esc(cur.tags.slice(0,2).join(' · ')||cur.c||'')}</div></div></div><div class="c"><button class="f${isFav(cur)?' on':''}" data-a="f" title="Favourite">${isFav(cur)?icf('star'):ic('star')}</button><span class="sp"></span><button data-a="b" title="Previous station">${ic('prev')}</button><button class="p" data-a="t" title="Play or pause">${on?icf('pause'):icf('play')}</button><button data-a="n" title="Next station">${ic('next')}</button><span class="sp"></span><button data-a="o" title="Open the full player"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-8 8M10 6H5a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5"/></svg></button></div>`}
+
 let npOpen=false;
 const EQ=Array.from({length:22},(_,k)=>`<i style="--d:${(.5+((k*37)%9)/10).toFixed(2)}s;--dl:-${((k*53)%10)/10}s;--h:${(.45+((k*29)%11)/20).toFixed(2)}"></i>`).join('');
 const hueOf=n=>{let h=0;for(const c of n||'')h=(h*31+c.charCodeAt(0))%360;return h};
@@ -2702,7 +2790,7 @@ document.addEventListener('click',e=>{const t=e.target;
   const gp=t.closest('[data-gper]');if(gp){S.gper=gp.dataset.gper;save('gper');$$('[data-gper]').forEach(b=>b.classList.toggle('on',b===gp));return}
   const dt=t.closest('[data-dtag]');if(dt){dialTag=dt.dataset.dtag;LS.set('dialTag',dialTag);return render()}
   const a=t.closest('[data-act]');if(a){const k=a.dataset.act;e.stopPropagation();
-    ({toggle,prev:()=>step(-1),next:()=>step(1),closenp:()=>closeNP(),car:carEnter,carx:()=>carExit(),night:()=>{nlEnter();fsOn()},
+    ({toggle,prev:()=>step(-1),next:()=>step(1),popout:()=>pipOpen(),closenp:()=>closeNP(),car:carEnter,carx:()=>carExit(),night:()=>{nlEnter();fsOn()},
       favcur:()=>cur&&toggleFav(cur,a),topreset:()=>cur&&presetPicker(cur),settings,a11y:()=>a11ySheet(),bed:bedtime,bug:()=>fbSheet(),wrap:()=>wrapPlay(),globe:globeSpin,near:askNear,spin:()=>window.dialSpin&&window.dialSpin(),eq:()=>eqSheet(),songs:()=>songsSheet(),cast:()=>NAT&&NAT.castPick&&NAT.castPick(),
       share:async()=>{const u=cur.home||ROOT;if(NAT)return NAT.share(cur.n,`I’m listening to ${cur.n} on Nightjar Radio ${u}`);if(navigator.share){toast('Opening share…',1500);try{await navigator.share({title:cur.n,text:`I’m listening to ${cur.n} on Nightjar Radio`,url:u});return}catch(e){if(e&&e.name==='AbortError')return}}try{await navigator.clipboard.writeText(u);toast('🔗 Link copied — paste it anywhere')}catch{toast('Couldn’t share — copy this: '+u,7000)}},
       sleep:()=>sheet(`<h3>Sleep timer</h3><p class="dim" style="font-size:13px;margin:-6px 0 8px">Fades the radio out and stops it. Want a calm station and the night-light clock too? Try 🌙 Bedtime instead.</p>${[15,30,45,60,90].map(m=>`<button class="mi" data-sl="${m}">${ic('timer')}${m} minutes</button>`).join('')}${sleepAt?`<button class="mi" data-sl="0">${ic('x')}Turn off</button>`:''}`)})[k]?.();return}
