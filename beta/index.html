@@ -1019,7 +1019,7 @@ let RM_U=new Set(LS.get('rmU',[])),RM_H=new Set(LS.get('rmH',[]));fetch('removed
 const noSanc=d=>Array.isArray(d)?d.filter(x=>!(x&&x.stationuuid&&sanctioned(x))):d;
 /* Website only: browsers block http streams on an https page, so stream hosts known to also serve https (BBC, Global, Triton, Zeno…) are
    upgraded instead of hidden. Only plain addresses (no port) — Icecast ports rarely speak https. */
-const WEB_HTTPS=/(^|\.)(akamaized\.net|musicradio\.com|streamtheworld\.com|zeno\.fm|zenolive\.com|laut\.fm|somafm\.com|radioparadise\.com|sharp-stream\.com|radio\.co|radioca\.st|aiir\.com|securenetsystems\.net|radioking\.com|hellorayo\.co\.uk|bbci\.co\.uk|bbc\.co\.uk)$/i;
+const WEB_HTTPS=/(^|\.)(akamaized\.net|musicradio\.com|streamtheworld\.com|zeno\.fm|zenolive\.com|laut\.fm|somafm\.com|radioparadise\.com|sharp-stream\.com|radio\.co|radioca\.st|aiir\.com|securenetsystems\.net|radioking\.com|hellorayo\.co\.uk|truckers\.fm|bbci\.co\.uk|bbc\.co\.uk)$/i;
 function webFail(st){return st&&location.protocol==='https:'&&/^http:/i.test(webUrl(st.url)||'')?'Your browser blocks '+st.n+'’s insecure stream — try it in the app':'That station isn’t answering — try another'}
 function webUrl(u){if(NAT||!/^http:\/\//i.test(u||''))return u;try{const x=new URL(u);if(!x.port&&WEB_HTTPS.test(x.hostname)){x.protocol='https:';return x.href}}catch{}return u}
 function webUp(d){if(!NAT&&Array.isArray(d))d.forEach(x=>{if(x&&typeof x==='object'){if(x.url_resolved)x.url_resolved=webUrl(x.url_resolved);if(x.url)x.url=webUrl(x.url)}});return d}
