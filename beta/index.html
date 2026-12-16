@@ -739,6 +739,7 @@ html.ios #sheet{padding-bottom:calc(16px + env(safe-area-inset-bottom))}
   html.dsk body[data-view=home] #view>.hero,html.dsk body[data-view=home] #view>#hsotd{grid-column:1/-1;grid-row:auto;align-self:auto}
 }
 
+.f1c{display:inline-block;width:4px;height:18px;border-radius:2px;flex:none;margin-right:2px}.fxres.f1h{margin:0 0 4px;opacity:.8}
 /* Accessibility (Settings → Accessibility) */
 
 html.a-hc{--mut:#dcdfea;--dim:#b9bdcc;--line:rgba(234,242,255,.32)}html.a-hc .card,html.a-hc .sec,html.a-hc .sheet,html.a-hc .pill,html.a-hc .chip{border-color:rgba(234,242,255,.35)!important}
@@ -2045,6 +2046,26 @@ async function fxCricket(){const home=ckHome();try{const ctl=new AbortController
 let fxBusy={},fxDay=0,fxSport=LS.get('fxSport','');
 async function espnGet(path,d){try{const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),9000);const r=await fetch(`https://site.api.espn.com/apis/site/v2/sports/${path}/scoreboard${d?'?dates='+d:''}`,{signal:ctl.signal});clearTimeout(tm);
   if(r.status===400)return{events:[]};return r.ok?await r.json():null}catch{return null}}
+/* F1 podiums from OpenF1 (openf1.org — Bruno at OpenF1 gave permission 16 Dec 2026; credited on credits/). ESPN still gives the
+   timetable and the live state; once a session has finished (results come ~30 min later) its top 3 come from OpenF1 through our
+   scores server (which caches them), or straight from OpenF1 if our server can't be reached. Free limit 3/s, 30/min per address. */
+const F1O='https://api.openf1.org/v1/',f1Ses={},f1Pod=LS.get('f1pod',{});let f1Busy=0;
+let f1Off=0;async function f1Q(q,direct){try{if(Date.now()>f1Off){const r=await fetch('https://scores.churr.co.uk/f1?'+q);if(r.ok)return await r.json();f1Off=Date.now()+6e5}}catch{f1Off=Date.now()+6e5}return direct()}
+const f1J=async q=>{const r=await fetch(F1O+q);if(r.status===404)return[];if(!r.ok)throw 0;const j=await r.json();return Array.isArray(j)?j:[]};
+function f1Pack(res,drv){const D={};drv.forEach(d=>D[d.driver_number]=d);const last=v=>Array.isArray(v)?v.filter(x=>x!=null).pop():v;
+  return res.filter(x=>x.position>=1&&x.position<=3).sort((a,b)=>a.position-b.position).map(x=>{const d=D[x.driver_number]||{},g=x.position===1?last(x.duration):last(x.gap_to_leader);
+    return[x.position,d.name_acronym||'',d.last_name||d.broadcast_name||'#'+x.driver_number,d.team_name||'',/^[0-9a-f]{6}$/i.test(d.team_colour||'')?d.team_colour:'',g==null?'':g,x.dsq?'DSQ':x.dnf?'DNF':x.dns?'DNS':'']})}
+async function f1Sessions(y){if(f1Ses[y])return f1Ses[y];const c=LS.get('f1s'+y,null);if(c&&Date.now()-c.at<216e5)return f1Ses[y]=c.l;
+  const l=await f1Q('y='+y,async()=>(await f1J('sessions?year='+y)).filter(x=>!x.is_cancelled).map(x=>[x.session_key,x.session_name,Date.parse(x.date_start)/1e3|0,Date.parse(x.date_end)/1e3|0]));
+  if(Array.isArray(l))LS.set('f1s'+y,{at:Date.now(),l});return f1Ses[y]=l||[]}
+async function f1Enrich(o){if(!o||f1Busy)return;const evs=(o.ev||[]).filter(e=>e.k==='solo'&&e.s==='post'&&!e.pod);if(!evs.length)return;f1Busy=1;let ch=0;
+  try{for(const e of evs){const t=e.t/1e3,l=await f1Sessions(new Date(e.t).getUTCFullYear()),m=l.find(x=>Math.abs(x[2]-t)<5400);
+      if(!m||Date.now()/1e3<m[3]+1500)continue;let p=f1Pod[m[0]];
+      if(!p){const j=await f1Q('s='+m[0],async()=>{const res=await f1J('session_result?session_key='+m[0]+'&position%3C=3');return{r:res.length?f1Pack(res,await f1J('drivers?session_key='+m[0])):[]}});
+        if(j&&Array.isArray(j.r)&&j.r.length){p=j.r;f1Pod[m[0]]=p;const ks=Object.keys(f1Pod);if(ks.length>60)delete f1Pod[ks[0]];LS.set('f1pod',f1Pod)}}
+      if(p){e.pod=p;ch=1}}}catch{}f1Busy=0;if(ch)fxCarPaint()}
+const f1Time=v=>{v=+v;const h=Math.floor(v/3600),m=Math.floor(v%3600/60),s=(v%60).toFixed(3).padStart(6,'0');return(h?h+':'+String(m).padStart(2,'0'):m)+':'+s};
+const f1Gap=r=>r[6]||(r[0]===1?(r[5]===''?'':f1Time(r[5])):typeof r[5]==='number'?'+'+r[5].toFixed(3):String(r[5]||''));
 const espnState=st=>/POSTPONED|CANCELED|CANCELLED|SUSPENDED|DELAYED/.test(st?.name||'')?'off':st?.state||'pre';
 /* Team name: the short one only when it's the start of the full name (West Ham ⊂ West Ham United); nicknames like Boro, Spurs, Wolves, Man City use the full name (Daniel 8 Dec) */
 function fxNm(t){if(!t)return'';const sh=t.shortDisplayName||'',fu=t.displayName||t.name||'',k=x=>x.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]/g,'');return sh&&fu&&!k(fu).startsWith(k(sh))?fu:(sh||fu)}
@@ -2178,6 +2199,7 @@ function fxCard(e,sp){const [ic,nm]=SPORTS[sp]||['🏅','Sport'],lv=e.s==='in';
   const pill=lv?`<span class="fxpl lv"><i></i>${esc(e.clk||'Live')}</span>`:e.s==='post'?`<span class="fxpl">${sp==='soccer'||sp==='rugby'?'FT':sp==='cricket'?'Result':'Final'}</span>`:e.s==='off'?`<span class="fxpl">${sp==='cricket'?'Off':'Postponed'}</span>`:`<span class="fxpl">${fxTm(e.t)}</span>`;
   let body,tag='';/* season years add nothing on a today/tomorrow card: "…tour of India 2026/27" → "…tour of India" */const lgN=String(e.lg||nm).replace(/\s*(?:\d{4}\/\d{2,4}|\d{4}-\d{2,4}|(?<![\w-])(?:19|20)\d{2})(?=\s*$|\s*[-–·,)])/g,'').trim()||nm;
   if(e.k==='board')body=(e.rows||[]).slice(0,3).map(r=>`<div class="fxtm"><em>${esc(r[0])}</em>${fxFl(r[3])}<span>${esc(r[1])}</span><b>${esc(r[2]??'')}</b></div>`).join('')||`<div class="fxres">${esc(e.ttl||'')}</div>`;
+  else if(e.k==='solo'&&e.pod)body=`<div class="fxres f1h">${esc(e.ttl||'')}</div>`+e.pod.map(r=>`<div class="fxtm"><em>${r[0]}</em><i class="f1c" style="background:#${r[4]||'5a6070'}" title="${esc(r[3])}"></i><span title="${esc(r[3])}">${esc(r[2])}</span><b>${esc(f1Gap(r))}</b></div>`).join('');
   else if(e.k==='solo')body=`<div class="fxtm"><span class="big">${esc(e.ttl||'')}</span></div>${e.res?`<div class="fxres">${fxFl(e.fl)}${esc(e.res)}${f1Team(e.tm)}</div>`:''}`;
   else{const sc=e.s==='in'||e.s==='post',hw=e.s==='post'&&+e.hs>+e.as,aw=e.s==='post'&&+e.as>+e.hs;
     const H=fxShort(e.h),A=fxShort(e.a);tag=H.t&&H.t===A.t?H.t:'';
@@ -2197,7 +2219,7 @@ function fxCarPaint(){const b=$('#fxbody');if(!b)return;const ord=spOrder(),rank
   $('#fxsub').textContent=none?`Nothing from ${fxHomeLbl().replace(/^\S+ /,'')} ${fxDay?'tomorrow':'today'}, so here’s everything · ${all.length}${fxDay?'':` · ${pre} to come`}`:all.length?`${all.length} ${fxDay?'tomorrow':'today'}${pre&&!fxDay?` · ${pre} to come`:''}${done&&!fxDay?` · ${done} finished`:''}`:got<ord.length?'Checking the scores…':'';
   $('#fxupd').textContent=at?`Your local times · updated ${new Date(at).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}`:''}
 function fxCarWire(tok){const d=$('#fx');if(!d)return;
-  const go=()=>{spOrder().forEach(sp=>fxLoad(false,sp).catch(()=>null).then(o=>{if(tok!==renderTok)return;fxCar[sp]=o;fxCarPaint()}))};
+  const go=()=>{spOrder().forEach(sp=>fxLoad(false,sp).catch(()=>null).then(o=>{if(tok!==renderTok)return;fxCar[sp]=o;fxCarPaint();if(sp==='f1')f1Enrich(o)}))};
   d.querySelectorAll('[data-fxd]').forEach(b=>b.onclick=()=>{fxDay=+b.dataset.fxd;d.querySelectorAll('[data-fxd]').forEach(x=>x.classList.toggle('on',x===b));
     d.querySelector('h2').textContent=fxDay?'Tomorrow’s matches':'Today’s scores';fxCar={};fxCarPaint();go()});
   d.querySelectorAll('[data-fxw]').forEach(b=>b.onclick=()=>{fxMine=b.dataset.fxw==='1';LS.set('fxMine',fxMine?1:0);d.querySelectorAll('[data-fxw]').forEach(x=>x.classList.toggle('on',x===b));fxCarPaint();$('#fxbody').scrollLeft=0});
