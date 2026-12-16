@@ -687,7 +687,7 @@ html.ios #sheet{padding-bottom:calc(16px + env(safe-area-inset-bottom))}
 /* ---------- Computer layout (Daniel 16 Dec): web browser only (never the Android app), wide landscape screens.
    Full sidebar with labels, content in one centred column, Home in a grid, Spotify-style player bar with a pop-out mini player. ---------- */
 #dside,.dsrch{display:none}
-@media (min-width:1100px) and (orientation:landscape){
+@media (min-width:1000px){
   html.dsk #dside{display:flex;flex-direction:column;position:fixed;left:0;top:0;bottom:0;width:232px;z-index:31;padding:22px 18px 0;box-sizing:border-box;background:rgba(9,11,22,.84);border-right:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
   html.dsk #dside .brand{margin:2px 6px 0}
   html.dsk #dside .brand span{white-space:nowrap;font-size:21px}
@@ -724,11 +724,25 @@ html.ios #sheet{padding-bottom:calc(16px + env(safe-area-inset-bottom))}
   html.dsk #mini .dmplay{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#ef6b5b,#5cc48a);color:#10131f}
   html.dsk #mini .dmplay .i{width:22px;height:22px}
   html.dsk #mini .dmvol{display:flex;align-items:center;gap:10px;width:190px;color:var(--mut)}
+  html.dsk #mini>.ib,html.dsk #mini>.lg,html.dsk #mini>.dmvol,html.dsk #mini>.msl{flex:none}
+  html.dsk #mini .dmvol input{min-width:0}
   html.dsk #mini .dmvol input{flex:1;accent-color:#ef6b5b}
   html.dsk #mini .ib:hover{background:color-mix(in srgb,var(--tx) 8%,transparent)}
   html.dsk body.hasmini::after{display:none}
   html.dsk body.hasmini #app{padding-bottom:120px}
   html.dsk #toast{bottom:104px;left:232px}
+}
+
+@media (min-width:1000px) and (max-width:1199px){
+  html.dsk #dside{width:200px;padding-left:14px;padding-right:14px}
+  html.dsk #dside .brand span{font-size:19px}
+  html.dsk #tabs{left:14px;width:172px}
+  html.dsk #app{margin-left:200px;padding-left:28px;padding-right:28px}
+  html.dsk header{margin:0 -28px;padding:14px 28px}
+  html.dsk #mini{left:200px;padding:12px 20px;gap:10px}
+  html.dsk #mini .dmvol{width:130px}
+  html.dsk #toast{left:200px}
+  html.dsk body[data-view=home] #view>.hero,html.dsk body[data-view=home] #view>#hsotd{grid-column:1/-1;grid-row:auto;align-self:auto}
 }
 
 /* Accessibility (Settings → Accessibility) */
@@ -966,8 +980,8 @@ const S={bday:LS.get('bday',''),theme:LS.get('theme','auto'),sfx:LS.get('sfx',tr
   vol:LS.get('vol',.9),last:LS.get('last',null),ldim:LS.get('ldim','auto'),playful:LS.get('playful','auto'),nightlight:LS.get('nightlight',false),staticfx:LS.get('staticfx',true),lastBackup:LS.get('lastBackup',0)};
 S.geo=LS.get('geo',null);S.gper=LS.get('gper','night');
 const NAT=window.NJR||null;
-/* Computer layout (Daniel 16 Dec): browser only, wide landscape screen */
-const DSKQ=matchMedia('(min-width:1100px) and (orientation:landscape)'),DSK=()=>!NAT&&DSKQ.matches;
+/* Computer layout (Daniel 16 Dec): browser only, any browser window 1000 px or wider (laptops, desktops, big tablets); phones keep the phone layout */
+const DSKQ=matchMedia('(min-width:1000px)'),DSK=()=>!NAT&&DSKQ.matches;
 document.documentElement.classList.toggle('dsk',DSK());let natList=[],natLoaded=false,natErr='',song='';
 const slim=x=>({u:x.u,n:x.n,url:x.url,fav:x.fav,cc:x.cc,c:x.c,tags:x.tags,hls:x.hls,br:x.br||0,cd:x.cd||''});
 const natSync=k=>{if(!NAT)return;try{const a=k==='presets'?S.presets.filter(Boolean):S[k];NAT.sync(k,JSON.stringify((a||[]).slice(0,40).map(slim)))}catch{}};
