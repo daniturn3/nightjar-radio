@@ -981,7 +981,7 @@ function detectCountry(){const TZ={'Europe/London':'GB','Europe/Belfast':'GB','E
 const S={bday:LS.get('bday',''),theme:LS.get('theme','auto'),sfx:LS.get('sfx',true),skin:LS.get('skin','modern'),svol:LS.get('svol',{}),bedMin:LS.get('bedMin',30),presets:LS.get('presets',[null,null,null,null,null,null]),favs:LS.get('favs',[]),recent:LS.get('recent',[]),log:LS.get('log',[]),country:(c=>typeof c==='string'&&/^[A-Z]{2}$/.test(c)?c:null)(LS.get('country',null))||detectCountry(),/* only a 2-letter code (13 Dec: a sync link could otherwise inject HTML) */
   vol:LS.get('vol',.9),last:LS.get('last',null),ldim:LS.get('ldim','auto'),playful:LS.get('playful','auto'),nightlight:LS.get('nightlight',false),staticfx:LS.get('staticfx',true),lastBackup:LS.get('lastBackup',0)};
 S.geo=LS.get('geo',null);S.gper=LS.get('gper','night');
-const NAT=window.NJR||null;
+const NAT=window.NJR||null;try{if(NAT&&NAT.isTv&&NAT.isTv())document.documentElement.classList.add('tv')}catch{}
 /* Computer layout (Daniel 16 Dec): browser only, any browser window 1000 px or wider (laptops, desktops, big tablets); phones keep the phone layout */
 const DSKQ=matchMedia('(min-width:1000px)'),DSK=()=>!NAT&&DSKQ.matches;
 document.documentElement.classList.toggle('dsk',DSK());let natList=[],natLoaded=false,natErr='',song='';
@@ -1808,7 +1808,7 @@ VIEWS.dial=async(el,tok)=>{window.dialSpin=null;el.innerHTML=`<div class="hero">
     <div class="freq" id="freq">--.-<small>MHz</small></div>
     <div class="dialwrap"><div class="dial" id="dial"><div class="scale" id="scale"></div></div><div class="needle"></div></div>
     <div class="rsbot"><div class="grille"></div><button class="knob" id="knob" data-act="spin" aria-label="Spin the dial"><i></i></button><div class="grille"></div></div>
-    <div class="rshint">Swipe the dial to tune · tap the knob to spin</div></div>`})()}
+    <div class="rshint">${document.documentElement.classList.contains('tv')?'Press ◀ ▶ on the dial to tune · press the knob to spin':'Swipe the dial to tune · tap the knob to spin'}</div></div>`})()}
   <div class="dialcard" id="dialcard"><div class="dim">Tuning…</div></div>
   <div class="btnrow" style="margin-top:14px;justify-content:center"><button class="pill amb" data-act="spin">${ic('shuffle')}Spin the dial</button></div>`;
   try{const rnd=await trueRandom({tag:dialTag},24).then(r=>r.length>=6?r:stations({tag:dialTag,order:'random'},60,0)).catch(()=>[]);const m=new Map();rnd.forEach(x=>{if(!m.has(x.u))m.set(x.u,x)});dialList=[...m.values()].slice(0,48);if(!dialList.length)throw 0}catch{if(tok===renderTok)$('#dialcard').innerHTML=errBox();return}if(tok!==renderTok)return;
@@ -1827,6 +1827,10 @@ VIEWS.dial=async(el,tok)=>{window.dialSpin=null;el.innerHTML=`<div class="hero">
   const startI=Math.max(0,dialList.findIndex(s=>s.u===cur?.u));d.scrollLeft=startI*2*60;lastI=cur&&dialList[startI]?.u===cur.u?startI:-1;show(startI*2,false);
   if(S.staticfx)tuneLoad();
   turn();d.addEventListener('scroll',()=>{turn();const j=at();show(j,false);clearTimeout(settle);if(d.dataset.spin)return;if(j%2&&S.staticfx)staticOn();settle=setTimeout(()=>{const k=at();show(k,true);if(!buffering&&dialList[k/2]?.u===cur?.u)staticOff()},420)},{passive:true});
+  /* Daniel 17 Dec: TV remote — the dial takes focus and left/right moves one station */
+  if(document.documentElement.classList.contains('tv')){d.tabIndex=0;d.setAttribute('role','slider');d.setAttribute('aria-label','Tuning dial: press left or right to change station');
+    d.addEventListener('keydown',e=>{const k={ArrowLeft:-1,ArrowRight:1}[e.key];if(!k||d.dataset.spin)return;e.preventDefault();e.stopPropagation();
+      const j=Math.max(0,Math.min(N*2-2,(at()%2?at()+(k>0?-1:1):at())+k*2));d.scrollTo({left:j*60,behavior:playful()?'smooth':'auto'})})}
   window.dialSpin=()=>{if(d.dataset.spin)return;auUnlock();stF('dl');const from=d.scrollLeft,cj=at();const heard=new Set(S.recent.slice(0,15).map(x=>x.u));let j,g=0;do{j=rnd(N)*2;g++}while(g<60&&N>4&&(Math.abs(j-cj)<8||heard.has(dialList[j/2].u)));
     const to=j*60,dur=playful()?6000:0,t0=performance.now();d.dataset.spin=1;d.style.scrollSnapType='none';staticOn();
     /* Daniel 4 Dec: while the dial spins only the tuning sound plays (the station is muted, not the slider). The station it will land on
@@ -3521,25 +3525,37 @@ const isTV=(()=>{try{return!!(NAT&&NAT.isTv&&NAT.isTv())}catch{return false}})()
 if(isTV){document.documentElement.classList.add('tv');try{$('meta[name=viewport]').setAttribute('content','width=1280')}catch{}
   const PICK='[data-st],[data-act],[data-pre],[data-mood],[data-gper],[data-dtag],[data-sgo],[data-ss],[data-sy],[data-sm],[data-w],[data-m],[data-bigfx],[data-gotab],[data-eq],[data-sl],[data-setpre]';
   const FOC='a[href],button:not([disabled]),input:not([type=hidden]),select,textarea,[tabindex]:not([tabindex="-1"])';
-  const tabify=()=>$$(PICK).forEach(x=>{if(!/^(BUTTON|A|INPUT|SELECT|TEXTAREA)$/.test(x.tagName)&&!x.hasAttribute('tabindex'))x.tabIndex=0});
+  const tabify=()=>{$$(PICK).forEach(x=>{if(!/^(BUTTON|A|INPUT|SELECT|TEXTAREA)$/.test(x.tagName)&&!x.hasAttribute('tabindex'))x.tabIndex=0});
+    /* switches drawn over a hidden checkbox (e.g. Accessibility): the whole row takes the remote, OK flips it (Daniel 17 Dec) */
+    $$('label').forEach(l=>{if(l.hasAttribute('tabindex'))return;const i=l.querySelector('input[type=checkbox],input[type=radio]');if(!i)return;const r=i.getBoundingClientRect();if(r.width<=4||r.height<=4||getComputedStyle(i).opacity==='0'){l.tabIndex=0;i.tabIndex=-1}})};
   new MutationObserver(tabify).observe(document.body,{childList:true,subtree:true});tabify();
+  document.addEventListener('focusin',e=>{const t=e.target;if(!t.matches||!t.matches('label input[type=checkbox],label input[type=radio]'))return;const r=t.getBoundingClientRect();
+    if(r.width<=4||r.height<=4||getComputedStyle(t).opacity==='0'){tabify();const l=t.closest('label');if(l){l.tabIndex=0;l.focus({preventScroll:true})}}});
   const shown=e=>{const r=e.getBoundingClientRect();return r.width>4&&r.height>4&&e.offsetParent!==null&&getComputedStyle(e).visibility!=='hidden'};
   const top=()=>{for(const s of['#modal.on','#car:not([hidden])','#nl:not([hidden])','#wrap:not([hidden])','#sheet.on','#np.on']){const e=$(s);if(e)return e}return document};
   addEventListener('keydown',e=>{const d={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];
-    if(!d){if(e.key==='Enter'){const a=document.activeElement;if(a&&a.tabIndex===0&&!/^(BUTTON|A|INPUT|SELECT|TEXTAREA)$/.test(a.tagName)){e.preventDefault();a.click()}}return}
+    if(!d){if(e.key==='Enter'){const a=document.activeElement;if(a&&a.tabIndex===0&&!/^(BUTTON|A|INPUT|SELECT|TEXTAREA)$/.test(a.tagName)){e.preventDefault();a.click();
+      /* choosing a station with OK opens the full player, so the big controls are ready on the TV (Daniel 17 Dec) */
+      if(a.matches('[data-st]')&&!a.closest('#np,#sheet,#modal'))setTimeout(()=>{if(!npOpen&&cur)openNP()},450)}}return}
     const a=document.activeElement;
     if(a&&d[0]&&(a.matches('input[type=range],input[type=text],input[type=search],input:not([type]),textarea')))return;
-    if(a&&a.tagName==='SELECT')return;
+    /* a closed drop-down must not trap the remote: arrows move on, OK opens it (Daniel 17 Dec) */
+    if(a&&a.id==='dial'&&d[0])return;
     const root=top(),inRail=!!(a&&a.closest&&a.closest('#tabs'));
     /* the side menu and the page are separate lanes: up/down stays in the lane, right leaves the menu, left reaches it */
     let all=[...root.querySelectorAll(FOC)].filter(x=>x!==a&&shown(x)&&(root!==document||(d[1]?(!!x.closest('#tabs'))===inRail:true)&&!(inRail&&d[0]<0)));if(!all.length)return;
+    /* Daniel 17 Dec: Right from the side menu always lands on the first thing at the top of the page, not on something far away */
+    if(inRail&&d[0]>0&&root===document){const v=all.filter(x=>x.closest('#view')&&x.getBoundingClientRect().bottom>0&&x.getBoundingClientRect().top<innerHeight).sort((p,q)=>{const P=p.getBoundingClientRect(),Q=q.getBoundingClientRect();return (P.top-Q.top)||(P.left-Q.left)})[0];
+      if(v){e.preventDefault();v.focus({preventScroll:true});v.scrollIntoView({block:'nearest',inline:'nearest'});return}}
     if(!a||a===document.body||!root.contains(a)){e.preventDefault();all[0].focus();all[0].scrollIntoView({block:'nearest',inline:'nearest'});return}
     const r=a.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;let best=null,bs=1e9;
     for(const x of all){const q=x.getBoundingClientRect(),tx=q.left+q.width/2,ty=q.top+q.height/2,along=d[0]?(tx-cx)*d[0]:(ty-cy)*d[1];
       if(along<4)continue;const lap=d[0]?Math.max(0,Math.min(r.bottom,q.bottom)-Math.max(r.top,q.top)):Math.max(0,Math.min(r.right,q.right)-Math.max(r.left,q.left));
       const off=lap>0?0:(d[0]?Math.abs(ty-cy):Math.abs(tx-cx)),s=along+off*3;if(s<bs){bs=s;best=x}}
     e.preventDefault();if(best){best.focus({preventScroll:true});best.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'})}},true);
-  {const o=openNP;openNP=function(){o.apply(this,arguments);setTimeout(()=>{const b=$('#npbig');if(b)b.focus({preventScroll:true})},350)}}
+  let npRet=null;{const o=openNP;openNP=function(){const a=document.activeElement;if(a&&a!==document.body&&!a.closest('#np'))npRet=a;o.apply(this,arguments);setTimeout(()=>{const b=$('#npbig');if(b)b.focus({preventScroll:true})},350)}}
+  /* closing the player puts the remote back where you were (Daniel 17 Dec) */
+  {const c=closeNP;closeNP=function(){const r=c.apply(this,arguments);setTimeout(()=>{const a=document.activeElement;if(!a||a===document.body||a.closest('#np')){const t=npRet&&npRet.isConnected?npRet:($('#tabs button.on')||$('#tabs button'));if(t)t.focus({preventScroll:true})}},120);return r}}
   addEventListener('load',()=>setTimeout(()=>{if(document.activeElement===document.body){const f=$('#tabs button.on')||$('#tabs button');if(f)f.focus()}},1200))}
 async function backup(){const all={};Object.keys(localStorage).filter(k=>k.startsWith('njr_')).forEach(k=>all[k]=localStorage.getItem(k));const txt=JSON.stringify({app:'nightjar-radio',v:1,at:Date.now(),all}),name=`nightjar-radio-backup-${new Date().toISOString().slice(0,10)}.txt`;
   const done=()=>{S.lastBackup=Date.now();save('lastBackup');toast('Backup saved')};if(NAT){NAT.saveFile(name,txt);return done()}
