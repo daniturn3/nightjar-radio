@@ -829,6 +829,12 @@ html.tv #np>*:not(.tvnpban){position:relative;z-index:1}
 html.tv #np .tvback{position:absolute;left:72px;top:22px;z-index:2;padding:11px 22px;background:rgba(20,20,35,.55)}
 html.tv #np .tvb{padding-top:80px;min-height:400px}
 html.tv #np .hs{margin:0;padding:6px 72px 12px 0}
+/* LG browser: its address bar covers the top ~60 px, so everything at the top moves down until full screen */
+html.tv.lgbr:not(.lgfs) #tabs{top:74px}
+html.tv.lgbr:not(.lgfs) header{padding-top:76px}
+html.tv.lgbr:not(.lgfs) .tvb,html.tv.lgbr:not(.lgfs) body[data-view=home] #view>#hsotd{margin-top:60px}
+html.tv.lgbr:not(.lgfs) #np .tvback{top:82px}html.tv.lgbr:not(.lgfs) #np .tvb{margin-top:60px}
+html.tv.lgbr:not(.lgfs) *{scroll-margin-top:156px}
 /* Home: station of the day is the banner */
 html.tv body[data-view=home] #view{columns:auto;display:flex;flex-direction:column}
 html.tv body[data-view=home] #view>.hero{order:-1}
@@ -1144,6 +1150,15 @@ const WEBOS=/web0s|webos|netcast/i.test(navigator.userAgent);
 const TVDEV=(()=>{try{const q=new URLSearchParams(location.search).get('tv');if(q==='1')localStorage.setItem('njr_forceTv','1');if(q==='0')localStorage.removeItem('njr_forceTv')}catch{}
   try{if(NAT&&NAT.isTv&&NAT.isTv())return true}catch{}if(WEBOS)return true;try{return localStorage.getItem('njr_forceTv')==='1'}catch{return false}})();
 if(TVDEV)document.documentElement.classList.add('tv');if(WEBOS)document.documentElement.classList.add('webos');
+/* LG's web browser lays its own address bar over the top of the page (Daniel 19 Dec): leave room for it, and go full screen on the
+   first button press (that hides the bar; the room goes away again). The future LG Content Store app will open the site with ?lgapp=1. */
+const LGBR=WEBOS&&!NAT&&!/[?&]lgapp=1/.test(location.search)&&!(()=>{try{return sessionStorage.getItem('njr_lgapp')}catch{}})();
+try{if(/[?&]lgapp=1/.test(location.search))sessionStorage.setItem('njr_lgapp','1')}catch{}
+if(LGBR){const R=document.documentElement;R.classList.add('lgbr');
+  const fs=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);const sync=()=>R.classList.toggle('lgfs',fs());
+  document.addEventListener('fullscreenchange',sync);document.addEventListener('webkitfullscreenchange',sync);
+  const go=()=>{if(fs())return;try{(R.requestFullscreen||R.webkitRequestFullscreen).call(R)?.catch?.(()=>{})}catch{}};
+  addEventListener('keydown',e=>{if(e.key==='Enter'||e.keyCode===13)go()},true);addEventListener('click',go,true)}
 /* Computer layout (Daniel 16 Dec): browser only, any browser window 1000 px or wider (laptops, desktops, big tablets); phones keep the phone layout */
 const DSKQ=matchMedia('(min-width:1000px)'),DSK=()=>!NAT&&!TVDEV&&DSKQ.matches;
 document.documentElement.classList.toggle('dsk',DSK());let natList=[],natLoaded=false,natErr='',song='';
