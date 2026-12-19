@@ -1106,6 +1106,8 @@ function sParse(all){let ws=all.split(' ').filter(Boolean),tags=[],cc=null,rest=
     if(SSYN[ws[i]]){tags.push(SSYN[ws[i]]);continue}if(!cc&&sCountry(ws[i])){cc=sCountry(ws[i]);continue}
     if(ws[i]!=='in'&&ws[i]!=='from'&&ws[i]!=='music'&&!SSTOP.has(ws[i]))rest.push(ws[i])}
   return{tags:[...new Set(tags)].slice(0,2),cc,rest}}
+const INOFF=/airhlspush\.pc\.cdn\.bitgravity\.com|air\.pc\.cdn\.bitgravity\.com|radio\.wavespb\.com|d3r9rhourdc02u\.cloudfront\.net|listen\.openstream\.co\/(4426|4543)\//;
+const INQ=[[/\bmirchi\b/,'Mirchi'],[/\bradio city\b/,'Radio City'],[/\b(fm|air|akashvani) gold\b/,'FM Gold'],[/\brainbow\b/,'Rainbow'],[/\bakashvani\b|\ball india radio\b|\bair (fm|news|india)\b|\bvividh\b/,'AIR']];
 async function smartSearch(sq,scc,n){const base=scc?{countrycode:scc}:{};if(!sq)return stations(base,n);
   const all=sNorm(sq),words=all.split(' ').filter(Boolean),key=words.filter(w=>!SSTOP.has(w)),core=key.length?key:words;
   const P=sParse(all),cc=scc||P.cc,cb=cc?{countrycode:cc}:{},smart=P.tags.length||(P.cc&&!scc);
@@ -1114,6 +1116,8 @@ async function smartSearch(sq,scc,n){const base=scc?{countrycode:scc}:{};if(!sq)
   /* "Radio Four" ↔ "Radio 4" */
   {const NW=['zero','one','two','three','four','five','six','seven','eight','nine','ten'];const d=all.replace(/\b(zero|one|two|three|four|five|six|seven|eight|nine|ten)\b/g,w=>String(NW.indexOf(w))),w=all.replace(/\b(10|[0-9])\b/g,x=>NW[+x]);if(d!==all)qs.push(d);if(w!==all&&/\bradio\b/.test(all))qs.push(w)}
   const jobs=[...new Set(qs)].map(q=>stations({...base,name:q},n).catch(()=>[]));
+  /* Daniel 19 Dec (Reddit request for Indian stations): official AIR / Radio City / Mirchi streams come first for these searches */
+  const inq=INQ.filter(r=>r[0].test(all));inq.forEach(r=>jobs.push(stations({countrycode:'IN',name:r[1]},n).catch(()=>[])));
   if(smart){P.tags.forEach(t=>jobs.push(stations({...cb,tag:t},n).catch(()=>[])));
     if(P.rest.length)jobs.push(stations({...cb,name:P.rest.join(' ')},n).catch(()=>[]));else if(!P.tags.length&&P.cc)jobs.push(stations(cb,n).catch(()=>[]))}
   const m=new Map(),add=x=>{if(!m.has(x.u))m.set(x.u,x)};(await Promise.all(jobs)).flat().forEach(add);
@@ -1123,7 +1127,8 @@ async function smartSearch(sq,scc,n){const base=scc?{countrycode:scc}:{};if(!sq)
     const restOk=!P.rest.length||P.rest.every(w=>nn.includes(w)),tagOk=!P.tags.length||P.tags.some(t=>tg.includes(t)||nn.includes(t));
     return restOk&&tagOk?(P.rest.length?2.5:2):0};
   const fuzzy=x=>{const nw=sNorm(x.n).split(' ');return core.length&&core.every(w=>w.length<3?nw.includes(w):sNear(w,nw))?.8:0};
-  const score=x=>{const b=Math.max(nameScore(x),smartScore(x));return b?b+(favs.has(x.u)?.6:rec.has(x.u)?.3:0):0};
+  const inOff=x=>inq.length&&x.cc==='IN'&&INOFF.test(x.url||'')&&inq.some(r=>sNorm(x.n).includes(sNorm(r[1]))||(r[1]==='AIR'&&/air|akashvani|vividh|rainbow|gold/i.test(x.n)))?3:0;
+  const score=x=>{const b=Math.max(nameScore(x),smartScore(x),inOff(x)?1:0);return b?b+inOff(x)+(favs.has(x.u)?.6:rec.has(x.u)?.3:0):0};
   let out=[...m.values()].map((x,i)=>[x,score(x),i]).filter(a=>a[1]>0);
   let close=false;
   if(out.length<3&&core.some(w=>w.length>=4)){ // spelling slips: look wider, then keep near matches
