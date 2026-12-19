@@ -829,6 +829,11 @@ html.tv #np>*:not(.tvnpban){position:relative;z-index:1}
 html.tv #np .tvback{position:absolute;left:72px;top:22px;z-index:2;padding:11px 22px;background:rgba(20,20,35,.55)}
 html.tv #np .tvb{padding-top:80px;min-height:400px}
 html.tv #np .hs{margin:0;padding:6px 72px 12px 0}
+/* TV speed (Daniel 19 Dec: "slow and lags"): TVs have weak processors, so no moving decorations, no see-through blur, no spinning globe on Home */
+html.tv *,html.tv *::before,html.tv *::after{animation:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html.tv #thfx,html.tv #thfly,html.tv #thstk,html.tv #xglow,html.tv #nyfx{display:none!important}
+html.tv #tabs{background:rgba(22,22,38,.94)}html.tv #np .tvback{background:rgba(22,22,38,.9)}
+html.tv .tvb,html.tv .card,html.tv .pre{contain:layout paint}
 /* LG browser: its address bar covers the top ~60 px, so everything at the top moves down until full screen */
 html.tv.lgbr:not(.lgfs) #tabs{top:74px}
 html.tv.lgbr:not(.lgfs) header{padding-top:76px}
@@ -2053,7 +2058,7 @@ VIEWS.home=async(el,tok)=>{const cn=(COUNTRIES.find(c=>c[0]===S.country)||[S.cou
     vc:()=>vcOn()?vcH():'',
     xmas:()=>xmasOn()?xcH():'',
     near:()=>sec('Near you',nearH(),S.geo?'Local stations, closest first':'',N()),
-    globe:()=>sec('Around the world now',globeH(),'Pick a time of day, then give it a spin',N()),
+    globe:()=>TVQ()?'':sec('Around the world now',globeH(),'Pick a time of day, then give it a spin',N()),
     recent:()=>S.recent.length?sec('Tune back in',cards(S.recent.slice(0,12),'Recently played'),'',N()):'',
     country:()=>sec(`Popular in ${esc(cn)} ${flag(S.country)}`,`<div id="hcountry">${skCards()}</div>`,'',N()),
     world:()=>sec('Most loved worldwide','<div id="hworld">'+skRows(6)+'</div>','The world’s most-played stations',N()),
@@ -3829,7 +3834,7 @@ if(isTV){document.documentElement.classList.add('tv');try{$('meta[name=viewport]
     for(const x of all){const q=x.getBoundingClientRect(),tx=q.left+q.width/2,ty=q.top+q.height/2,along=d[0]?(tx-cx)*d[0]:(ty-cy)*d[1];
       if(along<4)continue;const lap=d[0]?Math.max(0,Math.min(r.bottom,q.bottom)-Math.max(r.top,q.top)):Math.max(0,Math.min(r.right,q.right)-Math.max(r.left,q.left));
       const off=lap>0?0:(d[0]?Math.abs(ty-cy):Math.abs(tx-cx)),s=along+off*3;if(s<bs){bs=s;best=x}}
-    e.preventDefault();if(best&&!inRail&&best.closest('#tabs'))best=$('#tabs button.on')||best;if(best){best.focus({preventScroll:true});if(best.closest('#tabs'))window.scrollTo({top:0,behavior:'smooth'});else best.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'})}},true);
+    e.preventDefault();if(best&&!inRail&&best.closest('#tabs'))best=$('#tabs button.on')||best;if(best){best.focus({preventScroll:true});if(best.closest('#tabs'))window.scrollTo({top:0});else best.scrollIntoView({block:'nearest',inline:'center'})}},true);
   let npRet=null;{const o=openNP;openNP=function(){const a=document.activeElement;if(a&&a!==document.body&&!a.closest('#np'))npRet=a;o.apply(this,arguments);setTimeout(()=>{const b=$('#npbig');if(b)b.focus({preventScroll:true})},350)}}
   /* closing the player puts the remote back where you were (Daniel 17 Dec) */
   {const c=closeNP;closeNP=function(){const r=c.apply(this,arguments);setTimeout(()=>{const a=document.activeElement;if(!a||a===document.body||a.closest('#np')){const t=npRet&&npRet.isConnected?npRet:($('#tabs button.on')||$('#tabs button'));if(t)t.focus({preventScroll:true})}},120);return r}}
@@ -4118,7 +4123,7 @@ function applyTheme(){const id=S.theme==='off'?null:S.theme==='auto'?themeId():S
   let bd=$('#thbadge');if(!bd){bd=document.createElement('span');bd.id='thbadge';$('#brand').append(bd)}bd.innerHTML=TH.badge;bd.title=TH.name;
   dress(id);
   if(TH.lights){const l=document.createElement('div');l.id='thlights';l.innerHTML=Array.from({length:22},(_,i)=>`<i style="--c:${TH.c[i%3]};--d:${(i%4)*.4}s"></i>`).join('');document.body.append(l)}
-  if(!playful()||TH.fx==='none')return;const fx=document.createElement('div');fx.id='thfx';fx.className='fx-'+TH.fx;
+  if(!playful()||TH.fx==='none'||TVQ())return;const fx=document.createElement('div');fx.id='thfx';fx.className='fx-'+TH.fx;
   if(TH.fx==='fireworks'){sky.append(fx);const boom=()=>{if(document.hidden||!$('#thfx'))return;const x=10+Math.random()*80,y=8+Math.random()*40,col=TH.c[Math.random()*3|0];for(let i=0;i<16;i++){const s=document.createElement('i');const a=Math.PI*2*i/16,rr=40+Math.random()*30;s.style.cssText=`left:${x}%;top:${y}%;--dx:${Math.cos(a)*rr}px;--dy:${Math.sin(a)*rr}px;background:${col};box-shadow:0 0 6px ${col}`;fx.append(s);setTimeout(()=>s.remove(),1600)}};boom();thFw=setInterval(boom,2600);return}
   const N=TH.fx==='fireflies'?14:TH.fx==='snow'?18:12;
   fx.innerHTML=Array.from({length:N},()=>{const l=Math.random()*100,du=(TH.fx==='fireflies'?6:12)+Math.random()*10,de=-Math.random()*20,sz=TH.fx==='snow'?(8+Math.random()*10):(14+Math.random()*10),g=TH.p[Math.random()*TH.p.length|0]||'';
