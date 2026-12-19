@@ -770,10 +770,65 @@ html.tv #mini .lg{border-radius:50%}
 html.tv .hero{position:relative;padding:118px 0 14px}
 html.tv .hero .mono{font-size:13px;letter-spacing:.2em;color:#f5b45a}
 html.tv .hero h1{font:italic 600 66px/1 var(--serif);margin-top:12px}
-html.tv .tvart{position:absolute;right:72px;top:92px;width:236px;height:236px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
-html.tv .tvart>.lg{width:100%;height:100%;border-radius:16px;overflow:hidden;box-shadow:0 18px 40px -14px #000}
-html.tv .tvart>.lg img{width:100%;height:100%;object-fit:cover}
-html.tv body[data-view=library] .hero:has(.tvart){min-height:350px}
+/* the banner every TV page shares (tvBanH) */
+html.tv .tvb{position:relative;display:flex;align-items:flex-start;gap:48px;padding:112px 72px 18px 0;min-height:430px}
+html.tv .tvbt{flex:1;min-width:0;padding-top:40px}
+html.tv .tvbe{font:500 13px var(--mono);letter-spacing:.22em;text-transform:uppercase;color:#f5b45a}
+html.tv .tvbh{font:italic 600 62px/1.04 var(--serif);margin:12px 0 12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+html.tv .tvbm{font-size:18px;color:#e0e2ee;margin-bottom:22px;line-height:1.45}
+html.tv .tvbm .rsong{display:inline;margin-left:6px;font:inherit;color:#ffd79a}html.tv .tvbm .rsong:empty{display:none}
+html.tv .tvbm .sig{display:inline-flex;vertical-align:middle}
+html.tv .tvbb{display:flex;flex-wrap:wrap;gap:12px;margin-top:4px}
+html.tv .tvbtn{display:inline-flex;align-items:center;gap:9px;padding:13px 26px;border-radius:999px;font:600 17px/1 inherit;font-family:inherit;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#f3ead9;cursor:pointer}
+html.tv .tvbtn svg,html.tv .tvbtn .i{width:18px;height:18px}
+html.tv .tvbtn.p{background:#f3ead9;color:#10131f;border-color:transparent}
+html.tv .tvbtn.on,html.tv .tvbtn[aria-pressed=true]{background:rgba(245,180,90,.22);border-color:rgba(245,180,90,.6)}
+html.tv .tvba{flex:none;width:250px;height:250px;margin-top:6px;border-radius:22px;box-shadow:0 26px 60px -12px rgba(0,0,0,.6)}
+html.tv .tvba>.lg{width:100%!important;height:100%!important;border-radius:22px;overflow:hidden;font-size:72px}
+html.tv .tvba>.lg b{font-size:72px}html.tv .tvba>.lg img{width:100%;height:100%;object-fit:cover}
+html.tv .tvba.quad{display:grid;grid-template-columns:1fr 1fr;gap:10px;box-shadow:none}
+html.tv .tvba.quad>.lg{border-radius:16px;box-shadow:0 18px 40px -14px #000;font-size:34px}html.tv .tvba.quad>.lg b{font-size:34px}
+html.tv .tvba.tvsc{width:300px;height:auto;box-shadow:none}
+html.tv .tvba.tvsc .fxcard{width:300px!important;max-width:none;min-height:230px;font-size:110%}html.tv .tvba.tvsc .fxgo{display:none}
+html.tv .tvlogo{display:grid;place-items:center;background:linear-gradient(135deg,#1b1530,#3a2a6a)}html.tv .tvlogo img{width:70%!important;height:70%!important;object-fit:contain}
+html.tv .tvb .mcaine,html.tv .tvb .strib{margin-top:14px}
+/* search box inside the banner */
+html.tv #tvsbox .sbox{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0;max-width:760px}
+html.tv #tvsbox .sglow{display:none}
+html.tv #tvsbox .sbar{border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);padding:6px 22px;font-size:22px}
+html.tv #tvsbox .sbar input{font-size:22px}
+html.tv #tvsbox .sccw{margin-top:12px;max-width:420px}
+html.tv #tvsbox .slab{margin-top:14px}
+html.tv #tvsbox .schip{padding:11px 22px;border-radius:999px;font-size:16px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18)}
+html.tv body[data-view=search] .tvbt{padding-top:24px}
+/* sport: the banner holds the switches, so the scores row loses its own */
+html.tv body[data-view=sport] #fx .fxtabs{display:none}
+html.tv body[data-view=sport] #fx{background:none;border:0;box-shadow:none;padding:0}
+html.tv body[data-view=sport] .fxch h2{font:italic 600 27px/1.1 var(--serif)}
+html.tv .fxcar{padding-right:72px}
+/* dial */
+html.tv .tvticks{height:22px;margin:0 0 18px -72px;background:repeating-linear-gradient(90deg,rgba(243,234,217,.45) 0 2px,transparent 2px 22px);-webkit-mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+html.tv #tvdrow .card.now .lg{box-shadow:0 0 0 3px #ef6b5b,0 14px 30px -18px #000}
+html.tv #tvdrow .card.now b::before{content:'● ';color:#ef6b5b}
+/* settings tiles */
+html.tv .tvst{text-align:left;background:none;border:0;padding:0;color:inherit;font:inherit}
+html.tv .tvst .lg{background:linear-gradient(135deg,color-mix(in srgb,var(--c) 45%,#141626),color-mix(in srgb,var(--c) 18%,#141626))!important;border:1px solid rgba(255,255,255,.12)}
+html.tv .tvst .lg span{font:normal 62px/1 system-ui,sans-serif}
+/* menu bar: Search is just the magnifier on the left, Settings the cog on the right (like the mock-up) */
+html.tv #tabs [data-tab=search]{order:-1}
+html.tv #tabs [data-tab=search] .tl,html.tv #tabs [data-tab=tvset] .tl{display:none}
+html.tv #tabs [data-tab=search],html.tv #tabs [data-tab=tvset]{padding:9px 16px}
+html.tv #tabs [data-tab=tvset]{order:9}
+html.tv header #setbtn,html.tv header .brand{display:none}
+/* player */
+html.tv #np{display:block!important;padding:0 0 60px 72px!important;overflow-y:auto;background:var(--bg)}
+html.tv #np .tvnpban{position:absolute;left:0;right:0;top:0;height:470px;z-index:0;pointer-events:none;background:var(--tvb)}
+html.tv #np .tvnpban::before{content:'';position:absolute;inset:0;background:repeating-radial-gradient(circle at 78% 60%,rgba(255,255,255,.11) 0 1.5px,transparent 1.5px 32px)}
+html.tv #np .tvnpban::after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 35%,var(--bg)),linear-gradient(90deg,rgba(9,11,22,.72),transparent 62%)}
+html.tv #np>*:not(.tvnpban){position:relative;z-index:1}
+html.tv #np .tvback{position:absolute;left:72px;top:22px;z-index:2;padding:11px 22px;background:rgba(20,20,35,.55)}
+html.tv #np .tvb{padding-top:80px;min-height:400px}
+html.tv #np .hs{margin:0;padding:6px 72px 12px 0}
 /* Home: station of the day is the banner */
 html.tv body[data-view=home] #view{columns:auto;display:flex;flex-direction:column}
 html.tv body[data-view=home] #view>.hero{order:-1}
@@ -1620,10 +1675,94 @@ let tabHist=false;
 addEventListener('keydown',e=>{const t=e.target;if(document.documentElement.classList.contains('tv'))return;if((e.key==='Enter'||e.key===' ')&&t&&t.getAttribute&&t.getAttribute('role')==='button'&&t.tagName!=='BUTTON'&&!e.repeat){e.preventDefault();t.click()}});
 function go(v,pop){const was=view;view=v;/*@TESTONLY*/if(v==='passport'&&was!=='passport'&&!window.ppForce)window.ppAt=0;window.ppForce=0;/*@END*/$$('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===v));window.scrollTo(0,0);render();
   if(pop)return;try{if(v!=='home'&&was==='home'&&!tabHist){history.pushState({tab:1},'');tabHist=true}else if(v==='home'&&tabHist){tabHist=false;skipPop++;history.back()}}catch{}}
-function render(){const tok=++renderTok;document.body.dataset.view=view;VIEWS[view]($('#view'),tok);if(view==='home')dskHome();tvDeco()}
-/* TV look (Daniel 19 Dec): colour banner behind the top of each tab + four favourite logos on the Library banner */
-function tvDeco(){if(!document.documentElement.classList.contains('tv'))return;if(!$('#tvban')){const b=document.createElement('div');b.id='tvban';document.body.prepend(b)}
-  if(view==='library'){const h=$('#view>.hero'),f=(S.favs||[]).slice(0,4);if(h&&f.length>=4&&!h.querySelector('.tvart'))h.insertAdjacentHTML('beforeend',`<div class="tvart" aria-hidden="true">${f.map(st=>lgo(st)).join('')}</div>`)}}
+function render(){const tok=++renderTok;document.body.dataset.view=view;const tvv=TVQ()&&{dial:tvDialView,tvset:tvSetView}[view];(tvv||VIEWS[view])($('#view'),tok);if(view==='home')dskHome();tvDeco()}
+/* ---------- TV pages (Daniel 19 Dec: "every page like the mock-ups"): each tab gets the same banner —
+   small gold line, big italic title, one line of detail, a row of pill buttons, big artwork on the right — then rows of tiles. TV only. ---------- */
+function TVQ(){return document.documentElement.classList.contains('tv')}
+function tvBanH(o){return`<div class="tvb${o.cls?' '+o.cls:''}"><div class="tvbt"><div class="tvbe">${o.eye||''}</div><h1 class="tvbh">${o.title}</h1>${o.meta?`<div class="tvbm">${o.meta}</div>`:''}<div class="tvbb">${(o.btns||[]).filter(Boolean).map(([l,a,p])=>`<button class="tvbtn${p?' p':''}" ${a}>${l}</button>`).join('')}</div>${o.extra||''}</div>${o.art?`<div class="tvba${o.artCls?' '+o.artCls:''}">${o.art}</div>`:''}</div>`}
+const tvNice=n=>{n=String(n||'').trim();if(n.length<=34)return n;const p=n.split(/\s+[-–—|•]\s+/).map(x=>x.trim()).filter(x=>x&&!/^[\d.,\s]*(FM|AM|MHz|kHz)?$/i.test(x));return p[0]||n};
+const tvAgo=()=>{const r=S.recent.slice(0,3).map(s=>s.n);return r.length?'Recently: '+r.map(esc).join(', '):''};
+function tvScrollTo(txt){const h=[...$$('#view .sh h2')].find(x=>x.textContent.trim().toLowerCase().includes(txt));if(!h)return;const s=h.closest('section')||h;s.scrollIntoView({behavior:'smooth',block:'start'});
+  setTimeout(()=>{const f=s.querySelector('[data-st],[data-pre],button,input,select');if(f)f.focus({preventScroll:true})},500)}
+const TVX={
+  favplay:()=>{if(S.favs.length)play(S.favs[0],{list:S.favs,name:'Favourites'});else toast('No favourites yet — press ☆ on any station')},
+  favshuf:()=>{if(!S.favs.length)return toast('No favourites yet — press ☆ on any station');const s=S.favs[rnd(S.favs.length)];play(s,{list:S.favs,name:'Favourites'})},
+  to:a=>tvScrollTo(a),
+  fxd:a=>{const b=$(`#fx [data-fxd="${a}"]`);if(b)b.click()},
+  fxw:a=>{const b=$(`#fx [data-fxw="${a}"]`);if(b)b.click()},
+  fxlive:()=>{const r=$('#spcc [data-st]');if(r)r.click();else $('#spcc')?.scrollIntoView({behavior:'smooth',block:'start'})},
+  dtune:a=>window.tvD&&window.tvD.step(+a),
+  dspin:()=>window.dialSpin&&window.dialSpin(),
+  sfocus:()=>{const i=$('#sq');if(i){i.focus();i.select&&i.select()}},
+  ver:()=>{const b=$('#brand');if(b)b.click()}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-tvx]');if(!b)return;e.preventDefault();e.stopPropagation();const[k,a]=b.dataset.tvx.split(':');TVX[k]&&TVX[k](a,b)},true);
+function tvDeco(){if(!TVQ())return;if(!$('#tvban')){const b=document.createElement('div');b.id='tvban';document.body.prepend(b)}
+  if(!$('#tabs [data-tab=tvset]'))$('#tabs').insertAdjacentHTML('beforeend',`<button data-tab="tvset" aria-label="Settings">${ic('gear')}<span class="tl" aria-hidden="true">Settings</span></button>`);
+  $$('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===view));
+  const h=$('#view>.hero');
+  if(view==='library'&&h){const f=S.favs.slice(0,4),last=(S.songs||[])[0];
+    h.outerHTML=tvBanH({eye:`★ Library · ${S.favs.length} favourite${S.favs.length===1?'':'s'} · ${S.presets.filter(Boolean).length} presets`,title:'Your favourites',
+      meta:[tvAgo(),last&&last.t?'last song '+esc(last.t):''].filter(Boolean).join(' · '),
+      btns:[[icf('play')+'Play favourites','data-tvx="favplay"',1],[ic('shuffle')+'Shuffle','data-tvx="favshuf"'],['Presets','data-tvx="to:presets"'],['Recently played','data-tvx="to:recently"'],['What was that song?','data-tvx="to:song"'],['⏰ Alarm','data-tvx="to:wake"']],
+      art:f.length>=4?f.map(s=>lgo(s)).join(''):f.length?lgo(f[0]):'',artCls:f.length>=4?'quad':''})}
+  if(view==='search'&&h){const box=$('#view>.sbox');h.outerHTML=tvBanH({eye:'⌕ Search 50,000+ stations',title:'Search.',extra:'<div id="tvsbox"></div>',art:'',btns:[]});
+    if(box)$('#tvsbox').append(box);tvSearchArt()}
+  if(view==='sport'&&h){h.outerHTML=`<div id="tvspb">${tvSportBan(null)}</div>`;const t=$('#view .spnote')}}
+/* Search: the first result's logo is the banner picture */
+function tvSearchArt(){const r=$('#sres');if(!r||r.dataset.tvo)return;r.dataset.tvo=1;const up=()=>{const b=$('#view .tvb');if(!b)return;const f=r.querySelector('[data-st]');let a=b.querySelector('.tvba');
+    if(!f){a&&a.remove();return}const st=L[f.dataset.st]?.arr[+f.dataset.i];if(!st)return;if(!a){b.insertAdjacentHTML('beforeend','<div class="tvba"></div>');a=b.querySelector('.tvba')}if(a.dataset.u!==st.u){a.dataset.u=st.u;a.innerHTML=lgo(st)}};
+  new MutationObserver(up).observe(r,{childList:true,subtree:true});up()}
+/* Sport: the biggest match right now is the banner, with its score card as the picture */
+function tvSportBan(all){const cn=fxHomeLbl();let top=null;if(all&&all.length)top=all.find(x=>x[0].s==='in')||all.find(x=>x[0].s==='pre')||all[0];
+  let lv=all?all.filter(x=>x[0].s==='in').length:0,pre=all?all.filter(x=>x[0].s==='pre').length:0,
+    btns=[[ic('vol')+(lv?'Listen live':'Sports radio'),'data-tvx="fxlive"',1],['Today',`data-tvx="fxd:0"${fxDay?'':' aria-pressed="true"'}`],['Tomorrow',`data-tvx="fxd:1"${fxDay?' aria-pressed="true"':''}`],[fxMine?'🌍 All sports':cn,`data-tvx="fxw:${fxMine?0:1}"`]],
+    meta=all?`${lv?lv+' live · ':''}${pre?pre+' to come '+(fxDay?'tomorrow':'today'):all.length?all.length+' '+(fxDay?'tomorrow':'today'):''} · ${fxMine?cn:'🌍 All'}`:'Checking the scores…';
+  if(!top)return tvBanH({eye:'⚽ Sports radio',title:'Sport.',meta,btns,extra:spTrib()});
+  const[e,sp]=top,[ic2,nm]=SPORTS[sp]||['🏅','Sport'],team=e.k!=='solo'&&e.k!=='board',sc=e.s==='in'||e.s==='post';
+  const shortSc=sc&&String(e.hs).length<=4&&String(e.as).length<=4,longSc=sc&&!shortSc?`${esc(e.hs)} – ${esc(e.as)}`:'';
+  const title=team?`${esc(fxShort(e.h).n)}${shortSc?` ${esc(e.hs)}–${esc(e.as)}`:' v'}<br>${esc(fxShort(e.a).n)}`:esc(e.ttl||e.lg||nm);
+  if(longSc)meta=`<b class="tvsc2">${longSc}</b>${e.res?' · '+esc(e.res):''} · `+meta;
+  const when=e.s==='in'?'Live now':e.s==='pre'?'Up next · '+fxTm(e.t):e.s==='post'?'Result':'';
+  return tvBanH({eye:`${ic2} ${when} · ${esc(e.lg||nm)}${e.s==='in'&&e.clk?' · '+esc(e.clk):''}`,title,meta,btns,extra:spTrib(),art:fxCard(e,sp),artCls:'tvsc'})}
+/* Dial on TV: the station you're tuned to is the banner, the band is a row of tiles; ◀ ▶ tune, the knob spins */
+async function tvDialView(el,tok){window.dialSpin=null;const md=()=>MOODS.find(m=>m[1]===dialTag)||MOODS[0];
+  el.innerHTML=`<div id="tvdb">${tvBanH({eye:'📻 Tuning…',title:'The dial.',btns:[]})}</div><div class="tvticks" aria-hidden="true"></div><section class="sec"><div class="sh"><h2>On this band · ${esc(md()[0])}</h2></div><div class="hs" id="tvdrow">${skCards()}</div></section>
+  <section class="sec"><div class="sh"><h2>Change band</h2></div><div class="chips">${MOODS.map(([l,t,c])=>`<button class="chip${t===dialTag?' on':''}" style="--c:${c}" data-dtag="${esc(t)}">${l}</button>`).join('')}</div></section>`;
+  try{const r=await trueRandom({tag:dialTag},24).then(r=>r.length>=6?r:stations({tag:dialTag,order:'random'},60,0)).catch(()=>[]);const m=new Map();r.forEach(x=>{if(!m.has(x.u))m.set(x.u,x)});dialList=[...m.values()].slice(0,48);if(!dialList.length)throw 0}
+  catch{if(tok===renderTok)$('#tvdrow').innerHTML=errBox();return}if(tok!==renderTok)return;
+  const N=dialList.length,f=j=>(88+j*(20/Math.max(1,N-1))).toFixed(1),nm='The dial · '+dialTag;let i=Math.max(0,dialList.findIndex(s=>s.u===cur?.u)),spinning=false;
+  $('#tvdrow').innerHTML=dialList.map((s,j)=>`<div class="card" data-tvdi="${j}" role="button" tabindex="0" aria-label="Tune to ${esc(s.n)}">${lgo(s)}<b>${esc(tvNice(s.n))}</b><span>${f(j)} MHz</span></div>`).join('');
+  const ban=()=>{const fk=document.activeElement?.dataset?.tvx,st=dialList[i],ms=MOODS.findIndex(m=>m[1]===dialTag),nx=MOODS[(ms+1)%MOODS.length];
+    $('#tvdb').innerHTML=tvBanH({eye:`📻 Tuned to ${f(i)} MHz · ${esc(md()[0])}`,title:esc(tvNice(st.n)),meta:`◀ ▶ to tune · ${flag(st.cc)} ${esc([st.c,...st.tags.slice(0,2)].filter(Boolean).join(' · '))}${cur?.u===st.u&&(playing||buffering)?' · ● live':''}`,
+      btns:[['🎲 Spin the dial','data-tvx="dspin"',1],['◀ Tune','data-tvx="dtune:-1"'],['Tune ▶','data-tvx="dtune:1"'],[`Band: ${esc(md()[0])} → ${esc(nx[0])}`,`data-dtag="${esc(nx[1])}"`]],art:lgo(st)});
+    $$('#tvdrow [data-tvdi]').forEach(c=>c.classList.toggle('now',+c.dataset.tvdi===i));if(fk){const b=$(`#tvdb [data-tvx="${fk}"]`);if(b)b.focus({preventScroll:true})}};
+  const mid=(c,sm)=>{if(!c)return;const r=c.parentElement;r.scrollTo({left:c.offsetLeft-r.clientWidth/2+c.offsetWidth/2,behavior:sm&&playful()?'smooth':'auto'})};
+  const tune=(j,go)=>{i=(j+N)%N;ban();if(go){play(dialList[i],{list:dialList,name:nm});mid($(`#tvdrow [data-tvdi="${i}"]`),1)}};
+  window.tvD={step:k=>{if(!spinning)tune(i+k,true)}};
+  $('#tvdrow').addEventListener('click',e=>{const c=e.target.closest('[data-tvdi]');if(c&&!spinning)tune(+c.dataset.tvdi,true)});
+  window.dialSpin=()=>{if(spinning)return;spinning=true;stF('dl');staticOn();let j=rnd(N),g=0;while(g++<40&&N>4&&Math.abs(j-i)<4)j=rnd(N);
+    const steps=playful()?18:0;let n=0;const t=()=>{if(!$('#tvdrow')){spinning=false;staticOff();return}if(n<steps){n++;i=(i+1+rnd(3))%N;ban();mid($(`#tvdrow [data-tvdi="${i}"]`));setTimeout(t,60+n*n*1.2)}
+      else{spinning=false;tune(j,true);if(!buffering)staticOff()}};t()};
+  ban();mid($(`#tvdrow [data-tvdi="${i}"]`))}
+/* Settings as a page on TV (the ⚙ in the menu bar) */
+function tvSetView(el){let v='';try{v=NAT?'version '+NAT.version():'web version'}catch{}const eqn=eqOK()?eqName():'';
+  const T=(ic2,t,d,a,i)=>{const c=['#7b3fe4','#e0643a','#2a8bd6','#d43c78','#3fa36b','#5a4fd8','#c9852e','#2f6fd6'][i%8];return`<button class="card tvst" ${a} style="--c:${c}"><div class="lg"><span>${ic2}</span></div><b>${t}</b><span>${d}</span></button>`};
+  const tiles=[['🌍','Home country',flag(S.country)+' '+esc(cName(S.country)),'data-act="settings"'],['📻','Radio style','How the player looks','data-act="style"'],eqn?['🎚','Sound',esc(eqn),'data-act="eq"']:null,['⏲','Sleep timer',sleepAt?Math.ceil((sleepAt-Date.now())/6e4)+' min left':'Off','data-act="sleep"'],['🌙','Night light','Dim clock, radio keeps playing','data-act="night"'],['♿','Accessibility','Text size, contrast, motion','data-act="a11y"'],['🐞','Report a problem','Tell Daniel what went wrong','data-act="bug"'],['⚙','All settings','Everything else','data-act="settings"']].filter(Boolean);
+  el.innerHTML=tvBanH({eye:`⚙ Settings · ${esc(v)}`,title:'Settings.',meta:`Make Nightjar Radio yours · ${flag(S.country)} ${esc(cName(S.country))}`,
+    btns:[['♿ Accessibility','data-act="a11y"',1],['🐞 Report a problem','data-act="bug"'],['All settings','data-act="settings"']],art:'<div class="lg tvlogo"><img src="icon-512.png" alt="" onerror="this.src=\'icon-192.png\'"></div>'})+
+    `<section class="sec"><div class="sh"><h2>All settings</h2></div><div class="hs">${tiles.map((x,i)=>T(...x,i)).join('')}</div></section>`}
+/* Player on TV: the same banner, buttons instead of the radio, then more like this */
+function tvNpH(){const st=cur,n=netNow(),fm=fmtOf(st),h=hueOf(st.n),bt=(l,a,p)=>`<button class="tvbtn${p?' p':''}" ${a}>${l}</button>`;
+  return`<div class="tvnpban" style="--tvb:linear-gradient(120deg,hsl(${h} 55% 14%),hsl(${h} 60% 32%) 55%,hsl(${(h+35)%360} 65% 48%))"></div><button class="tvbtn tvback" data-act="closenp" aria-label="Back">${ic('down')}Back</button>
+  ${tvBanH({eye:`${buffering?'◌ Tuning':playing?'● Live':'❚❚ Paused'} · from ${esc(listName||'Nightjar Radio')}`,title:esc(tvNice(st.n)),
+    meta:`${flag(st.cc)} ${esc(st.c||'')}<span class="rsong" id="rsong">${song?'♪ '+esc(song):''}</span>${fm||st.br?` · ${esc(fm)} ${st.br?st.br+' kbps':''}`:''}${n.lbl?' · '+esc(n.lbl):''} ${sigH(n.lvl)}`,art:lgo(st),
+    extra:`<div class="tvbb">${bt((playing||buffering?icf('pause')+'Pause':icf('play')+'Play'),'data-act="toggle" id="npbig" aria-label="Play or pause"',1)}${bt(ic('prev')+'Previous','data-act="prev"')}${bt(ic('next')+'Next','data-act="next"')}${bt((isFav(cur)?icf('star')+'Saved':ic('star')+'Favourite'),'data-act="favcur"')}${bt(ic('plus')+'Preset','data-act="topreset"')}<button class="tvbtn${sleepAt?' on':''}" data-act="sleep" id="bsleep">${ic('timer')}<span>${sleepAt?Math.ceil((sleepAt-Date.now())/6e4)+' min':'Sleep'}</span></button>${eqOK()?bt('🎚 Sound','data-act="eq"'):''}${bt('••• More','data-act="npmore"')}</div>`})}
+  <section class="sec"><div class="sh"><h2>More like this</h2></div><div id="tvnpm">${skCards()}</div></section>`}
+async function tvNpMore(st){const t=(st.tags||[]).map(x=>x.toLowerCase().trim()).filter(x=>x.length>1&&!SSTOP.has(x)).slice(0,2);let r=[];
+  try{r=(await Promise.all((t.length?t:['']).map(x=>stations(x?{tag:x}:{countrycode:st.cc||S.country},18).catch(()=>[])))).flat()}catch{}
+  const m=new Map();r.forEach(x=>{if(x.u!==st.u&&!m.has(x.u))m.set(x.u,x)});const a=[...m.values()].slice(0,16),el=$('#tvnpm');if(!el||cur!==st)return;
+  el.innerHTML=a.length?cards(a,'More like '+st.n):'<div class="empty">Nothing similar found right now.</div>'}
+
 /* Computer layout: Home's sections after the mood chips go into two columns, each added to the shorter one */
 function dskHome(){if(!DSK())return;const v=$('#view'),ch=v.querySelector(':scope>.chips');if(!ch||v.querySelector(':scope>.dcols'))return;
   const S2=[];let e=ch.nextElementSibling;while(e){if(e.matches('section.sec')&&!e.querySelector('.presets'))S2.push(e);e=e.nextElementSibling}if(S2.length<2)return;
@@ -2551,6 +2690,7 @@ function fxCarPaint(){const b=$('#fxbody');if(!b)return;const ord=spOrder(),rank
   if(!all.length){b.innerHTML=got<ord.length?'<div class="fxcard sk"></div>'.repeat(3):`<div class="fxnone">${fail===ord.length?'Couldn’t reach the scores service. Check your connection, or try again in a bit.':`No matches ${fxDay?'tomorrow':'today'} in the sports we follow.`}</div>`;}
   else b.innerHTML=all.slice(0,40).map(([e,sp])=>fxCard(e,sp)).join('');
   $('#fxsub').textContent=none?`Nothing from ${fxHomeLbl().replace(/^\S+ /,'')} ${fxDay?'tomorrow':'today'}, so here’s everything · ${all.length}${fxDay?'':` · ${pre} to come`}`:all.length?`${all.length} ${fxDay?'tomorrow':'today'}${pre&&!fxDay?` · ${pre} to come`:''}${done&&!fxDay?` · ${done} finished`:''}`:got<ord.length?'Checking the scores…':'';
+  if(TVQ()&&$('#tvspb')){const fk=document.activeElement?.closest?.('#tvspb')&&document.activeElement.dataset.tvx;$('#tvspb').innerHTML=tvSportBan(all);if(fk){const b=$(`#tvspb [data-tvx="${fk}"]`);if(b)b.focus({preventScroll:true})}}
   $('#fxupd').textContent=at?`Your local times · updated ${new Date(at).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}`:''}
 function fxCarWire(tok){const d=$('#fx');if(!d)return;
   const go=()=>{spOrder().forEach(sp=>fxLoad(false,sp).catch(()=>null).then(o=>{if(tok!==renderTok)return;fxCar[sp]=o;fxCarPaint();if(sp==='f1')f1Enrich(o)}))};
@@ -3116,7 +3256,7 @@ function styleSheet(){sheet(`<h3>🎨 Radio style</h3>${SKINS.map(([k,l])=>`<but
 function npFit(){const np=$('#np'),r=np&&np.querySelector('.radio');if(!r)return;r.style.zoom=1;const over=np.scrollHeight-np.clientHeight;
   if(over>1){const h=r.getBoundingClientRect().height;r.style.zoom=Math.max(.55,(h-over-2)/h).toFixed(3)}}
 addEventListener('resize',()=>{if(npOpen)npFit()});
-function renderNP(){if(!npOpen||!cur)return;const pi=S.presets.findIndex(p=>p&&p.u===cur.u);const np=$('#np'),L0=list.length?list:S.presets.filter(Boolean),pos=Math.max(0,L0.findIndex(x=>x.u===cur.u));
+function renderNP(){if(!npOpen||!cur)return;if(TVQ()){const np0=$('#np');np0.innerHTML=tvNpH();tvNpMore(cur);return}const pi=S.presets.findIndex(p=>p&&p.u===cur.u);const np=$('#np'),L0=list.length?list:S.presets.filter(Boolean),pos=Math.max(0,L0.findIndex(x=>x.u===cur.u));
   np.innerHTML=`<div class="nph"><button class="ib" data-act="closenp" aria-label="Close">${ic('down')}</button><div class="t"><div class="mono">Tuned to</div><b title="${esc(listName||'')}">${npLbl(listName||'Nightjar Radio')}</b></div><button class="ib npst" data-act="style" aria-label="Radio style">🎨</button><button class="ib" data-act="car" aria-label="Car mode">${ic('car')}</button><button class="ib" data-act="a11y" aria-label="Accessibility"><svg viewBox='0 0 24 24' width='22' height='22' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><circle cx='12' cy='4.5' r='1.6'/><path d='M5 8.5l7 1.5 7-1.5'/><path d='M12 10v5'/><path d='M8.5 21l3.5-6 3.5 6'/></svg></button><button class="ib" data-act="night" aria-label="Night-light clock — dim clock only, the radio keeps playing">${ic('moon')}</button></div>
   ${radioH(pi,L0,pos)}${npQ()}
   ${S.skin==='modern'?'':`<div class="npt"><div class="npinfo"><h2>${esc(cur.n)}</h2><div class="rsong" id="rsong">${song?'♪ '+esc(song):''}</div></div></div>`}
@@ -3126,7 +3266,7 @@ function renderNP(){if(!npOpen||!cur)return;const pi=S.presets.findIndex(p=>p&&p
 `;
   $('#volr').oninput=e=>{const v=+e.target.value;applyVol(v);S.vol=v;save('vol');if(cur){S.svol[cur.u]=v;const k=Object.keys(S.svol);if(k.length>300)delete S.svol[k[0]];LS.set('svol',S.svol);const n=$('#volnote');if(n){n.textContent='Volume remembered for '+cur.n;n.classList.add('on');clearTimeout(window.vnT);window.vnT=setTimeout(()=>n.classList.remove('on'),2200)}}};
   requestAnimationFrame(npFit);setTimeout(npFit,350)}
-function renderNPctl(){if(!npOpen)return;const b=$('#npbig');if(b)b.innerHTML=playing||buffering?icf('pause'):icf('play');const s=$('#bsleep');if(s){s.classList.toggle('on',!!sleepAt);s.querySelector('span').textContent=sleepAt?Math.ceil((sleepAt-Date.now())/6e4)+' min':'Sleep'}
+function renderNPctl(){if(!npOpen)return;const b=$('#npbig');if(b)b.innerHTML=(playing||buffering?icf('pause'):icf('play'))+(b.classList.contains('tvbtn')?(playing||buffering?'Pause':'Play'):'');const s=$('#bsleep');if(s){s.classList.toggle('on',!!sleepAt);s.querySelector('span').textContent=sleepAt?Math.ceil((sleepAt-Date.now())/6e4)+' min':'Sleep'}
   $$('#np .live').forEach(lv=>lv.textContent=liveTxt())}
 window.knobTurn=d=>{const k=$('#k2');if(!k)return;const r=(parseFloat(k.style.getPropertyValue('--kr'))||40)+d*55;k.style.setProperty('--kr',r+'deg')};
 /* "Sports radio · United Kingdom" → "Sports radio · 🇬🇧" so the player header stays one line (Daniel 6 Dec) */
