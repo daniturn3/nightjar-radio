@@ -734,18 +734,15 @@ html.ios #sheet{padding-bottom:calc(16px + env(safe-area-inset-bottom))}
   html.dsk #toast{bottom:104px;left:232px}
 }
 
-/* ---------- TV layout (Daniel 18 Dec: "less stretched"): content in a centred column, Home laid out like the computer layout. ---------- */
-html.tv #view,html.tv .foot{max-width:1060px;margin-left:auto;margin-right:auto}
-html.tv body:not([data-view=home]) #view{max-width:980px}
+/* ---------- TV layout (Daniel 18–19 Dec: "less stretched", no card beside the greeting): one centred column like a big tablet,
+   Home stacked (greeting, then station of the day), the long lists in two columns underneath. ---------- */
+html.tv #view,html.tv .foot{max-width:900px;margin-left:auto;margin-right:auto}
 html.tv .hs,html.tv .chips{margin-right:0;padding-right:0}
-html.tv body[data-view=home] #view{columns:auto;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);column-gap:24px;align-items:start}
-html.tv body[data-view=home] #view>*{grid-column:1/-1;min-width:0}
-html.tv body[data-view=home] #view>.hero{grid-column:1;grid-row:1}
-html.tv body[data-view=home] #view>#hsotd{grid-column:2;grid-row:1;align-self:end}
-html.tv body[data-view=home] #view:not(:has(>#hsotd))>.hero{grid-column:1/-1}
-html.tv .dcols{columns:2;column-gap:24px}
+html.tv body[data-view=home] #view{columns:auto}
+html.tv .dcols{columns:2;column-gap:22px}
 html.tv .dcols>.sec{break-inside:avoid;-webkit-column-break-inside:avoid;display:inline-block;width:100%;vertical-align:top}
-html.tv #mini{max-width:1060px;margin-left:auto;margin-right:auto}
+html.tv #mini{max-width:900px;margin-left:auto;margin-right:auto}
+html.tv header{max-width:900px;margin-left:auto;margin-right:auto;padding-left:0;padding-right:0;background:none;border-bottom-color:transparent;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
 
 @media (min-width:1000px) and (max-width:1199px){
   html.dsk #dside{width:200px;padding-left:14px;padding-right:14px}
