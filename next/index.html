@@ -322,6 +322,36 @@ body.playing:not(.calm) .bspk i{animation:cone .46s ease-in-out infinite alterna
 .blcd .eq{height:14px;margin-top:4px}.blcd .eq i{background:#a8ff94}
 .btape{height:44px;border-radius:6px;display:flex;align-items:center;justify-content:space-around;background:linear-gradient(180deg,#2a2d36,#17191f);box-shadow:inset 0 0 0 2px #4a4d56;font:600 8.5px var(--mono);color:#888;letter-spacing:.1em}
 .btape i{width:22px;height:22px;border-radius:50%;border:4px dashed #cfcfcf;animation:spin 2.4s linear infinite;animation-play-state:paused}body.playing:not(.calm) .btape i{animation-play-state:running}@keyframes spin{to{transform:rotate(360deg)}}
+.radio.deck{width:min(92vw,420px)}
+.dkp{position:relative;border-radius:22px;padding:14px;background:linear-gradient(160deg,#2a2c31,#17181c 60%,#1d1f23);box-shadow:inset 0 1px 0 #ffffff1a,0 12px 30px #000a;color:#e9e3d6}
+.dkp .scr{position:absolute;width:7px;height:7px;border-radius:50%;background:radial-gradient(#6a6c70,#2a2b2e);top:9px}.dkp .scr.l{left:9px}.dkp .scr.r{right:9px}
+.dktt{position:relative;aspect-ratio:350/290;margin:0 auto}.dktt>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.dkrec{position:absolute;left:8.6%;top:5.5%;width:74.3%;aspect-ratio:1;border-radius:50%}
+.dkrec .dkspin{position:absolute;inset:0;border-radius:50%;background:repeating-radial-gradient(circle,#101012 0 3px,#1a1a1d 3px 4px);box-shadow:0 0 0 3px #222,0 0 0 5px #8b8d91,0 10px 24px #000c}
+.dkrec .dkspin:after{content:'';position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 30deg,transparent,#ffffff1c 10%,transparent 22%,transparent 50%,#ffffff12 60%,transparent 72%)}
+.dkrec .dkl{position:absolute;left:32%;top:32%;width:36%;height:36%;border-radius:50%!important;overflow:hidden;font:italic 600 22px var(--serif);display:grid;place-items:center;background:hsl(var(--hue) 45% 30%);color:hsl(var(--hue) 60% 85%);box-shadow:0 0 0 2px #ffffff30}
+.dkrec .dkl img{border-radius:50%}.dkrec .dkhole{position:absolute;left:48.6%;top:48.6%;width:2.8%;height:2.8%;border-radius:50%;background:#ccc;box-shadow:0 0 0 2px #0006;z-index:2}
+.radio.deck.on .dkspin,.radio.deck.on .dkl{animation:dkrot 1.8s linear infinite}
+@keyframes dkrot{to{transform:rotate(360deg)}}
+.dkarm{transform-origin:90% 13.8%;transform:rotate(-11deg);transition:transform 1.2s cubic-bezier(.3,.7,.2,1)}.radio.deck.on .dkarm{transform:rotate(0)}
+.dkd{margin-top:6px;border-radius:14px;background:#0b0705;box-shadow:inset 0 2px 12px #000,inset 0 0 0 1px #ff6a2a22;padding:12px 14px 10px;color:#ff6a2a;text-shadow:0 0 8px #ff5a1a88;font-family:var(--mono,monospace)}
+.dkt{display:flex;justify-content:space-between;gap:8px;font-size:10.5px;letter-spacing:.1em;opacity:.9;text-transform:uppercase;white-space:nowrap}.dkt .live{color:#ff3b2a}
+.dkn{font:italic 600 25px var(--serif);text-align:center;margin-top:6px;color:#ffb184;text-shadow:0 0 10px #ff6a2a66;overflow:hidden}.dkn .mq{display:block}
+.dkd .lsong{text-align:center;font:500 13.5px 'Space Grotesk',system-ui,sans-serif;color:#ff8a52;min-height:18px;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dkm{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:6px}.dkm small{font-size:9px}
+.dkvu{display:flex;gap:2px;align-items:flex-end;height:22px}.dkvu i{width:4px;height:var(--h);background:#ff6a2a;border-radius:1px;opacity:.2;transform-origin:bottom}
+.radio.deck.on .dkvu i{opacity:1;animation:dkvu var(--d) ease-in-out var(--dl) infinite alternate}
+@keyframes dkvu{0%{transform:scaleY(.25)}100%{transform:scaleY(1)}}
+.dkc{font-size:38px;font-weight:600;letter-spacing:.02em;line-height:1}
+.dkb{display:flex;justify-content:space-between;gap:8px;font-size:10.5px;letter-spacing:.08em;margin-top:6px;opacity:.9;text-transform:uppercase;white-space:nowrap}.dkb span:first-child{overflow:hidden;text-overflow:ellipsis}
+.dkk{display:flex;gap:7px;margin-top:12px}.dkk>div{flex:1;text-align:center}.dkk>div.p{flex:1.45}
+.dkk button{width:100%;height:52px;border:0;border-radius:9px;background:linear-gradient(#efece6,#c9c5bd);box-shadow:0 4px 0 #8f8b84,0 7px 10px #0008,inset 0 1px 0 #fff;display:flex;align-items:center;justify-content:center;position:relative;color:#222;cursor:pointer;transition:transform .08s,box-shadow .08s}
+.dkk button:active{transform:translateY(3px);box-shadow:0 1px 0 #8f8b84,0 3px 6px #0008,inset 0 1px 0 #fff}
+.dkk .p button:before{content:'';position:absolute;top:6px;left:50%;margin-left:-14px;width:28px;height:3px;border-radius:2px;background:#5a4a40}.radio.deck.on .dkk .p button:before{background:#ff5a1a;box-shadow:0 0 6px #ff5a1a}
+.dkk button svg{width:22px;height:22px}.dkk small{display:block;font:600 9px var(--mono,monospace);letter-spacing:.14em;color:#8d8a84;margin-top:9px}
+.dkk button.on{color:#d94a12}
+html.a-rm .radio.deck *,body.calm .radio.deck *{animation:none!important}
+.radio.deck~.npx [data-act=favcur]{display:none}
 .radio.cars{--rw:min(calc(100% + 24px),480px);width:var(--rw);margin:8px calc((100% - var(--rw)) / 2) 2px}
 .cdash{border-radius:20px;padding:14px;background:repeating-linear-gradient(135deg,rgba(255,255,255,.015) 0 2px,transparent 2px 5px),linear-gradient(180deg,#1d1e23,#0d0e11);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 30px 60px -26px #000}
 .cunit{display:flex;align-items:center;gap:12px;padding:12px;border-radius:12px;background:linear-gradient(180deg,#27282e,#141519);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
@@ -3243,10 +3273,27 @@ let npOpen=false;
 const EQ=Array.from({length:22},(_,k)=>`<i style="--d:${(.5+((k*37)%9)/10).toFixed(2)}s;--dl:-${((k*53)%10)/10}s;--h:${(.45+((k*29)%11)/20).toFixed(2)}"></i>`).join('');
 const hueOf=n=>{let h=0;for(const c of n||'')h=(h*31+c.charCodeAt(0))%360;return h};
 setInterval(()=>{const c=$('#rclk');if(c)c.textContent=new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})},15000);
-const SKINS=[['modern','Modern'],['wood','Wooden'],['boom','Boombox'],['car','Car stereo']];
+const dkOn=()=>{const t=Math.max(0,Math.floor((Date.now()-(window.dkT0||Date.now()))/1000));const h=Math.floor(t/3600),m=Math.floor(t/60)%60,x=t%60;return(h?h+':':'')+String(m).padStart(2,'0')+':'+String(x).padStart(2,'0')};
+setInterval(()=>{const e=$('#dkon');if(e)e.textContent=dkOn()},1000);
+const SKINS=[['modern','Modern'],['wood','Wooden'],['boom','Boombox'],['car','Car stereo'],['deck','Turntable']];
 const mq=t=>t.length>16?`<span class="mq run"><span>${esc(t)}<i class="mqx" aria-hidden="true">&nbsp;&nbsp;•&nbsp;&nbsp;${esc(t)}&nbsp;&nbsp;•&nbsp;&nbsp;</i></span></span>`:`<span class="mq">${esc(t)}</span>`;
 function radioH(pi,L0,pos){const hue=hueOf(cur.n),np=L0.length>1?(pos/(L0.length-1)).toFixed(3):.5,clk=new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}),
   logo=`${cur.fav?`<img src="${esc(cur.fav)}" alt="" onerror="this.remove()">`:''}${cur.fav?'':initials(cur.n)}`,sub=[ctry(cur),...cur.tags.slice(0,1)].filter(Boolean).join(' · ');
+ if(S.skin==='deck'){if(window.dkU!==cur.u){window.dkU=cur.u;window.dkT0=Date.now()}const f=fmtOf(cur),n=netNow(),on=playing&&!buffering;
+   const vu=k=>Array.from({length:8},(_,j)=>`<i style="--h:${30+j*10}%;--d:${(.35+((j*7+k*5)%6)/10).toFixed(2)}s;--dl:-${((j*3+k)%7)/10}s"></i>`).join('');
+   return`<div class="radio deck${on?' on':''}" style="--hue:${hue}"><div class="dkp"><i class="scr l"></i><i class="scr r"></i>
+   <div class="dktt"><svg viewBox="0 0 350 290" aria-hidden="true"><circle cx="160" cy="146" r="136" fill="#2b2d31" stroke="#5c5e62" stroke-dasharray="2 3"/><path d="M42 250a136 136 0 0 1-12-40" stroke="#ff5a1a" stroke-width="3" fill="none" stroke-linecap="round" opacity=".85"/><circle cx="322" cy="262" r="7" fill="#d6d6d6"/><text x="322" y="286" fill="#8d8a84" font-size="9" text-anchor="middle" font-family="monospace">33</text></svg>
+   <div class="dkrec"><div class="dkspin"></div>${lgo(cur,'dkl')}<i class="dkhole"></i></div>
+   <svg viewBox="0 0 350 290" aria-hidden="true"><g class="dkarm"><circle cx="315" cy="40" r="20" fill="#3a3c40" stroke="#6d6f73"/><circle cx="315" cy="40" r="9" fill="#8a8c90"/><rect x="308" y="8" width="16" height="22" rx="4" fill="#9a9ca0"/><path d="M315 40 L294 200 L264 232" stroke="#c9cbcf" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="248" y="224" width="22" height="16" rx="2" fill="#d9dbde" transform="rotate(-40 259 232)"/></g></svg></div>
+   <div class="dkd"><div class="dkt"><span><span class="live">${liveTxt()}</span>${f?' · '+esc(f):''}${cur.br?' · '+cur.br+' kbps':''}</span><span><span id="rnet">${esc(n.lbl)}</span> ${sigH(n.lvl)}</span></div>
+   <div class="dkn">${mq(cur.n)}</div><div class="lsong">${song?'♪ '+esc(song):''}</div>
+   <div class="dkm"><small>L</small><div class="dkvu">${vu(1)}</div><div class="dkc" id="rclk">${clk}</div><div class="dkvu">${vu(2)}</div><small>R</small></div>
+   <div class="dkb"><span>${esc(sub)}</span><span>${pi>=0?'P'+(pi+1)+' · ':''}On air <b id="dkon">${dkOn()}</b></span></div></div>
+   <div class="dkk"><div><button data-act="surp" aria-label="Surprise me: a random station"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.2" fill="currentColor"/><circle cx="15" cy="15" r="1.2" fill="currentColor"/><circle cx="15" cy="9" r="1.2" fill="currentColor"/><circle cx="9" cy="15" r="1.2" fill="currentColor"/></svg></button><small>SURPRISE</small></div>
+   <div><button data-act="prev" aria-label="Previous station">${ic('prev')}</button><small>PREV</small></div>
+   <div class="p"><button data-act="toggle" id="npbig" aria-label="Play or pause">${playing||buffering?icf('pause'):icf('play')}</button><small>PLAY</small></div>
+   <div><button data-act="next" aria-label="Next station">${ic('next')}</button><small>NEXT</small></div>
+   <div><button data-act="favcur" class="${isFav(cur)?'on':''}" aria-label="Favourite">${isFav(cur)?icf('star'):ic('star')}</button><small>FAVE</small></div></div></div></div>`}
  if(S.skin==='wood')return`<div class="radio wood" style="--hue:${hue};--np:${np}"><div class="wcab"><div class="wwin"><div class="wscale"><i>88</i><i>92</i><i>96</i><i>100</i><i>104</i><i>108</i></div><div class="wtick"></div><div class="wnd"></div></div>
    <div class="wname">${esc(cur.n)}</div><div class="wlow"><div class="wgrille">${lgo(cur,'wmed')}</div><div class="wknobs"><button class="wknob" data-act="prev" aria-label="Previous station"></button><small class="wkl">BACK</small><button class="wknob k2" id="k2" data-act="next" aria-label="Next station"></button><small class="wkl">NEXT</small></div></div><div class="wlamp"></div></div><div class="wfeet"><i></i><i></i></div></div>`;
  if(S.skin==='boom')return`<div class="radio boom" style="--hue:${hue}"><div class="bhandle"></div><div class="bbody"><div class="bbtns">${S.presets.map(p=>`<i class="${p&&p.u===cur.u?'on':''}"></i>`).join('')}</div>
@@ -3277,7 +3324,7 @@ function npQ(){const br=+cur.br||0,q=br>=256?'Hi-fi':br>=128?'High':br>=64?'Stan
     `<span class="qs">${sigH(netNow().lvl)}<span class="live">${buffering?'Tuning':reconn?'Reconnecting':'Live'}</span></span>`,
     ctry(cur)?`<span>${esc(ctry(cur))}</span>`:'',cur.tags[0]?`<span>${esc(cur.tags.slice(0,2).join(' · '))}</span>`:''].filter(Boolean);
   return`<div class="npq">${chips.join('')}</div>`}
-function styleSheet(){sheet(`<h3>🎨 Radio style</h3>${SKINS.map(([k,l])=>`<button class="mi${S.skin===k?' on':''}" data-skin="${k}">${({modern:'📱',wood:'🪵',boom:'📻',car:'🚗'})[k]} ${l}${S.skin===k?' <span class="dim">· current</span>':''}</button>`).join('')}`);
+function styleSheet(){sheet(`<h3>🎨 Radio style</h3>${SKINS.map(([k,l])=>`<button class="mi${S.skin===k?' on':''}" data-skin="${k}">${({modern:'📱',wood:'🪵',boom:'📻',car:'🚗',deck:'💿'})[k]} ${l}${S.skin===k?' <span class="dim">· current</span>':''}</button>`).join('')}`);
   $$('#sheet [data-skin]').forEach(b=>b.onclick=()=>{S.skin=b.dataset.skin;LS.set('skin',S.skin);closeSheet();renderNP();burst(px,py,['✦'],['#ffd08a','#86b4ff'],7)})}
 /* Shrink the radio so the whole player fits on screen without scrolling. */
 function npFit(){const np=$('#np'),r=np&&np.querySelector('.radio');if(!r)return;r.style.zoom=1;const over=np.scrollHeight-np.clientHeight;
@@ -3286,15 +3333,15 @@ addEventListener('resize',()=>{if(npOpen)npFit()});
 function renderNP(){if(!npOpen||!cur)return;if(TVQ()){const np0=$('#np');np0.innerHTML=tvNpH();tvNpMore(cur);return}const pi=S.presets.findIndex(p=>p&&p.u===cur.u);const np=$('#np'),L0=list.length?list:S.presets.filter(Boolean),pos=Math.max(0,L0.findIndex(x=>x.u===cur.u));
   np.innerHTML=`<div class="nph"><button class="ib" data-act="closenp" aria-label="Close">${ic('down')}</button><div class="t"><div class="mono">Tuned to</div><b title="${esc(listName||'')}">${npLbl(listName||'Nightjar Radio')}</b></div><button class="ib npst" data-act="style" aria-label="Radio style">🎨</button><button class="ib" data-act="car" aria-label="Car mode">${ic('car')}</button><button class="ib" data-act="a11y" aria-label="Accessibility"><svg viewBox='0 0 24 24' width='22' height='22' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><circle cx='12' cy='4.5' r='1.6'/><path d='M5 8.5l7 1.5 7-1.5'/><path d='M12 10v5'/><path d='M8.5 21l3.5-6 3.5 6'/></svg></button><button class="ib" data-act="night" aria-label="Night-light clock — dim clock only, the radio keeps playing">${ic('moon')}</button></div>
   ${radioH(pi,L0,pos)}${npQ()}
-  ${S.skin==='modern'?'':`<div class="npt"><div class="npinfo"><h2>${esc(cur.n)}</h2><div class="rsong" id="rsong">${song?'♪ '+esc(song):''}</div></div></div>`}
-  <div class="ctrls"><button class="ib" data-act="prev" aria-label="Previous station">${ic('prev')}</button><button class="bigplay" data-act="toggle" id="npbig" aria-label="Play or pause">${playing||buffering?icf('pause'):icf('play')}</button><button class="ib" data-act="next" aria-label="Next station">${ic('next')}</button></div>
+  ${S.skin==='modern'||S.skin==='deck'?'':`<div class="npt"><div class="npinfo"><h2>${esc(cur.n)}</h2><div class="rsong" id="rsong">${song?'♪ '+esc(song):''}</div></div></div>`}
+  ${S.skin==='deck'?'':`<div class="ctrls"><button class="ib" data-act="prev" aria-label="Previous station">${ic('prev')}</button><button class="bigplay" data-act="toggle" id="npbig" aria-label="Play or pause">${playing||buffering?icf('pause'):icf('play')}</button><button class="ib" data-act="next" aria-label="Next station">${ic('next')}</button></div>`}
   ${''/*@TESTONLY*/+(ppPillTxt()?`<div class="pppill" id="pppill">${esc(ppPillTxt())}</div>`:'')/*@END*/}<div class="npx"><button data-act="favcur" class="${isFav(cur)?'on':''}">${isFav(cur)?icf('star'):ic('star')}<span>Favourite</span></button><button data-act="topreset">${ic('plus')}<span>Preset</span></button><button data-act="sleep" class="${sleepAt?'on':''}" id="bsleep">${ic('timer')}<span>${sleepAt?Math.ceil((sleepAt-Date.now())/6e4)+' min':'Sleep'}</span></button><button data-act="npmore" class="${cast.on?'on':''}"><b class="dots">•••</b><span>More</span></button></div>
   <div class="vol">${ic('vol')}<input type="range" min="0" max="1" step="0.01" value="${stVol(cur)}" id="volr"></div><div class="volnote" id="volnote"></div><div class="npmark mono">radio.churr.co.uk</div>
 `;
   $('#volr').oninput=e=>{const v=+e.target.value;applyVol(v);S.vol=v;save('vol');if(cur){S.svol[cur.u]=v;const k=Object.keys(S.svol);if(k.length>300)delete S.svol[k[0]];LS.set('svol',S.svol);const n=$('#volnote');if(n){n.textContent='Volume remembered for '+cur.n;n.classList.add('on');clearTimeout(window.vnT);window.vnT=setTimeout(()=>n.classList.remove('on'),2200)}}};
   requestAnimationFrame(npFit);setTimeout(npFit,350)}
 function renderNPctl(){if(!npOpen)return;const b=$('#npbig');if(b)b.innerHTML=(playing||buffering?icf('pause'):icf('play'))+(b.classList.contains('tvbtn')?(playing||buffering?'Pause':'Play'):'');const s=$('#bsleep');if(s){s.classList.toggle('on',!!sleepAt);s.querySelector('span').textContent=sleepAt?Math.ceil((sleepAt-Date.now())/6e4)+' min':'Sleep'}
-  $$('#np .live').forEach(lv=>lv.textContent=liveTxt())}
+  $$('#np .live').forEach(lv=>lv.textContent=liveTxt());const dk=$('#np .radio.deck');if(dk)dk.classList.toggle('on',playing&&!buffering)}
 window.knobTurn=d=>{const k=$('#k2');if(!k)return;const r=(parseFloat(k.style.getPropertyValue('--kr'))||40)+d*55;k.style.setProperty('--kr',r+'deg')};
 /* "Sports radio · United Kingdom" → "Sports radio · 🇬🇧" so the player header stays one line (Daniel 6 Dec) */
 const npLbl=n=>{n=String(n);const m=n.match(/^(.*) · ([^·]+)$/);if(m){const k=COUNTRIES.find(x=>x[1]===m[2].trim());if(k)return esc(m[1])+' · '+flag(k[0])}return esc(n)};
@@ -4164,7 +4211,7 @@ document.addEventListener('click',e=>{const t=e.target;
   const dt=t.closest('[data-dtag]');if(dt){dialTag=dt.dataset.dtag;LS.set('dialTag',dialTag);return render()}
   const a=t.closest('[data-act]');if(a){const k=a.dataset.act;e.stopPropagation();
     ({toggle,prev:()=>step(-1),next:()=>step(1),popout:()=>pipOpen(),closenp:()=>closeNP(),car:carEnter,carx:()=>carExit(),night:()=>{nlEnter();fsOn()},
-      favcur:()=>cur&&toggleFav(cur,a),topreset:()=>cur&&presetPicker(cur),settings,a11y:()=>a11ySheet(),bed:bedtime,wrap:()=>wrapPlay(),globe:globeSpin,near:askNear,spin:()=>window.dialSpin&&window.dialSpin(),eq:()=>eqSheet(),songs:()=>songsSheet(),bug:()=>fbSheet(),style:styleSheet,like:()=>likeSheet(cur),npmore:()=>sheet(`<h3>More</h3><button class="mi" data-act="bed">${ic('moon')}Bedtime — calm station, fades out in ${S.bedMin} min, night-light clock</button><button class="mi" data-act="share">${ic('share')}Share this station</button><button class="mi" data-act="like">📻 More like this</button>${eqOK()?`<button class="mi" data-act="eq">🎚 Sound: ${esc(eqName())}</button>`:''}${NAT&&NAT.castAvailable&&NAT.castAvailable()?`<button class="mi" data-act="cast">${ic('cast')}${cast.on?'Casting — change device':'Cast to a speaker or TV'}</button>`:''}<button class="mi" data-act="style">🎨 Change radio style</button>`),cast:()=>NAT&&NAT.castPick&&NAT.castPick(),
+      favcur:()=>cur&&toggleFav(cur,a),surp:async()=>{toast('🎲 Rolling the dice…',1500);let r=[];try{r=await trueRandom({},1)}catch{}if(r&&r[0])play(r[0]);else toast('Couldn’t find a station — try again')},topreset:()=>cur&&presetPicker(cur),settings,a11y:()=>a11ySheet(),bed:bedtime,wrap:()=>wrapPlay(),globe:globeSpin,near:askNear,spin:()=>window.dialSpin&&window.dialSpin(),eq:()=>eqSheet(),songs:()=>songsSheet(),bug:()=>fbSheet(),style:styleSheet,like:()=>likeSheet(cur),npmore:()=>sheet(`<h3>More</h3><button class="mi" data-act="bed">${ic('moon')}Bedtime — calm station, fades out in ${S.bedMin} min, night-light clock</button><button class="mi" data-act="share">${ic('share')}Share this station</button><button class="mi" data-act="like">📻 More like this</button>${eqOK()?`<button class="mi" data-act="eq">🎚 Sound: ${esc(eqName())}</button>`:''}${NAT&&NAT.castAvailable&&NAT.castAvailable()?`<button class="mi" data-act="cast">${ic('cast')}${cast.on?'Casting — change device':'Cast to a speaker or TV'}</button>`:''}<button class="mi" data-act="style">🎨 Change radio style</button>`),cast:()=>NAT&&NAT.castPick&&NAT.castPick(),
       share:async()=>{const u=cur.home||ROOT;if(NAT)return NAT.share(cur.n,`I’m listening to ${cur.n} on Nightjar Radio (radio.churr.co.uk) ${u}`);if(navigator.share){toast('Opening share…',1500);try{await navigator.share({title:cur.n,text:`I’m listening to ${cur.n} on Nightjar Radio (radio.churr.co.uk)`,url:u});return}catch(e){if(e&&e.name==='AbortError')return}}try{await navigator.clipboard.writeText(u);toast('🔗 Link copied — paste it anywhere')}catch{toast('Couldn’t share — copy this: '+u,7000)}},
       sleep:()=>sheet(`<h3>Sleep timer</h3><p class="dim" style="font-size:13px;margin:-6px 0 8px">Fades the radio out and stops it. Want a calm station and the night-light clock too? Try 🌙 Bedtime instead.</p>${[15,30,45,60,90].map(m=>`<button class="mi" data-sl="${m}">${ic('timer')}${m} minutes</button>`).join('')}${sleepAt?`<button class="mi" data-sl="0">${ic('x')}Turn off</button>`:''}`)})[k]?.();return}
   const sl=t.closest('[data-sl]');if(sl){const m=+sl.dataset.sl;if(m)stF('sl');sleepAt=m?Date.now()+m*6e4:0;if(NAT)NAT.sleep(m);closeSheet();toast(m?`Fading out in ${m} minutes`:'Sleep timer off');renderNPctl();return}
