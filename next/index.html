@@ -323,10 +323,10 @@ body.playing:not(.calm) .bspk i{animation:cone .46s ease-in-out infinite alterna
 .btape{height:44px;border-radius:6px;display:flex;align-items:center;justify-content:space-around;background:linear-gradient(180deg,#2a2d36,#17191f);box-shadow:inset 0 0 0 2px #4a4d56;font:600 8.5px var(--mono);color:#888;letter-spacing:.1em}
 .btape i{width:22px;height:22px;border-radius:50%;border:4px dashed #cfcfcf;animation:spin 2.4s linear infinite;animation-play-state:paused}body.playing:not(.calm) .btape i{animation-play-state:running}@keyframes spin{to{transform:rotate(360deg)}}
 .radio.deck{width:min(92vw,420px)}
-.dkp{position:relative;border-radius:22px;padding:14px;background:linear-gradient(160deg,#2a2c31,#17181c 60%,#1d1f23);box-shadow:inset 0 1px 0 #ffffff1a,0 12px 30px #000a;color:#e9e3d6}
+.dkp{position:relative;border-radius:22px;padding:10px 12px 12px;background:linear-gradient(160deg,#2a2c31,#17181c 60%,#1d1f23);box-shadow:inset 0 1px 0 #ffffff1a,0 12px 30px #000a;color:#e9e3d6}
 .dkp .scr{position:absolute;width:7px;height:7px;border-radius:50%;background:radial-gradient(#6a6c70,#2a2b2e);top:9px}.dkp .scr.l{left:9px}.dkp .scr.r{right:9px}
-.dktt{position:relative;aspect-ratio:350/290;margin:0 auto}.dktt>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.dkrec{position:absolute;left:8.6%;top:5.5%;width:74.3%;aspect-ratio:1;border-radius:50%}
+.dktt{position:relative;aspect-ratio:350/270;margin:0 auto}.dktt>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.dkrec{position:absolute;left:10.3%;top:5.9%;width:70.9%;aspect-ratio:1;border-radius:50%}
 .dkrec .dkspin{position:absolute;inset:0;border-radius:50%;background:repeating-radial-gradient(circle,#101012 0 3px,#1a1a1d 3px 4px);box-shadow:0 0 0 3px #222,0 0 0 5px #8b8d91,0 10px 24px #000c}
 .dkrec .dkspin:after{content:'';position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 30deg,transparent,#ffffff1c 10%,transparent 22%,transparent 50%,#ffffff12 60%,transparent 72%)}
 .dkrec .dkl{position:absolute;left:32%;top:32%;width:36%;height:36%;border-radius:50%!important;overflow:hidden;font:italic 600 22px var(--serif);display:grid;place-items:center;background:hsl(var(--hue) 45% 30%);color:hsl(var(--hue) 60% 85%);box-shadow:0 0 0 2px #ffffff30}
@@ -334,21 +334,21 @@ body.playing:not(.calm) .bspk i{animation:cone .46s ease-in-out infinite alterna
 .radio.deck.on .dkspin,.radio.deck.on .dkl{animation:dkrot 1.8s linear infinite}
 @keyframes dkrot{to{transform:rotate(360deg)}}
 .dkarm{transform-origin:90% 13.8%;transform:rotate(-11deg);transition:transform 1.2s cubic-bezier(.3,.7,.2,1)}.radio.deck.on .dkarm{transform:rotate(0)}
-.dkd{margin-top:6px;border-radius:14px;background:#0b0705;box-shadow:inset 0 2px 12px #000,inset 0 0 0 1px #ff6a2a22;padding:12px 14px 10px;color:#ff6a2a;text-shadow:0 0 8px #ff5a1a88;font-family:var(--mono,monospace)}
+.dkd{margin-top:4px;border-radius:14px;background:#0b0705;box-shadow:inset 0 2px 12px #000,inset 0 0 0 1px #ff6a2a22;padding:9px 12px 8px;color:#ff6a2a;text-shadow:0 0 8px #ff5a1a88;font-family:var(--mono,monospace)}
 .dkt{display:flex;justify-content:space-between;gap:8px;font-size:10.5px;letter-spacing:.1em;opacity:.9;text-transform:uppercase;white-space:nowrap}.dkt .live{color:#ff3b2a}
-.dkn{font:italic 600 25px var(--serif);text-align:center;margin-top:6px;color:#ffb184;text-shadow:0 0 10px #ff6a2a66;overflow:hidden}.dkn .mq{display:block}
+.dkn{font:italic 600 23px var(--serif);text-align:center;margin-top:3px;color:#ffb184;text-shadow:0 0 10px #ff6a2a66;overflow:hidden}.dkn .mq{display:block}
 .dkd .lsong{text-align:center;font:500 13.5px 'Space Grotesk',system-ui,sans-serif;color:#ff8a52;min-height:18px;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.dkm{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:6px}.dkm small{font-size:9px}
-.dkvu{display:flex;gap:2px;align-items:flex-end;height:22px}.dkvu i{width:4px;height:var(--h);background:#ff6a2a;border-radius:1px;opacity:.2;transform-origin:bottom}
+.dkm{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:3px}.dkm small{font-size:9px}
+.dkvu{display:flex;gap:2px;align-items:flex-end;height:18px}.dkvu i{width:4px;height:var(--h);background:#ff6a2a;border-radius:1px;opacity:.2;transform-origin:bottom}
 .radio.deck.on .dkvu i{opacity:1;animation:dkvu var(--d) ease-in-out var(--dl) infinite alternate}
 @keyframes dkvu{0%{transform:scaleY(.25)}100%{transform:scaleY(1)}}
-.dkc{font-size:38px;font-weight:600;letter-spacing:.02em;line-height:1}
-.dkb{display:flex;justify-content:space-between;gap:8px;font-size:10.5px;letter-spacing:.08em;margin-top:6px;opacity:.9;text-transform:uppercase;white-space:nowrap}.dkb span:first-child{overflow:hidden;text-overflow:ellipsis}
-.dkk{display:flex;gap:7px;margin-top:12px}.dkk>div{flex:1;text-align:center}.dkk>div.p{flex:1.45}
-.dkk button{width:100%;height:52px;border:0;border-radius:9px;background:linear-gradient(#efece6,#c9c5bd);box-shadow:0 4px 0 #8f8b84,0 7px 10px #0008,inset 0 1px 0 #fff;display:flex;align-items:center;justify-content:center;position:relative;color:#222;cursor:pointer;transition:transform .08s,box-shadow .08s}
+.dkc{font-size:32px;font-weight:600;letter-spacing:.02em;line-height:1}
+.dkb{display:flex;justify-content:space-between;gap:8px;font-size:10.5px;letter-spacing:.08em;margin-top:4px;opacity:.9;text-transform:uppercase;white-space:nowrap}.dkb span:first-child{overflow:hidden;text-overflow:ellipsis}
+.dkk{display:flex;gap:6px;margin-top:10px}.dkk>div{flex:1;text-align:center}.dkk>div.p{flex:1.45}
+.dkk button{width:100%;height:44px;border:0;border-radius:9px;background:linear-gradient(#efece6,#c9c5bd);box-shadow:0 4px 0 #8f8b84,0 7px 10px #0008,inset 0 1px 0 #fff;display:flex;align-items:center;justify-content:center;position:relative;color:#222;cursor:pointer;transition:transform .08s,box-shadow .08s}
 .dkk button:active{transform:translateY(3px);box-shadow:0 1px 0 #8f8b84,0 3px 6px #0008,inset 0 1px 0 #fff}
 .dkk .p button:before{content:'';position:absolute;top:6px;left:50%;margin-left:-14px;width:28px;height:3px;border-radius:2px;background:#5a4a40}.radio.deck.on .dkk .p button:before{background:#ff5a1a;box-shadow:0 0 6px #ff5a1a}
-.dkk button svg{width:22px;height:22px}.dkk small{display:block;font:600 9px var(--mono,monospace);letter-spacing:.14em;color:#8d8a84;margin-top:9px}
+.dkk button svg{width:22px;height:22px}.dkk small{display:block;font:600 9px var(--mono,monospace);letter-spacing:.14em;color:#8d8a84;margin-top:7px}
 .dkk button.on{color:#d94a12}
 html.a-rm .radio.deck *,body.calm .radio.deck *{animation:none!important}
 .radio.cars{--rw:min(calc(100% + 24px),480px);width:var(--rw);margin:8px calc((100% - var(--rw)) / 2) 2px}
@@ -3281,9 +3281,9 @@ function radioH(pi,L0,pos){const hue=hueOf(cur.n),np=L0.length>1?(pos/(L0.length
  if(S.skin==='deck'){if(window.dkU!==cur.u){window.dkU=cur.u;window.dkT0=Date.now()}const f=fmtOf(cur),n=netNow(),on=playing&&!buffering;
    const vu=k=>Array.from({length:8},(_,j)=>`<i style="--h:${30+j*10}%;--d:${(.35+((j*7+k*5)%6)/10).toFixed(2)}s;--dl:-${((j*3+k)%7)/10}s"></i>`).join('');
    return`<div class="radio deck${on?' on':''}" style="--hue:${hue}"><div class="dkp"><i class="scr l"></i><i class="scr r"></i>
-   <div class="dktt"><svg viewBox="0 0 350 290" aria-hidden="true"><circle cx="160" cy="146" r="136" fill="#2b2d31" stroke="#5c5e62" stroke-dasharray="2 3"/><path d="M42 250a136 136 0 0 1-12-40" stroke="#ff5a1a" stroke-width="3" fill="none" stroke-linecap="round" opacity=".85"/><circle cx="322" cy="262" r="7" fill="#d6d6d6"/><text x="322" y="286" fill="#8d8a84" font-size="9" text-anchor="middle" font-family="monospace">33</text></svg>
+   <div class="dktt"><svg viewBox="0 0 350 270" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><circle cx="160" cy="140" r="130" fill="#2b2d31" stroke="#5c5e62" stroke-dasharray="2 3"/><path d="M48 236a130 130 0 0 1-12-38" stroke="#ff5a1a" stroke-width="3" fill="none" stroke-linecap="round" opacity=".85"/></svg>
    <div class="dkrec"><div class="dkspin"></div>${lgo(cur,'dkl')}<i class="dkhole"></i></div>
-   <svg viewBox="0 0 350 290" aria-hidden="true"><g class="dkarm"><circle cx="315" cy="40" r="20" fill="#3a3c40" stroke="#6d6f73"/><circle cx="315" cy="40" r="9" fill="#8a8c90"/><rect x="308" y="8" width="16" height="22" rx="4" fill="#9a9ca0"/><path d="M315 40 L294 200 L264 232" stroke="#c9cbcf" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="248" y="224" width="22" height="16" rx="2" fill="#d9dbde" transform="rotate(-40 259 232)"/></g></svg></div>
+   <svg viewBox="0 0 350 270" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><g class="dkarm"><circle cx="315" cy="40" r="20" fill="#3a3c40" stroke="#6d6f73"/><circle cx="315" cy="40" r="9" fill="#8a8c90"/><rect x="308" y="8" width="16" height="22" rx="4" fill="#9a9ca0"/><path d="M315 40 L294 200 L264 232" stroke="#c9cbcf" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="248" y="224" width="22" height="16" rx="2" fill="#d9dbde" transform="rotate(-40 259 232)"/></g></svg></div>
    <div class="dkd"><div class="dkt"><span><span class="live">${liveTxt()}</span>${f?' · '+esc(f):''}${cur.br?' · '+cur.br+' kbps':''}</span><span><span id="rnet">${esc(n.lbl)}</span> ${sigH(n.lvl)}</span></div>
    <div class="dkn">${mq(cur.n)}</div><div class="lsong">${song?'♪ '+esc(song):''}</div>
    <div class="dkm"><small>L</small><div class="dkvu">${vu(1)}</div><div class="dkc" id="rclk">${clk}</div><div class="dkvu">${vu(2)}</div><small>R</small></div>
