@@ -1138,9 +1138,14 @@ function detectCountry(){const TZ={'Europe/London':'GB','Europe/Belfast':'GB','E
 const S={bday:LS.get('bday',''),theme:LS.get('theme','auto'),sfx:LS.get('sfx',true),skin:LS.get('skin','modern'),svol:LS.get('svol',{}),bedMin:LS.get('bedMin',30),presets:LS.get('presets',[null,null,null,null,null,null]),favs:LS.get('favs',[]),recent:LS.get('recent',[]),log:LS.get('log',[]),country:(c=>typeof c==='string'&&/^[A-Z]{2}$/.test(c)?c:null)(LS.get('country',null))||detectCountry(),/* only a 2-letter code (13 Dec: a sync link could otherwise inject HTML) */
   vol:LS.get('vol',.9),last:LS.get('last',null),ldim:LS.get('ldim','auto'),playful:LS.get('playful','auto'),nightlight:LS.get('nightlight',false),staticfx:LS.get('staticfx',true),lastBackup:LS.get('lastBackup',0)};
 S.geo=LS.get('geo',null);S.gper=LS.get('gper','night');
-const NAT=window.NJR||null;try{if(NAT&&NAT.isTv&&NAT.isTv())document.documentElement.classList.add('tv')}catch{}
+const NAT=window.NJR||null;
+/* TV look: the Android TV app, an LG webOS TV (its browser or the LG app, Daniel 19 Dec), or ?tv=1 to try it anywhere (?tv=0 turns it off) */
+const WEBOS=/web0s|webos|netcast/i.test(navigator.userAgent);
+const TVDEV=(()=>{try{const q=new URLSearchParams(location.search).get('tv');if(q==='1')localStorage.setItem('njr_forceTv','1');if(q==='0')localStorage.removeItem('njr_forceTv')}catch{}
+  try{if(NAT&&NAT.isTv&&NAT.isTv())return true}catch{}if(WEBOS)return true;try{return localStorage.getItem('njr_forceTv')==='1'}catch{return false}})();
+if(TVDEV)document.documentElement.classList.add('tv');if(WEBOS)document.documentElement.classList.add('webos');
 /* Computer layout (Daniel 16 Dec): browser only, any browser window 1000 px or wider (laptops, desktops, big tablets); phones keep the phone layout */
-const DSKQ=matchMedia('(min-width:1000px)'),DSK=()=>!NAT&&DSKQ.matches;
+const DSKQ=matchMedia('(min-width:1000px)'),DSK=()=>!NAT&&!TVDEV&&DSKQ.matches;
 document.documentElement.classList.toggle('dsk',DSK());let natList=[],natLoaded=false,natErr='',song='';
 const slim=x=>({u:x.u,n:x.n,url:x.url,fav:x.fav,cc:x.cc,c:x.c,tags:x.tags,hls:x.hls,br:x.br||0,cd:x.cd||''});
 const natSync=k=>{if(!NAT)return;try{const a=k==='presets'?S.presets.filter(Boolean):S[k];NAT.sync(k,JSON.stringify((a||[]).slice(0,40).map(slim)))}catch{}};
@@ -3771,8 +3776,15 @@ function syncAsk(){sheet(`<h3>📥 Receive from another device</h3><p class="dim
   $('#sy_go').onclick=()=>{const v=$('#sy_in').value,m=v.match(/#sync=([A-Za-z0-9_-]+)/);if(!m)return toast('That isn’t a Nightjar Radio link',5000);syncReceive(m[1])}}
 /* ---- Android TV / Google TV: get around with the remote. Arrows jump to the nearest thing in that direction
    (inside whatever is open on top), OK presses it, Back closes it. A bright ring shows where you are. ---- */
-const isTV=(()=>{try{return!!(NAT&&NAT.isTv&&NAT.isTv())}catch{return false}})();
+const isTV=TVDEV;
 if(isTV){document.documentElement.classList.add('tv');try{$('meta[name=viewport]').setAttribute('content','width=1280')}catch{}
+  /* a TV browser that ignores the viewport (LG's lays pages out 1920 wide): scale the 1280-wide TV layout up to fill the screen */
+  const tvFit=()=>{if(NAT)return;const r=document.documentElement;r.style.zoom='';const w=innerWidth;if(w>1400)r.style.zoom=(w/1280).toFixed(3)};setTimeout(tvFit,300);addEventListener('resize',()=>setTimeout(tvFit,100));
+  /* LG remote Back (461) and the usual browser Back key: close what's open, then go Home; on Home let the TV handle it (leaves the app) */
+  addEventListener('keydown',e=>{if(!(e.keyCode===461||e.key==='GoBack'||e.key==='BrowserBack'))return;
+    if(sheetOpen){e.preventDefault();closeSheet();return}if(npOpen){e.preventDefault();closeNP();return}
+    const nl=$('#nl:not([hidden])');if(nl){e.preventDefault();nl.click();return}
+    if(view!=='home'){e.preventDefault();go('home');setTimeout(()=>{const t=$('#tabs button.on');if(t)t.focus()},200)}},true);
   const PICK='[data-st],[data-act],[data-pre],[data-mood],[data-gper],[data-dtag],[data-sgo],[data-ss],[data-sy],[data-sm],[data-w],[data-m],[data-bigfx],[data-gotab],[data-eq],[data-sl],[data-setpre]';
   const FOC='a[href],button:not([disabled]),input:not([type=hidden]),select,textarea,[tabindex]:not([tabindex="-1"])';
   const tabify=()=>{$$(PICK).forEach(x=>{if(!/^(BUTTON|A|INPUT|SELECT|TEXTAREA)$/.test(x.tagName)&&!x.hasAttribute('tabindex'))x.tabIndex=0});
