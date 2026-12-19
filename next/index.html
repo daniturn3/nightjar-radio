@@ -734,15 +734,106 @@ html.ios #sheet{padding-bottom:calc(16px + env(safe-area-inset-bottom))}
   html.dsk #toast{bottom:104px;left:232px}
 }
 
-/* ---------- TV layout (Daniel 18–19 Dec: "less stretched", no card beside the greeting): one centred column like a big tablet,
-   Home stacked (greeting, then station of the day), the long lists in two columns underneath. ---------- */
-html.tv #view,html.tv .foot{max-width:900px;margin-left:auto;margin-right:auto}
-html.tv .hs,html.tv .chips{margin-right:0;padding-right:0}
-html.tv body[data-view=home] #view{columns:auto}
-html.tv .dcols{columns:2;column-gap:22px}
-html.tv .dcols>.sec{break-inside:avoid;-webkit-column-break-inside:avoid;display:inline-block;width:100%;vertical-align:top}
-html.tv #mini{max-width:900px;margin-left:auto;margin-right:auto}
-html.tv header{max-width:900px;margin-left:auto;margin-right:auto;padding-left:0;padding-right:0;background:none;border-bottom-color:transparent;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+/* ---------- TV look (Daniel 19 Dec, picked mock-up C, "like Apple Music / Spotify on TV"): pill menu at the top, a colour banner
+   behind the top of every tab, big italic titles, station of the day as the Home banner, every station list as a row of square tiles.
+   TV only (html.tv) — phones, tablets and the website are unchanged. ---------- */
+#tvban{display:none}
+html.tv #tvban{display:block;position:absolute;left:0;right:0;top:0;height:460px;z-index:0;pointer-events:none;background:var(--tvb,linear-gradient(120deg,#3b1f7a,#b23f8e 55%,#f08a4a));overflow:hidden}
+html.tv #tvban::before{content:'';position:absolute;inset:0;background:repeating-radial-gradient(circle at 78% 60%,rgba(255,255,255,.11) 0 1.5px,transparent 1.5px 32px)}
+html.tv #tvban::after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 35%,var(--bg)),linear-gradient(90deg,rgba(9,11,22,.72),transparent 62%)}
+html.tv body[data-view=home]{--tvb:linear-gradient(120deg,#3b1f7a,#b23f8e 55%,#f08a4a)}
+html.tv body[data-view=dial]{--tvb:linear-gradient(120deg,#1b1530,#6a2a3a 55%,#c0603a)}
+html.tv body[data-view=sport]{--tvb:linear-gradient(120deg,#0f3d26,#1f7a3f 55%,#7cc04a)}
+html.tv body[data-view=search]{--tvb:linear-gradient(120deg,#1d2350,#3a3a8a 55%,#6a5ad8)}
+html.tv body[data-view=library]{--tvb:linear-gradient(120deg,#3a2a10,#7a5420 55%,#c9852e)}
+html.tv body[data-view=passport]{--tvb:linear-gradient(120deg,#2a0c16,#6a1a2a 55%,#b8893a)}
+html.tv *{scroll-margin:96px 40px 110px}
+/* page: content starts at the left margin and rows run off the right edge */
+html.tv #app{max-width:none;margin:0;padding:0 0 150px 72px}
+html.tv #view,html.tv .foot{max-width:none;margin:0}
+html.tv .foot{padding-right:72px}
+html.tv .hs,html.tv .chips{margin:0;padding:6px 72px 12px 0}
+/* top bar: brand left, Accessibility + Settings right, the tabs as a pill in the middle */
+html.tv header{position:fixed;left:0;right:0;top:0;max-width:none;margin:0;padding:16px 40px 26px 72px;z-index:35;border:0;box-shadow:none;background:linear-gradient(rgba(9,11,22,.78),rgba(9,11,22,0));backdrop-filter:none;-webkit-backdrop-filter:none}
+html.tv header .dsrch,html.tv header .brand>span{display:none}
+html.tv body.hasmini::after{display:none}
+html.tv #tabs{position:fixed;top:14px;left:50%;right:auto;bottom:auto;transform:translateX(-50%);flex-direction:row;width:auto;max-width:none;margin:0;padding:6px;gap:4px;border-radius:999px;background:rgba(20,20,35,.62);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);z-index:40;box-shadow:0 10px 30px -12px #000}
+html.tv #tabs button{flex:none;display:flex;align-items:center;gap:8px;padding:9px 20px;border-radius:999px;color:#d5d8ea}
+html.tv #tabs button .i{width:20px;height:20px}
+html.tv #tabs .tl{font-size:16px;font-weight:500;letter-spacing:0}
+html.tv #tabs button.on{background:#f3ead9;color:#10131f}
+html.tv #tabs button.on::after{display:none}
+/* what's playing: a small pill bottom right */
+html.tv #mini{left:auto;right:32px;bottom:22px;width:420px;max-width:none;margin:0;border-radius:999px;padding:8px 14px 8px 8px}
+html.tv #mini .lg{border-radius:50%}
+/* big titles on the banner */
+html.tv .hero{position:relative;padding:118px 0 14px}
+html.tv .hero .mono{font-size:13px;letter-spacing:.2em;color:#f5b45a}
+html.tv .hero h1{font:italic 600 66px/1 var(--serif);margin-top:12px}
+html.tv .tvart{position:absolute;right:72px;top:92px;width:236px;height:236px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+html.tv .tvart>.lg{width:100%;height:100%;border-radius:16px;overflow:hidden;box-shadow:0 18px 40px -14px #000}
+html.tv .tvart>.lg img{width:100%;height:100%;object-fit:cover}
+html.tv body[data-view=library] .hero:has(.tvart){min-height:350px}
+/* Home: station of the day is the banner */
+html.tv body[data-view=home] #view{columns:auto;display:flex;flex-direction:column}
+html.tv body[data-view=home] #view>.hero{order:-1}
+html.tv body[data-view=home] #view>#hsotd{order:-2;min-height:430px;padding-top:120px}
+html.tv body[data-view=home] #view:has(>#hsotd .sbn)>.hero{padding:0}
+html.tv body[data-view=home] #view:has(>#hsotd .sbn)>.hero :is(.oarow,h1){display:none}
+html.tv #view .sbk,html.tv #view .vc,html.tv #view>.sec>:not(.sh):not(.hs):not(.presets):not(:has(>.row[data-st])):not(:has(>.card)){margin-right:72px}
+html.tv #hsotd .sotd.sbn{position:relative;background:none!important;border:0!important;box-shadow:none!important;padding:0 380px 0 0;margin:0;border-radius:0}
+html.tv #hsotd .sbnh{display:block}
+html.tv #hsotd .sbne{font:500 13px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:#f5b45a}
+html.tv #hsotd .sbnd{display:none}
+html.tv #hsotd .sotdin{display:block;margin:0}
+html.tv #hsotd .sotdin>.lg{position:absolute;right:72px;top:-6px;width:250px!important;height:250px!important;border-radius:22px;box-shadow:0 26px 60px -12px rgba(0,0,0,.6);font-size:72px}
+html.tv #hsotd .sotdin>.lg b{font-size:72px}
+html.tv #hsotd .sotdin b{font:italic 600 60px/1.04 var(--serif);margin:14px 0 12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+html.tv #hsotd .sbnl{font-size:18px;color:#e0e2ee}
+html.tv #hsotd .sbnf{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:10px;overflow:visible}
+html.tv #hsotd .sbnf .sp{flex-basis:100%;height:0}
+html.tv #hsotd .sbnlive,html.tv #hsotd .sbntag{font-size:16px!important}
+html.tv #hsotd .sbnact{display:flex;gap:14px;margin:14px 0 0;flex-basis:100%;justify-content:flex-start}html.tv #hsotd .sotdplay{order:-1}
+html.tv #hsotd .sotdplay,html.tv #hsotd .sbnfav{width:auto!important;height:auto!important;display:inline-flex;align-items:center;gap:10px;padding:13px 28px;border-radius:999px;font:600 18px var(--sans,inherit)}
+html.tv #hsotd .sotdplay{background:#f3ead9!important;color:#10131f!important;box-shadow:none}
+html.tv #hsotd .sotdplay::after{content:'Play'}
+html.tv #hsotd .sbnfav{background:rgba(255,255,255,.1)!important;border:1px solid rgba(255,255,255,.18)!important;color:#f3ead9}
+html.tv #hsotd .sbnfav::after{content:'Favourite'}html.tv #hsotd .sbnfav.on::after{content:'Saved'}
+html.tv #hsotd .sotdplay svg,html.tv #hsotd .sbnfav svg{width:18px;height:18px}
+html.tv #hsotd .sbn:focus{outline:none!important;box-shadow:none!important;transform:none}
+html.tv #hsotd .sbn:focus .sotdplay{outline:4px solid #ffd08a;outline-offset:4px}
+/* Home sections: no boxes, just a title and a row */
+html.tv .hcard{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin:26px 0 0!important;overflow:visible;border-radius:0}
+html.tv .hcard::after,html.tv .hcard::before{display:none}
+html.tv .hico{display:none}
+html.tv .sh{margin-bottom:12px}
+html.tv .sh h2{font:italic 600 27px/1.1 var(--serif)}
+html.tv .sh p,html.tv .hcard .sh p{padding-left:0;margin-top:2px;font-size:14px}
+html.tv .hcard .hs{margin:0;padding:6px 72px 12px 0}
+/* square tiles */
+html.tv .card{width:152px}
+html.tv .card .lg{width:152px;height:152px;border-radius:16px}
+html.tv .card b{font-size:15.5px;margin-top:10px}html.tv .card span{font-size:13px}
+html.tv #view :has(>.row[data-st]){display:flex;gap:18px;overflow-x:auto;scrollbar-width:none;padding:6px 72px 12px 0}
+html.tv #view :has(>.row[data-st])::-webkit-scrollbar{display:none}
+html.tv #view :has(>.row[data-st]):has(>:not(.row)){flex-wrap:wrap;overflow:visible;row-gap:26px}
+html.tv #view :has(>.row[data-st])>:not(.row){flex:0 0 100%}
+html.tv #view>:not(.sec):not(.hero):not(.hs):not(.chips):not(#hsotd):not(:has(>.row[data-st])){margin-right:72px}
+html.tv #view .row[data-st]{flex:none;width:152px;flex-direction:column;align-items:flex-start;gap:0;padding:0;background:none;border:0;border-radius:16px}
+html.tv #view .row[data-st] .lg{width:152px;height:152px;border-radius:16px;font-size:40px}
+html.tv #view .row[data-st] .meta{width:100%;margin-top:10px;min-width:0}
+html.tv #view .row[data-st] .meta b{display:block;font-size:15.5px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.tv #view .row[data-st] .meta span{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.tv #view .row[data-st]>:not(.lg):not(.meta){display:none}
+html.tv .presets{display:flex!important;gap:18px;overflow-x:auto;scrollbar-width:none;padding:6px 72px 12px 0}
+html.tv .pre{flex:none;width:152px;min-height:0;padding:0;border:0!important;background:none!important;display:block;text-align:left;overflow:visible;box-shadow:none}
+html.tv .pre .ph{width:152px;height:152px;border-radius:16px}
+html.tv .pre .ph img{width:100%;height:100%;object-fit:cover}
+html.tv .pre b{display:block;margin-top:10px;font-size:15.5px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left}
+html.tv .pre .n{position:absolute;left:10px;top:8px;z-index:2;font:600 13px var(--mono);color:#fff;text-shadow:0 1px 4px #000}
+html.tv .pre.vac{height:152px;width:152px;display:grid;place-items:center;border:2px dashed rgba(255,255,255,.18)!important;border-radius:16px}
+html.tv .pre.vac b{position:absolute;bottom:-28px;left:0;margin:0}
+html.tv .pre:focus{border-radius:16px}
 
 @media (min-width:1000px) and (max-width:1199px){
   html.dsk #dside{width:200px;padding-left:14px;padding-right:14px}
@@ -1529,9 +1620,12 @@ let tabHist=false;
 addEventListener('keydown',e=>{const t=e.target;if(document.documentElement.classList.contains('tv'))return;if((e.key==='Enter'||e.key===' ')&&t&&t.getAttribute&&t.getAttribute('role')==='button'&&t.tagName!=='BUTTON'&&!e.repeat){e.preventDefault();t.click()}});
 function go(v,pop){const was=view;view=v;/*@TESTONLY*/if(v==='passport'&&was!=='passport'&&!window.ppForce)window.ppAt=0;window.ppForce=0;/*@END*/$$('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===v));window.scrollTo(0,0);render();
   if(pop)return;try{if(v!=='home'&&was==='home'&&!tabHist){history.pushState({tab:1},'');tabHist=true}else if(v==='home'&&tabHist){tabHist=false;skipPop++;history.back()}}catch{}}
-function render(){const tok=++renderTok;document.body.dataset.view=view;VIEWS[view]($('#view'),tok);if(view==='home')dskHome()}
+function render(){const tok=++renderTok;document.body.dataset.view=view;VIEWS[view]($('#view'),tok);if(view==='home')dskHome();tvDeco()}
+/* TV look (Daniel 19 Dec): colour banner behind the top of each tab + four favourite logos on the Library banner */
+function tvDeco(){if(!document.documentElement.classList.contains('tv'))return;if(!$('#tvban')){const b=document.createElement('div');b.id='tvban';document.body.prepend(b)}
+  if(view==='library'){const h=$('#view>.hero'),f=(S.favs||[]).slice(0,4);if(h&&f.length>=4&&!h.querySelector('.tvart'))h.insertAdjacentHTML('beforeend',`<div class="tvart" aria-hidden="true">${f.map(st=>lgo(st)).join('')}</div>`)}}
 /* Computer layout: Home's sections after the mood chips go into two columns, each added to the shorter one */
-function dskHome(){if(!DSK()&&!document.documentElement.classList.contains('tv'))return;const v=$('#view'),ch=v.querySelector(':scope>.chips');if(!ch||v.querySelector(':scope>.dcols'))return;
+function dskHome(){if(!DSK())return;const v=$('#view'),ch=v.querySelector(':scope>.chips');if(!ch||v.querySelector(':scope>.dcols'))return;
   const S2=[];let e=ch.nextElementSibling;while(e){if(e.matches('section.sec')&&!e.querySelector('.presets'))S2.push(e);e=e.nextElementSibling}if(S2.length<2)return;
   const w=document.createElement('div');w.className='dcols';v.insertBefore(w,S2[0]);
   /* Chrome/Firefox: CSS columns rebalance as sections fill in. Safari mis-paints the globe inside columns (4 Dec), so there: two boxes, each section to the shorter one. */
@@ -3558,17 +3652,17 @@ if(isTV){document.documentElement.classList.add('tv');try{$('meta[name=viewport]
     /* a closed drop-down must not trap the remote: arrows move on, OK opens it (Daniel 17 Dec) */
     if(a&&a.id==='dial'&&d[0])return;
     const root=top(),inRail=!!(a&&a.closest&&a.closest('#tabs'));
-    /* the side menu and the page are separate lanes: up/down stays in the lane, right leaves the menu, left reaches it */
-    let all=[...root.querySelectorAll(FOC)].filter(x=>x!==a&&shown(x)&&(root!==document||(d[1]?(!!x.closest('#tabs'))===inRail:true)&&!(inRail&&d[0]<0)));if(!all.length)return;
-    /* Daniel 17 Dec: Right from the side menu always lands on the first thing at the top of the page, not on something far away */
-    if(inRail&&d[0]>0&&root===document){const v=all.filter(x=>x.closest('#view')&&x.getBoundingClientRect().bottom>0&&x.getBoundingClientRect().top<innerHeight).sort((p,q)=>{const P=p.getBoundingClientRect(),Q=q.getBoundingClientRect();return (P.top-Q.top)||(P.left-Q.left)})[0];
+    /* Daniel 19 Dec: the tabs are a bar along the top now — left/right stays in the bar or on the page, up/down moves between them */
+    let all=[...root.querySelectorAll(FOC)].filter(x=>x!==a&&shown(x)&&(root!==document||(d[0]?(!!x.closest('#tabs'))===inRail:true)&&!(inRail&&d[1]<0)));if(!all.length)return;
+    /* Down from the tab bar always lands on the first thing at the top of the page, not on something far away */
+    if(inRail&&d[1]>0&&root===document){const v=all.filter(x=>x.closest('#view')&&x.getBoundingClientRect().bottom>0&&x.getBoundingClientRect().top<innerHeight).sort((p,q)=>{const P=p.getBoundingClientRect(),Q=q.getBoundingClientRect();return (P.top-Q.top)||(P.left-Q.left)})[0];
       if(v){e.preventDefault();v.focus({preventScroll:true});v.scrollIntoView({block:'nearest',inline:'nearest'});return}}
     if(!a||a===document.body||!root.contains(a)){e.preventDefault();all[0].focus();all[0].scrollIntoView({block:'nearest',inline:'nearest'});return}
     const r=a.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;let best=null,bs=1e9;
     for(const x of all){const q=x.getBoundingClientRect(),tx=q.left+q.width/2,ty=q.top+q.height/2,along=d[0]?(tx-cx)*d[0]:(ty-cy)*d[1];
       if(along<4)continue;const lap=d[0]?Math.max(0,Math.min(r.bottom,q.bottom)-Math.max(r.top,q.top)):Math.max(0,Math.min(r.right,q.right)-Math.max(r.left,q.left));
       const off=lap>0?0:(d[0]?Math.abs(ty-cy):Math.abs(tx-cx)),s=along+off*3;if(s<bs){bs=s;best=x}}
-    e.preventDefault();if(best){best.focus({preventScroll:true});best.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'})}},true);
+    e.preventDefault();if(best&&!inRail&&best.closest('#tabs'))best=$('#tabs button.on')||best;if(best){best.focus({preventScroll:true});if(best.closest('#tabs'))window.scrollTo({top:0,behavior:'smooth'});else best.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'})}},true);
   let npRet=null;{const o=openNP;openNP=function(){const a=document.activeElement;if(a&&a!==document.body&&!a.closest('#np'))npRet=a;o.apply(this,arguments);setTimeout(()=>{const b=$('#npbig');if(b)b.focus({preventScroll:true})},350)}}
   /* closing the player puts the remote back where you were (Daniel 17 Dec) */
   {const c=closeNP;closeNP=function(){const r=c.apply(this,arguments);setTimeout(()=>{const a=document.activeElement;if(!a||a===document.body||a.closest('#np')){const t=npRet&&npRet.isConnected?npRet:($('#tabs button.on')||$('#tabs button'));if(t)t.focus({preventScroll:true})}},120);return r}}
