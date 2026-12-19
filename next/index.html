@@ -734,6 +734,19 @@ html.ios #sheet{padding-bottom:calc(16px + env(safe-area-inset-bottom))}
   html.dsk #toast{bottom:104px;left:232px}
 }
 
+/* ---------- TV layout (Daniel 18 Dec: "less stretched"): content in a centred column, Home laid out like the computer layout. ---------- */
+html.tv #view,html.tv .foot{max-width:1060px;margin-left:auto;margin-right:auto}
+html.tv body:not([data-view=home]) #view{max-width:980px}
+html.tv .hs,html.tv .chips{margin-right:0;padding-right:0}
+html.tv body[data-view=home] #view{columns:auto;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);column-gap:24px;align-items:start}
+html.tv body[data-view=home] #view>*{grid-column:1/-1;min-width:0}
+html.tv body[data-view=home] #view>.hero{grid-column:1;grid-row:1}
+html.tv body[data-view=home] #view>#hsotd{grid-column:2;grid-row:1;align-self:end}
+html.tv body[data-view=home] #view:not(:has(>#hsotd))>.hero{grid-column:1/-1}
+html.tv .dcols{columns:2;column-gap:24px}
+html.tv .dcols>.sec{break-inside:avoid;-webkit-column-break-inside:avoid;display:inline-block;width:100%;vertical-align:top}
+html.tv #mini{max-width:1060px;margin-left:auto;margin-right:auto}
+
 @media (min-width:1000px) and (max-width:1199px){
   html.dsk #dside{width:200px;padding-left:14px;padding-right:14px}
   html.dsk #dside .brand span{font-size:19px}
@@ -813,6 +826,7 @@ html.a-xl .mono,html.a-xl .sh h2 i,html.a-xl .sh p,html.a-xl .pre b,html.a-xl .r
 .fxpl{flex:none;display:inline-flex;align-items:center;gap:5px;padding:3px 8px;border-radius:999px;background:rgba(255,255,255,.08);color:#c9cede;font:600 11px var(--mono)}.fxpl.lv{background:rgba(255,90,74,.18);border:1px solid rgba(255,90,74,.5);color:#ffb3a6}
 .fxtm{display:flex;align-items:center;gap:10px;min-width:0}.fxtm span{flex:1;min-width:0;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere;line-height:1.2;font-size:15.5px}
 .fxag{display:inline-block;vertical-align:1px;margin-left:4px;padding:1px 7px;border-radius:99px;font-size:10.5px;font-weight:600;line-height:1.5;background:rgba(255,255,255,.14);color:#e6e9f2;white-space:nowrap;text-shadow:none}.fxtm span.w{font-weight:700}.fxtm.lo span,.fxtm.lo b{color:var(--mut)}.fxtm span.big{white-space:normal;font-weight:600}
+/* long cricket scores ("372 & 153/4 (35.4)") no longer squash the team name to "Eng la…" (Daniel 19 Dec) */.fxtm span{min-width:5.2em;overflow-wrap:break-word}.fxtm b.lg{font-size:17px;line-height:1.15;text-align:right;max-width:58%}
 .fxtm b{font:600 22px/1 var(--serif);color:#fff6ea}.fxtm em{font:600 12px var(--mono);font-style:normal;color:var(--mut);width:22px}.fxres{font-size:12.5px;color:#c9cede;line-height:1.35}
 .fxbd{font-style:normal;position:relative;flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;overflow:hidden;background:var(--bc);color:#fff;font:700 8.5px var(--mono);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}.fxbd img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;padding:3px;box-sizing:border-box}
 .fxbd img.fl{object-fit:cover;padding:0;background:none}.f1t{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:6px;font-size:11px;font-weight:600;vertical-align:1px}
@@ -1230,6 +1244,8 @@ function sParse(all){let ws=all.split(' ').filter(Boolean),tags=[],cc=null,rest=
     if(SSYN[ws[i]]){tags.push(SSYN[ws[i]]);continue}if(!cc&&sCountry(ws[i])){cc=sCountry(ws[i]);continue}
     if(ws[i]!=='in'&&ws[i]!=='from'&&ws[i]!=='music'&&!SSTOP.has(ws[i]))rest.push(ws[i])}
   return{tags:[...new Set(tags)].slice(0,2),cc,rest}}
+const INOFF=/airhlspush\.pc\.cdn\.bitgravity\.com|air\.pc\.cdn\.bitgravity\.com|radio\.wavespb\.com|d3r9rhourdc02u\.cloudfront\.net|listen\.openstream\.co\/(4426|4543)\//;
+const INQ=[[/\bmirchi\b/,'Mirchi'],[/\bradio city\b/,'Radio City'],[/\b(fm|air|akashvani) gold\b/,'FM Gold'],[/\brainbow\b/,'Rainbow'],[/\bakashvani\b|\ball india radio\b|\bair (fm|news|india)\b|\bvividh\b/,'AIR']];
 async function smartSearch(sq,scc,n){const base=scc?{countrycode:scc}:{};if(!sq)return stations(base,n);
   const all=sNorm(sq),words=all.split(' ').filter(Boolean),key=words.filter(w=>!SSTOP.has(w)),core=key.length?key:words;
   const P=sParse(all),cc=scc||P.cc,cb=cc?{countrycode:cc}:{},smart=P.tags.length||(P.cc&&!scc);
@@ -1238,6 +1254,8 @@ async function smartSearch(sq,scc,n){const base=scc?{countrycode:scc}:{};if(!sq)
   /* "Radio Four" ↔ "Radio 4" */
   {const NW=['zero','one','two','three','four','five','six','seven','eight','nine','ten'];const d=all.replace(/\b(zero|one|two|three|four|five|six|seven|eight|nine|ten)\b/g,w=>String(NW.indexOf(w))),w=all.replace(/\b(10|[0-9])\b/g,x=>NW[+x]);if(d!==all)qs.push(d);if(w!==all&&/\bradio\b/.test(all))qs.push(w)}
   const jobs=[...new Set(qs)].map(q=>stations({...base,name:q},n).catch(()=>[]));
+  /* Daniel 19 Dec (Reddit request for Indian stations): official AIR / Radio City / Mirchi streams come first for these searches */
+  const inq=INQ.filter(r=>r[0].test(all));inq.forEach(r=>jobs.push(stations({countrycode:'IN',name:r[1]},n).catch(()=>[])));
   if(smart){P.tags.forEach(t=>jobs.push(stations({...cb,tag:t},n).catch(()=>[])));
     if(P.rest.length)jobs.push(stations({...cb,name:P.rest.join(' ')},n).catch(()=>[]));else if(!P.tags.length&&P.cc)jobs.push(stations(cb,n).catch(()=>[]))}
   const m=new Map(),add=x=>{if(!m.has(x.u))m.set(x.u,x)};(await Promise.all(jobs)).flat().forEach(add);
@@ -1247,7 +1265,8 @@ async function smartSearch(sq,scc,n){const base=scc?{countrycode:scc}:{};if(!sq)
     const restOk=!P.rest.length||P.rest.every(w=>nn.includes(w)),tagOk=!P.tags.length||P.tags.some(t=>tg.includes(t)||nn.includes(t));
     return restOk&&tagOk?(P.rest.length?2.5:2):0};
   const fuzzy=x=>{const nw=sNorm(x.n).split(' ');return core.length&&core.every(w=>w.length<3?nw.includes(w):sNear(w,nw))?.8:0};
-  const score=x=>{const b=Math.max(nameScore(x),smartScore(x));return b?b+(favs.has(x.u)?.6:rec.has(x.u)?.3:0):0};
+  const inOff=x=>inq.length&&x.cc==='IN'&&INOFF.test(x.url||'')&&inq.some(r=>sNorm(x.n).includes(sNorm(r[1]))||(r[1]==='AIR'&&/air|akashvani|vividh|rainbow|gold/i.test(x.n)))?3:0;
+  const score=x=>{const b=Math.max(nameScore(x),smartScore(x),inOff(x)?1:0);return b?b+inOff(x)+(favs.has(x.u)?.6:rec.has(x.u)?.3:0):0};
   let out=[...m.values()].map((x,i)=>[x,score(x),i]).filter(a=>a[1]>0);
   let close=false;
   if(out.length<3&&core.some(w=>w.length>=4)){ // spelling slips: look wider, then keep near matches
@@ -1515,7 +1534,7 @@ function go(v,pop){const was=view;view=v;/*@TESTONLY*/if(v==='passport'&&was!=='
   if(pop)return;try{if(v!=='home'&&was==='home'&&!tabHist){history.pushState({tab:1},'');tabHist=true}else if(v==='home'&&tabHist){tabHist=false;skipPop++;history.back()}}catch{}}
 function render(){const tok=++renderTok;document.body.dataset.view=view;VIEWS[view]($('#view'),tok);if(view==='home')dskHome()}
 /* Computer layout: Home's sections after the mood chips go into two columns, each added to the shorter one */
-function dskHome(){if(!DSK())return;const v=$('#view'),ch=v.querySelector(':scope>.chips');if(!ch||v.querySelector(':scope>.dcols'))return;
+function dskHome(){if(!DSK()&&!document.documentElement.classList.contains('tv'))return;const v=$('#view'),ch=v.querySelector(':scope>.chips');if(!ch||v.querySelector(':scope>.dcols'))return;
   const S2=[];let e=ch.nextElementSibling;while(e){if(e.matches('section.sec')&&!e.querySelector('.presets'))S2.push(e);e=e.nextElementSibling}if(S2.length<2)return;
   const w=document.createElement('div');w.className='dcols';v.insertBefore(w,S2[0]);
   /* Chrome/Firefox: CSS columns rebalance as sections fill in. Safari mis-paints the globe inside columns (4 Dec), so there: two boxes, each section to the shorter one. */
@@ -2427,7 +2446,7 @@ function fxCard(e,sp){const [ic,nm]=SPORTS[sp]||['🏅','Sport'],lv=e.s==='in';
   else if(e.k==='solo')body=`<div class="fxtm"><span class="big">${esc(e.ttl||'')}</span></div>${e.res?`<div class="fxres">${fxFl(e.fl)}${esc(e.res)}${f1Team(e.tm)}</div>`:''}${e.cir||e.wx?f1Wl(e):''}${f1Note(e,sp)}`;
   else{const sc=e.s==='in'||e.s==='post',hw=e.s==='post'&&+e.hs>+e.as,aw=e.s==='post'&&+e.as>+e.hs;
     const H=fxShort(e.h),A=fxShort(e.a);tag=H.t&&H.t===A.t?H.t:'';
-    const row=(n,s,l,c,b,w,lo,c2)=>{const x=fxShort(n);return`<div class="fxtm${lo?' lo':''}">${fxBadge(l,c,b,n,c2,sp)}<span${w?' class="w"':''} title="${esc(n)}">${esc(x.n)}${x.t&&x.t!==tag?` <small class="fxag">${esc(x.t)}</small>`:''}</span>${sc&&s!==''?`<b>${esc(s)}</b>`:''}</div>`};
+    const row=(n,s,l,c,b,w,lo,c2)=>{const x=fxShort(n);return`<div class="fxtm${lo?' lo':''}">${fxBadge(l,c,b,n,c2,sp)}<span${w?' class="w"':''} title="${esc(n)}">${esc(x.n)}${x.t&&x.t!==tag?` <small class="fxag">${esc(x.t)}</small>`:''}</span>${sc&&s!==''?`<b${String(s).length>8?' class="lg"':''}>${esc(s)}</b>`:''}</div>`};
     body=row(e.h,e.hs,e.hl,e.hc,e.hb,hw,aw,e.hc2)+row(e.a,e.as,e.al,e.ac,e.ab,aw,hw,e.ac2)+(e.res&&sp==='cricket'?`<div class="fxres">${esc(e.res)}</div>`:'')}
   const btn=lv?'Listen live':e.s==='pre'?'Find commentary':'Sports radio';
   return`<div class="fxcard${lv?' in':''}${FXBG[sp]?' pic':''}" style="--sc:${({soccer:'#2c8a52',rugby:'#3a5ab0',cricket:'#a87a2a',f1:'#c0392b',golf:'#4f9a45',tennis:'#7ab83a',ufc:'#8a3a3a',nfl:'#3a4a8a',nba:'#c86a2a',nhl:'#4a7ab8',mlb:'#2a5a9a'})[sp]||'#5a5f80'}">
