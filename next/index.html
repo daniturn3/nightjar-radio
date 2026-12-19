@@ -499,7 +499,8 @@ html.a-rm .radio.dr *,body.calm .radio.dr *{animation:none!important}
 .hu .aux{width:18px;height:18px;box-shadow:0 0 0 2px #0008}
 .hu .l1 .live{color:#9dffb0;font:inherit;letter-spacing:inherit}.hu .l1 .live::before{display:none}.hu .l1 .sig{transform:scale(.8);transform-origin:right center}
 .hu .lb button,.hu .pr button,.hu .kn{cursor:pointer}.hu .lb button:active,.hu .pr button:active{transform:translateY(1px)}
-.hu .kn:after{opacity:.45;transition:opacity .4s}.radio.hu.on .kn:after{opacity:1}
+.hu .kn:after{opacity:.45;transition:opacity .4s}
+.hu .knw{display:flex;flex-direction:column;align-items:center;gap:15px;flex:none;padding-top:13px}.hu .knw small{font:700 7px var(--mono);letter-spacing:.12em;color:#9a9ca2;white-space:nowrap}.radio.hu.on .kn:after{opacity:1}
 .radio.cars{--rw:min(calc(100% + 24px),480px);width:var(--rw);margin:8px calc((100% - var(--rw)) / 2) 2px}
 .cdash{border-radius:20px;padding:14px;background:repeating-linear-gradient(135deg,rgba(255,255,255,.015) 0 2px,transparent 2px 5px),linear-gradient(180deg,#1d1e23,#0d0e11);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 30px 60px -26px #000}
 .cunit{display:flex;align-items:center;gap:12px;padding:12px;border-radius:12px;background:linear-gradient(180deg,#27282e,#141519);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
@@ -3456,7 +3457,7 @@ function radioH(pi,L0,pos){const hue=hueOf(cur.n),np=L0.length>1?(pos/(L0.length
    <div class="ft"><span><i class="led"></i>STEREO</span><span>NIGHTJAR · FM STEREO RADIO CASSETTE</span></div></div></div>`}
  if(S.skin==='car'){const f=fmtOf(cur),n=netNow();return`<div class="radio cars hu${playing&&!buffering?' on':''}" style="--hue:${hue}"><div class="hb"><div class="hf"><div class="slot"></div><div class="mn">
    <div class="lb"><button data-act="next" aria-label="Next station">SEEK +</button><button data-act="toggle" aria-label="Play or pause">SOURCE · OFF</button><button data-act="closenp" aria-label="Close the player">↩ BACK</button><button class="eq" data-act="${eqOK()?'eq':'songs'}">${eqOK()?'EQ · SOUND':'♫ SONGS'}</button><button data-act="surp" aria-label="Surprise me">MODE · 🎲</button><button data-act="prev" aria-label="Previous station">SEEK −</button></div>
-   <button class="kn k2" id="k2" data-act="toggle" aria-label="Play or pause"><small>PUSH SELECT</small></button>
+   <div class="knw"><button class="kn k2" id="k2" data-act="toggle" aria-label="Play or pause"></button><small>PUSH · SELECT</small></div>
    <div class="dp"><div class="tg"><span>${[f,cur.br?cur.br+' kbps':''].filter(Boolean).join(' · ')||'INTERNET RADIO'}</span><b>NIGHTJAR</b></div><div class="lcd"><div class="l1"><span class="p">${pi>=0?'P'+(pi+1):'FM'}</span><span class="live">${liveTxt()}</span><span style="flex:1"></span><span id="rclk">${clk}</span>${sigH(n.lvl)}</div><div class="l2">${mq(cur.n)}</div><div class="l3"><span class="t lsong">${song?'♪ '+esc(song):esc(sub)}</span><span class="spec">${[5,8,11,7,10,6,9,4,7,10].map(v=>`<i style="height:${v}px"></i>`).join('')}</span></div></div>
    <div class="pr" style="margin-top:6px">${S.presets.map((p,i)=>`<button data-pre="${i}" class="${p&&p.u===cur.u?'on':''}">${i+1}</button>`).join('')}</div></div>
    <div class="rs"><i class="aux"></i><small>AUX</small></div></div></div></div></div>`}
