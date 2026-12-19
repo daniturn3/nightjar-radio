@@ -395,6 +395,37 @@ html.a-rm .radio.deck *,body.calm .radio.deck *{animation:none!important}
 .b2 .ft .led{width:6px;height:6px;border-radius:50%;background:#5a1d18;display:inline-block;margin-right:5px;vertical-align:middle}
 .radio.b2.on .ft .led{background:#ff3b2a;box-shadow:0 0 6px #ff3b2a}
 html.a-rm .radio.b2 *,body.calm .radio.b2 *{animation:none!important}
+.radio.wood.cw{width:min(80vw,340px);margin:10px auto 4px;position:relative}
+.cw .cab{position:relative;border-radius:46% 46% 10px 10px / 18% 18% 10px 10px;padding:16px 16px 10px;background:
+ repeating-linear-gradient(92deg,rgba(80,40,10,.18) 0 2px,transparent 2px 7px),
+ repeating-linear-gradient(88deg,rgba(255,220,160,.08) 0 1px,transparent 1px 11px),
+ linear-gradient(90deg,#8a5a24,#c48f45 18%,#d6a45a 50%,#c48f45 82%,#8a5a24);
+ box-shadow:inset 0 3px 0 rgba(255,230,180,.45),inset 0 -6px 14px rgba(60,25,5,.45),inset 6px 0 10px rgba(60,25,5,.3),inset -6px 0 10px rgba(60,25,5,.3),0 26px 50px -20px #000}
+.cw .fret{display:block;width:100%;height:auto}
+.cw .med{position:absolute;left:50%;top:21%;width:23%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;overflow:hidden;box-shadow:0 0 0 3px #b98a3e,0 0 0 5px #5a3412,0 4px 10px #0008}
+.cw .med .art{position:absolute;inset:0;border-radius:50%!important;width:100%!important;height:100%!important;font:italic 600 20px var(--serif)}
+.cw .dialw{position:relative;width:56%;margin:-15% auto 0;aspect-ratio:1;border-radius:50%;padding:7%;background:conic-gradient(from 0deg,#c9ccd1,#6d7076,#e8eaee,#7a7d83,#c9ccd1,#5f6268,#e3e5e9,#7a7d83,#c9ccd1);box-shadow:0 0 0 3px #3a2410,0 6px 14px #0009}
+.cw .dialw:before{content:'';position:absolute;inset:4%;border-radius:50%;background:repeating-conic-gradient(#8d9096 0 1deg,transparent 1deg 15deg);opacity:.5}
+.cw .face{position:relative;width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 45% 40%,#f6dcc4,#e2b493 70%,#c99273);box-shadow:inset 0 0 0 2px #7b5a3a,inset 0 3px 10px #0006;overflow:hidden}
+.cw .face svg{position:absolute;inset:0;width:100%;height:100%}
+.cw .face:after{content:'';position:absolute;inset:0;border-radius:50%;background:linear-gradient(130deg,rgba(255,255,255,.45),transparent 35%,transparent 70%,rgba(255,255,255,.12))}
+.cw .ndl{transform-origin:50px 50px;transform:rotate(calc(-75deg + 150deg * var(--np)));transition:transform 1s cubic-bezier(.3,.7,.2,1)}
+.cw .plq{margin:8px auto 0;width:74%;text-align:center;border-radius:4px;padding:5px 8px 4px;background:linear-gradient(#e7c873,#b08a33 55%,#d9b65e);box-shadow:inset 0 1px 0 #fff6c8,0 2px 4px #0007;color:#3b2405;font:italic 600 16px var(--serif);white-space:nowrap;overflow:hidden}
+.cw .plq .mq{display:block}
+.cw .sub{text-align:center;margin-top:5px;font:600 9.5px var(--mono);letter-spacing:.08em;color:#3b2207;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 0 rgba(255,220,160,.4)}
+.cw .knobs{display:flex;justify-content:space-around;align-items:flex-end;margin-top:10px;padding:0 4%}
+.cw .knobs>div{text-align:center}
+.cw .kb{display:block;margin:0 auto;width:44px;height:44px;border-radius:50%;border:0;cursor:pointer;background:radial-gradient(circle at 38% 32%,#5a5a5e,#151517 60%,#050506);box-shadow:0 0 0 2px #2a1708,0 5px 8px #000a,inset 0 0 0 5px rgba(255,255,255,.04);position:relative}
+.cw .kb:after{content:'';position:absolute;inset:5px;border-radius:50%;background:repeating-conic-gradient(rgba(255,255,255,.08) 0 4deg,transparent 4deg 12deg)}
+.cw .knobs small{display:block;margin-top:5px;font:600 7.5px var(--mono);letter-spacing:.18em;color:#3b2207}
+.cw .base{height:14px;margin:10px -16px -10px;border-radius:0 0 10px 10px;background:linear-gradient(#6e4316,#4a2a0c);box-shadow:inset 0 2px 0 #a8743a,inset 0 5px 0 #5a340e,inset 0 7px 0 #a0703a}
+.cw .plq{display:flex;align-items:center;gap:7px;padding:4px 10px 4px 5px;text-align:left}
+.cw .pl{flex:none;width:26px;height:26px;border-radius:50%;overflow:hidden;position:relative;box-shadow:0 0 0 1.5px #6b4a12}
+.cw .pl .art{position:absolute;inset:0;width:100%!important;height:100%!important;border-radius:50%!important;font:italic 600 11px var(--serif)}
+.cw .pn{flex:1;min-width:0;overflow:hidden;text-align:center}
+.cw .dialw{margin-top:-13%}
+html.a-rm .cw .ndl,body.calm .cw .ndl{transition:none}
+.cw .sub .lsong{display:inline}.cw .sub .live{color:inherit;font:inherit;letter-spacing:inherit}.cw .sub .live::before{display:none}
 .radio.cars{--rw:min(calc(100% + 24px),480px);width:var(--rw);margin:8px calc((100% - var(--rw)) / 2) 2px}
 .cdash{border-radius:20px;padding:14px;background:repeating-linear-gradient(135deg,rgba(255,255,255,.015) 0 2px,transparent 2px 5px),linear-gradient(180deg,#1d1e23,#0d0e11);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 30px 60px -26px #000}
 .cunit{display:flex;align-items:center;gap:12px;padding:12px;border-radius:12px;background:linear-gradient(180deg,#27282e,#141519);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
@@ -3337,8 +3368,12 @@ function radioH(pi,L0,pos){const hue=hueOf(cur.n),np=L0.length>1?(pos/(L0.length
    <div class="p"><button data-act="toggle" id="npbig" aria-label="Play or pause">${playing||buffering?icf('pause'):icf('play')}</button><small>PLAY</small></div>
    <div><button data-act="next" aria-label="Next station">${ic('next')}</button><small>NEXT</small></div>
    <div><button data-act="favcur" class="${isFav(cur)?'on':''}" aria-label="Favourite">${isFav(cur)?icf('star'):ic('star')}</button><small>FAVE</small></div></div></div></div>`}
- if(S.skin==='wood')return`<div class="radio wood" style="--hue:${hue};--np:${np}"><div class="wcab"><div class="wwin"><div class="wscale"><i>88</i><i>92</i><i>96</i><i>100</i><i>104</i><i>108</i></div><div class="wtick"></div><div class="wnd"></div></div>
-   <div class="wname">${esc(cur.n)}</div><div class="wlow"><div class="wgrille">${lgo(cur,'wmed')}</div><div class="wknobs"><button class="wknob" data-act="prev" aria-label="Previous station"></button><small class="wkl">BACK</small><button class="wknob k2" id="k2" data-act="next" aria-label="Next station"></button><small class="wkl">NEXT</small></div></div><div class="wlamp"></div></div><div class="wfeet"><i></i><i></i></div></div>`;
+ if(S.skin==='wood'){const fret=`<svg class="fret" viewBox="0 0 300 250" aria-hidden="true"><defs><pattern id="cwc" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="#3a2414"/><path d="M0 0h5M0 2.5h5" stroke="#6b4b2e" stroke-width="1.1"/><path d="M0 0v5M2.5 0v5" stroke="#24150b" stroke-width=".9"/></pattern></defs><g fill="url(#cwc)" stroke="#5a3210" stroke-width="2.5"><rect x="134" y="12" width="12" height="190" rx="6"/><rect x="154" y="12" width="12" height="190" rx="6"/><path d="M120 26 C78 40 70 92 92 132 C100 148 110 156 120 160 Z"/><path d="M180 26 C222 40 230 92 208 132 C200 148 190 156 180 160 Z"/><path d="M22 22 L104 18 C76 34 62 58 58 86 L22 92 Z"/><path d="M278 22 L196 18 C224 34 238 58 242 86 L278 92 Z"/><path d="M22 108 L60 104 C66 140 86 168 116 186 C90 214 50 226 22 230 Z"/><path d="M278 108 L240 104 C234 140 214 168 184 186 C210 214 250 226 278 230 Z"/></g></svg>`;
+   const tk=Array.from({length:31},(_,i)=>{const a=(-75+i*5)*Math.PI/180,r1=i%5?40:37;return`<line x1="${(50+Math.sin(a)*r1).toFixed(2)}" y1="${(50-Math.cos(a)*r1).toFixed(2)}" x2="${(50+Math.sin(a)*43).toFixed(2)}" y2="${(50-Math.cos(a)*43).toFixed(2)}" stroke="#5a3b22" stroke-width="${i%5?.5:1}"/>`}).join('')+[88,92,96,100,104,108].map((n,i)=>{const a=(-75+i*30)*Math.PI/180;return`<text x="${(50+Math.sin(a)*31).toFixed(2)}" y="${(52.5-Math.cos(a)*31).toFixed(2)}" font-size="6" text-anchor="middle" fill="#4a2e18" font-family="Georgia,serif">${n}</text>`}).join('');
+   return`<div class="radio wood cw" style="--hue:${hue};--np:${np}"><div class="cab">${fret}
+   <div class="dialw"><div class="face"><svg viewBox="0 0 100 100" aria-hidden="true">${tk}<text x="50" y="64" font-size="5" text-anchor="middle" fill="#7a5233" letter-spacing="1" font-family="Georgia,serif">FM · MHz</text><circle cx="50" cy="50" r="22" fill="none" stroke="#a67a58" stroke-width=".5"/><g class="ndl"><line x1="50" y1="56" x2="50" y2="9" stroke="#2a1a0e" stroke-width="1.2" stroke-linecap="round"/></g><circle cx="50" cy="50" r="4" fill="#1d1d1f"/><circle cx="49" cy="49" r="1.3" fill="#666"/></svg></div></div>
+   <div class="plq"><span class="pl">${lgo(cur,'cwl')}</span><span class="pn">${mq(cur.n)}</span></div><div class="sub"><span class="live">${liveTxt()}</span> · <span class="lsong">${song?'♪ '+esc(song):esc(sub)}</span></div>
+   <div class="knobs"><div><button class="kb" data-act="prev" aria-label="Previous station"></button><small>BACK</small></div><div><button class="kb" data-act="toggle" aria-label="Play or pause"></button><small>ON · OFF</small></div><div><button class="kb" id="k2" data-act="next" aria-label="Next station"></button><small>NEXT</small></div></div><div class="base"></div></div></div>`}
  if(S.skin==='boom'){const spk=t=>`<div class="spk"><div class="cone"><i></i></div><small>${t}</small></div>`;return`<div class="radio boom b2${playing&&!buffering?' on':''}" style="--hue:${hue};--np:${np}"><i class="hm l"></i><i class="hm r"></i><div class="hd"></div><div class="bd"><div class="keys">${S.presets.map(p=>`<i class="${p&&p.u===cur.u?'on':''}"></i>`).join('')}</div>
    <div class="tun"><div class="tw"></div><div class="dial"><span class="bn">FM</span><div class="sc"><span>88</span><span>92</span><span>96</span><span>100</span><span>104</span><span>108</span></div><div class="tks"></div><div class="nd"></div></div><div class="tw"></div></div>
    <div class="row">${spk('LEFT')}<div class="mid"><div class="cas"><div class="win"><i class="reel"></i><span class="lbl">NJR · C-90</span><i class="reel"></i></div></div>
