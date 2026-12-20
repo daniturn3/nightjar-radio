@@ -813,32 +813,39 @@ body.calm #thfly{display:none}
 @keyframes hzb{0%{filter:brightness(1.9);box-shadow:0 0 16px #ff6a1a,0 2px 4px #000}50%{filter:none}}
 @keyframes hzi{0%{color:#1a0d02;background:#ffb347;border-color:#ffb347;box-shadow:0 0 8px #ff8a1f}50%{}}
 .radio.cars.cdout .cdisc{transform:rotateX(58deg) translateY(-24%)}
-.radio.boom .brow .btape.cx{height:auto;aspect-ratio:1.55;padding:5px;border-radius:7px;display:block;font:inherit;letter-spacing:0;color:inherit;
+.radio.boom .brow .btape.cx{height:auto;aspect-ratio:1.55;padding:0;border-radius:7px;display:block;font:inherit;letter-spacing:0;color:inherit;background:none;box-shadow:none;cursor:pointer;perspective:380px;position:relative}
+.radio.boom .brow .btape.cx:before{content:'';position:absolute;inset:3px;border-radius:6px;background:linear-gradient(180deg,#030304,#16171b 60%,#22242a);box-shadow:inset 0 4px 10px #000,0 0 0 1px #6d717a}
+.cx .cxdoor{position:absolute;inset:0;padding:5px;border-radius:7px;box-sizing:border-box;z-index:1;transform-origin:50% 100%;transition:transform .9s cubic-bezier(.25,.8,.3,1) .55s,box-shadow .9s .55s;
  background:linear-gradient(180deg,#d9dbe0,#a9adb6 55%,#c4c7ce);box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 #7d818a,0 2px 4px rgba(0,0,0,.35)}
-.cx .cxtop{display:flex;justify-content:center;align-items:center;gap:6px;font:700 6px var(--mono);letter-spacing:.14em;color:#3a3d45;margin:0 0 3px}
+.cx .cxtop{position:relative;z-index:3;display:flex;justify-content:center;align-items:center;gap:6px;font:700 6px var(--mono);letter-spacing:.14em;color:#3a3d45;
+ margin:-5px -5px 0;padding:5px 5px 3px;border-radius:7px 7px 0 0;background:linear-gradient(180deg,#dfe1e6,#d0d3d9)}
 .cx .cxtop:before{content:'';border:3px solid transparent;border-bottom:4px solid #3a3d45;margin-top:-4px}
-.radio.boom .brow .btape.cx{cursor:pointer;perspective:320px;position:relative}
-.cx .cxwin{transform-origin:50% 100%;transition:transform .9s cubic-bezier(.25,.8,.3,1) .55s,box-shadow .9s .55s;position:relative;height:calc(100% - 11px);border-radius:4px;background:#0e0f12;box-shadow:inset 0 2px 6px #000;padding:4px 5px;box-sizing:border-box;z-index:2}
-.cx .cxwin:after{content:'';position:absolute;inset:0;z-index:0;background:linear-gradient(115deg,rgba(255,255,255,.16),transparent 38%,transparent 62%,rgba(255,255,255,.06));pointer-events:none}
-.cx .shell{transition:transform .7s cubic-bezier(.3,.7,.3,1),box-shadow .7s;z-index:1;height:100%;border-radius:3px;background:linear-gradient(180deg,#e8e2d0,#d6cfb9);position:relative;padding:3px 4px;box-sizing:border-box}
-.cx .lab{height:100%;border-radius:2px;background:#f6f1e3;position:relative;overflow:hidden;box-sizing:border-box}
+.cx .cxwin{position:relative;height:calc(100% - 11px);border-radius:4px;background:#0e0f12;padding:4px 5px;box-sizing:border-box}
+.cx .cxwin:after{content:'';position:absolute;inset:0;z-index:2;border-radius:4px;pointer-events:none;box-shadow:inset 0 0 0 3px #0c0d10,inset 0 3px 6px rgba(0,0,0,.7);
+ background:linear-gradient(115deg,rgba(255,255,255,.18),transparent 36%,transparent 64%,rgba(255,255,255,.07))}
+.cx .shell{position:relative;z-index:1;height:100%;border-radius:3px;padding:3px 4px;box-sizing:border-box;transition:transform .7s cubic-bezier(.3,.7,.3,1),box-shadow .7s;
+ background:radial-gradient(circle at 5px 5px,#9a927b 1.2px,transparent 1.8px),radial-gradient(circle at calc(100% - 5px) 5px,#9a927b 1.2px,transparent 1.8px),linear-gradient(180deg,#eee8d6,#d4ccb4);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 -2px 0 #b3aa90,inset 2px 0 0 #f4efe2,inset -2px 0 0 #bdb49a}
+.cx .shell:before{content:'';position:absolute;left:2%;right:2%;bottom:100%;height:0;opacity:0;clip-path:polygon(7% 0,93% 0,100% 100%,0 100%);
+ background:linear-gradient(90deg,transparent 22%,#3a3023 22% 30%,transparent 30% 70%,#3a3023 70% 78%,transparent 78%),linear-gradient(180deg,#c9c1a8,#f2ecdc);transition:height .7s,opacity .4s}
+.cx .lab{height:100%;border-radius:2px;background:#f6f1e3;position:relative;overflow:hidden;box-sizing:border-box;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
 .cx .lab:before{content:'';position:absolute;left:0;right:0;top:0;height:36%;background:#d9473f}
 .cx .lrow{position:absolute;left:4px;right:4px;top:0;height:36%;display:flex;align-items:center;gap:4px;z-index:1}
 .cx .lrow .art{width:13px!important;height:13px!important;border-radius:3px;flex:none;box-shadow:0 0 0 1px #fff}
 .cx .lrow b{font:italic 600 9px/1.05 var(--serif);color:#fff;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow-wrap:anywhere;text-align:left}
 .cx .lrow b.l2{font-size:7.5px}
-.cx .tw{position:absolute;left:18%;right:18%;top:45%;height:34%;border-radius:10px;background:rgba(20,16,12,.85);display:flex;align-items:center;justify-content:space-between;padding:0 3px}
+.cx .tw{position:absolute;left:18%;right:18%;top:45%;height:34%;border-radius:10px;background:rgba(20,16,12,.88);box-shadow:inset 0 2px 3px #000;display:flex;align-items:center;justify-content:space-between;padding:0 3px}
 .cx .tw:before{content:'';position:absolute;left:30%;right:30%;top:22%;bottom:22%;background:linear-gradient(90deg,#5a3a22,#7a5030,#5a3a22);border-radius:2px}
-.cx .reel{position:relative;width:15px;height:15px;border-radius:50%;background:#f2f2f2;box-shadow:0 0 0 2px #4a3220;z-index:1}
+.cx .reel{position:relative;width:15px;height:15px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff,#d8d8d8);box-shadow:0 0 0 2px #4a3220,0 1px 2px #000;z-index:1}
 .cx .reel:after{content:'';position:absolute;inset:4px;border-radius:50%;background:repeating-conic-gradient(#222 0 20deg,#f2f2f2 20deg 60deg);animation:spin 2.4s linear infinite;animation-play-state:paused}
 html.a-rm .cx .reel:after{animation:none}
-.radio.boom .brow .btape.cx:before{content:'';position:absolute;left:5px;right:5px;top:16px;bottom:5px;border-radius:4px;background:linear-gradient(180deg,#050506,#1b1c20);box-shadow:inset 0 3px 8px #000}
-.cx.open .cxwin{transition-delay:0s;transform:rotateX(-26deg);box-shadow:inset 0 2px 6px #000,0 10px 14px rgba(0,0,0,.55)}
-.cx.open .shell{transition-delay:.75s;transform:translateY(-52%);box-shadow:0 2px 0 #a99f84,0 4px 0 #8d846c,0 9px 12px rgba(0,0,0,.55)}
-html.a-rm .cx .shell,body.calm .cx .shell{transition:none}
-html.a-rm .cx .cxwin,body.calm .cx .cxwin{transition:none}
 .cx .c90{position:absolute;right:4px;bottom:2px;font:700 7px var(--mono);color:#555}
 .cx .side{position:absolute;left:4px;bottom:2px;font:800 7px var(--mono);color:#555}
+.cx.open .cxdoor{transition-delay:0s;transform:rotateX(-24deg);box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 #7d818a,0 12px 16px rgba(0,0,0,.6)}
+.cx.open .shell{transition-delay:.75s;transform:translateY(-58%);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 -2px 0 #b3aa90,inset 2px 0 0 #f4efe2,inset -2px 0 0 #bdb49a,0 -2px 6px rgba(0,0,0,.35)}
+.cx.open .shell:before{height:9px;opacity:1;transition-delay:.75s}
+html.a-rm .cx .cxdoor,body.calm .cx .cxdoor,html.a-rm .cx .shell,body.calm .cx .shell,html.a-rm .cx .shell:before,body.calm .cx .shell:before{transition:none}
+
 html.a-rm .radio.cars *,body.calm .radio.cars *{animation:none!important;transition:none!important}
 .cind{display:flex;gap:6px;justify-content:flex-end;margin:-2px 0 4px}
 .radio.cars .cind span{font:800 9px var(--mono);letter-spacing:.08em;padding:1px 5px;border-radius:3px;color:#5a3a14;border:1px solid #5a3a14}
@@ -2698,7 +2705,7 @@ function radioH(pi,L0,pos){const hue=hueOf(cur.n),np=L0.length>1?(pos/(L0.length
    <div class="knobs"><div><button class="kb" data-act="prev" aria-label="Previous station"></button><small>BACK</small></div><div><button class="kb" data-act="toggle" aria-label="Play or pause"></button><small>ON · OFF</small></div><div><button class="kb" id="k2" data-act="next" aria-label="Next station"></button><small>NEXT</small></div></div><div class="base"></div></div></div>`}
  if(S.skin==='boom')return`<div class="radio boom" style="--hue:${hue}"><div class="bhandle"></div><div class="bbody"><div class="bbtns">${S.presets.map(p=>`<i class="${p&&p.u===cur.u?'on':''}"></i>`).join('')}</div>
    <div class="blcd btop">${scrI(pi,clk,sub)}</div>
-   <div class="brow"><div class="bspk"><i></i></div><div class="bmid"><div class="btape cx${window.tapeOut?' open':''}" data-act="tapedoor" role="button" tabindex="0" aria-label="Open or close the tape door"><div class="cxtop">SOFT EJECT</div><div class="cxwin"><div class="shell"><div class="lab"><div class="lrow">${lgo(cur,'lg')}<b class="${cur.n.length>14?'l2':''}">${esc(cur.n)}</b></div><div class="tw"><span class="reel"></span><span class="reel"></span></div><span class="side">A</span><span class="c90">C-90</span></div></div></div></div></div><div class="bspk"><i></i></div></div></div></div>`;
+   <div class="brow"><div class="bspk"><i></i></div><div class="bmid"><div class="btape cx${window.tapeOut?' open':''}" data-act="tapedoor" role="button" tabindex="0" aria-label="Open or close the tape door"><div class="cxdoor"><div class="cxtop">SOFT EJECT</div><div class="cxwin"><div class="shell"><div class="lab"><div class="lrow">${lgo(cur,'lg')}<b class="${cur.n.length>14?'l2':''}">${esc(cur.n)}</b></div><div class="tw"><span class="reel"></span><span class="reel"></span></div><span class="side">A</span><span class="c90">C-90</span></div></div></div></div></div></div><div class="bspk"><i></i></div></div></div></div>`;
  if(S.skin==='car')return`<div class="radio cars${window.cdOut?' cdout':''}" style="--hue:${hue}"><div class="cdash"><div class="cvents"><i aria-hidden="true"></i><button class="chz" data-act="hazard" aria-label="Hazards: tune to a random station"><svg viewBox="0 0 24 24"><path d="M12 3 22 20H2Z" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/><path d="M12 9.5 16.6 17.5H7.4Z" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></button><i aria-hidden="true"></i></div><div class="cslot"><button class="cslb" data-act="cdin" aria-label="Your favourites"><i></i><span class="cdw" aria-hidden="true"><em class="cdisc">${lgo(cur,'cdlg')}<i class="cdh"></i></em></span></button><span>NIGHTJAR</span><button class="cej" data-act="eject" aria-label="Eject: stop the radio">⏏</button></div><div class="cunit"><div class="clcd"><div class="cind" aria-hidden="true"><span>RDS</span><span class="on">TA</span><span>AF</span><span class="on">ST</span><span>FM</span></div>${scrI(pi,clk,sub)}</div></div><div class="cbot"><div class="cknob k2" id="k2"></div><div class="cpres">${S.presets.map((p,i)=>`<button data-pre="${i}" class="${p&&p.u===cur.u?'on':''}"><b>${i+1}</b><small>${p?esc(stName(p.n).slice(0,9)):'—'}</small></button>`).join('')}</div></div></div></div>`;
  return`<div class="radio" style="--hue:${hueOf(cur.n)}"><div class="rbody"><div class="rscr"><div class="bg"></div>
    ${scrI(pi,clk,sub,lgo(cur,'rart'))}<div class="glass"></div></div>
