@@ -749,6 +749,21 @@ body.calm #thfly{display:none}
 .radio.boom .bspk{width:30%}.radio.boom .blcd{padding:9px 10px;font-size:12px}.radio.boom .bmarq{font-size:15px}.radio.boom .btape{height:50px}
 .radio.cars .cdash{padding:16px}.radio.cars .cunit{padding:14px;gap:14px}.radio.cars .cknob{width:68px;height:68px}.radio.cars .clcd{padding:12px}
 .radio.cars .cl1{font-size:12px}.radio.cars .cl1 .mq{font-size:20px}.radio.cars .cl2{font-size:12px}.radio.cars .cpres{gap:7px;margin-top:12px}.radio.cars .cpres button{height:44px;font-size:15px}
+/* shared screen details (scrI) */
+.si{--sic:#ff8a3d;color:var(--sic);font-family:var(--mono);display:flex;flex-direction:column;gap:3px;min-width:0;text-align:left}
+.si .sit,.si .sib{display:flex;justify-content:space-between;gap:8px;font:600 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.si .sit>span,.si .sib>span{overflow:hidden;text-overflow:ellipsis;min-width:0}.si .sit>span:last-child,.si .sib>span:last-child{flex:none}
+.si .live{color:inherit;font:inherit;letter-spacing:inherit}.si .sig{transform:scale(.8);transform-origin:right bottom}.si .sig i{background:currentColor}
+.si .sinr{display:flex;align-items:center;gap:10px;min-width:0;margin-top:4px}.si .sinr>:first-child:not(.sinm){width:46px;height:46px;flex:none;border-radius:10px;overflow:hidden}
+.si .sinm{font:italic 600 24px/1.15 var(--serif);text-shadow:0 0 10px currentColor;overflow:hidden;min-width:0;flex:1}.si .sinm .mq{display:block}
+.si .sis{font:500 13.5px/1.3 'Space Grotesk',sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:17px;cursor:pointer}
+.si .sic{font:700 32px/1.05 var(--mono);text-align:center;letter-spacing:.04em;text-shadow:0 0 14px currentColor;margin:2px 0}
+.si .sib b{font-weight:700}
+.rscr{aspect-ratio:auto}.rscr .si{position:relative;z-index:1;padding:16px 16px 14px;--sic:hsl(var(--hue) 85% 80%)}.rscr .si .sinm{color:#fff}.rscr .si .sis{color:#fff}
+.radio.boom .blcd{min-height:0;padding:10px 11px}.boom .si{--sic:#a8ff94}.boom .si .sinm{font-size:19px}.boom .si .sic{font-size:24px}.boom .si .sit,.boom .si .sib{font-size:9px;letter-spacing:.04em}
+.radio.cars .clcd{min-height:0}.cars .si{--sic:hsl(var(--hue) 90% 72%)}.cars .si .sic{font-size:26px}
+.cwscr{margin:8px 9% 2px;padding:9px 11px;border-radius:8px;background:linear-gradient(180deg,#1c120a,#0e0905);box-shadow:inset 0 0 0 2px #2a1a0e,0 0 0 2px #c9a35a}.cw .si{--sic:#ffc56b}.cw .si .sinr{display:none}.cw .si .sic{font-size:26px}
+
 .radio.boom .bspk{width:25%}.boom .bmid{flex:1;min-width:0}.boom .blcd{padding:11px 12px;font-size:13.5px;min-height:118px;display:flex;flex-direction:column;justify-content:center}.boom .bmarq{font-size:20px;margin:4px 0 2px}.boom .blcd .lsong{font-size:13px}.boom .btape{height:42px}
 .radio.cars .cknob{width:54px;height:54px}.radio.cars .cunit{gap:10px;padding:12px}.radio.cars .clcd{padding:13px 14px;flex:1;min-width:0;min-height:104px;display:flex;flex-direction:column;justify-content:center}.cars .cl1{font-size:13px}.cars .cl1 .mq{font-size:25px}.cars .cl2{font-size:14px;margin-top:4px}
 
@@ -1713,7 +1728,7 @@ function tidySong(s){s=tidyPipes(unent(String(s||'')).trim());if(!s||!/\b[A-Za-z
 try{const h=LS.get('songs',[]);if(h.some(x=>/\b[A-Za-z_]+="|https?:\/\/|\s\|\s/.test(x.s||'')))LS.set('songs',h.map(x=>({...x,s:tidySong(x.s)})).filter(x=>x.s))}catch{}
 function unent(s){if(!s||s.indexOf('&')<0)return s;const N={amp:'&',lt:'<',gt:'>',quot:'"',apos:"'",nbsp:' ',mdash:'—',ndash:'–',hellip:'…',rsquo:'’',lsquo:'‘',rdquo:'”',ldquo:'“'};
   return s.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi,(m,c)=>c[0]==='#'?(()=>{const n=c[1]==='x'||c[1]==='X'?parseInt(c.slice(2),16):+c.slice(1);try{return n>0&&n<0x110000?String.fromCodePoint(n):m}catch{return m}})():(N[c.toLowerCase()]??m))}
-function showSong(){logSong();renderMini();if(A11Y().sr&&song){let l=document.getElementById('srlive');if(!l){l=document.createElement('div');l.id='srlive';l.className='srlive';l.setAttribute('aria-live','polite');document.body.appendChild(l)}l.textContent='Now playing: '+song+(cur?' on '+cur.n:'')}const r=$('#rsong');if(r)r.textContent=song?'♪ '+song:'';$$('.lsong').forEach(x=>x.textContent=song?'♪ '+song:[cur?ctry(cur):'',cur?.tags?.[0]].filter(Boolean).join(' · '));carTick()}
+function showSong(){logSong();renderMini();if(A11Y().sr&&song){let l=document.getElementById('srlive');if(!l){l=document.createElement('div');l.id='srlive';l.className='srlive';l.setAttribute('aria-live','polite');document.body.appendChild(l)}l.textContent='Now playing: '+song+(cur?' on '+cur.n:'')}const r=$('#rsong');if(r)r.textContent=song?'♪ '+song:'';$$('.sis').forEach(x=>x.textContent=song?'♪ '+song:'');$$('.lsong').forEach(x=>x.textContent=song?'♪ '+song:[cur?ctry(cur):'',cur?.tags?.[0]].filter(Boolean).join(' · '));carTick()}
 /* Song titles in a web browser. A browser can't read the title hidden inside the stream (the Android app can), so ask the playing
    station's own server where it publishes one: Icecast status page, AzuraCast, Radio.co, laut.fm or Shoutcast 2. Only the station
    that's playing, every 20 seconds, straight to that station's server — nothing goes to us or anyone else. */
@@ -3427,6 +3442,11 @@ const hueOf=n=>{let h=0;for(const c of n||'')h=(h*31+c.charCodeAt(0))%360;return
 setInterval(()=>{const c=$('#rclk');if(c)c.textContent=new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})},15000);
 const dkOn=()=>{const t=Math.max(0,Math.floor((Date.now()-(window.dkT0||Date.now()))/1000));const h=Math.floor(t/3600),m=Math.floor(t/60)%60,x=t%60;return(h?h+':':'')+String(m).padStart(2,'0')+':'+String(x).padStart(2,'0')};
 setInterval(()=>{const e=$('#dkon');if(e)e.textContent=dkOn()},1000);
+/* Daniel 20 Dec: every radio's screen shows the turntable's details — live · format · kbps · connection, big name, song, clock, country · preset · on-air time */
+function scrI(pi,clk,sub,logo){if(window.dkU!==cur.u){window.dkU=cur.u;window.dkT0=Date.now()}const f=fmtOf(cur),n=netNow();
+  return`<div class="si"><div class="sit"><span><span class="live">${liveTxt()}</span>${f?' · '+esc(f):''}${cur.br?' · '+cur.br+' kbps':''}</span><span class="sin"><span id="rnet">${esc(n.lbl)}</span> ${sigH(n.lvl)}</span></div>
+  <div class="sinr">${logo||''}<div class="sinm">${mq(cur.n)}</div></div><div class="sis">${song?'♪ '+esc(song):''}</div><div class="sic" id="rclk">${clk}</div>
+  <div class="sib"><span>${esc(sub)}</span><span>${pi>=0?'P'+(pi+1)+' · ':''}On air <b id="dkon">${dkOn()}</b></span></div></div>`}
 const SKINS=[['modern','Modern'],['wood','Wooden'],['boom','Boombox'],['car','Car stereo'],['deck','Turntable']];
 const mq=t=>t.length>16?`<span class="mq run"><span>${esc(t)}<i class="mqx" aria-hidden="true">&nbsp;&nbsp;•&nbsp;&nbsp;${esc(t)}&nbsp;&nbsp;•&nbsp;&nbsp;</i></span></span>`:`<span class="mq">${esc(t)}</span>`;
 function radioH(pi,L0,pos){const hue=hueOf(cur.n),np=L0.length>1?(pos/(L0.length-1)).toFixed(3):.5,clk=new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}),
@@ -3450,17 +3470,14 @@ function radioH(pi,L0,pos){const hue=hueOf(cur.n),np=L0.length>1?(pos/(L0.length
    const tk=Array.from({length:31},(_,i)=>{const a=(-75+i*5)*Math.PI/180,r1=i%5?40:37;return`<line x1="${(50+Math.sin(a)*r1).toFixed(2)}" y1="${(50-Math.cos(a)*r1).toFixed(2)}" x2="${(50+Math.sin(a)*43).toFixed(2)}" y2="${(50-Math.cos(a)*43).toFixed(2)}" stroke="#5a3b22" stroke-width="${i%5?.5:1}"/>`}).join('')+[88,92,96,100,104,108].map((n,i)=>{const a=(-75+i*30)*Math.PI/180;return`<text x="${(50+Math.sin(a)*31).toFixed(2)}" y="${(52.5-Math.cos(a)*31).toFixed(2)}" font-size="6" text-anchor="middle" fill="#4a2e18" font-family="Georgia,serif">${n}</text>`}).join('');
    return`<div class="radio wood cw" style="--hue:${hue};--np:${np}"><div class="cab">${fret}
    <div class="dialw"><div class="face"><svg viewBox="0 0 100 100" aria-hidden="true">${tk}<text x="50" y="64" font-size="5" text-anchor="middle" fill="#7a5233" letter-spacing="1" font-family="Georgia,serif">FM · MHz</text><circle cx="50" cy="50" r="22" fill="none" stroke="#a67a58" stroke-width=".5"/><g class="ndl"><line x1="50" y1="56" x2="50" y2="9" stroke="#2a1a0e" stroke-width="1.2" stroke-linecap="round"/></g><circle cx="50" cy="50" r="4" fill="#1d1d1f"/><circle cx="49" cy="49" r="1.3" fill="#666"/></svg></div></div>
-   <div class="plq"><span class="pl">${lgo(cur,'cwl')}</span><span class="pn">${mq(cur.n)}</span></div><div class="sub"><span class="live">${liveTxt()}</span> · <span class="lsong">${song?'♪ '+esc(song):esc(sub)}</span></div>
+   <div class="plq"><span class="pl">${lgo(cur,'cwl')}</span><span class="pn">${mq(cur.n)}</span></div><div class="cwscr">${scrI(pi,clk,sub)}</div>
    <div class="knobs"><div><button class="kb" data-act="prev" aria-label="Previous station"></button><small>BACK</small></div><div><button class="kb" data-act="toggle" aria-label="Play or pause"></button><small>ON · OFF</small></div><div><button class="kb" id="k2" data-act="next" aria-label="Next station"></button><small>NEXT</small></div></div><div class="base"></div></div></div>`}
  if(S.skin==='boom')return`<div class="radio boom" style="--hue:${hue}"><div class="bhandle"></div><div class="bbody"><div class="bbtns">${S.presets.map(p=>`<i class="${p&&p.u===cur.u?'on':''}"></i>`).join('')}</div>
-   <div class="brow"><div class="bspk"><i></i></div><div class="bmid"><div class="blcd"><div class="bl1"><span id="rclk">${clk}</span><span class="live">${liveTxt()}</span></div><div class="bmarq">${mq(cur.n)}</div><div class="lsong">${song?'♪ '+esc(song):esc(sub)}</div><div class="eq">${EQ}</div></div>
+   <div class="brow"><div class="bspk"><i></i></div><div class="bmid"><div class="blcd">${scrI(pi,clk,sub)}</div>
    <div class="btape"><i></i><span>NJR · C-90</span><i></i></div></div><div class="bspk"><i></i></div></div></div></div>`;
- if(S.skin==='car')return`<div class="radio cars" style="--hue:${hue}"><div class="cdash"><div class="cunit"><div class="cknob k2" id="k2"></div><div class="clcd"><div class="cl1"><span>${pi>=0?'P'+(pi+1):'FM'}</span>${mq(cur.n)}<span id="rclk">${clk}</span></div>
-   <div class="cl2 lsong">${song?'♪ '+esc(song):esc(sub)}</div><div class="eq">${EQ}</div></div></div><div class="cpres">${S.presets.map((p,i)=>`<button data-pre="${i}" class="${p&&p.u===cur.u?'on':''}">${i+1}</button>`).join('')}</div></div></div>`;
+ if(S.skin==='car')return`<div class="radio cars" style="--hue:${hue}"><div class="cdash"><div class="cunit"><div class="cknob k2" id="k2"></div><div class="clcd">${scrI(pi,clk,sub)}</div></div><div class="cpres">${S.presets.map((p,i)=>`<button data-pre="${i}" class="${p&&p.u===cur.u?'on':''}">${i+1}</button>`).join('')}</div></div></div>`;
  return`<div class="radio" style="--hue:${hueOf(cur.n)}"><div class="rbody"><div class="rscr"><div class="bg"></div>
-   <div class="rtop"><span id="rclk">${new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}</span><span class="sp"></span>${rtopH()}</div>
-   <div class="rmid">${lgo(cur,'rart')}<div class="rname">${esc(cur.n)}</div><div class="rsub">${esc([ctry(cur),...cur.tags.slice(0,2)].filter(Boolean).join(' · '))}</div><div class="rsong" id="rsong">${song?'♪ '+esc(song):''}</div></div>
-   <div class="rbot"><span class="live">${liveTxt()}</span><div class="eq">${EQ}</div><span>${pi>=0?'P'+(pi+1):'NJR'}</span></div><div class="glass"></div></div>
+   ${scrI(pi,clk,sub,lgo(cur,'rart'))}<div class="glass"></div></div>
    <div class="rstrip"><span class="rled"></span><div class="rspk"></div><div class="rpre">${S.presets.map(p=>`<i class="${p&&p.u===cur.u?'on':''}"></i>`).join('')}</div><div class="knob k2" id="k2"></div></div></div><div class="rfeet"><i></i><i></i></div></div>`}
 /* Daniel 16 Dec: the radio's top line shows the real stream details — format, bitrate, how you're connected and a signal meter that follows the connection. */
 const fmtOf=st=>st.hls?'HLS':(st.cd&&st.cd!=='UNKNOWN'?st.cd.replace('MPEG','MP3'):'');
@@ -3489,7 +3506,7 @@ addEventListener('resize',()=>{if(npOpen)npFit()});
 function renderNP(){if(!npOpen||!cur)return;if(TVQ()){const np0=$('#np');np0.innerHTML=tvNpH();tvNpMore(cur);return}const pi=S.presets.findIndex(p=>p&&p.u===cur.u);const np=$('#np'),L0=list.length?list:S.presets.filter(Boolean),pos=Math.max(0,L0.findIndex(x=>x.u===cur.u));
   np.innerHTML=`<div class="nph"><button class="ib" data-act="closenp" aria-label="Close">${ic('down')}</button><div class="t"><div class="mono">Tuned to</div><b title="${esc(listName||'')}">${npLbl(listName||'Nightjar Radio')}</b></div><button class="ib npst" data-act="style" aria-label="Radio style">🎨</button><button class="ib" data-act="car" aria-label="Car mode">${ic('car')}</button><button class="ib" data-act="a11y" aria-label="Accessibility"><svg viewBox='0 0 24 24' width='22' height='22' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><circle cx='12' cy='4.5' r='1.6'/><path d='M5 8.5l7 1.5 7-1.5'/><path d='M12 10v5'/><path d='M8.5 21l3.5-6 3.5 6'/></svg></button><button class="ib" data-act="night" aria-label="Night-light clock — dim clock only, the radio keeps playing">${ic('moon')}</button></div>
   ${radioH(pi,L0,pos)}${npQ()}
-  ${S.skin==='modern'||S.skin==='deck'||S.skin==='wood'?'':`<div class="npt"><div class="npinfo"><h2>${esc(cur.n)}</h2><div class="rsong" id="rsong">${song?'♪ '+esc(song):''}</div></div></div>`}
+  ${1?'':`<div class="npt"><div class="npinfo"><h2>${esc(cur.n)}</h2><div class="rsong" id="rsong">${song?'♪ '+esc(song):''}</div></div></div>`}
   ${S.skin==='deck'?'':`<div class="ctrls"><button class="ib" data-act="prev" aria-label="Previous station">${ic('prev')}</button><button class="bigplay" data-act="toggle" id="npbig" aria-label="Play or pause">${playing||buffering?icf('pause'):icf('play')}</button><button class="ib" data-act="next" aria-label="Next station">${ic('next')}</button></div>`}
   ${''/*@TESTONLY*/+(ppPillTxt()?`<div class="pppill" id="pppill">${esc(ppPillTxt())}</div>`:'')/*@END*/}<div class="npx">${S.skin==='deck'?(eqOK()?`<button data-act="eq"><b class="dots">🎚</b><span>Sound</span></button>`:`<button data-act="songs"><b class="dots">♫</b><span>Songs</span></button>`):`<button data-act="favcur" class="${isFav(cur)?'on':''}">${isFav(cur)?icf('star'):ic('star')}<span>Favourite</span></button>`}<button data-act="topreset">${ic('plus')}<span>Preset</span></button><button data-act="sleep" class="${sleepAt?'on':''}" id="bsleep">${ic('timer')}<span>${sleepAt?Math.ceil((sleepAt-Date.now())/6e4)+' min':'Sleep'}</span></button><button data-act="npmore" class="${cast.on?'on':''}"><b class="dots">•••</b><span>More</span></button></div>
   <div class="vol">${ic('vol')}<input type="range" min="0" max="1" step="0.01" value="${stVol(cur)}" id="volr"></div><div class="volnote" id="volnote"></div><div class="npmark mono">radio.churr.co.uk</div>
@@ -3605,7 +3622,7 @@ function songsSheet(){const h=LS.get('songs',[]);let day='';sheet(`<h3>What was 
 function songFind(t){sheet(`<h3>♪ ${esc(t)}</h3><p class="dim" style="font-size:13px;margin:0 0 12px">Find this song:</p><div class="btnrow"><button class="pill" id="sfm">♫ YouTube Music</button><button class="pill" id="sfy">▶ YouTube</button><button class="pill" id="sfs">● Spotify</button></div>`);
   $('#sfm').onclick=()=>sOpen(sYM(t));$('#sfy').onclick=()=>sOpen(sYT(t));$('#sfs').onclick=()=>sOpen(sSP(t))}
 document.addEventListener('click',e=>{const m=e.target.closest('[data-sm]'),y=e.target.closest('[data-sy]'),p=e.target.closest('[data-ss]'),b=m||y||p;if(!b)return;e.stopPropagation();const x=LS.get('songs',[])[+(m?b.dataset.sm:y?b.dataset.sy:b.dataset.ss)];if(x)sOpen(m?sYM(x.s):y?sYT(x.s):sSP(x.s))},true);
-document.addEventListener('click',e=>{const l=e.target.closest('.lsong,#rsong');if(l&&song&&cur){e.stopPropagation();songFind(song)}},true);
+document.addEventListener('click',e=>{const l=e.target.closest('.lsong,.sis,#rsong');if(l&&song&&cur){e.stopPropagation();songFind(song)}},true);
 /* ---------- Help & FAQ ---------- */
 const FAQ=[
  ['Getting started',[
