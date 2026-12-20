@@ -388,7 +388,7 @@ html.a-rm .radio.deck *,body.calm .radio.deck *{animation:none!important}
 .b2 .vu{flex:1;height:26px;border-radius:3px;position:relative;overflow:hidden;background:linear-gradient(#f6e7a6,#e7cf6a);box-shadow:inset 0 0 0 2px #7b7f88;font:700 6px var(--mono);color:#5a4a1a}
 .b2 .vu b{position:absolute;left:4px;bottom:2px}.b2 .vu em{position:absolute;right:4px;top:3px;color:#c0392b;font-style:normal}
 .b2 .vu:before{content:'';position:absolute;left:14%;right:14%;top:7px;height:16px;border-top:1.5px solid #5a4a1a;border-radius:50% 50% 0 0}
-.b2 .vu i{position:absolute;left:50%;bottom:-2px;width:1.5px;height:24px;background:#222;transform-origin:bottom;transform:rotate(-38deg)}
+.b2 .vu i{position:absolute;left:50%;bottom:-2px;width:1.5px;height:24px;background:#222;transform-origin:bottom;transform:rotate(-38deg)}.b2 .cas{display:none}.b2 .spk{width:27%}.b2 .blcd{flex:1;display:flex;flex-direction:column;justify-content:center;padding:8px 9px}.b2 .bl1{font-size:12px}.b2 .bmarq{font-size:18px;margin:5px 0 3px}.b2 .lsong{font-size:11.5px}.b2 .cone i{background:radial-gradient(circle at 50% 50%,#3c3d42 0 9%,#1c1c1f 16%,#2a2b2f 30%,#1c1c1f 46%,#3a3b40 50%,#141416 72%)}.b2 .cone i:after{content:"";position:absolute;left:50%;top:50%;width:18%;height:18%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 40% 35%,#d8dade,#6b6e75 70%)}
 .radio.b2.on .vu i{animation:vun .5s ease-in-out infinite alternate}.radio.b2.on .vu+.vu i{animation-delay:-.27s}
 @keyframes vun{0%{transform:rotate(-30deg)}60%{transform:rotate(8deg)}100%{transform:rotate(22deg)}}
 .b2 .ft{display:flex;align-items:center;justify-content:space-between;margin:8px 4px 0;font:600 6.5px var(--mono);letter-spacing:.22em;color:#5e626b}
@@ -3455,7 +3455,7 @@ function radioH(pi,L0,pos){const hue=hueOf(cur.n),np=L0.length>1?(pos/(L0.length
    <div class="row">${spk('LEFT')}<div class="mid"><div class="cas"><div class="win"><i class="reel"></i><span class="lbl">NJR · C-90</span><i class="reel"></i></div></div>
    <div class="blcd"><div class="bl1"><span id="rclk">${clk}</span><span class="live">${liveTxt()}</span></div><div class="bmarq">${mq(cur.n)}</div><div class="lsong">${song?'♪ '+esc(song):esc(sub)}</div></div>
    <div class="vus"><div class="vu"><i></i><b>L</b><em>+</em></div><div class="vu"><i></i><b>R</b><em>+</em></div></div></div>${spk('RIGHT')}</div>
-   <div class="ft"><span><i class="led"></i>STEREO</span><span>NIGHTJAR · FM STEREO RADIO CASSETTE</span></div></div></div>`}
+   <div class="ft"><span><i class="led"></i>STEREO</span><span>NIGHTJAR · FM STEREO RADIO</span></div></div></div>`}
  if(S.skin==='car'){const f=fmtOf(cur),n=netNow();return`<div class="radio cars hu${playing&&!buffering?' on':''}" style="--hue:${hue}"><div class="hb"><div class="hf"><div class="slot"></div><div class="mn">
    
    <div class="knw"><button class="kn k2" id="k2" data-act="toggle" aria-label="Play or pause"></button><small>PUSH · SELECT</small></div>
