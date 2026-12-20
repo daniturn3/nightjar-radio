@@ -797,6 +797,15 @@ body.calm #thfly{display:none}
 .radio.cars .cbot .cpres button{height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:0 2px;background:linear-gradient(180deg,#26272c,#101114);border-radius:6px;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 2px 3px #000;color:#ffb347}
 .radio.cars .cbot .cpres button b{font:800 15px var(--mono)}.radio.cars .cbot .cpres button small{font:600 8.5px var(--sans,system-ui);opacity:.75;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:#e9d2b0}
 .radio.cars{--hue:32!important}
+/* Daniel 20 Dec 10:39 "make it scream car": dashboard air vents + hazard button above the unit, eject key, RDS/TA/AF/ST lights */
+.radio.cars .cvents{display:flex;align-items:center;gap:12px;margin:-2px 2px 12px}
+.radio.cars .cvents i{flex:1;height:34px;border-radius:9px;background:repeating-linear-gradient(180deg,#2c2d33 0 3px,#07080a 3px 7px);box-shadow:inset 0 0 0 2px #17181c,inset 0 2px 6px #000,0 1px 0 rgba(255,255,255,.08)}
+.radio.cars .cvents b{flex:none;width:44px;height:34px;border-radius:8px;display:grid;place-items:center;background:linear-gradient(180deg,#e2312b,#a01510);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 2px 4px #000}
+.radio.cars .cvents svg{width:22px;height:22px}
+.radio.cars .cslot u{text-decoration:none;font:700 13px system-ui;color:#c9cbd1;background:linear-gradient(180deg,#2f3036,#16171a);border-radius:5px;padding:1px 8px;box-shadow:inset 0 1px 0 rgba(255,255,255,.15),0 1px 2px #000}
+.radio.cars .cind{display:flex;gap:6px;justify-content:flex-end;margin:-2px 0 4px}
+.radio.cars .cind span{font:800 9px var(--mono);letter-spacing:.08em;padding:1px 5px;border-radius:3px;color:#5a3a14;border:1px solid #5a3a14}
+.radio.cars .cind span.on{color:#1a0d02;background:#ffb347;border-color:#ffb347;box-shadow:0 0 8px #ff8a1f88}
 .radio.cars .cbot .cpres button.on{box-shadow:inset 0 0 0 1.5px #ffb347,0 0 10px #ff8a1f66}
 
 
@@ -3511,7 +3520,7 @@ function radioH(pi,L0,pos){const hue=hueOf(cur.n),np=L0.length>1?(pos/(L0.length
  if(S.skin==='boom')return`<div class="radio boom" style="--hue:${hue}"><div class="bhandle"></div><div class="bbody"><div class="bbtns">${S.presets.map(p=>`<i class="${p&&p.u===cur.u?'on':''}"></i>`).join('')}</div>
    <div class="blcd btop">${scrI(pi,clk,sub)}</div>
    <div class="brow"><div class="bspk"><i></i></div><div class="bmid"><div class="btape"><i></i><span>NJR · C-90</span><i></i></div></div><div class="bspk"><i></i></div></div></div></div>`;
- if(S.skin==='car')return`<div class="radio cars" style="--hue:${hue}"><div class="cdash"><div class="cslot"><i></i><span>NIGHTJAR</span></div><div class="cunit"><div class="clcd">${scrI(pi,clk,sub)}</div></div><div class="cbot"><div class="cknob k2" id="k2"></div><div class="cpres">${S.presets.map((p,i)=>`<button data-pre="${i}" class="${p&&p.u===cur.u?'on':''}"><b>${i+1}</b><small>${p?esc(stName(p.n).slice(0,9)):'—'}</small></button>`).join('')}</div></div></div></div>`;
+ if(S.skin==='car')return`<div class="radio cars" style="--hue:${hue}"><div class="cdash"><div class="cvents" aria-hidden="true"><i></i><b><svg viewBox="0 0 24 24"><path d="M12 3 22 20H2Z" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/><path d="M12 9.5 16.6 17.5H7.4Z" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></b><i></i></div><div class="cslot"><i></i><span>NIGHTJAR</span><u aria-hidden="true">⏏</u></div><div class="cunit"><div class="clcd"><div class="cind" aria-hidden="true"><span>RDS</span><span class="on">TA</span><span>AF</span><span class="on">ST</span><span>FM</span></div>${scrI(pi,clk,sub)}</div></div><div class="cbot"><div class="cknob k2" id="k2"></div><div class="cpres">${S.presets.map((p,i)=>`<button data-pre="${i}" class="${p&&p.u===cur.u?'on':''}"><b>${i+1}</b><small>${p?esc(stName(p.n).slice(0,9)):'—'}</small></button>`).join('')}</div></div></div></div>`;
  return`<div class="radio" style="--hue:${hueOf(cur.n)}"><div class="rbody"><div class="rscr"><div class="bg"></div>
    ${scrI(pi,clk,sub,lgo(cur,'rart'))}<div class="glass"></div></div>
    <div class="rstrip"><span class="rled"></span><div class="rspk"></div><div class="rpre">${S.presets.map(p=>`<i class="${p&&p.u===cur.u?'on':''}"></i>`).join('')}</div><div class="knob k2" id="k2"></div></div></div><div class="rfeet"><i></i><i></i></div></div>`}
