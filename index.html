@@ -800,10 +800,10 @@ body.calm #thfly{display:none}
 .radio.cars .cslot .cej{border:0;cursor:pointer;font:700 13px system-ui;color:#c9cbd1;background:linear-gradient(180deg,#2f3036,#16171a);border-radius:5px;padding:1px 8px;box-shadow:inset 0 1px 0 rgba(255,255,255,.15),0 1px 2px #000}
 .radio.cars .cslot .cslb{flex:1;position:relative;height:18px;border:0;padding:0;background:none;cursor:pointer;display:flex;align-items:center}.cslot .cslb i{flex:1}
 .cdw{position:absolute;left:5%;right:5%;top:50%;aspect-ratio:.9;clip-path:inset(0 -60% -60% -60%);pointer-events:none;z-index:4;perspective:900px;perspective-origin:50% 0}
-.cdisc{position:absolute;left:0;top:0;width:100%;aspect-ratio:1;border-radius:50%;transform-origin:50% 0;transform:rotateX(58deg) translateY(-101%);overflow:hidden;
+.cdisc{position:absolute;left:0;top:0;width:100%;aspect-ratio:1;border-radius:50%;transform-origin:50% 0;transform:rotateX(58deg) translateY(-101%);transition:transform .9s cubic-bezier(.3,.7,.3,1);overflow:hidden;
  background:radial-gradient(circle,transparent 0 96.5%,#c9cdd5 97%),radial-gradient(circle at 35% 30%,#1c2638,#0b111c 70%);box-shadow:0 0 0 1px rgba(0,0,0,.35),0 8px 16px rgba(0,0,0,.6)}
-.cdisc .cdlg{position:absolute;left:19%;top:19%;width:62%;height:62%;border-radius:50%!important;overflow:hidden;font:italic 600 34px var(--serif)}
-.cdisc .cdlg img{border-radius:50%}
+.cdisc .cdlg{position:absolute;left:2.5%;top:2.5%;width:95%;height:95%;border-radius:50%!important;overflow:hidden;font:italic 600 34px var(--serif)}
+.cdisc .cdlg img{border-radius:50%;width:100%!important;height:100%!important;object-fit:cover!important}
 .cdisc .cdh{position:absolute;left:43.5%;top:43.5%;width:13%;height:13%;border-radius:50%;background:#15161a;box-shadow:0 0 0 4px #c8ccd4,0 0 0 11px rgba(255,255,255,.28),inset 0 1px 3px #000;z-index:2}
 .cdisc:after{content:'';position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 210deg,transparent,rgba(255,255,255,.18) 9%,transparent 20%,transparent 52%,rgba(255,255,255,.12) 62%,transparent 74%);z-index:3}
 .radio.cars.cdo .cdisc{animation:cdej 2s ease-in-out}.radio.cars.cdi .cdisc{animation:cdgo .6s ease-in}
@@ -812,7 +812,8 @@ body.calm #thfly{display:none}
 .radio.cars.hz .chz{animation:hzb .5s steps(1) 3}.radio.cars.hz .cind span{animation:hzi .5s steps(1) 3}
 @keyframes hzb{0%{filter:brightness(1.9);box-shadow:0 0 16px #ff6a1a,0 2px 4px #000}50%{filter:none}}
 @keyframes hzi{0%{color:#1a0d02;background:#ffb347;border-color:#ffb347;box-shadow:0 0 8px #ff8a1f}50%{}}
-html.a-rm .radio.cars *,body.calm .radio.cars *{animation:none!important}
+.radio.cars.cdout .cdisc{transform:rotateX(58deg) translateY(-24%)}
+html.a-rm .radio.cars *,body.calm .radio.cars *{animation:none!important;transition:none!important}
 .cind{display:flex;gap:6px;justify-content:flex-end;margin:-2px 0 4px}
 .radio.cars .cind span{font:800 9px var(--mono);letter-spacing:.08em;padding:1px 5px;border-radius:3px;color:#5a3a14;border:1px solid #5a3a14}
 .radio.cars .cind span.on{color:#1a0d02;background:#ffb347;border-color:#ffb347;box-shadow:0 0 8px #ff8a1f88}
@@ -2636,8 +2637,8 @@ function carTick(n){try{if(!npOpen)return;const A=window.carAC||(window.carAC=ne
   for(let i=0;i<n;i++){const t=A.currentTime+i*.5,o=A.createOscillator(),g=A.createGain();o.type='square';o.frequency.value=i%2?1250:1650;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+.035);o.connect(g).connect(A.destination);o.start(t);o.stop(t+.04)}}catch{}}
 async function carHaz(){const w=carFx('hz',1500);if(w)carTick(3);toast('🚨 Finding you something new…',1500);let r=[];try{r=await trueRandom({},1)}catch{}
   setTimeout(()=>{if(r&&r[0])play(r[0]);else toast('Couldn’t find a station — try again')},Math.max(0,w-400))}
-function carEject(){if(!(playing||buffering))return toast('Nothing playing');carFx('cdo',2000);if(playing||(NAT&&cast.on))toggle();else{wantPlay=false;try{NAT?NAT.pause():au.pause()}catch{}buffering=false;setState()}toast('⏏ Stopped')}
-function carCd(){if(!S.favs.length)return toast('No favourites yet — tap ☆ to add one');const w=carFx('cdi',600);setTimeout(()=>njrAction('favs'),w)}
+function carEject(){window.cdOut=!window.cdOut;const r=$('#np .radio.cars');if(r)r.classList.toggle('cdout',window.cdOut)}
+function carCd(){if(window.cdOut){window.cdOut=false;const r=$('#np .radio.cars');if(r)r.classList.remove('cdout')}if(!S.favs.length)return toast('No favourites yet — tap ☆ to add one');const w=carFx('cdi',600);setTimeout(()=>njrAction('favs'),w)}
 const dkOn=()=>{const t=Math.max(0,Math.floor((Date.now()-(window.dkT0||Date.now()))/1000));const h=Math.floor(t/3600),m=Math.floor(t/60)%60,x=t%60;return(h?h+':':'')+String(m).padStart(2,'0')+':'+String(x).padStart(2,'0')};
 setInterval(()=>{const e=$('#dkon');if(e)e.textContent=dkOn()},1000);
 /* Daniel 20 Dec: every radio's screen shows the turntable's details — live · format · kbps · connection, big name, song, clock, country · preset · on-air time */
@@ -2671,7 +2672,7 @@ function radioH(pi,L0,pos){const hue=hueOf(cur.n),np=L0.length>1?(pos/(L0.length
  if(S.skin==='boom')return`<div class="radio boom" style="--hue:${hue}"><div class="bhandle"></div><div class="bbody"><div class="bbtns">${S.presets.map(p=>`<i class="${p&&p.u===cur.u?'on':''}"></i>`).join('')}</div>
    <div class="blcd btop">${scrI(pi,clk,sub)}</div>
    <div class="brow"><div class="bspk"><i></i></div><div class="bmid"><div class="btape"><i></i><span>NJR · C-90</span><i></i></div></div><div class="bspk"><i></i></div></div></div></div>`;
- if(S.skin==='car')return`<div class="radio cars" style="--hue:${hue}"><div class="cdash"><div class="cvents"><i aria-hidden="true"></i><button class="chz" data-act="hazard" aria-label="Hazards: tune to a random station"><svg viewBox="0 0 24 24"><path d="M12 3 22 20H2Z" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/><path d="M12 9.5 16.6 17.5H7.4Z" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></button><i aria-hidden="true"></i></div><div class="cslot"><button class="cslb" data-act="cdin" aria-label="Your favourites"><i></i><span class="cdw" aria-hidden="true"><em class="cdisc">${lgo(cur,'cdlg')}<i class="cdh"></i></em></span></button><span>NIGHTJAR</span><button class="cej" data-act="eject" aria-label="Eject: stop the radio">⏏</button></div><div class="cunit"><div class="clcd"><div class="cind" aria-hidden="true"><span>RDS</span><span class="on">TA</span><span>AF</span><span class="on">ST</span><span>FM</span></div>${scrI(pi,clk,sub)}</div></div><div class="cbot"><div class="cknob k2" id="k2"></div><div class="cpres">${S.presets.map((p,i)=>`<button data-pre="${i}" class="${p&&p.u===cur.u?'on':''}"><b>${i+1}</b><small>${p?esc(stName(p.n).slice(0,9)):'—'}</small></button>`).join('')}</div></div></div></div>`;
+ if(S.skin==='car')return`<div class="radio cars${window.cdOut?' cdout':''}" style="--hue:${hue}"><div class="cdash"><div class="cvents"><i aria-hidden="true"></i><button class="chz" data-act="hazard" aria-label="Hazards: tune to a random station"><svg viewBox="0 0 24 24"><path d="M12 3 22 20H2Z" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/><path d="M12 9.5 16.6 17.5H7.4Z" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></button><i aria-hidden="true"></i></div><div class="cslot"><button class="cslb" data-act="cdin" aria-label="Your favourites"><i></i><span class="cdw" aria-hidden="true"><em class="cdisc">${lgo(cur,'cdlg')}<i class="cdh"></i></em></span></button><span>NIGHTJAR</span><button class="cej" data-act="eject" aria-label="Eject: stop the radio">⏏</button></div><div class="cunit"><div class="clcd"><div class="cind" aria-hidden="true"><span>RDS</span><span class="on">TA</span><span>AF</span><span class="on">ST</span><span>FM</span></div>${scrI(pi,clk,sub)}</div></div><div class="cbot"><div class="cknob k2" id="k2"></div><div class="cpres">${S.presets.map((p,i)=>`<button data-pre="${i}" class="${p&&p.u===cur.u?'on':''}"><b>${i+1}</b><small>${p?esc(stName(p.n).slice(0,9)):'—'}</small></button>`).join('')}</div></div></div></div>`;
  return`<div class="radio" style="--hue:${hueOf(cur.n)}"><div class="rbody"><div class="rscr"><div class="bg"></div>
    ${scrI(pi,clk,sub,lgo(cur,'rart'))}<div class="glass"></div></div>
    <div class="rstrip"><span class="rled"></span><div class="rspk"></div><div class="rpre">${S.presets.map(p=>`<i class="${p&&p.u===cur.u?'on':''}"></i>`).join('')}</div><div class="knob k2" id="k2"></div></div></div><div class="rfeet"><i></i><i></i></div></div>`}
