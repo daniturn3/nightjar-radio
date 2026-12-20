@@ -763,6 +763,10 @@ body.calm #thfly{display:none}
 .radio.boom .blcd{min-height:0;padding:10px 11px}.boom .si{--sic:#a8ff94}.boom .si .sinm{font-size:19px}.boom .si .sic{font-size:24px}.boom .si .sit,.boom .si .sib{font-size:9px;letter-spacing:.04em}
 .radio.cars .clcd{min-height:0}.cars .si{--sic:hsl(var(--hue) 90% 72%)}.cars .si .sic{font-size:26px}
 .cwscr{margin:8px 9% 2px;padding:9px 11px;border-radius:8px;background:linear-gradient(180deg,#1c120a,#0e0905);box-shadow:inset 0 0 0 2px #2a1a0e,0 0 0 2px #c9a35a}.cw .si{--sic:#ffc56b}.cw .si .sinr{display:none}.cw .si .sic{font-size:26px}
+.si .sinm{font-size:calc(var(--nf,22px)*var(--ns,1));white-space:normal;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.12}
+.si .sis{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:0}.si .sis:empty{display:none}
+.boom .si .sinm{font-size:calc(var(--nf,22px)*.8)}.cars .si .sinm{font-size:calc(var(--nf,22px)*.95)}.boom .si .sis{font-size:12px}
+
 
 .radio.boom .bspk{width:25%}.boom .bmid{flex:1;min-width:0}.boom .blcd{padding:11px 12px;font-size:13.5px;min-height:118px;display:flex;flex-direction:column;justify-content:center}.boom .bmarq{font-size:20px;margin:4px 0 2px}.boom .blcd .lsong{font-size:13px}.boom .btape{height:42px}
 .radio.cars .cknob{width:54px;height:54px}.radio.cars .cunit{gap:10px;padding:12px}.radio.cars .clcd{padding:13px 14px;flex:1;min-width:0;min-height:104px;display:flex;flex-direction:column;justify-content:center}.cars .cl1{font-size:13px}.cars .cl1 .mq{font-size:25px}.cars .cl2{font-size:14px;margin-top:4px}
@@ -3445,7 +3449,7 @@ setInterval(()=>{const e=$('#dkon');if(e)e.textContent=dkOn()},1000);
 /* Daniel 20 Dec: every radio's screen shows the turntable's details — live · format · kbps · connection, big name, song, clock, country · preset · on-air time */
 function scrI(pi,clk,sub,logo){if(window.dkU!==cur.u){window.dkU=cur.u;window.dkT0=Date.now()}const f=fmtOf(cur),n=netNow();
   return`<div class="si"><div class="sit"><span><span class="live">${liveTxt()}</span>${f?' · '+esc(f):''}${cur.br?' · '+cur.br+' kbps':''}</span><span class="sin"><span id="rnet">${esc(n.lbl)}</span> ${sigH(n.lvl)}</span></div>
-  <div class="sinr">${logo||''}<div class="sinm">${mq(cur.n)}</div></div><div class="sis">${song?'♪ '+esc(song):''}</div><div class="sic" id="rclk">${clk}</div>
+  <div class="sinr">${logo||''}<div class="sinm" style="--nf:${cur.n.length<=14?24:cur.n.length<=22?20:cur.n.length<=32?17:15}px">${esc(cur.n)}</div></div><div class="sis">${song?'♪ '+esc(song):''}</div><div class="sic" id="rclk">${clk}</div>
   <div class="sib"><span>${esc(sub)}</span><span>${pi>=0?'P'+(pi+1)+' · ':''}On air <b id="dkon">${dkOn()}</b></span></div></div>`}
 const SKINS=[['modern','Modern'],['wood','Wooden'],['boom','Boombox'],['car','Car stereo'],['deck','Turntable']];
 const mq=t=>t.length>16?`<span class="mq run"><span>${esc(t)}<i class="mqx" aria-hidden="true">&nbsp;&nbsp;•&nbsp;&nbsp;${esc(t)}&nbsp;&nbsp;•&nbsp;&nbsp;</i></span></span>`:`<span class="mq">${esc(t)}</span>`;
