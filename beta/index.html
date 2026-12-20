@@ -3327,8 +3327,9 @@ function npScan(){if(!npOK())return;npPaint();npButtons();if(view==='home'||view
   if(view==='search'&&$('#sres'))npPeek([...$('#sres').querySelectorAll('[data-st]')].map(npSt))}
 let npT=0;if(npOK()){new MutationObserver(()=>{clearTimeout(npT);npT=setTimeout(npScan,250)}).observe(document.getElementById('view'),{childList:true,subtree:true});
   setInterval(()=>{if(document.hidden)return;if(view==='home'||view==='library')npPeek(npAuto());else if(view==='search'&&$('#sres'))npPeek([...$('#sres').querySelectorAll('[data-st]')].map(npSt))},60e3)}
-const RV=21;
+const RV=22;
 const NEWS=[
+  {v:22,i:'📻',c:'var(--h-orange)',t:'Fresh looks for every radio',d:'Every radio style has been tidied up. Bigger, easier-to-read screens with the full station name and song, a proper dashboard car stereo, a full-width boombox screen, a neater wooden radio, and a brand new Turntable style. Tap 🎨 in the player to try them.',until:Date.UTC(2027,0,25)},
   {v:21,i:'🎄',c:'var(--h-green)',t:'Christmas Radio',d:'A festive collection on Home: Christmas hits, carols and classical, jazz, rockin’ Christmas, stations near you and from around the world, with a countdown to the big day. It’s here until Twelfth Night.'},
   {v:20,i:'📻',c:'var(--h-blue)',t:'A tidier player',d:'The Now Playing screen now fits on one screen, with no scrolling. Every radio style shows the stream quality, format, signal and country, and you can change style with the 🎨 button at the top.'},
   {v:19,i:'🐞',c:'var(--h-orange)',t:'Report a problem or suggest an idea',d:'Found a bug or have an idea? Tap “Report a problem” in Settings or at the bottom of any page. Every report is read.'},

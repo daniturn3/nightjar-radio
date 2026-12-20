@@ -3257,8 +3257,9 @@ function npScan(){if(!npOK())return;npPaint();npButtons();if(view==='home'||view
   if(view==='search'&&$('#sres'))npPeek([...$('#sres').querySelectorAll('[data-st]')].map(npSt))}
 let npT=0;if(npOK()){new MutationObserver(()=>{clearTimeout(npT);npT=setTimeout(npScan,250)}).observe(document.getElementById('view'),{childList:true,subtree:true});
   setInterval(()=>{if(document.hidden)return;if(view==='home'||view==='library')npPeek(npAuto());else if(view==='search'&&$('#sres'))npPeek([...$('#sres').querySelectorAll('[data-st]')].map(npSt))},60e3)}
-const RV=18;
+const RV=19;
 const NEWS=[
+  {v:19,i:'📻',c:'var(--h-orange)',t:'Fresh looks for every radio',d:'Every radio style has been tidied up. Bigger, easier-to-read screens with the full station name and song, a proper dashboard car stereo, a full-width boombox screen, a neater wooden radio, and a brand new Turntable style. Pick one under the radio in the full player.',until:Date.UTC(2027,0,25)},
   {v:18,i:'⚡',c:'var(--h-blue)',t:'Stable or Beta — you choose',d:'In Settings you can now pick how you get app updates. Stable is tried and tested, and gets new versions once they’ve been through beta. Beta gets them straight away, so you see new features first.'},
   {v:17,i:'🏆',c:'var(--h-orange)',t:'Big tournament specials',d:'During the men’s and women’s football, rugby, cricket and T20 World Cups, the Olympics, Winter Olympics and Paralympics, the app dresses up for the occasion — with a countdown card two weeks before, day-by-day progress, and quick links to live scores and radio coverage.'},
   {v:16,i:'🏏',c:'var(--h-green)',t:'Cricket scores',d:'Cricket is now in the Sport tab’s live scores — Tests, ODIs, T20s and the big leagues first, with live scores, overs and the match situation (“needs 40 runs”).'},
