@@ -327,13 +327,12 @@ body.playing:not(.calm) .bspk i{animation:cone .46s ease-in-out infinite alterna
 .dkp .scr{position:absolute;width:7px;height:7px;border-radius:50%;background:radial-gradient(#6a6c70,#2a2b2e);top:9px}.dkp .scr.l{left:9px}.dkp .scr.r{right:9px}
 .dktt{position:relative;aspect-ratio:350/270;margin:0 auto}.dktt>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .dkrec{position:absolute;left:10.3%;top:5.9%;width:70.9%;aspect-ratio:1;border-radius:50%}
-.dkrec .dkspin{position:absolute;inset:0;border-radius:50%;background:repeating-radial-gradient(circle,#101012 0 3px,#1a1a1d 3px 4px);box-shadow:0 0 0 3px #222,0 0 0 5px #8b8d91,0 10px 24px #000c}
-.dkrec .dkspin:after{content:'';position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 30deg,transparent,#ffffff1c 10%,transparent 22%,transparent 50%,#ffffff12 60%,transparent 72%)}
+.dkrec .dkspin{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 31% 24%,#ffffff2a 0 .8px,transparent 1.6px),radial-gradient(circle at 70% 69%,#ffffff22 0 .8px,transparent 1.6px),radial-gradient(circle at 63% 19%,#ffffff18 0 .6px,transparent 1.4px),conic-gradient(from 10deg,#ffffff06,transparent 18%,#ffffff04 40%,transparent 60%,#ffffff07 82%,#ffffff06),radial-gradient(circle closest-side,transparent 0 55%,#2e2e33 55.4% 56%,transparent 56.4% 70%,#2e2e33 70.4% 71%,transparent 71.4% 85%,#2c2c31 85.4% 86%,transparent 86.4% 97%,#0b0b0c 97.5%),repeating-radial-gradient(circle,#101012 0 2px,#1a1a1d 2px 3px);box-shadow:0 0 0 3px #222,0 0 0 5px #8b8d91,0 10px 24px #000c}
+.dkrec:after{pointer-events:none;z-index:1;content:'';position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 30deg,transparent,#ffffff1c 10%,transparent 22%,transparent 50%,#ffffff12 60%,transparent 72%)}
 .dkrec .dkl{position:absolute;left:32%;top:32%;width:36%;height:36%;border-radius:50%!important;overflow:hidden;font:italic 600 22px var(--serif);display:grid;place-items:center;background:hsl(var(--hue) 45% 30%);color:hsl(var(--hue) 60% 85%);box-shadow:0 0 0 2px #ffffff30}
 .dkrec .dkl img{border-radius:50%}.dkrec .dkhole{position:absolute;left:48.6%;top:48.6%;width:2.8%;height:2.8%;border-radius:50%;background:#ccc;box-shadow:0 0 0 2px #0006;z-index:2}
-.radio.deck.on .dkspin,.radio.deck.on .dkl{animation:dkrot 1.8s linear infinite}
 @keyframes dkrot{to{transform:rotate(360deg)}}
-.dkarm{transform-origin:90% 13.8%;transform:rotate(-11deg);transition:transform 1.2s cubic-bezier(.3,.7,.2,1)}.radio.deck.on .dkarm{transform:rotate(0)}
+.dkarm{transform-box:view-box;transform-origin:315px 40px;transform:rotate(-22deg);transition:transform 1.4s cubic-bezier(.4,0,.2,1)}.radio.deck.on .dkarm{transform:rotate(0)}
 .dkd{margin-top:4px;border-radius:14px;background:#0b0705;box-shadow:inset 0 2px 12px #000,inset 0 0 0 1px #ff6a2a22;padding:9px 12px 8px;color:#ff6a2a;text-shadow:0 0 8px #ff5a1a88;font-family:var(--mono,monospace)}
 .dkt{display:flex;justify-content:space-between;gap:8px;font-size:10.5px;letter-spacing:.1em;opacity:.9;text-transform:uppercase;white-space:nowrap}.dkt .live{color:#ff3b2a}
 .dkn{font:italic 600 23px var(--serif);text-align:center;margin-top:3px;color:#ffb184;text-shadow:0 0 10px #ff6a2a66;overflow:hidden}.dkn .mq{display:block}
@@ -3485,6 +3484,12 @@ let npOpen=false;
 const EQ=Array.from({length:22},(_,k)=>`<i style="--d:${(.5+((k*37)%9)/10).toFixed(2)}s;--dl:-${((k*53)%10)/10}s;--h:${(.45+((k*29)%11)/20).toFixed(2)}"></i>`).join('');
 const hueOf=n=>{let h=0;for(const c of n||'')h=(h*31+c.charCodeAt(0))%360;return h};
 setInterval(()=>{const c=$('#rclk');if(c)c.textContent=new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})},15000);
+function dkSpin(){const rm=document.documentElement.classList.contains('a-rm')||document.body.classList.contains('calm');dkSpin.t=document.querySelector('#np .radio.deck.on')&&!rm?1:0;
+  $$('#np .radio.deck .dkspin,#np .radio.deck .dkl').forEach(el=>{if(!el._a&&el.animate){el._a=el.animate([{transform:'rotate(0deg)'},{transform:'rotate(360deg)'}],{duration:1800,iterations:Infinity});el._a.playbackRate=dkSpin.r||0}});
+  if(!dkSpin.raf)dkSpin.raf=requestAnimationFrame(dkStep)}
+function dkStep(ts){const p=dkStep.p||ts;dkStep.p=ts;const dt=Math.min(.1,(ts-p)/1000),t=dkSpin.t||0,els=$$('#np .radio.deck .dkspin,#np .radio.deck .dkl');let r=dkSpin.r||0;
+  r=!els.length?t:r<t?Math.min(t,r+dt/1.1):Math.max(t,r-dt/2.6);dkSpin.r=r;const e=r<t?r*r*(3-2*r):r;els.forEach(el=>{if(el._a)el._a.playbackRate=e});
+  if(r!==t){dkSpin.raf=requestAnimationFrame(dkStep)}else{dkSpin.raf=0;dkStep.p=0}}
 const dkOn=()=>{const t=Math.max(0,Math.floor((Date.now()-(window.dkT0||Date.now()))/1000));const h=Math.floor(t/3600),m=Math.floor(t/60)%60,x=t%60;return(h?h+':':'')+String(m).padStart(2,'0')+':'+String(x).padStart(2,'0')};
 setInterval(()=>{const e=$('#dkon');if(e)e.textContent=dkOn()},1000);
 /* Daniel 20 Dec: every radio's screen shows the turntable's details — live · format · kbps · connection, big name, song, clock, country · preset · on-air time */
@@ -3501,7 +3506,7 @@ function radioH(pi,L0,pos){const hue=hueOf(cur.n),np=L0.length>1?(pos/(L0.length
    return`<div class="radio deck${on?' on':''}" style="--hue:${hue}"><div class="dkp"><i class="scr l"></i><i class="scr r"></i>
    <div class="dktt"><svg viewBox="0 0 350 270" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><circle cx="160" cy="140" r="130" fill="#2b2d31" stroke="#5c5e62" stroke-dasharray="2 3"/><path d="M48 236a130 130 0 0 1-12-38" stroke="#ff5a1a" stroke-width="3" fill="none" stroke-linecap="round" opacity=".85"/></svg>
    <div class="dkrec"><div class="dkspin"></div>${lgo(cur,'dkl')}<i class="dkhole"></i></div>
-   <svg viewBox="0 0 350 270" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><g class="dkarm"><circle cx="315" cy="40" r="20" fill="#3a3c40" stroke="#6d6f73"/><circle cx="315" cy="40" r="9" fill="#8a8c90"/><rect x="308" y="8" width="16" height="22" rx="4" fill="#9a9ca0"/><path d="M315 40 L294 200 L264 232" stroke="#c9cbcf" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="248" y="224" width="22" height="16" rx="2" fill="#d9dbde" transform="rotate(-40 259 232)"/></g></svg></div>
+   <svg viewBox="0 0 350 270" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><g class="dkarm"><circle cx="315" cy="40" r="20" fill="#3a3c40" stroke="#6d6f73"/><circle cx="315" cy="40" r="9" fill="#8a8c90"/><rect x="308" y="8" width="16" height="22" rx="4" fill="#9a9ca0"/><path d="M315 40 L301 166 L249 211" stroke="#c9cbcf" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><g transform="rotate(-41 240 219)"><rect x="228" y="212" width="24" height="14" rx="2" fill="#d9dbde"/><rect x="236" y="225" width="6" height="4" rx="1" fill="#7d7f83"/></g></g></svg></div>
    <div class="dkd"><div class="dkt"><span><span class="live">${liveTxt()}</span>${f?' · '+esc(f):''}${cur.br?' · '+cur.br+' kbps':''}</span><span><span id="rnet">${esc(n.lbl)}</span> ${sigH(n.lvl)}</span></div>
    <div class="dkn">${mq(cur.n)}</div><div class="lsong">${song?'♪ '+esc(song):''}</div>
    <div class="dkm"><small>L</small><div class="dkvu">${vu(1)}</div><div class="dkc" id="rclk">${clk}</div><div class="dkvu">${vu(2)}</div><small>R</small></div>
@@ -3559,7 +3564,7 @@ function renderNP(){if(!npOpen||!cur)return;if(TVQ()){const np0=$('#np');np0.inn
   $('#volr').oninput=e=>{const v=+e.target.value;applyVol(v);S.vol=v;save('vol');if(cur){S.svol[cur.u]=v;const k=Object.keys(S.svol);if(k.length>300)delete S.svol[k[0]];LS.set('svol',S.svol);const n=$('#volnote');if(n){n.textContent='Volume remembered for '+cur.n;n.classList.add('on');clearTimeout(window.vnT);window.vnT=setTimeout(()=>n.classList.remove('on'),2200)}}};
   requestAnimationFrame(npFit);setTimeout(npFit,350)}
 function renderNPctl(){if(!npOpen)return;const b=$('#npbig');if(b)b.innerHTML=(playing||buffering?icf('pause'):icf('play'))+(b.classList.contains('tvbtn')?(playing||buffering?'Pause':'Play'):'');const s=$('#bsleep');if(s){s.classList.toggle('on',!!sleepAt);s.querySelector('span').textContent=sleepAt?Math.ceil((sleepAt-Date.now())/6e4)+' min':'Sleep'}
-  $$('#np .live').forEach(lv=>lv.textContent=liveTxt());$$('#np .radio.deck,#np .radio.b2,#np .radio.dr,#np .radio.hu').forEach(dk=>dk.classList.toggle('on',playing&&!buffering))}
+  $$('#np .live').forEach(lv=>lv.textContent=liveTxt());$$('#np .radio.deck,#np .radio.b2,#np .radio.dr,#np .radio.hu').forEach(dk=>dk.classList.toggle('on',playing&&!buffering));dkSpin()}
 window.knobTurn=d=>{const k=$('#k2');if(!k)return;const r=(parseFloat(k.style.getPropertyValue('--kr'))||40)+d*55;k.style.setProperty('--kr',r+'deg')};
 /* "Sports radio · United Kingdom" → "Sports radio · 🇬🇧" so the player header stays one line (Daniel 6 Dec) */
 const npLbl=n=>{n=String(n);const m=n.match(/^(.*) · ([^·]+)$/);if(m){const k=COUNTRIES.find(x=>x[1]===m[2].trim());if(k)return esc(m[1])+' · '+flag(k[0])}return esc(n)};
