@@ -850,6 +850,16 @@ html.a-rm .cx .reel:after{animation:none}
 .cx.open .shell:before{height:9px;opacity:1;transition-delay:.75s}
 html.a-rm .cx .cxdoor,body.calm .cx .cxdoor,html.a-rm .cx .shell,body.calm .cx .shell,html.a-rm .cx .shell:before,body.calm .cx .shell:before{transition:none}
 
+/* black cassette shell (Daniel 20 Dec, mock-up A) */
+.cx .shell{padding:3px 4px 0;border-radius:4px;--bt:#34353b;
+ background:radial-gradient(circle at 5px 5px,#55575e 1.2px,transparent 1.8px),radial-gradient(circle at calc(100% - 5px) 5px,#55575e 1.2px,transparent 1.8px),radial-gradient(circle at 5px calc(100% - 5px),#55575e 1.2px,transparent 1.8px),radial-gradient(circle at calc(100% - 5px) calc(100% - 5px),#55575e 1.2px,transparent 1.8px),linear-gradient(180deg,#2a2b31,#18191d);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 -1px 0 #000}
+.cx .lab{height:74%;margin:0 1px}
+.cx .shell:after{content:'';position:absolute;left:22%;right:22%;bottom:0;height:20%;clip-path:polygon(9% 0,91% 0,100% 100%,0 100%);
+ background:radial-gradient(circle at 18% 60%,#000 1.6px,transparent 2.2px),radial-gradient(circle at 82% 60%,#000 1.6px,transparent 2.2px),linear-gradient(90deg,transparent 40%,#000 40% 60%,transparent 60%) 0 70%/100% 30% no-repeat,var(--bt)}
+.cx .side,.cx .c90{bottom:1px}
+.cx .shell:before{background:linear-gradient(90deg,transparent 22%,#000 22% 30%,transparent 30% 70%,#000 70% 78%,transparent 78%),linear-gradient(180deg,#141519,#33353c)}
+.cx.open .shell{box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 -1px 0 #000,0 -2px 6px rgba(0,0,0,.45)}
 html.a-rm .radio.cars *,body.calm .radio.cars *{animation:none!important;transition:none!important}
 .cind{display:flex;gap:6px;justify-content:flex-end;margin:-2px 0 4px}
 .radio.cars .cind span{font:800 9px var(--mono);letter-spacing:.08em;padding:1px 5px;border-radius:3px;color:#5a3a14;border:1px solid #5a3a14}
