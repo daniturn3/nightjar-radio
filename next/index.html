@@ -778,6 +778,9 @@ body.calm #thfly{display:none}
 /* Daniel 20 Dec: station name + song centred on every radio screen */
 .si .sinr{justify-content:center}.si .sinm{flex:0 1 auto;text-align:center}.si .sis{text-align:center}.si .sis:empty{display:none}
 .boom .si .sinm{font-size:calc(var(--nf,22px)*.8)}.cars .si .sinm{font-size:calc(var(--nf,22px)*.95)}.boom .si .sis{font-size:12px}
+/* Daniel 20 Dec 10:31: boombox screen across the top, speakers + tape underneath */
+.radio.boom .blcd.btop{margin:10px 6px 12px;min-height:0;padding:12px 14px}.radio.boom .btop .si .sinm{font-size:calc(var(--nf,22px)*1)}.radio.boom .btop .si .sic{font-size:30px}.radio.boom .btop .si .sit,.radio.boom .btop .si .sib{font-size:12px}.radio.boom .btop .si .sis{font-size:15px}
+.radio.boom .brow .bspk{width:31%}.radio.boom .brow .bmid{justify-content:center}.radio.boom .brow .btape{height:46px}
 /* Daniel 20 Dec: car stereo knob moved beside the presets so the screen fills the top */
 .radio.cars .cunit{padding:8px}.radio.cars .cbot{display:flex;align-items:center;gap:12px;margin-top:12px}.radio.cars .cbot .cpres{flex:1;margin-top:0;gap:5px}.radio.cars .cbot .cknob{width:50px;height:50px;margin-right:4px}
 
@@ -3491,8 +3494,8 @@ function radioH(pi,L0,pos){const hue=hueOf(cur.n),np=L0.length>1?(pos/(L0.length
    <div class="plq"><span class="pl">${lgo(cur,'cwl')}</span><span class="pn">${mq(cur.n)}</span></div><div class="cwscr">${scrI(pi,clk,sub)}</div>
    <div class="knobs"><div><button class="kb" data-act="prev" aria-label="Previous station"></button><small>BACK</small></div><div><button class="kb" data-act="toggle" aria-label="Play or pause"></button><small>ON · OFF</small></div><div><button class="kb" id="k2" data-act="next" aria-label="Next station"></button><small>NEXT</small></div></div><div class="base"></div></div></div>`}
  if(S.skin==='boom')return`<div class="radio boom" style="--hue:${hue}"><div class="bhandle"></div><div class="bbody"><div class="bbtns">${S.presets.map(p=>`<i class="${p&&p.u===cur.u?'on':''}"></i>`).join('')}</div>
-   <div class="brow"><div class="bspk"><i></i></div><div class="bmid"><div class="blcd">${scrI(pi,clk,sub)}</div>
-   <div class="btape"><i></i><span>NJR · C-90</span><i></i></div></div><div class="bspk"><i></i></div></div></div></div>`;
+   <div class="blcd btop">${scrI(pi,clk,sub)}</div>
+   <div class="brow"><div class="bspk"><i></i></div><div class="bmid"><div class="btape"><i></i><span>NJR · C-90</span><i></i></div></div><div class="bspk"><i></i></div></div></div></div>`;
  if(S.skin==='car')return`<div class="radio cars" style="--hue:${hue}"><div class="cdash"><div class="cunit"><div class="clcd">${scrI(pi,clk,sub)}</div></div><div class="cbot"><div class="cpres">${S.presets.map((p,i)=>`<button data-pre="${i}" class="${p&&p.u===cur.u?'on':''}">${i+1}</button>`).join('')}</div><div class="cknob k2" id="k2"></div></div></div></div>`;
  return`<div class="radio" style="--hue:${hueOf(cur.n)}"><div class="rbody"><div class="rscr"><div class="bg"></div>
    ${scrI(pi,clk,sub,lgo(cur,'rart'))}<div class="glass"></div></div>
