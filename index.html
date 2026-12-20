@@ -817,10 +817,10 @@ body.calm #thfly{display:none}
  background:linear-gradient(180deg,#d9dbe0,#a9adb6 55%,#c4c7ce);box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 #7d818a,0 2px 4px rgba(0,0,0,.35)}
 .cx .cxtop{display:flex;justify-content:center;align-items:center;gap:6px;font:700 6px var(--mono);letter-spacing:.14em;color:#3a3d45;margin:0 0 3px}
 .cx .cxtop:before{content:'';border:3px solid transparent;border-bottom:4px solid #3a3d45;margin-top:-4px}
-.radio.boom .brow .btape.cx{cursor:pointer;perspective:260px}
-.cx .cxwin{transform-origin:50% 100%;transition:transform 1.4s cubic-bezier(.25,.8,.3,1);position:relative;height:calc(100% - 11px);border-radius:4px;background:#0e0f12;box-shadow:inset 0 2px 6px #000;padding:4px 5px;overflow:hidden;box-sizing:border-box}
+.radio.boom .brow .btape.cx{cursor:pointer;perspective:320px;position:relative}
+.cx .cxwin{transform-origin:50% 100%;transition:transform 1.4s cubic-bezier(.25,.8,.3,1);position:relative;height:calc(100% - 11px);border-radius:4px;background:#0e0f12;box-shadow:inset 0 2px 6px #000;padding:4px 5px;box-sizing:border-box;transform-style:preserve-3d;z-index:2}
 .cx .cxwin:after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.16),transparent 38%,transparent 62%,rgba(255,255,255,.06));pointer-events:none}
-.cx .shell{height:100%;border-radius:3px;background:linear-gradient(180deg,#e8e2d0,#d6cfb9);position:relative;padding:3px 4px;box-sizing:border-box}
+.cx .shell{transition:transform 1.4s cubic-bezier(.25,.8,.3,1) .15s,box-shadow 1.4s;transform-origin:50% 100%;height:100%;border-radius:3px;background:linear-gradient(180deg,#e8e2d0,#d6cfb9);position:relative;padding:3px 4px;box-sizing:border-box}
 .cx .lab{height:100%;border-radius:2px;background:#f6f1e3;position:relative;overflow:hidden;box-sizing:border-box}
 .cx .lab:before{content:'';position:absolute;left:0;right:0;top:0;height:36%;background:#d9473f}
 .cx .lrow{position:absolute;left:4px;right:4px;top:0;height:36%;display:flex;align-items:center;gap:4px;z-index:1}
@@ -832,7 +832,10 @@ body.calm #thfly{display:none}
 .cx .reel{position:relative;width:15px;height:15px;border-radius:50%;background:#f2f2f2;box-shadow:0 0 0 2px #4a3220;z-index:1}
 .cx .reel:after{content:'';position:absolute;inset:4px;border-radius:50%;background:repeating-conic-gradient(#222 0 20deg,#f2f2f2 20deg 60deg);animation:spin 2.4s linear infinite;animation-play-state:paused}
 html.a-rm .cx .reel:after{animation:none}
-.cx.open .cxwin{transform:rotateX(-38deg)}
+.radio.boom .brow .btape.cx:before{content:'';position:absolute;left:5px;right:5px;top:16px;bottom:5px;border-radius:4px;background:linear-gradient(180deg,#050506,#1b1c20);box-shadow:inset 0 3px 8px #000}
+.cx.open .cxwin{transform:translateZ(8px) rotateX(-30deg);box-shadow:inset 0 2px 6px #000,0 10px 14px rgba(0,0,0,.55)}
+.cx.open .shell{transform:translateY(-58%) translateZ(10px) rotateX(14deg);box-shadow:0 3px 0 #a99f84,0 5px 0 #8d846c,0 12px 16px rgba(0,0,0,.55)}
+html.a-rm .cx .shell,body.calm .cx .shell{transition:none}
 html.a-rm .cx .cxwin,body.calm .cx .cxwin{transition:none}
 .cx .c90{position:absolute;right:4px;bottom:2px;font:700 7px var(--mono);color:#555}
 .cx .side{position:absolute;left:4px;bottom:2px;font:800 7px var(--mono);color:#555}
