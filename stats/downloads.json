@@ -71,5 +71,11 @@
   "downloads": 47,
   "until": "2026-11-24",
   "channel": "stable"
+ },
+ {
+  "build": 135,
+  "downloads": 11,
+  "until": "2026-12-20",
+  "channel": "beta"
  }
 ]
