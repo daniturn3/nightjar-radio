@@ -191,6 +191,7 @@ body.calm .eq i{animation:none!important;transform:scaleY(.25)}
 .ctrls{display:flex;align-items:center;justify-content:center;gap:26px;margin:12px 0 10px}
 .ctrls .ib{width:56px;height:56px}.ctrls .ib .i{width:28px;height:28px}
 .bigplay{width:70px;height:70px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--acc),var(--cor));color:#1a1210;box-shadow:0 18px 40px -16px var(--cor)}.bigplay .i{width:34px;height:34px}
+.npmark{text-align:center;font-size:10px;letter-spacing:2px;color:var(--dim);opacity:.6;margin:14px 0 4px}
 .npx{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.npx .dots{font-size:13px;letter-spacing:1px;line-height:24px;height:24px}.npx button{min-width:0;font-size:11px!important;padding:9px 2px!important;gap:4px!important}.npx button span{white-space:nowrap}
 .npx button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 4px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.03);font-size:12.5px}
 .npx button.on{color:var(--acc2);border-color:color-mix(in srgb,var(--acc) 45%,transparent)}
@@ -2666,7 +2667,7 @@ function renderNP(){if(!npOpen||!cur)return;const pi=S.presets.findIndex(p=>p&&p
   ${1?'':`<div class="npt"><div class="npinfo"><h2>${esc(cur.n)}</h2><div class="rsong" id="rsong">${song?'♪ '+esc(song):''}</div></div></div>`}
   ${S.skin==='deck'?'':`<div class="ctrls"><button class="ib" data-act="prev" aria-label="Previous station">${ic('prev')}</button><button class="bigplay" data-act="toggle" id="npbig" aria-label="Play or pause">${playing||buffering?icf('pause'):icf('play')}</button><button class="ib" data-act="next" aria-label="Next station">${ic('next')}</button></div>`}
   <div class="npx">${S.skin==='deck'?(eqOK()?`<button data-act="eq"><b class="dots">🎚</b><span>Sound</span></button>`:`<button data-act="songs"><b class="dots">♫</b><span>Songs</span></button>`):`<button data-act="favcur" class="${isFav(cur)?'on':''}">${isFav(cur)?icf('star'):ic('star')}<span>Favourite</span></button>`}<button data-act="topreset">${ic('plus')}<span>Preset</span></button><button data-act="sleep" class="${sleepAt?'on':''}" id="bsleep">${ic('timer')}<span>${sleepAt?Math.ceil((sleepAt-Date.now())/6e4)+' min':'Sleep'}</span></button><button data-act="npmore" class="${cast.on?'on':''}"><b class="dots">•••</b><span>More</span></button></div>
-  <div class="vol">${ic('vol')}<input type="range" min="0" max="1" step="0.01" value="${stVol(cur)}" id="volr"></div><div class="volnote" id="volnote"></div>
+  <div class="vol">${ic('vol')}<input type="range" min="0" max="1" step="0.01" value="${stVol(cur)}" id="volr"></div><div class="volnote" id="volnote"></div><div class="npmark mono">radio.churr.co.uk</div>
 `;
   $('#volr').oninput=e=>{const v=+e.target.value;applyVol(v);S.vol=v;save('vol');if(cur){S.svol[cur.u]=v;const k=Object.keys(S.svol);if(k.length>300)delete S.svol[k[0]];LS.set('svol',S.svol);const n=$('#volnote');if(n){n.textContent='Volume remembered for '+cur.n;n.classList.add('on');clearTimeout(window.vnT);window.vnT=setTimeout(()=>n.classList.remove('on'),2200)}}};
   requestAnimationFrame(npFit);setTimeout(npFit,350)}
