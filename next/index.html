@@ -846,7 +846,7 @@ html.a-rm .cx .reel:after{animation:none}
 .cx .c90{position:absolute;right:4px;bottom:2px;font:700 7px var(--mono);color:#555}
 .cx .side{position:absolute;left:4px;bottom:2px;font:800 7px var(--mono);color:#555}
 .cx.open .cxdoor{transition-delay:0s;transform:rotateX(-24deg);box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 #7d818a,0 12px 16px rgba(0,0,0,.6)}
-.cx.open .shell{transition-delay:.75s;transform:translateY(-96%);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 -2px 0 #b3aa90,inset 2px 0 0 #f4efe2,inset -2px 0 0 #bdb49a,0 -2px 6px rgba(0,0,0,.35)}
+.cx.open .shell{transition-delay:.75s;transform:translateY(-56%);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 -2px 0 #b3aa90,inset 2px 0 0 #f4efe2,inset -2px 0 0 #bdb49a,0 -2px 6px rgba(0,0,0,.35)}
 .cx.open .shell:before{height:3px;opacity:1;transition-delay:.75s}
 html.a-rm .cx .cxdoor,body.calm .cx .cxdoor,html.a-rm .cx .shell,body.calm .cx .shell,html.a-rm .cx .shell:before,body.calm .cx .shell:before{transition:none}
 
@@ -864,6 +864,19 @@ html.a-rm .cx .cxdoor,body.calm .cx .cxdoor,html.a-rm .cx .shell,body.calm .cx .
 .cx .side,.cx .c90{bottom:1px}
 .cx .shell:before{background:linear-gradient(90deg,transparent 22%,#000 22% 30%,transparent 30% 70%,#000 70% 78%,transparent 78%),linear-gradient(180deg,#141519,#33353c)}
 .cx.open .shell{box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 -1px 0 #000,0 -2px 6px rgba(0,0,0,.45)}
+/* bigger cassette + label that scales with it (Daniel 20 Dec 22:13) */
+.radio.boom .brow .bspk{width:22%}
+.radio.boom .brow .btape.cx{container-type:inline-size}
+.cx .lab:before,.cx .lrow{height:52%}
+.cx .lrow{left:3cqw;right:3cqw;gap:3cqw}
+.cx .lrow .art{width:16cqw!important;height:16cqw!important;border-radius:2cqw}
+.cx .lrow b{font-size:8.6cqw;line-height:1.02}
+.cx .lrow b.l2{font-size:6.8cqw}
+.cx .tw{top:58%;height:28%}
+.cx .reel{width:8cqw;height:8cqw}
+.cx .reel:after{inset:2cqw}
+.cx .c90,.cx .side{font-size:3.6cqw}
+.cx .cxtop{font-size:3.4cqw}
 html.a-rm .radio.cars *,body.calm .radio.cars *{animation:none!important;transition:none!important}
 .cind{display:flex;gap:6px;justify-content:flex-end;margin:-2px 0 4px}
 .radio.cars .cind span{font:800 9px var(--mono);letter-spacing:.08em;padding:1px 5px;border-radius:3px;color:#5a3a14;border:1px solid #5a3a14}
