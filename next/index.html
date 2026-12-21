@@ -1368,7 +1368,19 @@ html.a-big .a11yrows .hsw i::after{width:26px;height:26px}html.a-big .a11yrows .
 .ppmrz{margin-top:14px!important;font:600 clamp(8px,2.45vw,11px)/1.7 var(--mono);letter-spacing:0;white-space:nowrap;overflow:hidden;color:#2a2620;background:rgba(255,255,255,.35);padding:8px 6px;border-radius:3px;margin-top:auto}
 .ppid{display:flex;flex-direction:column}
 .ppgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px 6px}
-.pppg.ppvisa.full{display:flex;flex-direction:column}.pppg.ppvisa.full .ppgrid{flex:1;align-content:space-evenly}
+.pppages.fit .pppg:not(.ppcvpg){height:var(--pph);min-height:0;overflow-y:auto;overflow-x:hidden;box-sizing:border-box;scrollbar-width:none}
+.pppages.fit .pppg::-webkit-scrollbar{display:none}
+.pppages.fit .pppg::after{transform:rotate(90deg);bottom:auto;top:40px;transform-origin:right top;right:40px}
+.pppages.fit .ppcvpg{height:var(--pph);align-self:auto}.pppages.fit .ppcvpg .ppcover{aspect-ratio:auto;height:100%}
+.pppg.ppvisa{display:flex;flex-direction:column}
+.ppgrid.sc{display:block;position:relative;flex:1;min-height:0}
+.ppgrid.sc .ppst{position:absolute;width:31%;transform:translate(-50%,-50%);margin:0}
+.ppgrid.sc .ppst svg{transform:rotate(var(--r));max-width:100%}
+.ppgrid.sc .ppst figcaption{font-size:10px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ppgrid.sc .ppst figcaption i{font-size:8.5px}
+.ppcl.fit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));columns:auto;gap:0 6px;align-content:start}
+.ppcl.fit li{padding:var(--lp,2px) 0;font-size:var(--lf,12.5px);white-space:nowrap;overflow:hidden;min-width:0}
+.pppg.ppcon .ppct{margin-bottom:0}
 .ppst{margin:0;display:flex;flex-direction:column;align-items:center;transform:translate(var(--dx),var(--dy)) rotate(var(--r));mix-blend-mode:multiply}
 .ppst svg{width:100%;max-width:136px;overflow:visible}.ppst text{font-family:'JetBrains Mono',monospace}
 .ppst figcaption{font:italic 400 11px var(--serif);color:#5b4e38;text-align:center;line-height:1.2;max-width:140px;margin-top:-2px}
@@ -3203,9 +3215,9 @@ function ppBadgeCheck(){try{if(!LS.get('tester',false)||++ppBTick%6)return;const
   if(!seen){LS.set('ppBseen',got);return}const nw=got.filter(id=>!seen.includes(id));if(!nw.length)return;LS.set('ppBseen',seen.concat(nw));
   nw.forEach(id=>{const b=B.find(x=>x.id===id);toast(`${b.ic} ${b.sec?'Secret endorsement found':'New endorsement'}: ${b.nm}`);ppEarn('b:'+id)})}catch{}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(ppGoNew,800)});
-function ppStamp(x,i){const h=ppHash(x.cc+x.t),sp=ppSpecial(x.t),ink=sp?PPGOLD:PPINK[h%PPINK.length],rot=(h>>3)%27-13,shape=(h>>8)%4,id='pp'+i,nm=esc(ppNm(x.cc).toUpperCase().slice(0,22)),dt=ppDate(x.t),
+function ppStamp(x,i){const h=ppHash(x.cc+x.t),sp=ppSpecial(x.t),ink=sp?PPGOLD:PPINK[h%PPINK.length],rot=(h>>3)%27-13,shape=(h>>8)%10,id='pp'+i,nm=esc(ppNm(x.cc).toUpperCase().slice(0,22)),dt=ppDate(x.t),
     sn=esc(x.n.length>24?x.n.slice(0,23)+'…':x.n),fl=ppFl(x.cc),dx=((h>>12)%15)-7,dy=((h>>16)%13)-6;
-  const ring=shape===0?`<circle cx="60" cy="60" r="56" fill="none" stroke="${ink}" stroke-width="3.2"/><circle cx="60" cy="60" r="41" fill="none" stroke="${ink}" stroke-width="1.4"/>
+  const ring=shape>3?ppShapeX(shape,ink,nm,dt,fl,id):shape===0?`<circle cx="60" cy="60" r="56" fill="none" stroke="${ink}" stroke-width="3.2"/><circle cx="60" cy="60" r="41" fill="none" stroke="${ink}" stroke-width="1.4"/>
       <path id="${id}a" d="M60 60m-48 0a48 48 0 1 1 96 0" fill="none"/><path id="${id}b" d="M60 60m-49 0a49 49 0 1 0 98 0" fill="none"/>
       <text font-size="${nm.length>16?7.4:nm.length>12?8.6:10.5}" font-weight="600" letter-spacing="${nm.length>16?.6:1.5}" fill="${ink}"><textPath href="#${id}a" startOffset="50%" text-anchor="middle">${nm}</textPath></text>
       <text font-size="7.4" letter-spacing="1.2" fill="${ink}" dominant-baseline="hanging"><textPath href="#${id}b" startOffset="50%" text-anchor="middle">★ ARRIVED BY RADIO ★</textPath></text>
@@ -3401,11 +3413,36 @@ function ppMrz(list){const pad=(s,n)=>(s+'<'.repeat(n)).slice(0,n);const num='NJ
   const nm=ppName().toUpperCase().normalize('NFD').replace(/[^A-Z ]/g,'').trim().replace(/\s+/g,'<');return[pad('P<NJRLISTENER<<'+(nm||'RADIO<TRAVELLER'),44),pad(num+'<'+(S.country||'XX')+'<'+list.map(x=>x.cc).join('').slice(0,30),44)]}
 const PPCON=[["eu", "Europe", "🏰", "GB IE AD AL AT BA BE BG BY CH CY CZ DE DK EE ES FI FO FR GG GI GR HR HU IM IS IT JE LI LT LU LV MC MD ME MK MT NL NO PL PT RO RS RU SE SI SK SM UA VA XK AX QZ"], ["af", "Africa", "🦁", "AO BF BI BJ BW CD CI CM CV DZ EG ET GA GH GM GN KE LR LY MA MG ML MU MW MZ NA NE NG RE RW SC SD SL SN SO TG TN TZ UG ZA ZM ZW IC EA QM YT KM ER CG CF LS TD DJ GQ SZ GW MR SS ST"], ["as", "Asia & Middle East", "🏯", "AE AF AM AZ BD BH BN BT CN GE HK ID IL IN IQ IR JO JP KG KH KR KW KZ LA LB LK MM MN MO MV MY NP OM PH PK PS QA SA SG SY TH TJ TM TR TW UZ VN YE KP TL"], ["na", "North & Central America", "🗽", "US CA MX BB BM BS BZ CR CU DM DO GL GT HN HT JM LC NI PA PR SV TT VC AW AI AG GP MQ CW KY BQ VI VG GD KN"], ["sa", "South America", "🦜", "AR BO BR CL CO EC GY PE PY SR UY VE GF FK"], ["oc", "Oceania", "🌊", "AU NZ FJ PG TO WS AS GU NC PF VU KI MH FM NR PW TV SB"]];
 const ppCon=cc=>{for(const c of PPCON)if((' '+c[3]+' ').includes(' '+cc+' '))return c[0];return'xx'};
+/* Six more stamp shapes (Daniel 21 Dec): triangle, shield, hexagon, ticket, starred double ring, arrival box. */
+function ppShapeX(shape,ink,nm,dt,fl,id){const T=(y,z,t,o='')=>`<text x="60" y="${y}" font-size="${z}" text-anchor="middle" fill="${ink}" ${o}>${t}</text>`,
+  NM=(y,w)=>`<text x="60" y="${y}" font-size="10" font-weight="600" letter-spacing="1" text-anchor="middle" fill="${ink}"${nm.length>9?` textLength="${w}" lengthAdjust="spacingAndGlyphs"`:''}>${nm}</text>`,
+  FL=(y,z=19,x=60)=>`<text x="${x}" y="${y}" font-size="${z}" text-anchor="middle" dominant-baseline="middle">${fl}</text>`,D=y=>T(y,8.4,dt,'font-weight="600" class="ppm"');
+  if(shape===4)return`<path d="M60 5L116 106H4Z" fill="none" stroke="${ink}" stroke-width="3.2" stroke-linejoin="round"/><path d="M60 17L105 99H15Z" fill="none" stroke="${ink}" stroke-width="1.2"/>`+FL(58,16)+NM(80,58)+D(93);
+  if(shape===5)return`<path d="M12 10h96v48c0 32-24 50-48 58C36 108 12 90 12 58z" fill="none" stroke="${ink}" stroke-width="3.2"/><path d="M19 17h82v41c0 27-20 42-41 49C39 100 19 85 19 58z" fill="none" stroke="${ink}" stroke-width="1.2"/>`+T(31,7.2,'VISA · RADIO','letter-spacing="1.4" class="ppm"')+NM(45,72)+FL(65)+D(88);
+  if(shape===6)return`<path d="M32 8h56l28 52-28 52H32L4 60z" fill="none" stroke="${ink}" stroke-width="3.2"/><path d="M36 15h48l24 45-24 45H36L12 60z" fill="none" stroke="${ink}" stroke-width="1.2"/>`+T(34,7.2,'DEPARTED','letter-spacing="2" class="ppm"')+NM(48,76)+FL(68)+D(90);
+  if(shape===7)return`<path d="M18 22h84l12 12v52l-12 12H18L6 86V34z" fill="none" stroke="${ink}" stroke-width="3.2"/><line x1="6" y1="46" x2="114" y2="46" stroke="${ink}" stroke-width="1.2"/>`+NM(39,94)+FL(68,20,32)+`<text x="80" y="62" font-size="7" letter-spacing=".8" text-anchor="middle" fill="${ink}" class="ppm">PORT OF ENTRY</text><text x="80" y="76" font-size="8.4" font-weight="600" text-anchor="middle" fill="${ink}" class="ppm">${dt}</text>`+T(92,6.6,'· · ON THE AIR · ·','letter-spacing="1.5" class="ppm"');
+  if(shape===8)return`<circle cx="60" cy="60" r="56" fill="none" stroke="${ink}" stroke-width="2.4"/><circle cx="60" cy="60" r="51" fill="none" stroke="${ink}" stroke-width="1" stroke-dasharray="2 2"/><circle cx="60" cy="60" r="35" fill="none" stroke="${ink}" stroke-width="1.6"/><path id="${id}x" d="M60 60m-43 0a43 43 0 1 1 86 0" fill="none"/><text font-size="${nm.length>14?7.6:9.6}" font-weight="600" letter-spacing="1.4" fill="${ink}"><textPath href="#${id}x" startOffset="50%" text-anchor="middle">${nm}</textPath></text>`+T(34,9,'★')+FL(56,17)+T(76,8,dt,'font-weight="600" class="ppm"')+T(103,6.8,'★ ★ ★','letter-spacing="2"');
+  return`<rect x="7" y="22" width="106" height="76" rx="4" fill="none" stroke="${ink}" stroke-width="3"/><rect x="7" y="22" width="106" height="17" fill="${ink}"/><text x="60" y="34" font-size="9" font-weight="700" letter-spacing="3" text-anchor="middle" fill="#f3ead6">✈ ARRIVAL</text>`+NM(54,92)+FL(74,18,34)+`<text x="80" y="72" font-size="8.4" font-weight="600" text-anchor="middle" fill="${ink}" class="ppm">${dt}</text><text x="80" y="84" font-size="6.6" letter-spacing=".6" text-anchor="middle" fill="${ink}" class="ppm">GATE FM</text>`}
+/* Screen-sized pages (Daniel 21 Dec): every page is as tall as the screen allows (nothing to scroll down), checklists squeeze into 3 columns
+   on one page, stamps are smaller and scattered. */
+function ppLayout(pp,PPN){if(!pp)return;pp.classList.add('fit');const r=pp.getBoundingClientRect(),nt=document.querySelector('.ppnote')||document.querySelector('.ppact'),below=nt?nt.getBoundingClientRect().bottom-r.bottom:120,
+    tb=$('#tabs'),tbh=tb&&getComputedStyle(tb).position==='fixed'?innerHeight-tb.getBoundingClientRect().top:0,H=Math.max(380,Math.floor(innerHeight-(r.top+scrollY)-below-tbh-22));
+  pp.style.setProperty('--pph',H+'px');
+  pp.querySelectorAll('.pppg.ppcon').forEach(pg=>{const ul=pg.querySelector('.ppcl:not(.big)');if(!ul)return;ul.classList.add('fit');let f=12.5,p=3;const st=(k,v)=>ul.style.setProperty(k,v+'px');st('--lf',f);st('--lp',p);
+    const lim=()=>pg.getBoundingClientRect().bottom-14,end=()=>pg.lastElementChild.getBoundingClientRect().bottom;
+    while(end()>lim()&&f>8.5){if(p>0)p=Math.max(0,p-.5);else f-=.5;st('--lf',f);st('--lp',p)}
+    while(end()<lim()-2&&p<11){p+=.25;st('--lp',p)}if(end()>lim()){p=Math.max(0,p-.25);st('--lp',p)}
+    ul.querySelectorAll('li').forEach(li=>{let k=1;while(li.scrollWidth>li.clientWidth+1&&k>.66){k-=.04;li.style.fontSize=(f*k)+'px'}})});
+  pp.querySelectorAll('.pppg.ppcon,.pppg.ppidx').forEach(pg=>{const ov=pg.scrollHeight-pg.clientHeight;if(ov<=1)return;const kids=[...pg.children].filter(k=>!k.matches('.pphd')),need=kids.reduce((t,k)=>t+k.offsetHeight,0);
+    if(!need)return;const z=Math.max(.7,(need-ov-4)/need);kids.forEach(k=>k.style.zoom=z.toFixed(3))});
+  pp.querySelectorAll('.ppvisa .ppgrid').forEach(g=>{g.classList.add('sc');const fs=[...g.querySelectorAll('.ppst')],cols=g.clientWidth>=460?4:3,rows=Math.max(1,Math.ceil(PPN/cols));
+    fs.forEach((e,i)=>{const c=i%cols,rw=Math.floor(i/cols),h=ppHash((e.dataset.ppk||'')+i),jx=(h%15)-7+(rw%2?7:-7),jy=((h>>5)%11)-5;
+      e.style.left=`calc(${((c+.5)/cols*100).toFixed(2)}% + ${jx}px)`;e.style.top=`calc(${((rw+.5)/rows*100).toFixed(2)}% + ${jy}px)`})})}
 /* Stamps per page fill the page (Daniel 21 Dec): pages are as tall as the longest checklist, so fit as many rows as that height allows. */
-function ppFitPer(pp,cur){try{if(view!=='passport'||!pp)return;const g=pp.querySelector('.ppvisa .ppgrid');if(!g)return;const pg=g.closest('.pppg'),figs=[...pp.querySelectorAll('.ppvisa .ppst')];if(!figs.length)return;
-  const cs=getComputedStyle(g),cols=cs.gridTemplateColumns.split(' ').length||2,gap=parseFloat(cs.rowGap)||8,fh=Math.max(...figs.map(f=>f.offsetHeight))+2,
-    avail=pg.clientHeight-g.offsetTop-(parseFloat(getComputedStyle(pg).paddingBottom)||0),rows=Math.max(3,Math.floor((avail+gap)/(fh+gap))),per=Math.max(6,rows*cols);
-  if(per!==cur){window.ppPer=per;render()}}catch{}}
+function ppFitPer(pp,cur){try{if(view!=='passport'||!pp)return;const g=pp.querySelector('.ppvisa .ppgrid.sc');if(!g)return;const f=g.querySelector('.ppst');if(!f||!(g.clientHeight>0)||!(f.offsetHeight>0))return;
+  const cols=g.clientWidth>=460?4:3,rows=Math.max(2,Math.floor(g.clientHeight/(f.offsetHeight*.98))),per=Math.min(40,Math.max(6,rows*cols));
+  if(per!==cur&&isFinite(per)){window.ppPer=per;render()}}catch{}}
+addEventListener('resize',()=>{clearTimeout(window.ppRz);window.ppRz=setTimeout(()=>{const a=document.activeElement;if(view==='passport'&&!(a&&/INPUT|TEXTAREA/.test(a.tagName)))render()},300)});
 VIEWS.passport=(el)=>{PRG=null;const PPN=window.ppPer||6;for(const cc in PPREG)if(!PPR[cc])ppRLoad(cc).then(j=>{if(j&&view==='passport')render()});ppFill();const L=ppData(),n=L.length,all=COUNTRIES.length+PPX.length,open=true,first=L[0],hrs=Math.round(S.log.reduce((a,e)=>a+(e.s||0),0)/360)/10;
   const mrz=ppMrz(L),have=new Map(L.map(x=>[x.cc,x])),known=ppKnown();
   /* Continents: everything collectable there (app's country list + any extra place you've stamped), stamps in the order collected */
@@ -3472,6 +3509,7 @@ VIEWS.passport=(el)=>{PRG=null;const PPN=window.ppPer||6;for(const cc in PPREG)i
   <div class="ppact"><button class="ppbtn" data-ppnext>🛂 Get a new stamp</button></div>
   <p class="sm dim ppnote">${n?`${all-n} countries still to collect. `:''}Stamps are kept on this device only.</p>`;
   const pp=el.querySelector('.pppages'),pw=()=>Math.max(1,pp.firstElementChild.offsetWidth+14),at=()=>Math.round(pp.scrollLeft/pw());
+  ppLayout(pp,PPN);
   if(pp){const pgs=[...pp.querySelectorAll('.pppg')];totalPg=pgs.length;pgs.forEach((g,i)=>{const x=g.querySelector('.pppno');if(x)x.textContent=i+1;if(g.dataset.con){const f=el.querySelector(`[data-pfor="${g.dataset.con}"]`);if(f){f.textContent='p.'+(i+1);f.parentElement.dataset.ppgo=i}}});
     const l=$('#pppgl');if(l)l.textContent=`Page 1 of ${totalPg}`}
   const smooth=document.documentElement.classList.contains('a-rm')?'auto':'smooth',goPg=i=>pp.scrollTo({left:Math.max(0,Math.min(totalPg-1,i))*pw(),behavior:smooth});
