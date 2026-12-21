@@ -1381,6 +1381,9 @@ html.a-big .a11yrows .hsw i::after{width:26px;height:26px}html.a-big .a11yrows .
 .ppcl.fit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));columns:auto;gap:0 6px;align-content:start}
 .ppcl.fit li{padding:var(--lp,2px) 0;font-size:var(--lf,12.5px);white-space:nowrap;overflow:hidden;min-width:0}
 .pppg.ppcon .ppct{margin-bottom:0}
+body.ppfit .pphero,body.ppfit .ppact,body.ppfit .ppnote{display:none}
+body.ppfit .ppdots{margin:0;gap:8px}body.ppfit #pppgl{white-space:nowrap}@media (max-width:380px){body.ppfit .ppdots button:not(.ppnew){width:38px;height:38px}body.ppfit .ppdots .ppnew{padding:0 11px}body.ppfit .ppdots{gap:6px}}
+.ppdots button.ppnew{width:auto;height:40px;border-radius:999px;color:#2a1d08;font-family:inherit;font-weight:600;letter-spacing:0;border:0;background:linear-gradient(135deg,#e2bf73,#c9953f)}.ppdots .ppnew{min-height:40px;padding:0 14px;font-size:13px;white-space:nowrap;display:inline-flex;align-items:center}
 .ppst{margin:0;display:flex;flex-direction:column;align-items:center;transform:translate(var(--dx),var(--dy)) rotate(var(--r));mix-blend-mode:multiply}
 .ppst svg{width:100%;max-width:136px;overflow:visible}.ppst text{font-family:'JetBrains Mono',monospace}
 .ppst figcaption{font:italic 400 11px var(--serif);color:#5b4e38;text-align:center;line-height:1.2;max-width:140px;margin-top:-2px}
@@ -3425,8 +3428,11 @@ function ppShapeX(shape,ink,nm,dt,fl,id){const T=(y,z,t,o='')=>`<text x="60" y="
   return`<rect x="7" y="22" width="106" height="76" rx="4" fill="none" stroke="${ink}" stroke-width="3"/><rect x="7" y="22" width="106" height="17" fill="${ink}"/><text x="60" y="34" font-size="9" font-weight="700" letter-spacing="3" text-anchor="middle" fill="#f3ead6">✈ ARRIVAL</text>`+NM(54,92)+FL(74,18,34)+`<text x="80" y="72" font-size="8.4" font-weight="600" text-anchor="middle" fill="${ink}" class="ppm">${dt}</text><text x="80" y="84" font-size="6.6" letter-spacing=".6" text-anchor="middle" fill="${ink}" class="ppm">GATE FM</text>`}
 /* Screen-sized pages (Daniel 21 Dec): every page is as tall as the screen allows (nothing to scroll down), checklists squeeze into 3 columns
    on one page, stamps are smaller and scattered. */
-function ppLayout(pp,PPN){if(!pp)return;pp.classList.add('fit');const r=pp.getBoundingClientRect(),nt=document.querySelector('.ppnote')||document.querySelector('.ppact'),below=nt?nt.getBoundingClientRect().bottom-r.bottom:120,
-    tb=$('#tabs'),tbh=tb&&getComputedStyle(tb).position==='fixed'?innerHeight-tb.getBoundingClientRect().top:0,H=Math.max(380,Math.floor(innerHeight-(r.top+scrollY)-below-tbh-22));
+function ppLayout(pp,PPN){if(!pp)return;pp.classList.add('fit');document.body.classList.add('ppfit');
+  const dots=document.querySelector('.ppdots'),btn=document.querySelector('.ppact [data-ppnext]');if(dots&&btn){btn.classList.add('ppnew');btn.textContent='🛂 New stamp';dots.append(btn)}
+  const r=pp.getBoundingClientRect(),below=dots?dots.getBoundingClientRect().bottom-r.bottom:60,
+    lim=['#mini','#tabs'].map(q=>document.querySelector(q)).filter(e=>e&&getComputedStyle(e).position==='fixed'&&getComputedStyle(e).display!=='none'&&e.offsetHeight).reduce((m,e)=>Math.min(m,e.getBoundingClientRect().top),innerHeight),
+    H=Math.max(360,Math.floor(lim-(r.top+scrollY)-below-34));
   pp.style.setProperty('--pph',H+'px');
   pp.querySelectorAll('.pppg.ppcon').forEach(pg=>{const ul=pg.querySelector('.ppcl:not(.big)');if(!ul)return;ul.classList.add('fit');let f=12.5,p=3;const st=(k,v)=>ul.style.setProperty(k,v+'px');st('--lf',f);st('--lp',p);
     const lim=()=>pg.getBoundingClientRect().bottom-14,end=()=>pg.lastElementChild.getBoundingClientRect().bottom;
@@ -3470,7 +3476,7 @@ VIEWS.passport=(el)=>{PRG=null;const PPN=window.ppPer||6;for(const cc in PPREG)i
     <ol class="ppix">${cons.map(c=>conRow(c.id,c.ic,c.name,c.st.length,c.list.length)+regs.filter(g=>g.R.con===c.id).map(g=>conRow('r'+g.cc,ppFl(g.cc),g.R.title+' (bonus)',g.got.length,g.ks.length).replace('<li>','<li class="ppsub">')).join('')).join('')}</ol>
     ${n?'':`<p class="ppempty sm">Listen to stations from around the world and see which countries get stamped. How long it takes is for you to find out.</p>`}</section>`;
   let totalPg=1;
-  el.innerHTML=`<div class="hero"><div class="mono">Your travels by radio</div><h1>Passport<b>.</b></h1></div>
+  el.innerHTML=`<div class="hero pphero"><div class="mono">Your travels by radio</div><h1>Passport<b>.</b></h1></div>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="ppInk" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.6" result="d"/><feTurbulence type="fractalNoise" baseFrequency=".35" numOctaves="2" seed="3" result="m"/><feColorMatrix in="m" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.4 2.25" result="a"/><feComposite in="d" in2="a" operator="in"/></filter><filter id="ppPen"><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="1" seed="4" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.1 1.25" result="a"/><feComposite in="SourceGraphic" in2="a" operator="in"/></filter></svg>
   <div class="ppbook${open?' open':''}">
     <div class="pppages" tabindex="0" aria-label="Passport pages, swipe for more">
