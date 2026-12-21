@@ -1379,7 +1379,7 @@ html.a-big .a11yrows .hsw i::after{width:26px;height:26px}html.a-big .a11yrows .
 .ppgrid.sc .ppst figcaption{font-size:10px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ppgrid.sc .ppst figcaption i{font-size:8.5px}
 .ppcl.fit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));columns:auto;gap:0 6px;align-content:start}
-.ppcl.fit li{padding:var(--lp,2px) 0;font-size:var(--lf,12.5px);white-space:nowrap;overflow:hidden;min-width:0}.ppcl.fit li s{overflow:hidden;text-overflow:ellipsis;min-width:0}.ppcl.fit li{line-height:1.2}.ppcl.fit .ppsh{width:1.1em;height:1.1em}
+.ppcl.fit li{padding:var(--lp,2px) 0;font-size:var(--lf,12.5px);white-space:nowrap;overflow:hidden;min-width:0}.ppcl.fit li s{overflow:hidden;text-overflow:ellipsis;min-width:0}.ppcl.fit li{line-height:1.2}.pppages.fit:not(.meas) .pppg:not(.ppcvpg){content-visibility:auto}.ppst svg,.ppb svg,.ppseal{will-change:transform}.ppcl.fit .ppsh{width:1.1em;height:1.1em}
 .pppg.ppcon .ppct{margin-bottom:0}
 body.ppfit .pphero,body.ppfit .ppact,body.ppfit .ppnote{display:none}
 body.ppfit .ppdots{margin:0;gap:8px}body.ppfit #pppgl{white-space:nowrap}@media (max-width:380px){body.ppfit .ppdots button:not(.ppnew){width:38px;height:38px}body.ppfit .ppdots .ppnew{padding:0 11px}body.ppfit .ppdots{gap:6px}}
@@ -3192,7 +3192,7 @@ let ppFillRun=0;async function ppFill(){if(ppFillRun||LS.get('ppFillV',0)>=2||!P
   for(const e of[...es].sort((a,b)=>a.t-b.t)){const cc=String(e.cc).toUpperCase(),st=map[e.u];if(!st)continue;const ab=ppReg(st);
     if(ab){const sec=Math.max(0,Math.min(e.s,(CUT.reg[cc]-e.t)/1e3));if(!sec||SS[ab])continue;SR[ab]=(SR[ab]||0)+sec;if(SR[ab]>=PPNEED){SS[ab]={t:e.t+Math.max(0,sec-(SR[ab]-PPNEED))*1e3,n:e.n||'',u:e.u};delete SR[ab]}}
     else{const sec=Math.max(0,Math.min(e.s,(CUT.nat-e.t)/1e3));if(!sec)continue;const z=NT[cc]||(NT[cc]={s:0,u:[]});z.s+=sec;if(!z.u.includes(e.u))z.u.push(e.u)}}
-  LS.set('ppSt',SS);LS.set('ppStProg',SR);LS.set('ppNat',NT);LS.set('ppFillV',2);if(view==='passport'&&!ppStampBusy)render()}catch{}finally{ppFillRun=0}}
+  LS.set('ppSt',SS);LS.set('ppStProg',SR);LS.set('ppNat',NT);LS.set('ppFillV',2);if(view==='passport'&&!ppStampBusy)ppRe()}catch{}finally{ppFillRun=0}}
 function ppPillTxt(){/* Daniel 16 Dec: no countdown to the next stamp — people work the time out themselves; only 'stamped' shows */try{if(!LS.get('tester',false)||!cur)return'';ppMig();const cc=String(cur.cc||'').toUpperCase();if(!/^[A-Z]{2}$/.test(cc))return'';
   {const sp=ppSplit(cur);if(sp&&LS.get('pass',{})[cc]){const P=LS.get('pass',{});return P[sp]?`🛂 ${ppFl(sp)} ${ppNm(sp)} · stamped`:''}}
   if(LS.get('pass',{})[cc]){if(PPREG[cc]){const D=PPR[cc];if(!D)ppRLoad(cc);const ab=D?ppReg(cur):'';if(ab){if(LS.get('ppSt',{})[ab])return`🛂 ${ppFl(cc)} ${D[ab].n} · stamped`;
@@ -3436,30 +3436,49 @@ const PPSHORT={BA:'Bosnia',MK:'N. Macedonia',GB:'UK',CF:'C. African Rep.',CD:'DR
   KP:'North Korea',KR:'South Korea',CI:'Côte d’Ivoire',SZ:'Eswatini',TL:'Timor-Leste',BN:'Brunei',LA:'Laos',SY:'Syria',RU:'Russia',IR:'Iran',VE:'Venezuela',BO:'Bolivia',TZ:'Tanzania'};
 function ppShort(cc){return PPSHORT[cc]||ppNm(cc)}
 const PPRSHORT={'District of Columbia':'Wash. D.C.','Massachusetts':'Mass.','New Hampshire':'N. Hampshire'};
-function ppLayout(pp,PPN){if(!pp)return;pp.classList.add('fit');document.body.classList.add('ppfit');
+/* Passport files load in the background a few seconds after start (tester only), so opening the passport doesn't wait and redraw */
+setTimeout(()=>{try{if(LS.get('tester',false))for(const cc in PPREG)if(!PPR[cc])ppRLoad(cc)}catch{}},4000);
+/* Passport redraws are batched (Daniel 21 Dec: passport slow): several things finishing at once = one redraw */
+function ppRe(){clearTimeout(window.ppReT);window.ppReT=setTimeout(()=>{if(view==='passport'&&!ppStampBusy)render()},90)}
+function ppLayout(pp,PPN){if(!pp)return;pp.classList.add('fit','meas');try{ppLayout0(pp,PPN)}finally{pp.classList.remove('meas')}}
+function ppLayout0(pp,PPN){document.body.classList.add('ppfit');
   const dots=document.querySelector('.ppdots'),btn=document.querySelector('.ppact [data-ppnext]');if(dots&&btn){btn.classList.add('ppnew');btn.textContent='🛂 New stamp';dots.append(btn)}
   const r=pp.getBoundingClientRect(),below=dots?dots.getBoundingClientRect().bottom-r.bottom:60,
     lim=['#mini','#tabs'].map(q=>document.querySelector(q)).filter(e=>e&&getComputedStyle(e).position==='fixed'&&getComputedStyle(e).display!=='none'&&e.offsetHeight).reduce((m,e)=>Math.min(m,e.getBoundingClientRect().top),innerHeight),
     H=Math.max(360,Math.floor(lim-(r.top+scrollY)-below-34));
   pp.style.setProperty('--pph',H+'px');
-  /* One text size for every checklist (Daniel 21 Dec: sizes must match everywhere): fit each page, then use the smallest size on all of them. */
+  /* One text size for every checklist (Daniel 21 Dec: sizes must match everywhere): fit each page, then use the smallest size on all of them.
+     Worked out from one measurement per list (not step by step) and remembered until the screen or the lists change — it was most of the passport's slowness. */
   const lists=[...pp.querySelectorAll('.pppg.ppcon')].map(pg=>({pg,ul:pg.querySelector('.ppcl:not(.big)')})).filter(o=>o.ul);
-  const st=(ul,k,v)=>ul.style.setProperty(k,v+'px'),pgLim=pg=>pg.getBoundingClientRect().bottom-14,end=pg=>pg.lastElementChild.getBoundingClientRect().bottom,
-    wide=ul=>[...ul.querySelectorAll('li s')].some(e=>e.scrollWidth>e.clientWidth+1);
-  let F=12.5;lists.forEach(({pg,ul})=>{ul.classList.add('fit');let f=Math.min(F,12.5);st(ul,'--lf',f);st(ul,'--lp',0);
-    while((end(pg)>pgLim(pg)||wide(ul))&&f>9){f-=.25;st(ul,'--lf',f)}F=Math.min(F,f)});
-  lists.forEach(({pg,ul})=>{st(ul,'--lf',F);let p=0;st(ul,'--lp',p);while(end(pg)<pgLim(pg)-2&&p<11){p+=.25;st(ul,'--lp',p)}if(end(pg)>pgLim(pg)){p=Math.max(0,p-.25);st(ul,'--lp',p)}});
-  pp.querySelectorAll('.pppg.ppcon,.pppg.ppidx').forEach(pg=>{const ov=pg.scrollHeight-pg.clientHeight;if(ov<=1)return;const kids=[...pg.children].filter(k=>!k.matches('.pphd')),need=kids.reduce((t,k)=>t+k.offsetHeight,0);
-    if(!need)return;const z=Math.max(.7,(need-ov-4)/need);kids.forEach(k=>k.style.zoom=z.toFixed(3))});
-  pp.querySelectorAll('.ppvisa .ppgrid').forEach(g=>{g.classList.add('sc');const fs=[...g.querySelectorAll('.ppst')],cols=g.clientWidth>=460?4:3,rows=Math.max(1,Math.ceil(PPN/cols));
-    fs.forEach((e,i)=>{const c=i%cols,rw=Math.floor(i/cols),h=ppHash((e.dataset.ppk||'')+i),jx=(h%15)-7+(rw%2?7:-7),jy=((h>>5)%11)-5;
+  const st=(ul,k,v)=>ul.style.setProperty(k,v+'px'),key=innerWidth+'x'+H+':'+lists.map(o=>o.ul.children.length+(o.pg.lastElementChild===o.ul?'':'+')).join(',');
+  if(!window.ppLF)window.ppLF=LS.get('ppLF',null);if(window.ppLF&&ppLF.k===key)lists.forEach((o,i)=>{o.ul.classList.add('fit');st(o.ul,'--lf',ppLF.F);st(o.ul,'--lp',ppLF.p[i])});
+  else{const B=12.5,q=v=>Math.floor(v*4)/4;lists.forEach(o=>{o.ul.classList.add('fit');st(o.ul,'--lf',B);st(o.ul,'--lp',0)});
+    /* read everything once at the base size */
+    const m=lists.map(({pg,ul})=>{const t=ul.getBoundingClientRect().top,bot=pg.getBoundingClientRect().bottom-14,e=pg.lastElementChild.getBoundingClientRect().bottom,
+      w=Math.min(1,...[...ul.querySelectorAll('li s')].map(x=>x.scrollWidth>0?x.clientWidth/x.scrollWidth:1));return{t,bot,e,w}});
+    let F=B;m.forEach(z=>{const room=z.bot-z.t;/* list height grows with the text size */F=Math.min(F,B*z.w,B*(room/Math.max(1,z.e-z.t)))});
+    F=Math.max(9,q(F));lists.forEach(o=>st(o.ul,'--lf',F));
+    /* the estimate can be a touch big: check once and step down if any list still runs over or cuts a name */
+    const bad=()=>lists.some(({pg,ul})=>pg.lastElementChild.getBoundingClientRect().bottom>pg.getBoundingClientRect().bottom-14||[...ul.querySelectorAll('li s')].some(x=>x.scrollWidth>x.clientWidth+1));
+    while(F>9&&bad()){F-=.25;lists.forEach(o=>st(o.ul,'--lf',F))}
+    /* one check, then spread the rows to fill each page */
+    const p=lists.map(({pg,ul})=>{const room=pg.getBoundingClientRect().bottom-14-2-pg.lastElementChild.getBoundingClientRect().bottom,rows=Math.ceil(ul.children.length/3);
+      return room>0?Math.min(11,q(room/(2*rows))):0});
+    lists.forEach((o,i)=>st(o.ul,'--lp',p[i]));window.ppLF={k:key,F,p};LS.set('ppLF',ppLF)}
+  /* read every page first, then write (reading and writing in turn made the phone lay the whole passport out again and again) */
+  const zp=[...pp.querySelectorAll('.pppg.ppcon,.pppg.ppidx')].map(pg=>({pg,ov:pg.scrollHeight-pg.clientHeight})).filter(o=>o.ov>1)
+    .map(o=>{const kids=[...o.pg.children].filter(k=>!k.matches('.pphd'));return{kids,ov:o.ov,need:kids.reduce((t,k)=>t+k.offsetHeight,0)}}),
+    gs=[...pp.querySelectorAll('.ppvisa .ppgrid')].map(g=>({g,w:g.clientWidth}));
+  zp.forEach(o=>{if(!o.need)return;const z=Math.max(.7,(o.need-o.ov-4)/o.need);o.kids.forEach(k=>k.style.zoom=z.toFixed(3))});
+  gs.forEach(({g,w})=>{g.classList.add('sc');const fs=[...g.querySelectorAll('.ppst')],cols=w>=460?4:3,rows=Math.max(1,Math.ceil(PPN/cols));
+      fs.forEach((e,i)=>{const c=i%cols,rw=Math.floor(i/cols),h=ppHash((e.dataset.ppk||'')+i),jx=(h%15)-7+(rw%2?7:-7),jy=((h>>5)%11)-5;
       e.style.left=`calc(${((c+.5)/cols*100).toFixed(2)}% + ${jx}px)`;e.style.top=`calc(${((rw+.5)/rows*100).toFixed(2)}% + ${jy}px)`})})}
 /* Stamps per page fill the page (Daniel 21 Dec): pages are as tall as the longest checklist, so fit as many rows as that height allows. */
 function ppFitPer(pp,cur){try{if(view!=='passport'||!pp)return;const g=pp.querySelector('.ppvisa .ppgrid.sc');if(!g)return;const f=g.querySelector('.ppst');if(!f||!(g.clientHeight>0)||!(f.offsetHeight>0))return;
   const cols=g.clientWidth>=460?4:3,rows=Math.max(2,Math.floor(g.clientHeight/(f.offsetHeight*.98))),per=Math.min(40,Math.max(6,rows*cols));
-  if(per!==cur&&isFinite(per)){window.ppPer=per;render()}}catch{}}
-addEventListener('resize',()=>{clearTimeout(window.ppRz);window.ppRz=setTimeout(()=>{const a=document.activeElement;if(view==='passport'&&!(a&&/INPUT|TEXTAREA/.test(a.tagName)))render()},300)});
-VIEWS.passport=(el)=>{PRG=null;const PPN=window.ppPer||6;for(const cc in PPREG)if(!PPR[cc])ppRLoad(cc).then(j=>{if(j&&view==='passport')render()});ppFill();const L=ppData(),n=L.length,all=COUNTRIES.length+PPX.length,open=true,first=L[0],hrs=Math.round(S.log.reduce((a,e)=>a+(e.s||0),0)/360)/10;
+  if(per!==cur&&isFinite(per)){window.ppPer=per;LS.set('ppPerS',{k:innerWidth+'x'+innerHeight,v:per});ppRe()}}catch{}}
+addEventListener('resize',()=>{clearTimeout(window.ppRz);window.ppRz=setTimeout(()=>{const a=document.activeElement;if(view==='passport'&&!(a&&/INPUT|TEXTAREA/.test(a.tagName)))ppRe()},300)});
+VIEWS.passport=(el)=>{PRG=null;if(!window.ppPer){const m=LS.get('ppPerS',null);if(m&&m.k===innerWidth+'x'+innerHeight)window.ppPer=m.v}const PPN=window.ppPer||6;for(const cc in PPREG)if(!PPR[cc]&&!(window.ppRw||(window.ppRw={}))[cc]){ppRw[cc]=1;ppRLoad(cc).then(j=>{ppRw[cc]=0;if(j&&view==='passport')ppRe()})}ppFill();const L=ppData(),n=L.length,all=COUNTRIES.length+PPX.length,open=true,first=L[0],hrs=Math.round(S.log.reduce((a,e)=>a+(e.s||0),0)/360)/10;
   const mrz=ppMrz(L),have=new Map(L.map(x=>[x.cc,x])),known=ppKnown();
   /* Continents: everything collectable there (app's country list + any extra place you've stamped), stamps in the order collected */
   const cons=[...PPCON,['xx','Other places','🧭','']].map(([id,name,ic,cs])=>{const list=cs.split(' ').filter(c=>known.has(c));L.forEach(x=>{if(ppCon(x.cc)===id&&!list.includes(x.cc))list.push(x.cc)});
@@ -3517,7 +3536,7 @@ VIEWS.passport=(el)=>{PRG=null;const PPN=window.ppPer||6;for(const cc in PPREG)i
         <div class="ppsig">${ppName()?`<b class="ppsign">${esc(ppName())}</b>`:'<svg viewBox="0 0 220 44" aria-hidden="true"><path d="M6 30c10-18 18-22 20-14s-8 20-2 18 14-24 20-22-4 20 2 18 10-14 16-14 2 12 8 10 12-16 20-16-6 14 2 14 14-8 22-8 10 6 18 4 20-10 30-10 14 6 24 4"/></svg>'}<span>Holder's signature<button class="ppnmb" data-ppname>${ppName()?'✎ Change name':'✎ Add your name'}</button></span></div>
         <div class="ppmrz" aria-hidden="true">${esc(mrz[0])}<br>${esc(mrz[1])}</div>
       </section>
-      ${ppYearHtml(L,PN)}${contents}${(()=>{const hv=new Set(L.map(x=>x.cc)),sv=ppMapSvg(hv);if(!sv&&!window.d3)setTimeout(()=>{if(view==='passport'&&window.d3&&!ppStampBusy)render()},1500);
+      ${ppYearHtml(L,PN)}${contents}${(()=>{const hv=new Set(L.map(x=>x.cc)),sv=ppMapSvg(hv);if(!sv&&!window.d3)if(!window.ppD3w){window.ppD3w=1;setTimeout(()=>{window.ppD3w=0;if(view==='passport'&&window.d3&&!ppStampBusy)ppRe()},1500)}
         return`<section class="pppg ppmap" aria-label="World map: ${hv.size} places stamped"><div class="pphd"><span>WORLD MAP</span>${PN}</div><h3 class="ppct">Where you’ve been</h3>
           <p class="ppcn"><b>${hv.size}</b> / ${all} stamped</p><div class="ppmapw">${sv||'<p class="ppempty sm">Map loading…</p>'}</div><p class="ppmapl">Tap a country to see it. Small islands show as dots.</p></section>`})()}${conHtml}
     </div></div>
