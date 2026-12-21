@@ -2227,9 +2227,9 @@ function gPinDraw(c,pr,W,dpr){
     c.beginPath();c.arc(x,y,4.5*dpr,0,7);c.fillStyle='#ff6b4a';c.fill();c.lineWidth=1.5*dpr;c.strokeStyle='#fff';c.stroke();
     if(G.label){c.font=`600 ${12*dpr}px "Space Grotesk",system-ui,sans-serif`;const tw=c.measureText(G.label).width,pad=8*dpr,bh=22*dpr;let bx=Math.min(W-tw-pad*2-4,Math.max(4,x-tw/2-pad)),by=y-bh-12*dpr;if(by<4)by=y+12*dpr;
       c.fillStyle='rgba(12,14,22,.85)';c.beginPath();c.roundRect?c.roundRect(bx,by,tw+pad*2,bh,bh/2):c.rect(bx,by,tw+pad*2,bh);c.fill();c.fillStyle='#fff3dc';c.fillText(G.label,bx+pad,by+bh*.7)}}}
-function gLoop(){cancelAnimationFrame(G.raf);let last=0;const f=t=>{if(!$('#globe')){G.raf=0;return}G.raf=requestAnimationFrame(f);if(document.hidden||!G.vis||t-last<33)return;last=t;
+function gLoop(){cancelAnimationFrame(G.raf);let last=0;const f=t=>{if(!$('#globe')){G.raf=0;return}G.raf=requestAnimationFrame(f);/* the realistic globe is drawn dot by dot, so when it's only drifting it redraws 12×/s instead of 30 (Daniel 21 Dec: app slow) */if(document.hidden||!G.vis||t-last<(G.spinning?33:(G2()&&GT.day?83:33)))return;last=t;
   if(!G.spinning&&!G.sel&&playful())G.rot[0]+=.25;if(G.spinning||G.sel||playful()||!G.drawn){gDraw();G.drawn=gData()}};G.raf=requestAnimationFrame(f)}
-function gSetup(){const cv=$('#globe');if(!cv)return;G.drawn=false;gDraw();gLoop();try{new IntersectionObserver(e=>{G.vis=e[0].isIntersecting},{}).observe(cv)}catch{}
+function gSetup(){const cv=$('#globe');if(!cv)return;G.drawn=false;/* first draw after the page has shown, so a tab opens straight away */requestAnimationFrame(()=>setTimeout(()=>{if($('#globe')!==cv)return;gDraw();gLoop()},0));try{new IntersectionObserver(e=>{G.vis=e[0].isIntersecting},{}).observe(cv)}catch{}
   let drag=null;cv.onpointerdown=e=>{if(G.spinning)return;drag={x:e.clientX,y:e.clientY,r:[...G.rot]}};
   cv.onpointermove=e=>{if(!drag)return;const dx=e.clientX-drag.x;if(Math.abs(dx)>4){G.rot[0]=drag.r[0]+dx*.5;G.rot[1]=Math.max(-60,Math.min(60,drag.r[1]-(e.clientY-drag.y)*.3));if(!playful())gDraw()}};
   ['pointerup','pointercancel','pointerleave'].forEach(v=>cv.addEventListener(v,()=>drag=null))}
@@ -3444,39 +3444,44 @@ setTimeout(()=>{try{if(!LS.get('tester',false))return;for(const cc in PPREG)if(!
   (window.requestIdleCallback||(f=>setTimeout(f,300)))(()=>{try{ppCoverGlobe();ppSeal();ppMapSvg(new Set(ppData().map(x=>x.cc)))}catch{}})}catch{}},4000);
 /* Passport redraws are batched (Daniel 21 Dec: passport slow): several things finishing at once = one redraw */
 function ppRe(){clearTimeout(window.ppReT);window.ppReT=setTimeout(()=>{if(view==='passport'&&!ppStampBusy)render()},90)}
-function ppLayout(pp,PPN){if(!pp)return;pp.classList.add('fit','meas');try{ppLayout0(pp,PPN)}finally{pp.classList.remove('meas')}}
-function ppLayout0(pp,PPN){document.body.classList.add('ppfit');
+/* Page fitting (Daniel 21 Dec: pages slow to open). Measuring meant laying out all ~18 pages at once, so the results (text size, row
+   spacing, shrink of tall pages, stamp-grid width) are saved for this screen size + set of lists, and later opens only apply them —
+   then off-screen pages are never laid out until you swipe to them. */
+function ppLayout(pp,PPN){if(!pp)return;pp.classList.add('fit');document.body.classList.add('ppfit');
   const dots=document.querySelector('.ppdots'),btn=document.querySelector('.ppact [data-ppnext]');if(dots&&btn){btn.classList.add('ppnew');btn.textContent='🛂 New stamp';dots.append(btn)}
   const r=pp.getBoundingClientRect(),below=dots?dots.getBoundingClientRect().bottom-r.bottom:60,
     lim=['#mini','#tabs'].map(q=>document.querySelector(q)).filter(e=>e&&getComputedStyle(e).position==='fixed'&&getComputedStyle(e).display!=='none'&&e.offsetHeight).reduce((m,e)=>Math.min(m,e.getBoundingClientRect().top),innerHeight),
     H=Math.max(360,Math.floor(lim-(r.top+scrollY)-below-34));
   pp.style.setProperty('--pph',H+'px');
-  /* One text size for every checklist (Daniel 21 Dec: sizes must match everywhere): fit each page, then use the smallest size on all of them.
-     Worked out from one measurement per list (not step by step) and remembered until the screen or the lists change — it was most of the passport's slowness. */
-  const lists=[...pp.querySelectorAll('.pppg.ppcon')].map(pg=>({pg,ul:pg.querySelector('.ppcl:not(.big)')})).filter(o=>o.ul);
-  const st=(ul,k,v)=>ul.style.setProperty(k,v+'px'),key=innerWidth+'x'+H+':'+lists.map(o=>o.ul.children.length+(o.pg.lastElementChild===o.ul?'':'+')).join(',');
-  if(!window.ppLF)window.ppLF=LS.get('ppLF',null);if(window.ppLF&&ppLF.k===key)lists.forEach((o,i)=>{o.ul.classList.add('fit');st(o.ul,'--lf',ppLF.F);st(o.ul,'--lp',ppLF.p[i])});
-  else{const B=12.5,q=v=>Math.floor(v*4)/4;lists.forEach(o=>{o.ul.classList.add('fit');st(o.ul,'--lf',B);st(o.ul,'--lp',0)});
-    /* read everything once at the base size */
-    const m=lists.map(({pg,ul})=>{const t=ul.getBoundingClientRect().top,bot=pg.getBoundingClientRect().bottom-14,e=pg.lastElementChild.getBoundingClientRect().bottom,
-      w=Math.min(1,...[...ul.querySelectorAll('li s')].map(x=>x.scrollWidth>0?x.clientWidth/x.scrollWidth:1));return{t,bot,e,w}});
-    let F=B;m.forEach(z=>{const room=z.bot-z.t;/* list height grows with the text size */F=Math.min(F,B*z.w,B*(room/Math.max(1,z.e-z.t)))});
-    F=Math.max(9,q(F));lists.forEach(o=>st(o.ul,'--lf',F));
-    /* the estimate can be a touch big: check once and step down if any list still runs over or cuts a name */
-    const bad=()=>lists.some(({pg,ul})=>pg.lastElementChild.getBoundingClientRect().bottom>pg.getBoundingClientRect().bottom-14||[...ul.querySelectorAll('li s')].some(x=>x.scrollWidth>x.clientWidth+1));
-    while(F>9&&bad()){F-=.25;lists.forEach(o=>st(o.ul,'--lf',F))}
-    /* one check, then spread the rows to fill each page */
-    const p=lists.map(({pg,ul})=>{const room=pg.getBoundingClientRect().bottom-14-2-pg.lastElementChild.getBoundingClientRect().bottom,rows=Math.ceil(ul.children.length/3);
-      return room>0?Math.min(11,q(room/(2*rows))):0});
-    lists.forEach((o,i)=>st(o.ul,'--lp',p[i]));window.ppLF={k:key,F,p};LS.set('ppLF',ppLF)}
-  /* read every page first, then write (reading and writing in turn made the phone lay the whole passport out again and again) */
-  const zp=[...pp.querySelectorAll('.pppg.ppcon,.pppg.ppidx')].map(pg=>({pg,ov:pg.scrollHeight-pg.clientHeight})).filter(o=>o.ov>1)
-    .map(o=>{const kids=[...o.pg.children].filter(k=>!k.matches('.pphd'));return{kids,ov:o.ov,need:kids.reduce((t,k)=>t+k.offsetHeight,0)}}),
-    gs=[...pp.querySelectorAll('.ppvisa .ppgrid')].map(g=>({g,w:g.clientWidth}));
-  zp.forEach(o=>{if(!o.need)return;const z=Math.max(.7,(o.need-o.ov-4)/o.need);o.kids.forEach(k=>k.style.zoom=z.toFixed(3))});
-  gs.forEach(({g,w})=>{g.classList.add('sc');const fs=[...g.querySelectorAll('.ppst')],cols=w>=460?4:3,rows=Math.max(1,Math.ceil(PPN/cols));
-      fs.forEach((e,i)=>{const c=i%cols,rw=Math.floor(i/cols),h=ppHash((e.dataset.ppk||'')+i),jx=(h%15)-7+(rw%2?7:-7),jy=((h>>5)%11)-5;
+  const lists=[...pp.querySelectorAll('.pppg.ppcon')].map(pg=>({pg,ul:pg.querySelector('.ppcl:not(.big)')})).filter(o=>o.ul),
+    zpg=[...pp.querySelectorAll('.pppg.ppcon,.pppg.ppidx')],grids=[...pp.querySelectorAll('.ppvisa .ppgrid')],
+    key='v2:'+innerWidth+'x'+H+':'+lists.map(o=>o.ul.children.length+(o.pg.lastElementChild===o.ul?'':'+')).join(',')+':'+zpg.length,
+    st=(ul,k,v)=>ul.style.setProperty(k,v+'px');
+  if(!window.ppLF)window.ppLF=LS.get('ppLF',null);let C=window.ppLF;
+  if(!C||C.k!==key){pp.classList.add('meas');try{C=ppMeasure(pp,lists,zpg,grids,st,key)}finally{pp.classList.remove('meas')}window.ppLF=C;LS.set('ppLF',C)}
+  else{lists.forEach((o,i)=>{o.ul.classList.add('fit');st(o.ul,'--lf',C.F);st(o.ul,'--lp',C.p[i])});
+    for(const i in C.z){const pg=zpg[i];if(pg)[...pg.children].filter(k=>!k.matches('.pphd')).forEach(k=>k.style.zoom=C.z[i])}}
+  const cols=C.gw>=460?4:3,rows=Math.max(1,Math.ceil(PPN/cols));
+  grids.forEach(g=>{g.classList.add('sc');[...g.querySelectorAll('.ppst')].forEach((e,i)=>{const c=i%cols,rw=Math.floor(i/cols),h=ppHash((e.dataset.ppk||'')+i),jx=(h%15)-7+(rw%2?7:-7),jy=((h>>5)%11)-5;
       e.style.left=`calc(${((c+.5)/cols*100).toFixed(2)}% + ${jx}px)`;e.style.top=`calc(${((rw+.5)/rows*100).toFixed(2)}% + ${jy}px)`})})}
+function ppMeasure(pp,lists,zpg,grids,st,key){
+  /* One text size for every checklist (Daniel 21 Dec: sizes must match everywhere): fit each page, then the smallest size goes on all of them. */
+  const B=12.5,q=v=>Math.floor(v*4)/4;lists.forEach(o=>{o.ul.classList.add('fit');st(o.ul,'--lf',B);st(o.ul,'--lp',0)});
+  const m=lists.map(({pg,ul})=>{const t=ul.getBoundingClientRect().top,bot=pg.getBoundingClientRect().bottom-14,e=pg.lastElementChild.getBoundingClientRect().bottom,
+    w=Math.min(1,...[...ul.querySelectorAll('li s')].map(x=>x.scrollWidth>0?x.clientWidth/x.scrollWidth:1));return{t,bot,e,w}});
+  let F=B;m.forEach(z=>{F=Math.min(F,B*z.w,B*((z.bot-z.t)/Math.max(1,z.e-z.t)))});
+  F=Math.max(9,q(F));lists.forEach(o=>st(o.ul,'--lf',F));
+  const bad=()=>lists.some(({pg,ul})=>pg.lastElementChild.getBoundingClientRect().bottom>pg.getBoundingClientRect().bottom-14||[...ul.querySelectorAll('li s')].some(x=>x.scrollWidth>x.clientWidth+1));
+  while(F>9&&bad()){F-=.25;lists.forEach(o=>st(o.ul,'--lf',F))}
+  const p=lists.map(({pg,ul})=>{const room=pg.getBoundingClientRect().bottom-14-2-pg.lastElementChild.getBoundingClientRect().bottom,rows=Math.ceil(ul.children.length/3);
+    return room>0?Math.min(11,q(room/(2*rows))):0});
+  lists.forEach((o,i)=>st(o.ul,'--lp',p[i]));
+  /* pages still too tall shrink a little; read them all first, then write */
+  const z={},zr=zpg.map((pg,i)=>({i,pg,ov:pg.scrollHeight-pg.clientHeight})).filter(o=>o.ov>1)
+    .map(o=>{const kids=[...o.pg.children].filter(k=>!k.matches('.pphd'));return{...o,kids,need:kids.reduce((t,k)=>t+k.offsetHeight,0)}}),
+    gw=grids.length?grids[0].clientWidth:pp.clientWidth;
+  zr.forEach(o=>{if(!o.need)return;const v=Math.max(.7,(o.need-o.ov-4)/o.need).toFixed(3);z[o.i]=v;o.kids.forEach(k=>k.style.zoom=v)});
+  return{k:key,F,p,z,gw}}
 /* Stamps per page fill the page (Daniel 21 Dec): pages are as tall as the longest checklist, so fit as many rows as that height allows. */
 function ppFitPer(pp,cur){try{if(view!=='passport'||!pp)return;const g=pp.querySelector('.ppvisa .ppgrid.sc');if(!g)return;const f=g.querySelector('.ppst');if(!f||!(g.clientHeight>0)||!(f.offsetHeight>0))return;
   const cols=g.clientWidth>=460?4:3,rows=Math.max(2,Math.floor(g.clientHeight/(f.offsetHeight*.98))),per=Math.min(40,Math.max(6,rows*cols));
