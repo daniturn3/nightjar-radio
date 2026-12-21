@@ -1368,6 +1368,7 @@ html.a-big .a11yrows .hsw i::after{width:26px;height:26px}html.a-big .a11yrows .
 .ppmrz{margin-top:14px!important;font:600 clamp(8px,2.45vw,11px)/1.7 var(--mono);letter-spacing:0;white-space:nowrap;overflow:hidden;color:#2a2620;background:rgba(255,255,255,.35);padding:8px 6px;border-radius:3px;margin-top:auto}
 .ppid{display:flex;flex-direction:column}
 .ppgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px 6px}
+.pppg.ppvisa.full{display:flex;flex-direction:column}.pppg.ppvisa.full .ppgrid{flex:1;align-content:space-evenly}
 .ppst{margin:0;display:flex;flex-direction:column;align-items:center;transform:translate(var(--dx),var(--dy)) rotate(var(--r));mix-blend-mode:multiply}
 .ppst svg{width:100%;max-width:136px;overflow:visible}.ppst text{font-family:'JetBrains Mono',monospace}
 .ppst figcaption{font:italic 400 11px var(--serif);color:#5b4e38;text-align:center;line-height:1.2;max-width:140px;margin-top:-2px}
@@ -3400,7 +3401,12 @@ function ppMrz(list){const pad=(s,n)=>(s+'<'.repeat(n)).slice(0,n);const num='NJ
   const nm=ppName().toUpperCase().normalize('NFD').replace(/[^A-Z ]/g,'').trim().replace(/\s+/g,'<');return[pad('P<NJRLISTENER<<'+(nm||'RADIO<TRAVELLER'),44),pad(num+'<'+(S.country||'XX')+'<'+list.map(x=>x.cc).join('').slice(0,30),44)]}
 const PPCON=[["eu", "Europe", "🏰", "GB IE AD AL AT BA BE BG BY CH CY CZ DE DK EE ES FI FO FR GG GI GR HR HU IM IS IT JE LI LT LU LV MC MD ME MK MT NL NO PL PT RO RS RU SE SI SK SM UA VA XK AX QZ"], ["af", "Africa", "🦁", "AO BF BI BJ BW CD CI CM CV DZ EG ET GA GH GM GN KE LR LY MA MG ML MU MW MZ NA NE NG RE RW SC SD SL SN SO TG TN TZ UG ZA ZM ZW IC EA QM YT KM ER CG CF LS TD DJ GQ SZ GW MR SS ST"], ["as", "Asia & Middle East", "🏯", "AE AF AM AZ BD BH BN BT CN GE HK ID IL IN IQ IR JO JP KG KH KR KW KZ LA LB LK MM MN MO MV MY NP OM PH PK PS QA SA SG SY TH TJ TM TR TW UZ VN YE KP TL"], ["na", "North & Central America", "🗽", "US CA MX BB BM BS BZ CR CU DM DO GL GT HN HT JM LC NI PA PR SV TT VC AW AI AG GP MQ CW KY BQ VI VG GD KN"], ["sa", "South America", "🦜", "AR BO BR CL CO EC GY PE PY SR UY VE GF FK"], ["oc", "Oceania", "🌊", "AU NZ FJ PG TO WS AS GU NC PF VU KI MH FM NR PW TV SB"]];
 const ppCon=cc=>{for(const c of PPCON)if((' '+c[3]+' ').includes(' '+cc+' '))return c[0];return'xx'};
-VIEWS.passport=(el)=>{PRG=null;for(const cc in PPREG)if(!PPR[cc])ppRLoad(cc).then(j=>{if(j&&view==='passport')render()});ppFill();const L=ppData(),n=L.length,all=COUNTRIES.length+PPX.length,open=true,first=L[0],hrs=Math.round(S.log.reduce((a,e)=>a+(e.s||0),0)/360)/10;
+/* Stamps per page fill the page (Daniel 21 Dec): pages are as tall as the longest checklist, so fit as many rows as that height allows. */
+function ppFitPer(pp,cur){try{if(view!=='passport'||!pp)return;const g=pp.querySelector('.ppvisa .ppgrid');if(!g)return;const pg=g.closest('.pppg'),figs=[...pp.querySelectorAll('.ppvisa .ppst')];if(!figs.length)return;
+  const cs=getComputedStyle(g),cols=cs.gridTemplateColumns.split(' ').length||2,gap=parseFloat(cs.rowGap)||8,fh=Math.max(...figs.map(f=>f.offsetHeight))+2,
+    avail=pg.clientHeight-g.offsetTop-(parseFloat(getComputedStyle(pg).paddingBottom)||0),rows=Math.max(3,Math.floor((avail+gap)/(fh+gap))),per=Math.max(6,rows*cols);
+  if(per!==cur){window.ppPer=per;render()}}catch{}}
+VIEWS.passport=(el)=>{PRG=null;const PPN=window.ppPer||6;for(const cc in PPREG)if(!PPR[cc])ppRLoad(cc).then(j=>{if(j&&view==='passport')render()});ppFill();const L=ppData(),n=L.length,all=COUNTRIES.length+PPX.length,open=true,first=L[0],hrs=Math.round(S.log.reduce((a,e)=>a+(e.s||0),0)/360)/10;
   const mrz=ppMrz(L),have=new Map(L.map(x=>[x.cc,x])),known=ppKnown();
   /* Continents: everything collectable there (app's country list + any extra place you've stamped), stamps in the order collected */
   const cons=[...PPCON,['xx','Other places','🧭','']].map(([id,name,ic,cs])=>{const list=cs.split(' ').filter(c=>known.has(c));L.forEach(x=>{if(ppCon(x.cc)===id&&!list.includes(x.cc))list.push(x.cc)});
@@ -3413,15 +3419,15 @@ VIEWS.passport=(el)=>{PRG=null;for(const cc in PPREG)if(!PPR[cc])ppRLoad(cc).the
       <ul class="ppcl${few?' big':' sm'}">${g.ks.map(k=>`<li class="${SS[k]?'got':''}"><span class="ppck" aria-hidden="true">${SS[k]?'✓':''}</span><svg class="ppsh" viewBox="0 0 100 100" aria-hidden="true"><path d="${g.D[k].d}"/></svg><s>${esc(g.D[k].n)}</s>${SS[k]?'<span class="vh"> (collected)</span>':(SR[k]>=60?`<i class="pppr">${Math.floor(SR[k]/60)}m</i>`:'')}</li>`).join('')}</ul>${(()=>{const z=LS.get('ppNat',{})[g.cc]||{s:0,u:[]};
         const m=Math.floor(z.s/60),nu=z.u.length,t=!nu?'Nothing yet — stations that cover the whole '+(g.cc==='GB'?'UK':'country')+' will show here':(m>=60?Math.floor(m/60)+' h '+(m%60)+' min':m+' min');
         return`<div class="ppnat"><span class="ppnf" aria-hidden="true">${ppFl(g.cc)}</span><span><b>${g.cc==='GB'?'Across the UK':'Nationwide'} or not sure where</b>${nu?nu+' station'+(nu===1?'':'s')+' · ':''}${t}<small>These count towards your ${esc(ppNm(g.cc))} stamp but not a ${g.cc==='GB'?'nation':'state'}.</small></span></div>`})()}</section>`;
-    for(let i=0;i<Math.ceil(g.got.length/6);i++)h+=`<section class="pppg ppvisa" aria-label="${g.R.title} stamps page ${i+1}"><div class="pphd"><span>${g.R.title.toUpperCase()} · STAMPS</span>${PN}</div>
-      <div class="ppgrid">${g.got.slice(i*6,i*6+6).map((k,j)=>ppStampSt(g.cc,k,SS[k],g.cc+i*6+j)).join('')}</div></section>`;return h};
-  const conHtml=cons.map(c=>{const got=c.st.length,sp=[];for(let i=0;i<Math.ceil(got/6);i++)sp.push(c.st.slice(i*6,i*6+6));
+    for(let i=0;i<Math.ceil(g.got.length/PPN);i++)h+=`<section class="pppg ppvisa${g.got.length-i*PPN>=PPN&&PPN>6?' full':''}" aria-label="${g.R.title} stamps page ${i+1}"><div class="pphd"><span>${g.R.title.toUpperCase()} · STAMPS</span>${PN}</div>
+      <div class="ppgrid">${g.got.slice(i*PPN,i*PPN+PPN).map((k,j)=>ppStampSt(g.cc,k,SS[k],g.cc+i*PPN+j)).join('')}</div></section>`;return h};
+  const conHtml=cons.map(c=>{const got=c.st.length,sp=[];for(let i=0;i<Math.ceil(got/PPN);i++)sp.push(c.st.slice(i*PPN,i*PPN+PPN));
     const title=`<section class="pppg ppcon" data-con="${c.id}" aria-label="${esc(c.name)}: ${got} of ${c.list.length} collected"><div class="pphd"><span>${esc(c.name.toUpperCase())}</span>${PN}</div>
       <h3 class="ppct">${c.ic} ${esc(c.name)}</h3><p class="ppcn"><b>${got}</b> / ${c.list.length} collected</p><div class="ppbar" style="--p:${(got/c.list.length*100).toFixed(1)}%"><i></i></div>
       <ul class="ppcl${c.list.length>30?' sm':''}">${c.list.map(cc=>`<li class="${have.has(cc)?'got':''}"><span class="ppck" aria-hidden="true">${have.has(cc)?'✓':''}</span>${ppFl(cc)} <s>${esc(ppNm(cc))}</s>${have.has(cc)?'<span class="vh"> (collected)</span>':''}</li>`).join('')}</ul></section>`;
     const usx=regs.filter(g=>g.R.con===c.id).map(regHtml).join('');
-    return title+sp.map((pg,i)=>`<section class="pppg ppvisa" aria-label="${esc(c.name)} stamps page ${i+1}"><div class="pphd"><span>${esc(c.name.toUpperCase())} · STAMPS</span>${PN}</div>
-      <div class="ppgrid">${pg.map((x,j)=>ppStamp(x,c.id+i*6+j)).join('')}</div></section>`).join('')+usx}).join('');
+    return title+sp.map((pg,i)=>`<section class="pppg ppvisa${pg.length===PPN&&PPN>6?' full':''}" aria-label="${esc(c.name)} stamps page ${i+1}"><div class="pphd"><span>${esc(c.name.toUpperCase())} · STAMPS</span>${PN}</div>
+      <div class="ppgrid">${pg.map((x,j)=>ppStamp(x,c.id+i*PPN+j)).join('')}</div></section>`).join('')+usx}).join('');
   const conRow=(id,ic,name,got,tot)=>`<li><button data-ppgo="${id}"><span class="ppii">${ic}</span><span class="ppin">${esc(name)}<span class="ppbar" style="--p:${(got/tot*100).toFixed(1)}%"><i></i></span></span><b>${got}<small>/${tot}</small></b><span class="pppn" data-pfor="${id}"></span></button></li>`;
   const contents=`<section class="pppg ppidx" aria-label="Contents"><div class="pphd"><span>CONTENTS</span>${PN}</div><h3 class="ppct">Countries to collect</h3>
     <ol class="ppix">${cons.map(c=>conRow(c.id,c.ic,c.name,c.st.length,c.list.length)+regs.filter(g=>g.R.con===c.id).map(g=>conRow('r'+g.cc,ppFl(g.cc),g.R.title+' (bonus)',g.got.length,g.ks.length).replace('<li>','<li class="ppsub">')).join('')).join('')}</ol>
@@ -3472,7 +3478,8 @@ VIEWS.passport=(el)=>{PRG=null;for(const cc in PPREG)if(!PPR[cc])ppRLoad(cc).the
   if(pp){if(window.ppAt>0){pp.scrollLeft=window.ppAt*pw();const l=$('#pppgl');if(l)l.textContent=`Page ${window.ppAt+1} of ${totalPg}`}
     pp.addEventListener('scroll',()=>{window.ppAt=at();const l=$('#pppgl');if(l)l.textContent=`Page ${at()+1} of ${totalPg}`},{passive:true});
     el.querySelectorAll('[data-ppgo]').forEach(b=>b.addEventListener('click',()=>goPg(+b.dataset.ppgo)));
-    el.querySelectorAll('[data-ppstep]').forEach(b=>b.addEventListener('click',()=>goPg(at()+ +b.dataset.ppstep)))}
+    el.querySelectorAll('[data-ppstep]').forEach(b=>b.addEventListener('click',()=>goPg(at()+ +b.dataset.ppstep)))
+    requestAnimationFrame(()=>ppFitPer(pp,PPN))}
   el.querySelector('[data-ppopen]')?.addEventListener('click',()=>goPg(1));
   
   el.querySelector('[data-ppname]')?.addEventListener('click',()=>{const g=el.querySelector('.ppsig');if(!g)return;
