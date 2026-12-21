@@ -1721,7 +1721,9 @@ const stName=n=>{const n0=String(n||'').trim();n=stURL(n0).replace(/\s+[-–—|
   const d=n.match(/^(.{3,}?)\s[-–—]\s(.+)$/);if(d&&(d[2].match(/,/g)||[]).length>=2)n=d[1];return n||n0};
 /* tidy names saved before (web addresses) */
 {try{let ch=0;const fx=x=>{if(x&&x.n){const t=stName(x.n);if(t&&t!==x.n){x.n=t;ch=1}}};S.favs.forEach(fx);S.presets.forEach(fx);S.recent.forEach(fx);if(ch){LS.set('favs',S.favs);LS.set('presets',S.presets);LS.set('recent',S.recent)}}catch(e){}}
-const ccName=(cc,c)=>{try{return cc?new Intl.DisplayNames(['en-GB'],{type:'region'}).of(cc.toUpperCase()):c}catch{return c||''}};
+/* country names: one shared name list + remembered answers (making a new one per name was slow on phones, 21 Dec) */
+const CNM=new Map();let CNDN=null;const cnOf=cc=>{if(CNM.has(cc))return CNM.get(cc);CNDN=CNDN||new Intl.DisplayNames(['en-GB'],{type:'region'});const v=CNDN.of(cc);CNM.set(cc,v);return v};
+const ccName=(cc,c)=>{try{return cc?cnOf(cc.toUpperCase()):c}catch{return c||''}};
 const TAGGOOD=/^(pop|rock|jazz|classical|chillout|chill|ambient|lounge|dance|house|techno|trance|electronic|edm|hip ?-?hop|rap|r&b|rnb|soul|funk|blues|country|folk|indie|alternative|metal|punk|reggae|latin|oldies|news|talk|sports?|christmas|christmas music|80s|70s|60s|90s|00s|2000s|lofi|lo-fi|classic rock|hard rock|soft rock|disco|gospel|kids|comedy|easy listening|world|top 40|hits|smooth jazz|piano|acoustic|instrumental|soundtrack|k-pop|bollywood|anime|drum and bass|dubstep|grime)$/i;
 const tagOrder=a=>{const g=a.filter(t=>TAGGOOD.test(t)),o=a.filter(t=>!TAGGOOD.test(t)&&!/^\d+$/.test(t)&&t.length<28),d=a.filter(t=>/^\d+$/.test(t)||t.length>=28);return[...g,...o,...d]};
 const mk=x=>({u:x.stationuuid,n:stName(x.name),url:x.url_resolved||x.url,fav:/^https:/.test(x.favicon||'')?x.favicon:'',fav2:/^http:\/\//i.test(x.favicon||'')?x.favicon.replace(/^http:/i,'https:'):'',tags:tagOrder([...new Set((x.tags||'').split(',').map(t=>t.trim().replace(/^#/,'').toLowerCase()).filter(Boolean))]).slice(0,4),cc:x.countrycode||'',c:ccName(x.countrycode,x.country||''),br:x.bitrate||0,cd:(x.codec||'').toUpperCase().slice(0,8),hls:!!x.hls,home:x.homepage||'',la:x.geo_lat,lo:x.geo_long,rg:x.state||''});
@@ -3437,7 +3439,9 @@ const PPSHORT={BA:'Bosnia',MK:'N. Macedonia',GB:'UK',CF:'C. African Rep.',CD:'DR
 function ppShort(cc){return PPSHORT[cc]||ppNm(cc)}
 const PPRSHORT={'District of Columbia':'Wash. D.C.','Massachusetts':'Mass.','New Hampshire':'N. Hampshire'};
 /* Passport files load in the background a few seconds after start (tester only), so opening the passport doesn't wait and redraw */
-setTimeout(()=>{try{if(LS.get('tester',false))for(const cc in PPREG)if(!PPR[cc])ppRLoad(cc)}catch{}},4000);
+setTimeout(()=>{try{if(!LS.get('tester',false))return;for(const cc in PPREG)if(!PPR[cc])ppRLoad(cc);
+  /* also draw the cover globe, seal and world map once while the app is idle, so the first passport open has them ready */
+  (window.requestIdleCallback||(f=>setTimeout(f,300)))(()=>{try{ppCoverGlobe();ppSeal();ppMapSvg(new Set(ppData().map(x=>x.cc)))}catch{}})}catch{}},4000);
 /* Passport redraws are batched (Daniel 21 Dec: passport slow): several things finishing at once = one redraw */
 function ppRe(){clearTimeout(window.ppReT);window.ppReT=setTimeout(()=>{if(view==='passport'&&!ppStampBusy)render()},90)}
 function ppLayout(pp,PPN){if(!pp)return;pp.classList.add('fit','meas');try{ppLayout0(pp,PPN)}finally{pp.classList.remove('meas')}}
@@ -4591,7 +4595,7 @@ let flown=false;function firstFly(){}
 /* ---------- events ---------- */
 $('#setbtn').innerHTML=ic('gear');
 document.addEventListener('click',e=>{const t=e.target;
-  const tb=t.closest('#tabs button');if(tb)return go(tb.dataset.tab);
+  const tb=t.closest('#tabs button');if(tb){/* light the tapped tab straight away, then draw the page (Daniel 21 Dec: tabs felt slow to respond) */const v=tb.dataset.tab;$$('#tabs button').forEach(b=>b.classList.toggle('on',b===tb));clearTimeout(window.tabGoT);requestAnimationFrame(()=>{window.tabGoT=setTimeout(()=>go(v),0)});return}
   if(t.closest('[data-of1]')){e.preventDefault();sOpen('https://openf1.org');return}
   const sn=t.closest('[data-santa]');if(sn){if(NORAD.live&&NORAD.url){const st=santaSt();play(st,{list:[st],name:'Santa Tracker'})}else if(santaT()>xcdNow().getTime())toast('🎅 Santa’s getting ready at the North Pole — the elves are warming up the sleigh! His radio starts soon.');else{toast('Santa’s radio isn’t on air yet — opening the Santa map instead');sOpen('https://www.noradsanta.org/')}return}
   const tg=t.closest('[data-tab-go]');if(tg)return go(tg.dataset.tabGo);
@@ -4826,7 +4830,7 @@ function wrapData(){const y=wrapYear(),L=S.log.filter(e=>new Date(e.t).getFullYe
   const days=new Set(L.map(e=>new Date(e.t).toDateString())).size,mon=Array(12).fill(0);L.forEach(e=>mon[new Date(e.t).getMonth()]+=e.s);
   return{y,secs,top,tags,ctry,hrs,peak,days,bm:mon.indexOf(Math.max(...mon))}}
 const fmtH=sx=>sx>=3600?(sx/3600).toFixed(sx>=36000?0:1)+' hrs':Math.max(1,Math.round(sx/60))+' min';
-const cName=cc=>{try{return new Intl.DisplayNames(['en-GB'],{type:'region'}).of(cc)}catch{return cc}};
+const cName=cc=>{try{return cnOf(cc)}catch{return cc}};
 /* Saved stations: long official country names ("The United Kingdom Of Great Britain And Northern Ireland") → short ones. */
 try{['favs','recent','presets'].forEach(k=>{let ch=0;(S[k]||[]).forEach(x=>{if(x&&x.cc&&x.c&&x.c.length>18){const n=ccName(x.cc,x.c);if(n&&n!==x.c){x.c=n;ch=1}}});if(ch)LS.set(k,S[k])});if(S.last&&S.last.cc&&(S.last.c||'').length>18)S.last.c=ccName(S.last.cc,S.last.c)}catch{}
 function wrapSlides(d){const t1=d.top[0],persona=d.peak>=22||d.peak<5?['Night owl','🦉','You come alive after dark — most of your listening happens late at night.']:d.peak<10?['Early bird','🐦','You start the day with the radio on.']:d.peak<17?['Daytime drifter','☀️','The radio keeps you company through the day.']:['Evening unwinder','🌆','Evenings are your radio time.'];
