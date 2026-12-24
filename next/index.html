@@ -4535,10 +4535,12 @@ async function noradPoll(){if(!santaWin())return;try{const r=await fetch('norad/
 setTimeout(noradPoll,3000);setTimeout(()=>{if(typeof srouteLoad==='function')srouteLoad()},3500);setInterval(noradPoll,5*60e3);
 /*@TESTONLY*/
 /* Daniel 24 Dec (Test only): when the countdown ends and Santa's radio is on air, switch to it by itself — once a year. Checks every minute from take-off for 30 minutes, then gives up (Daniel 24 Dec). */
+/* window starts 11:00 UK = Santa's take-off and NORAD's phone lines opening (Daniel 24 Dec: the radio wasn't on at 09:01) */
+function santaAutoT(){return Date.UTC(xcdNow().getFullYear(),11,24,11,0)}
 function santaAuto(){try{if(!LS.get('tester',false)||!NORAD.live||!NORAD.url)return;const n=xcdNow(),k='santaAuto'+n.getFullYear();
-  if(n.getTime()<santaT()||n.getTime()>santaT()+30*60e3||!santaOn()||LS.get(k,false))return;if(cur&&cur.u==='njr-norad'){LS.set(k,true);return}
+  const t0=santaAutoT();if(n.getTime()<t0||n.getTime()>t0+30*60e3||!santaOn()||LS.get(k,false))return;if(cur&&cur.u==='njr-norad'){LS.set(k,true);return}
   LS.set(k,true);play(santaSt());toast('🎅 Santa’s on his way — switched to the Santa Tracker radio')}catch{}}
-setInterval(()=>{try{if(!LS.get('tester',false))return;const n=xcdNow().getTime(),t=santaT();if(n<t-2*60e3||n>t+30*60e3)return;noradPoll().then(santaAuto)}catch{}},60e3);
+setInterval(()=>{try{if(!LS.get('tester',false))return;const n=xcdNow().getTime(),t=santaAutoT();if(n<t-2*60e3||n>t+30*60e3)return;noradPoll().then(santaAuto)}catch{}},60e3);
 setTimeout(santaAuto,4500);
 /*@END*/
 function santaSt(){return mk({stationuuid:'njr-norad',name:'NORAD Santa Tracker',url:NORAD.url,url_resolved:NORAD.url,homepage:'https://www.noradsanta.org/',favicon:'https://cdn-profiles.tunein.com/p1134842/images/logoq.png',tags:'christmas,kids,talk',countrycode:'US',country:'The United States Of America'})}
