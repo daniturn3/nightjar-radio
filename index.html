@@ -2715,7 +2715,7 @@ function carEject(){window.cdOut=!window.cdOut;const r=$('#np .radio.cars');if(r
 function tapeDoor(){window.tapeOut=!window.tapeOut;const t=$('#np .btape.cx');if(t)t.classList.toggle('open',window.tapeOut)}
 function carCd(){if(window.cdOut){window.cdOut=false;const r=$('#np .radio.cars');if(r)r.classList.remove('cdout')}if(!S.favs.length)return toast('No favourites yet — tap ☆ to add one');const w=carFx('cdi',600);setTimeout(()=>njrAction('favs'),w)}
 const dkOn=()=>{const t=Math.max(0,Math.floor((Date.now()-(window.dkT0||Date.now()))/1000));const h=Math.floor(t/3600),m=Math.floor(t/60)%60,x=t%60;return(h?h+':':'')+String(m).padStart(2,'0')+':'+String(x).padStart(2,'0')};
-setInterval(()=>{const e=$('#dkon');if(e)e.textContent=dkOn()},1000);
+setInterval(()=>{if(document.hidden)return;const e=$('#dkon');if(e)e.textContent=dkOn()},1000);
 /* Daniel 20 Dec: every radio's screen shows the turntable's details — live · format · kbps · connection, big name, song, clock, country · preset · on-air time */
 function scrI(pi,clk,sub,logo){if(window.dkU!==cur.u){window.dkU=cur.u;window.dkT0=Date.now()}const f=fmtOf(cur),n=netNow();
   return`<div class="si"><div class="sit"><span><span class="live">${liveTxt()}</span>${f?' · '+esc(f):''}${cur.br?' · '+cur.br+' kbps':''}</span><span class="sin"><span id="rnet">${esc(n.lbl)}</span> ${sigH(n.lvl)}</span></div>
