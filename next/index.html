@@ -1824,8 +1824,9 @@ async function lighter(st){const base=st.n.replace(/\(?\b\d{2,3}\s?k(bps)?\b\)?/
   const r=await Promise.race([stations({name:base},40,3600).catch(()=>[]),new Promise(z=>setTimeout(()=>z([]),2500))]),nb=sNorm(base);
   const c=r.filter(x=>x.u!==st.u&&!x.hls&&x.br>=24&&x.br<=96&&x.br<(st.br||999)&&((st.home&&x.home===st.home)||sNorm(x.n).startsWith(nb))).sort((a,b)=>b.br-a.br)[0];
   return c?{...st,url:c.url,br:c.br,lite:1}:null}
-function play(st,from){if(!st)return;if(sanctioned(st)){toast('This station isn’t available in Nightjar Radio');return}if(LS.get('saver',false)&&!st.lite&&!(from&&from.sv)&&(st.br||0)>96&&metered()){
-    lighter(st).then(a=>{play0(a||st,{...(from||{}),sv:1});if(a)toast(`📉 Data saver: lighter ${a.br}k stream`)});return}play0(st,from)}
+/* Battery saver (Daniel 24 Dec): same lighter-stream swap as Data saver, but on Wi-Fi too — a smaller stream is less for the phone to receive and decode */
+function play(st,from){if(!st)return;if(sanctioned(st)){toast('This station isn’t available in Nightjar Radio');return}const bs=LS.get('bsaver',false),ds=LS.get('saver',false)&&metered();if((bs||ds)&&!st.lite&&!(from&&from.sv)&&(st.br||0)>96){
+    lighter(st).then(a=>{play0(a||st,{...(from||{}),sv:1});if(a)toast(bs&&!ds?`🔋 Battery saver: lighter ${a.br}k stream`:`📉 Data saver: lighter ${a.br}k stream`)});return}play0(st,from)}
 /* review 5 Dec: compare like with like (the browser plays the https-upgraded, normalised address) */
 function auHref(u){try{return new URL(webUrl(u),location.href).href}catch{return u}}
 function play0(st,from){if(!st)return;if(/^njr-rayo-/.test(st.u||'')&&!/skey=/.test(st.url||''))st={...st,url:rayoU(st.url)};sleepStop();if(miniHidden){miniHidden=false;LS.set('miniHidden',false)}if(cur?.u!==st.u)logEnd();cur=st;S.last=st;save('last');if(from){list=from.list||list;listName=from.name||listName}
@@ -4160,6 +4161,8 @@ function settings(){const ago=S.lastBackup?Math.floor((Date.now()-S.lastBackup)/
   <label class="mono" style="display:block;margin:16px 0 6px">Data</label>
   <div class="dbox"><div class="drow"><div><b>Data saver on mobile data</b><span>Switches to a lighter stream of the same station when one is available</span></div><label class="hsw" style="--a:#86d9a8;--b:#2fb38a"><input type="checkbox" aria-label="Data saver on mobile data" id="s_saver" ${LS.get('saver',false)?'checked':''}><i></i></label></div>
   ${dataUse()}</div>
+  <label class="mono" style="display:block;margin:16px 0 6px">Battery</label>
+  <div class="dbox"><div class="drow"><div><b>Battery saver</b><span>Always plays a lighter stream of the same station when one is available, on Wi-Fi too. The sound is a little less rich.</span></div><label class="hsw" style="--a:#f3d26b;--b:#e0a33a"><input type="checkbox" aria-label="Battery saver" id="s_bsaver" ${LS.get('bsaver',false)?'checked':''}><i></i></label></div></div>
   ${NAT&&NAT.peek?`<label class="mono" style="display:block;margin:16px 0 6px">Song titles in station lists</label><select class="sel" id="s_np">${[['wifi','On Wi-Fi only'],['always','Always (uses a little mobile data)'],['off','Off']].map(([v,l])=>`<option value="${v}" ${npMode()===v?'selected':''}>${l}</option>`).join('')}</select><p class="dim" style="font-size:12px;margin:6px 0 0">Shows what’s playing on your presets and favourites, and on any list when you tap “What’s on?”. Not every station sends song titles.</p>`:''}
   <label class="mono" style="display:block;margin:16px 0 6px">Late-night dim</label><select class="sel" id="s_ld">${[['auto','At night (8pm – 5am)'],['on','Always'],['off','Off']].map(([v,l])=>`<option value="${v}" ${S.ldim===v?'selected':''}>${l}</option>`).join('')}</select>
   ${NAT&&NAT.setCushion?`<label class="mono" style="display:block;margin:16px 0 6px">Weak signal protection</label><select class="sel" id="s_cu">${[['normal','Normal — starts fastest'],['more','More — starts in about 8 seconds'],['most','Most — starts in about 20 seconds']].map(([v,l])=>`<option value="${v}" ${(NAT.cushion?NAT.cushion():'normal')===v?'selected':''}>${l}</option>`).join('')}</select><div class="dim" style="font-size:12px;margin-top:4px">Saves up extra radio before it starts, so it keeps playing through tunnels and patchy signal. Changes apply next time the radio starts.</div>`:''}
@@ -4193,6 +4196,7 @@ function settings(){const ago=S.lastBackup?Math.floor((Date.now()-S.lastBackup)/
   $('#s_st').onchange=e=>{LS.set('stats',e.target.checked);if(!e.target.checked)LS.set('stDays',[])};$('#s_pl').onchange=e=>{S.playful=e.target.checked;save('playful');document.body.classList.toggle('calm',!playful())};
   if($('#s_np'))$('#s_np').onchange=e=>{LS.set('npMode',e.target.value);npScan()};
   $('#s_saver').onchange=e=>{LS.set('saver',e.target.checked);toast(e.target.checked?'📉 Data saver on':'Data saver off')};
+  $('#s_bsaver').onchange=e=>{LS.set('bsaver',e.target.checked);toast(e.target.checked?'🔋 Battery saver on — takes effect from the next station you play':'Battery saver off')};
   {let n=0,t=0;$('#s_ver').onclick=()=>{if(Date.now()-t>1500)n=0;t=Date.now();if(++n<7){if(n>=4)toast(`${7-n} more…`,900);return}n=0;tester()?setTester(false):testerPin()}}
   $('#s_faq').onclick=()=>faq();$('#s_home').onclick=()=>homeCustom();if($('#s_eq'))$('#s_eq').onclick=()=>eqSheet();
   $$('[data-chan]').forEach(b=>b.onclick=()=>{const c=b.dataset.chan;if(c===chan())return;LS.set('chan',c);LS.set('updChk',0);$$('[data-chan]').forEach(x=>x.classList.toggle('on',x===b));$('#chtxt').textContent=c==='beta'?'You get new versions as soon as they’re released. They may have the odd bug.':'Tried and tested: new versions arrive once they’ve been through beta.';$('#s_ver').textContent=verLabel();
