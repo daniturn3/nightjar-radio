@@ -5,6 +5,10 @@ on:
     - cron: '*/10 * 23-26 12 *'
     - cron: '17 6 1-22 12 *'
   workflow_dispatch:
+    inputs:
+      watch_minutes:
+        description: 'Keep checking every 3 minutes for this many minutes (0 = check once). GitHub delays scheduled runs on busy days.'
+        default: '0'
 permissions:
   contents: write
 concurrency: norad
@@ -13,9 +17,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0, pinned
-      - run: python3 .github/scripts/norad.py
-      - run: |
+      - env:
+          WATCH: ${{ github.event.inputs.watch_minutes || '0' }}
+        run: |
           git config user.name daniturn3
           git config user.email daniturn3@users.noreply.github.com
-          git add norad/live.json norad/route.json 2>/dev/null; git add norad/live.json
-          git diff --cached --quiet || { git commit -m "NORAD Santa: on-air status"; git pull --rebase -q; git push; }
+          end=$(( $(date +%s) + ${WATCH:-0} * 60 ))
+          while :; do
+            python3 .github/scripts/norad.py || true
+            git add norad/live.json norad/route.json 2>/dev/null; git add norad/live.json
+            git diff --cached --quiet || { git commit -q -m "NORAD Santa: on-air status"; git pull --rebase -q; git push -q; }
+            [ "$(date +%s)" -ge "$end" ] && break
+            sleep 180
+          done
