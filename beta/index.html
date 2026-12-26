@@ -529,6 +529,7 @@ html.a-rm .radio.dr *,body.calm .radio.dr *{animation:none!important}
 .w-axis{display:flex;justify-content:space-between;width:100%;max-width:320px;font:500 10px var(--mono);color:rgba(255,255,255,.6)}
 .w-btns{display:flex;gap:10px;margin-top:14px}
 a.pill{color:inherit}
+html.play .bmc,html.play .bmc+br{display:none!important}
 .bmc{display:inline-flex;align-items:center;gap:6px;margin-top:14px;padding:11px 20px;border-radius:999px;background:#ffdd00;color:#1a1210!important;font-weight:600;font-size:14.5px;text-decoration:none}
 .about{text-align:center;margin:26px 0 4px;padding-top:20px;border-top:1px solid var(--line)}.about img{width:56px;height:56px;border-radius:14px;box-shadow:0 10px 24px -10px #000}
 .about b{display:block;font:600 22px var(--serif);margin-top:10px}.about b em{font-style:italic;font-weight:400;color:var(--acc2)}.about .mono{display:block;margin-top:4px;font-size:10px}
@@ -1204,6 +1205,8 @@ const S={bday:LS.get('bday',''),theme:LS.get('theme','auto'),sfx:LS.get('sfx',tr
   vol:LS.get('vol',.9),last:LS.get('last',null),ldim:LS.get('ldim','auto'),playful:LS.get('playful','auto'),nightlight:LS.get('nightlight',false),staticfx:LS.get('staticfx',true),lastBackup:LS.get('lastBackup',0)};
 S.geo=LS.get('geo',null);S.gper=LS.get('gper','night');
 const NAT=window.NJR||null;
+/* Google Play version: no donation link (Play payments policy, Daniel 26 Dec) */
+try{if(playInst())document.documentElement.classList.add('play')}catch{}
 /* Computer layout (Daniel 16 Dec): browser only, any browser window 1000 px or wider (laptops, desktops, big tablets); phones keep the phone layout */
 const DSKQ=matchMedia('(min-width:1000px)'),DSK=()=>!NAT&&DSKQ.matches;
 document.documentElement.classList.toggle('dsk',DSK());let natList=[],natLoaded=false,natErr='',song='';
