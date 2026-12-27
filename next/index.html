@@ -76,33 +76,64 @@ input,select{font:inherit;color:inherit}
 @keyframes drift{to{transform:translate(-6vw,5vh) scale(1.08)}}
 .stars{position:absolute;inset:0;background-image:radial-gradient(1.4px 1.4px at 12% 18%,#fff8,transparent),radial-gradient(1.2px 1.2px at 72% 9%,#fff7,transparent),radial-gradient(1.6px 1.6px at 40% 30%,#fff6,transparent),radial-gradient(1.2px 1.2px at 88% 42%,#fff6,transparent),radial-gradient(1.3px 1.3px at 22% 62%,#fff5,transparent),radial-gradient(1px 1px at 60% 75%,#fff5,transparent),radial-gradient(1.4px 1.4px at 92% 85%,#fff5,transparent),radial-gradient(1px 1px at 8% 90%,#fff4,transparent)}
 /*@TESTONLY*/
-/* After dark look (Daniel 27 Dec, Test only, Settings → Look) */
-html.adk{--bg:#05080f;--bg2:#0a1120;--card:#0f1625;--acc:#f5a623;--acc2:#ffcb6b;--cor:#d98a12;--line:rgba(245,166,35,.13)}
+/* After dark look (Daniel 27 Dec, Test only, Settings → After dark look) — matches the canvas mock-up */
+html.adk{--bg:#05080f!important;--bg2:#0a1120!important;--card:#0f1625!important;--acc:#f5a623!important;--acc2:#ffcb6b!important;--cor:#d98a12!important;--line:rgba(245,166,35,.14)!important;--tc:#f5a623!important}
 html.adk body{background:linear-gradient(180deg,#070c17 0,#05080f 420px,#04060c 100%)}
-html.adk .aur{display:none}
+html.adk .aur,html.adk #thfx,html.adk #thfly,html.adk #thstk,html.adk #xglow,html.adk #thlights,html.adk #xhat,html.adk #thbadge,html.adk .brand small,html.adk .brand img{display:none!important}
 #adsky{display:none}
-html.adk #adsky{display:block;position:absolute;left:0;right:0;top:0;height:230px;z-index:0;pointer-events:none;overflow:hidden;
-  background:radial-gradient(circle at 70% 26%,rgba(255,240,205,.2) 0,rgba(245,166,35,.06) 16%,transparent 40%),radial-gradient(ellipse 90% 80% at 50% 0,#16243c 0,#0a1220 58%,transparent 100%)}
-html.adk #adsky svg{position:absolute;left:0;top:0;width:100%;height:230px}
-html.adk header{background:linear-gradient(180deg,rgba(5,8,15,.55),rgba(5,8,15,.35));border-bottom-color:transparent}
-html.adk .brand span{color:#fff}html.adk .brand em{font-style:normal;font-weight:600;color:var(--acc)}
-html.adk .onair{color:var(--acc)!important;border-color:rgba(245,166,35,.45)!important;background:rgba(0,0,0,.5)!important}
-html.adk .onair i{background:var(--acc)!important;box-shadow:0 0 8px var(--acc)!important}
-html.adk .oarow{display:inline-flex;align-items:center;gap:8px;padding:4px 12px 4px 4px;border-radius:99px;background:rgba(0,0,0,.45);border:1px solid rgba(245,166,35,.3)}
+html.adk #adsky{display:block;position:absolute;left:0;right:0;top:0;height:200px;z-index:-1;pointer-events:none;overflow:hidden;
+  background:radial-gradient(circle at 62% 22%,rgba(255,240,205,.2) 0,rgba(245,166,35,.06) 16%,transparent 40%),radial-gradient(ellipse 90% 80% at 50% 0,#16243c 0,#0a1220 58%,transparent 100%)}
+html.adk #adsky svg{position:absolute;left:0;top:0;width:100%;height:200px}
+html.adk header{background:transparent;border-bottom-color:transparent}
+html.adk header.stuck,html.adk body.scr header{background:rgba(5,8,15,.9)}
+html.adk .brand::before{content:"";width:36px;height:36px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M29 7c-9.5 1.5-16.5 9.8-16.5 19.6 0 10.9 8.9 19.8 19.8 19.8 4.4 0 8.5-1.5 11.8-3.9-2.8.8-5.7 1.1-8.8.6-10.2-1.6-17.2-11.2-15.6-21.4C20.5 16.3 24 11.3 29 7z' fill='%23f5a623'/%3E%3Cpath d='M18 25c4-3.5 9-4 13-1.5-3.5 1-5.8 3-7 5.5 2.5-.8 4.8-.8 7 .3-4.2 1.2-8.2 1.2-11.5-.8-2.2-1.3-3.2-2.2-1.5-3.5z' fill='%23ffd98a'/%3E%3C/svg%3E") center/contain no-repeat;filter:drop-shadow(0 0 8px rgba(245,166,35,.6))}
+html.adk .brand span{display:inline-block;line-height:1;font:600 22px var(--serif);color:#fff;white-space:nowrap}
+html.adk .brand em{font-style:normal;font-weight:600;color:var(--acc)}
+html.adk .brand span::after{content:"live radio after dark";display:block;font:400 10px 'Space Grotesk',system-ui,sans-serif;letter-spacing:.22em;color:#b9c2d3;margin-top:4px}
+html.adk .oarow{display:inline-flex;align-items:center;gap:8px;padding:4px 12px 4px 4px;border-radius:99px;background:rgba(0,0,0,.5);border:1px solid rgba(245,166,35,.35)}
+html.adk .onair{color:var(--acc)!important;border:0!important;background:none!important}
+html.adk .onair i{background:var(--acc)!important;box-shadow:0 0 8px var(--acc)!important;animation:none!important}
+html.adk .oadate{color:#f1ece2!important;letter-spacing:.04em;text-transform:none;font:500 12px 'Space Grotesk',system-ui,sans-serif}
+html.adk .hero h1,html.adk #view>h1,html.adk #view .hero h1{font:600 30px/1.1 var(--serif)!important;letter-spacing:-.3px}
 html.adk .hero h1 b,html.adk h1 b{color:var(--acc)}
-html.adk .sh h2{font-style:normal;font-weight:600;font-size:21px;display:flex;align-items:center;gap:8px}
-html.adk .sh h2:before{content:"";width:3px;height:17px;border-radius:9px;background:linear-gradient(#ffd07a,#f5a623);box-shadow:0 0 8px rgba(245,166,35,.6);flex:none}
+/* sections: no coloured boxes, gold bar headings like the mock-up */
+html.adk .hcard{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin:24px 0 0!important;overflow:visible;border-radius:0}
+html.adk .hcard::after,html.adk .hcard::before{display:none!important}
+html.adk .hico{display:none}
+html.adk .sh{margin:0 2px 10px}
+html.adk .sh h2{font:600 17px/1.2 var(--serif)!important;display:flex;align-items:center;gap:8px}
+html.adk .sh h2:before{content:"";width:3px;height:15px;border-radius:9px;background:linear-gradient(#ffd07a,#f5a623);box-shadow:0 0 8px rgba(245,166,35,.6);flex:none}
 html.adk .sh h2 i{display:none}
-html.adk .card .lg,html.adk .row .lg{box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 12px 24px -14px #000;outline:1px solid rgba(245,166,35,.14);outline-offset:-1px}
-html.adk .pre{background:linear-gradient(180deg,#121a2a,#0b111c);border-color:rgba(245,166,35,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
-html.adk .sbn{background:radial-gradient(ellipse 70% 120% at 50% -20%,rgba(245,166,35,.2),transparent 65%),linear-gradient(180deg,#141b2a,#0a0f18)!important;border-color:rgba(245,166,35,.45)!important;box-shadow:0 0 30px -14px rgba(245,166,35,.45)}
+html.adk .sh p{padding-left:11px;font-size:12px}
+/* station tiles in a card, like the mock-up */
+html.adk .card{width:124px;padding:8px;border-radius:15px;background:linear-gradient(180deg,#121a2a,#0b111c);border:1px solid rgba(245,166,35,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 10px 22px -12px #000}
+html.adk .card .lg{width:106px;height:106px;border-radius:12px;box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+html.adk .card b{font-size:12.5px;font-weight:600;margin-top:7px}html.adk .card span{font-size:10.5px}
+html.adk .row{background:linear-gradient(180deg,#121a2a,#0b111c);border:1px solid rgba(245,166,35,.12);margin-bottom:6px;padding:8px 10px}
+html.adk .row .lg{width:46px;height:46px;border-radius:12px}
+/* presets: two columns of rows */
+html.adk .presets{grid-template-columns:1fr 1fr;gap:8px}
+html.adk .pre{min-height:56px;flex-direction:row;justify-content:flex-start;gap:9px;padding:8px 26px 8px 8px;border-radius:14px;text-align:left;background:linear-gradient(180deg,#121a2a,#0b111c);border-color:rgba(245,166,35,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+html.adk .pre img,html.adk .pre .ph{width:38px;height:38px;border-radius:10px}
+html.adk .pre .n{left:auto;right:9px;top:8px;color:#f5a623}
+html.adk .pre b{font-size:12.5px;font-weight:600}
+html.adk .pre.vac{opacity:.7}html.adk .pre.vac .i{width:30px;height:30px;padding:6px;border-radius:9px;background:#151c2b}
+html.adk .pre.live{border-color:rgba(245,166,35,.6);box-shadow:0 0 18px -6px rgba(245,166,35,.55)}
+/* station of the day: gold glowing card */
+html.adk .sbn{background:radial-gradient(ellipse 70% 120% at 50% -20%,rgba(245,166,35,.22),transparent 65%),linear-gradient(180deg,#141b2a,#0a0f18)!important;border-color:rgba(245,166,35,.45)!important;box-shadow:inset 0 1px 0 rgba(255,220,150,.2),0 0 30px -14px rgba(245,166,35,.45)}
 html.adk .chip{background:#101725;border-color:rgba(255,255,255,.1)}
-html.adk .pill.amb{background:radial-gradient(circle at 35% 30%,#ffd580,#f5a623 58%,#c97808);color:#0b0e14}
-html.adk #mini{background:linear-gradient(180deg,#161c28,#0b0e15);border-color:rgba(245,166,35,.35);box-shadow:0 -6px 26px rgba(0,0,0,.8)}
-html.adk #tabs{background:#05080f;border-color:rgba(255,255,255,.08)}
-html.adk #tabs button.on,html.adk #tabs button[aria-current]{color:var(--acc)}
-html.adk #tabs button.on .i,html.adk #tabs button[aria-current] .i{filter:drop-shadow(0 0 6px rgba(245,166,35,.6))}
+html.adk .pill.amb,html.adk .sbk .sbtn,html.adk .sbkb{background:radial-gradient(circle at 35% 30%,#ffd580,#f5a623 58%,#c97808)!important;color:#0b0e14!important}
+/* mini player + flat tab bar along the bottom */
+html.adk #mini{bottom:calc(72px + env(safe-area-inset-bottom));left:10px;right:10px;border-radius:16px;background:linear-gradient(180deg,#161c28,#0b0e15);border-color:rgba(245,166,35,.35);box-shadow:0 -6px 26px rgba(0,0,0,.8)}
+html.adk #tabs{left:0;right:0;bottom:0;max-width:none;border-radius:0;padding:7px 4px calc(7px + env(safe-area-inset-bottom));background:#05080f;border:0;border-top:1px solid rgba(255,255,255,.08)}
+html.adk #tabs button{border-radius:10px;color:#8792a6}
+html.adk #tabs button.on{background:none;color:#f5a623}
+html.adk #tabs button.on .i{filter:drop-shadow(0 0 6px rgba(245,166,35,.6))}
+/* settings boxes + score cards */
+html.adk .dbox{background:linear-gradient(180deg,#121a2a,#0b111c);border-color:rgba(245,166,35,.16)}
 html.adk .fxcard{border-color:rgba(245,166,35,.16)}
+html.adk .fxtabs button.on,html.adk .fxmine button.on,html.adk .fxsp button.on{background:#f5a623!important;color:#0b0e14!important;border-color:#f5a623!important;font-weight:700}
+
 /*@END*/
 /* layout */
 #app{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:0 18px calc(170px + env(safe-area-inset-bottom))}
@@ -1536,7 +1567,7 @@ html.a-rm .ppcover{transition:none}/*@END*/
 <body>
 <div class="sky"><div class="aur a1"></div><div class="aur a2"></div><div class="aur a3"></div><div class="aur a4"></div><div class="stars"></div></div>
 <div id="app">
-  <!--@TESTONLY--><div id="adsky" aria-hidden="true"><svg viewBox="0 0 412 230" preserveAspectRatio="xMaxYMin slice"><defs><radialGradient id="admg" cx="42%" cy="38%" r="55%"><stop offset="0" stop-color="#fffdf4"/><stop offset=".65" stop-color="#f1e3bf"/><stop offset="1" stop-color="#c8b383"/></radialGradient><radialGradient id="admh"><stop offset="0" stop-color="rgba(255,244,210,.42)"/><stop offset=".5" stop-color="rgba(245,166,35,.1)"/><stop offset="1" stop-color="rgba(0,0,0,0)"/></radialGradient></defs><g fill="#fff"><circle cx="40" cy="100" r="1.1"/><circle cx="120" cy="92" r=".9" opacity=".7"/><circle cx="210" cy="104" r="1" opacity=".8"/><circle cx="300" cy="96" r=".9"/><circle cx="250" cy="150" r=".8" opacity=".6"/><circle cx="160" cy="140" r=".7" opacity=".5"/><circle cx="395" cy="160" r=".9" opacity=".6"/></g><circle cx="362" cy="122" r="40" fill="url(#admh)"/><circle cx="362" cy="122" r="16" fill="url(#admg)"/><circle cx="357" cy="118" r="3" fill="rgba(150,130,95,.22)"/><circle cx="367" cy="126" r="3.4" fill="rgba(150,130,95,.18)"/><g transform="translate(316 140) scale(.9)" fill="#0b1220"><path d="M0 6c6-6 14-7 20-3-4 1-7 3-8 6 3-1 6-1 9 1-6 1-12 1-17-2z"/><path d="M14 3l8-4-3 5z"/></g><path d="M0 230V206l20 4 14-24 16 20 20-12 22 16 20-10 24 14 30-8 26 10 34-6 30 8 24-14 20 6 18-26 16 20 18-16 22 16 20-30 18 24V230z" fill="#060a14" opacity=".75"/></svg></div><!--@END--><header><div class="brand" id="brand"><img src="icon-192.png" alt=""><span>Nightjar <em>Radio</em></span><small>beta</small></div><div class="sp"></div><button class="dsrch" data-gotab="search" aria-label="Search stations"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Search stations, genres or places…</button><button class="ib" data-act="a11y" aria-label="Accessibility" title="Accessibility" id="a11ybtn"><svg viewBox='0 0 24 24' width='22' height='22' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><circle cx='12' cy='4.5' r='1.6'/><path d='M5 8.5l7 1.5 7-1.5'/><path d='M12 10v5'/><path d='M8.5 21l3.5-6 3.5 6'/></svg></button><button class="ib" data-act="settings" aria-label="Settings" id="setbtn"></button></header>
+  <!--@TESTONLY--><div id="adsky" aria-hidden="true"><svg viewBox="0 0 412 200" preserveAspectRatio="xMidYMin slice"><defs><radialGradient id="admg" cx="42%" cy="38%" r="55%"><stop offset="0" stop-color="#fffdf4"/><stop offset=".65" stop-color="#f1e3bf"/><stop offset="1" stop-color="#c8b383"/></radialGradient><radialGradient id="admh"><stop offset="0" stop-color="rgba(255,244,210,.42)"/><stop offset=".5" stop-color="rgba(245,166,35,.1)"/><stop offset="1" stop-color="rgba(0,0,0,0)"/></radialGradient></defs><g fill="#fff"><circle cx="30" cy="22" r="1.1"/><circle cx="90" cy="76" r=".9" opacity=".7"/><circle cx="150" cy="96" r="1" opacity=".8"/><circle cx="212" cy="14" r=".9"/><circle cx="350" cy="80" r="1" opacity=".8"/><circle cx="395" cy="20" r=".9" opacity=".6"/><circle cx="246" cy="92" r=".8" opacity=".6"/><circle cx="300" cy="104" r=".7" opacity=".5"/></g><circle cx="262" cy="40" r="34" fill="url(#admh)"/><circle cx="262" cy="40" r="14" fill="url(#admg)"/><circle cx="258" cy="37" r="2.6" fill="rgba(150,130,95,.22)"/><circle cx="266" cy="43" r="3" fill="rgba(150,130,95,.18)"/><g transform="translate(216 62) scale(.85)" fill="#0b1220"><path d="M0 6c6-6 14-7 20-3-4 1-7 3-8 6 3-1 6-1 9 1-6 1-12 1-17-2z"/><path d="M14 3l8-4-3 5z"/></g><path d="M0 200V158l14 6 10-28 11 24 13-12 14 18 13-14 15 16 18-10 14 12 28-8 30 8 30-6 28 8 26-8 24-16 14 10 16-34 14 28 14-14 16 16 16-32 12 24 22-10v68z" fill="#060a14" opacity=".9"/><path d="M0 200v-20l40 4 50-8 50 10 60-4 60 6 60-10 92 6v16z" fill="#05080f"/></svg></div><!--@END--><header><div class="brand" id="brand"><img src="icon-192.png" alt=""><span>Nightjar <em>Radio</em></span><small>beta</small></div><div class="sp"></div><button class="dsrch" data-gotab="search" aria-label="Search stations"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Search stations, genres or places…</button><button class="ib" data-act="a11y" aria-label="Accessibility" title="Accessibility" id="a11ybtn"><svg viewBox='0 0 24 24' width='22' height='22' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><circle cx='12' cy='4.5' r='1.6'/><path d='M5 8.5l7 1.5 7-1.5'/><path d='M12 10v5'/><path d='M8.5 21l3.5-6 3.5 6'/></svg></button><button class="ib" data-act="settings" aria-label="Settings" id="setbtn"></button></header>
   <main id="view"></main>
 <footer class="foot"><img src="icon-192.png" alt=""><b>Nightjar <em>Radio</em></b><span>live radio after dark</span><span class="fmark">radio.churr.co.uk</span><br><a class="bmc" href="https://buymeacoffee.com/Daniturn3" target="_blank" rel="noopener">☕ Buy me a coffee</a><br><button class="footbug" data-act="bug">🐞 Report a problem</button><br><a class="footmail" href="mailto:contact@churr.co.uk" data-mail>✉ contact@churr.co.uk</a></footer></div>
 <div id="dside"><div class="brand" data-gotab="home"><img src="icon-192.png" alt=""><span>Nightjar <em>Radio</em></span></div><a class="dget" href="get/"><b>Get the Android app</b>Wake-up alarm, widgets and Android Auto</a></div>
@@ -3827,7 +3858,7 @@ function npFit(){const np=$('#np'),r=np&&np.querySelector('.radio');if(!r)return
   if(over>1){const h=r.getBoundingClientRect().height;r.style.zoom=Math.max(.55,(h-over-2)/h).toFixed(3)}}
 addEventListener('resize',()=>{if(npOpen)npFit()});
 /*@TESTONLY*//* Realistic radio effects (Daniel 27 Dec): off with reduce motion, calm, battery saver, and on TVs. */
-/*@TESTONLY*/function adkOn(){document.documentElement.classList.toggle('adk',LS.get('tester',false)&&LS.get('look','')==='adk'&&!TVQ())}
+/*@TESTONLY*/function adkOn(){document.documentElement.classList.toggle('adk',LS.get('tester',false)&&LS.get('look','')==='adk'&&!TVQ());if(!adkOn.w){adkOn.w=1;const f=()=>document.body.classList.toggle('scr',scrollY>30);addEventListener('scroll',f,{passive:true});f()}}
 function adkLean(ids){if(!document.documentElement.classList.contains('adk'))return ids;const h=TODAY().getHours(),late=h>=21||h<5;return ids.filter(id=>id!=='world'&&id!==(late?'country':'night'))}
 /*@END*/function rfxOK(){return LS.get('tester',false)&&!document.documentElement.classList.contains('a-rm')&&!document.body.classList.contains('calm')&&!LS.get('bsaver',false)&&!TVQ()}
 function rfxOn(){const np=$('#np'),r=np&&np.querySelector('.radio');if(!r)return;const ok=rfxOK();r.classList.toggle('fx',ok);
