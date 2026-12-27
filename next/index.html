@@ -131,6 +131,40 @@ html.adk #tabs button.on{background:none;color:#f5a623}
 html.adk #tabs button.on .i{filter:drop-shadow(0 0 6px rgba(245,166,35,.6))}
 /* settings boxes + score cards */
 html.adk .dbox{background:linear-gradient(180deg,#121a2a,#0b111c);border-color:rgba(245,166,35,.16)}
+/* slim event card on Home (mock-up "leaner Home") */
+html.adk #view .sbk{min-height:0;padding:12px 14px;border-radius:18px;display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:12px;background:linear-gradient(100deg,#1a1240,#0d1b3a 60%,#0b111c)!important;border-color:rgba(245,166,35,.3)!important;box-shadow:none}
+html.adk #view .sbk .scn,html.adk #view .sbk .sgap,html.adk #view .sbk>p{display:none}
+html.adk #view .sbk .sey{grid-column:1;font:600 11px 'Space Grotesk',sans-serif;letter-spacing:.02em;text-transform:none;color:#f5a623!important;opacity:1}
+html.adk #view .sbk h3{grid-column:1;margin:2px 0 0;font:italic 600 18px/1.15 var(--serif);max-width:none;color:#fff;text-shadow:none}
+html.adk #view .sbk h3 br{display:none}
+html.adk #view .sbk .sbxcd{grid-column:1;margin:5px 0 0;gap:4px}
+html.adk #view .sbk .sbxcd>*{padding:3px 6px!important;min-width:0!important;border-radius:7px!important}
+html.adk #view .sbk .sbxcd b,html.adk #view .sbk .sbxcd strong{font-size:14px!important}
+html.adk #view .sbk .sbtn,html.adk #view .sbk .spbtns{grid-column:2;grid-row:1/span 4;width:auto;min-height:44px;padding:0 14px;border-radius:99px;font-size:13px;gap:6px}
+html.adk #view .sbk .sbtn i{display:none}
+/* Dial like the mock-up: dark chassis, glowing screen, red needle, gold knob */
+html.adk .rset{background:repeating-linear-gradient(90deg,rgba(255,255,255,.018) 0 1px,transparent 1px 3px),linear-gradient(170deg,#1b2230,#0b0f17)!important;border:1px solid rgba(245,166,35,.35)!important;border-radius:18px!important;box-shadow:0 18px 40px -20px #000}
+html.adk .rstop{background:#05070c;border:1px solid rgba(255,255,255,.08);border-radius:12px 12px 0 0;padding:8px 10px;margin:0}
+html.adk .rsbrand{color:#f5a623!important;font-family:var(--mono)}html.adk .rsband{color:#ffcb6b!important}html.adk .rsled{background:#22c55e!important;box-shadow:0 0 8px #22c55e!important}
+html.adk .freq{background:#05070c;margin:0!important;padding:6px 0 4px;color:#fff!important;text-shadow:0 0 14px rgba(245,166,35,.35)!important;border-left:1px solid rgba(255,255,255,.08);border-right:1px solid rgba(255,255,255,.08)}
+html.adk .freq small{color:#f5a623;opacity:1!important}
+html.adk .dialwrap{background:linear-gradient(0deg,rgba(245,166,35,.16),transparent 70%),#05070c;border:1px solid rgba(255,255,255,.08);border-top:0;border-radius:0 0 12px 12px}
+html.adk .dial .tk i{background:rgba(245,166,35,.55)!important}html.adk .dial .tk span{color:#d7c9a8!important}
+html.adk .needle{background:#ef4444!important;width:3px;box-shadow:0 0 12px #ef4444!important}
+html.adk .grille{display:none}
+html.adk .rsbot{justify-content:center;margin-top:12px}
+html.adk .knob{width:54px;height:54px;background:radial-gradient(circle at 32% 32%,#fff1cc,#f5a623 62%,#9e5a04)!important;box-shadow:0 0 18px rgba(245,166,35,.6),0 0 0 3px #06080d!important}
+html.adk .knob i{background:#06080d!important}
+html.adk .rshint{display:table;margin:10px auto 0!important;padding:3px 10px;border-radius:99px;background:rgba(245,166,35,.12);border:1px solid rgba(245,166,35,.35);color:#ffcb6b!important;opacity:1!important}
+html.adk .rshint::before{content:"🔊 tuning sound on · "}
+html.adk .dialcard{background:linear-gradient(180deg,#121a2a,#0b111c);border-color:rgba(245,166,35,.2)}
+html.adk .chip.on{background:#f5a623!important;color:#0b0e14!important;border-color:#f5a623!important;font-weight:700}
+/* Search: globe on top, like the mock-up */
+html.adk .sbar{background:#0b111c;border:1px solid rgba(245,166,35,.3)}
+html.adk #sglobe{margin:14px 0 4px}
+html.adk .sbox{background:linear-gradient(180deg,#121a2a,#0b111c)!important;border-color:rgba(245,166,35,.22)!important;box-shadow:none!important}html.adk .sglow{display:none}
+html.adk .schip{background:#101725;border-color:rgba(255,255,255,.1)}
+
 html.adk .fxcard{border-color:rgba(245,166,35,.16)}
 html.adk .fxtabs button.on,html.adk .fxmine button.on,html.adk .fxsp button.on{background:#f5a623!important;color:#0b0e14!important;border-color:#f5a623!important;font-weight:700}
 
@@ -2596,6 +2630,7 @@ VIEWS.search=async(el,tok)=>{const sug=SSUG[S.country]||SSUG._;el.innerHTML=`<di
     ${shist.length?`<div class="slab">Recent</div><div class="schips">${shist.map(q=>`<button class="schip rec" data-sq="${esc(q)}">↺ ${esc(q)}</button>`).join('')}</div>`:''}
     ${sq||scc?'':`<div class="slab">Try</div><div class="schips">${sug.map(q=>`<button class="schip" data-sq="${esc(q)}">${esc(q)}</button>`).join('')}</div>`}</div>
   <div id="sres" style="margin-top:6px">${sq||scc?scard(sec(sq?`“${esc(sq)}”`:`${flag(scc)} ${esc(cName(scc))}`,skRows(6),'Searching…','01'),'🔎','#b8a2ff','#7b5cff'):`<div class="sempty"><div class="semo">📻</div><b>Over 50,000 stations</b><span>Type a name above, tap a suggestion, or pick a country to browse.</span></div>`}</div>`;
+  /*@TESTONLY*/if(typeof adkSearchGlobe==='function')adkSearchGlobe();/*@END*/
   $('#sform').onsubmit=e=>{e.preventDefault();$('#sq').blur();sDo($('#sq').value)};
   if($('#sx'))$('#sx').onclick=()=>{sq='';LS.set('sq','');render()};
   $$('[data-sq]').forEach(b=>b.onclick=()=>sDo(b.dataset.sq));
@@ -2855,7 +2890,7 @@ function sbkAuto(t){const a=t.c[0],b=t.c[2]||t.c[0],l=t.c[1]||'#fff3df';
 <path d="M0 226c60-30 130-34 200-12s110 10 154-12v98H0z" fill="color-mix(in srgb,${a} 45%,#0c0e16)"/><path d="M0 256c90-20 170-18 250 2s70 6 104 0v42H0z" fill="color-mix(in srgb,${b} 35%,#0a0c14)"/>
 ${sbStar(250,60,6,l,0)}${sbStar(200,120,4,'#fff3df',.9)}${sbStar(320,150,5,l,1.7)}${sbStar(160,40,3,'#fff3df',2.3)}`}}
 /* One picture-book card. sm = the smaller second card (e.g. Hanukkah under Christmas). */
-function sbkCard(id,t,{eyebrow='',sub='',btn='',sm=0,arg,extra=''}={}){const s=SBSCN[id]||SBSCN[{eurosemi:'eurovision',eidadha:'eidfitr'}[id]]||(SPK[id]?{...sbkAuto(t),svg:SPSCN[SPK[id]]}:sbkAuto(t)),nm=t.name.replace(/^Your /,''),title=id==='birthday'?'Happy<br>birthday':nm.length<=11&&!/\b(day|month)$/i.test(nm)?`${esc(nm)}<br>Radio`:esc(nm);
+function sbkCard(id,t,{eyebrow='',sub='',btn='',sm=0,arg,extra=''}={}){const s=SBSCN[id]||SBSCN[{eurosemi:'eurovision',eidadha:'eidfitr'}[id]]||(SPK[id]?{...sbkAuto(t),svg:SPSCN[SPK[id]]}:sbkAuto(t)),nm=t.name.replace(/^Your /,''),title=id==='birthday'?'Happy<br>birthday':nm.length<=11&&!/\b(day|month)$/i.test(nm)?`${esc(nm)}<br> Radio`:esc(nm);
   return`<div class="sbk${sm?' sm':''}" style="--sbg:${s.bg};--sed:${s.edge};--sgl:${s.glow};--sec:${s.ec};--stc:${s.tc};--ssc:${s.sc};--sbb:${s.bb};--sbc:${s.bc}"><svg class="scn" ${SBV} aria-hidden="true">${s.svg(arg)}</svg>
   <div class="sey">${esc(eyebrow)}</div><h3>${sm?esc(nm):title}</h3>${sub?`<p>${esc(sub)}</p>`:''}${extra}<div class="sgap"></div>
   ${btn||`<button class="sbtn" data-sgo="${esc(EVQ[id]||nm)}" data-sgoplay="${esc(nm)}"><i><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l14-8z"/></svg></i>Play ${esc(nm)} radio</button>`}</div>`}
@@ -3859,7 +3894,8 @@ function npFit(){const np=$('#np'),r=np&&np.querySelector('.radio');if(!r)return
 addEventListener('resize',()=>{if(npOpen)npFit()});
 /*@TESTONLY*//* Realistic radio effects (Daniel 27 Dec): off with reduce motion, calm, battery saver, and on TVs. */
 /*@TESTONLY*/function adkOn(){document.documentElement.classList.toggle('adk',LS.get('tester',false)&&LS.get('look','')==='adk'&&!TVQ());if(!adkOn.w){adkOn.w=1;const f=()=>document.body.classList.toggle('scr',scrollY>30);addEventListener('scroll',f,{passive:true});f()}}
-function adkLean(ids){if(!document.documentElement.classList.contains('adk'))return ids;const h=TODAY().getHours(),late=h>=21||h<5;return ids.filter(id=>id!=='world'&&id!==(late?'country':'night'))}
+function adkLean(ids){if(!document.documentElement.classList.contains('adk'))return ids;const h=TODAY().getHours(),late=h>=21||h<5,keep=['sotd','presets','moods','near','recent',late?'night':'country'];return ids.filter(id=>keep.includes(id))}
+function adkSearchGlobe(){if(!document.documentElement.classList.contains('adk')||TVQ()||sq||scc||$('#sglobe'))return;const b=$('#sres');if(!b)return;b.insertAdjacentHTML('beforebegin',`<div id="sglobe" class="hcard">${sec('Around the world now',globeH(),'Spin the globe and land somewhere new','')}</div>`);gSetup()}
 /*@END*/function rfxOK(){return LS.get('tester',false)&&!document.documentElement.classList.contains('a-rm')&&!document.body.classList.contains('calm')&&!LS.get('bsaver',false)&&!TVQ()}
 function rfxOn(){const np=$('#np'),r=np&&np.querySelector('.radio');if(!r)return;const ok=rfxOK();r.classList.toggle('fx',ok);
   if(ok&&!r.querySelector('.fxsh'))r.insertAdjacentHTML('afterbegin','<i class="fxsh" aria-hidden="true"></i>');
