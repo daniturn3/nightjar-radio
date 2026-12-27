@@ -75,100 +75,6 @@ input,select{font:inherit;color:inherit}
 .a4{width:40vw;height:40vw;max-width:420px;max-height:420px;top:10vh;left:25vw;--c:#2fae7a;opacity:.06;animation:drift 50s ease-in-out infinite alternate-reverse}
 @keyframes drift{to{transform:translate(-6vw,5vh) scale(1.08)}}
 .stars{position:absolute;inset:0;background-image:radial-gradient(1.4px 1.4px at 12% 18%,#fff8,transparent),radial-gradient(1.2px 1.2px at 72% 9%,#fff7,transparent),radial-gradient(1.6px 1.6px at 40% 30%,#fff6,transparent),radial-gradient(1.2px 1.2px at 88% 42%,#fff6,transparent),radial-gradient(1.3px 1.3px at 22% 62%,#fff5,transparent),radial-gradient(1px 1px at 60% 75%,#fff5,transparent),radial-gradient(1.4px 1.4px at 92% 85%,#fff5,transparent),radial-gradient(1px 1px at 8% 90%,#fff4,transparent)}
-/*@TESTONLY*/
-/* After dark look (Daniel 27 Dec, Test only, Settings → After dark look) — matches the canvas mock-up */
-html.adk{--bg:#05080f!important;--bg2:#0a1120!important;--card:#0f1625!important;--acc:#f5a623!important;--acc2:#ffcb6b!important;--cor:#d98a12!important;--line:rgba(245,166,35,.14)!important;--tc:#f5a623!important}
-html.adk body{background:linear-gradient(180deg,#070c17 0,#05080f 420px,#04060c 100%)}
-html.adk .aur,html.adk #thfx,html.adk #thfly,html.adk #thstk,html.adk #xglow,html.adk #thlights,html.adk #xhat,html.adk #thbadge,html.adk .brand small,html.adk .brand img{display:none!important}
-#adsky{display:none}
-html.adk #adsky{display:block;position:absolute;left:0;right:0;top:0;height:200px;z-index:-1;pointer-events:none;overflow:hidden;
-  background:radial-gradient(circle at 62% 22%,rgba(255,240,205,.2) 0,rgba(245,166,35,.06) 16%,transparent 40%),radial-gradient(ellipse 90% 80% at 50% 0,#16243c 0,#0a1220 58%,transparent 100%)}
-html.adk #adsky svg{position:absolute;left:0;top:0;width:100%;height:200px}
-html.adk header{background:transparent;border-bottom-color:transparent}
-html.adk header.stuck,html.adk body.scr header{background:rgba(5,8,15,.9)}
-html.adk .brand::before{content:"";width:36px;height:36px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M29 7c-9.5 1.5-16.5 9.8-16.5 19.6 0 10.9 8.9 19.8 19.8 19.8 4.4 0 8.5-1.5 11.8-3.9-2.8.8-5.7 1.1-8.8.6-10.2-1.6-17.2-11.2-15.6-21.4C20.5 16.3 24 11.3 29 7z' fill='%23f5a623'/%3E%3Cpath d='M18 25c4-3.5 9-4 13-1.5-3.5 1-5.8 3-7 5.5 2.5-.8 4.8-.8 7 .3-4.2 1.2-8.2 1.2-11.5-.8-2.2-1.3-3.2-2.2-1.5-3.5z' fill='%23ffd98a'/%3E%3C/svg%3E") center/contain no-repeat;filter:drop-shadow(0 0 8px rgba(245,166,35,.6))}
-html.adk .brand span{display:inline-block;line-height:1;font:600 22px var(--serif);color:#fff;white-space:nowrap}
-html.adk .brand em{font-style:normal;font-weight:600;color:var(--acc)}
-html.adk .brand span::after{content:"live radio after dark";display:block;font:400 10px 'Space Grotesk',system-ui,sans-serif;letter-spacing:.22em;color:#b9c2d3;margin-top:4px}
-html.adk .oarow{display:inline-flex;align-items:center;gap:8px;padding:4px 12px 4px 4px;border-radius:99px;background:rgba(0,0,0,.5);border:1px solid rgba(245,166,35,.35)}
-html.adk .onair{color:var(--acc)!important;border:0!important;background:none!important}
-html.adk .onair i{background:var(--acc)!important;box-shadow:0 0 8px var(--acc)!important;animation:none!important}
-html.adk .oadate{color:#f1ece2!important;letter-spacing:.04em;text-transform:none;font:500 12px 'Space Grotesk',system-ui,sans-serif}
-html.adk .hero h1,html.adk #view>h1,html.adk #view .hero h1{font:600 30px/1.1 var(--serif)!important;letter-spacing:-.3px}
-html.adk .hero h1 b,html.adk h1 b{color:var(--acc)}
-/* sections: no coloured boxes, gold bar headings like the mock-up */
-html.adk .hcard{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin:24px 0 0!important;overflow:visible;border-radius:0}
-html.adk .hcard::after,html.adk .hcard::before{display:none!important}
-html.adk .hico{display:none}
-html.adk .sh{margin:0 2px 10px}
-html.adk .sh h2{font:600 17px/1.2 var(--serif)!important;display:flex;align-items:center;gap:8px}
-html.adk .sh h2:before{content:"";width:3px;height:15px;border-radius:9px;background:linear-gradient(#ffd07a,#f5a623);box-shadow:0 0 8px rgba(245,166,35,.6);flex:none}
-html.adk .sh h2 i{display:none}
-html.adk .sh p{padding-left:11px;font-size:12px}
-/* station tiles in a card, like the mock-up */
-html.adk .card{width:124px;padding:8px;border-radius:15px;background:linear-gradient(180deg,#121a2a,#0b111c);border:1px solid rgba(245,166,35,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 10px 22px -12px #000}
-html.adk .card .lg{width:106px;height:106px;border-radius:12px;box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
-html.adk .card b{font-size:12.5px;font-weight:600;margin-top:7px}html.adk .card span{font-size:10.5px}
-html.adk .row{background:linear-gradient(180deg,#121a2a,#0b111c);border:1px solid rgba(245,166,35,.12);margin-bottom:6px;padding:8px 10px}
-html.adk .row .lg{width:46px;height:46px;border-radius:12px}
-/* presets: two columns of rows */
-html.adk .presets{grid-template-columns:1fr 1fr;gap:8px}
-html.adk .pre{min-height:56px;flex-direction:row;justify-content:flex-start;gap:9px;padding:8px 26px 8px 8px;border-radius:14px;text-align:left;background:linear-gradient(180deg,#121a2a,#0b111c);border-color:rgba(245,166,35,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
-html.adk .pre img,html.adk .pre .ph{width:38px;height:38px;border-radius:10px}
-html.adk .pre .n{left:auto;right:9px;top:8px;color:#f5a623}
-html.adk .pre b{font-size:12.5px;font-weight:600}
-html.adk .pre.vac{opacity:.7}html.adk .pre.vac .i{width:30px;height:30px;padding:6px;border-radius:9px;background:#151c2b}
-html.adk .pre.live{border-color:rgba(245,166,35,.6);box-shadow:0 0 18px -6px rgba(245,166,35,.55)}
-/* station of the day: gold glowing card */
-html.adk .sbn{background:radial-gradient(ellipse 70% 120% at 50% -20%,rgba(245,166,35,.22),transparent 65%),linear-gradient(180deg,#141b2a,#0a0f18)!important;border-color:rgba(245,166,35,.45)!important;box-shadow:inset 0 1px 0 rgba(255,220,150,.2),0 0 30px -14px rgba(245,166,35,.45)}
-html.adk .chip{background:#101725;border-color:rgba(255,255,255,.1)}
-html.adk .pill.amb,html.adk .sbk .sbtn,html.adk .sbkb{background:radial-gradient(circle at 35% 30%,#ffd580,#f5a623 58%,#c97808)!important;color:#0b0e14!important}
-/* mini player + flat tab bar along the bottom */
-html.adk #mini{bottom:calc(72px + env(safe-area-inset-bottom));left:10px;right:10px;border-radius:16px;background:linear-gradient(180deg,#161c28,#0b0e15);border-color:rgba(245,166,35,.35);box-shadow:0 -6px 26px rgba(0,0,0,.8)}
-html.adk #tabs{left:0;right:0;bottom:0;max-width:none;border-radius:0;padding:7px 4px calc(7px + env(safe-area-inset-bottom));background:#05080f;border:0;border-top:1px solid rgba(255,255,255,.08)}
-html.adk #tabs button{border-radius:10px;color:#8792a6}
-html.adk #tabs button.on{background:none;color:#f5a623}
-html.adk #tabs button.on .i{filter:drop-shadow(0 0 6px rgba(245,166,35,.6))}
-/* settings boxes + score cards */
-html.adk .dbox{background:linear-gradient(180deg,#121a2a,#0b111c);border-color:rgba(245,166,35,.16)}
-/* slim event card on Home (mock-up "leaner Home") */
-html.adk #view .sbk{min-height:0;padding:12px 14px;border-radius:18px;display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:12px;background:linear-gradient(100deg,#1a1240,#0d1b3a 60%,#0b111c)!important;border-color:rgba(245,166,35,.3)!important;box-shadow:none}
-html.adk #view .sbk .scn,html.adk #view .sbk .sgap,html.adk #view .sbk>p{display:none}
-html.adk #view .sbk .sey{grid-column:1;font:600 11px 'Space Grotesk',sans-serif;letter-spacing:.02em;text-transform:none;color:#f5a623!important;opacity:1}
-html.adk #view .sbk h3{grid-column:1;margin:2px 0 0;font:italic 600 18px/1.15 var(--serif);max-width:none;color:#fff;text-shadow:none}
-html.adk #view .sbk h3 br{display:none}
-html.adk #view .sbk .sbxcd{grid-column:1;margin:5px 0 0;gap:4px}
-html.adk #view .sbk .sbxcd>*{padding:3px 6px!important;min-width:0!important;border-radius:7px!important}
-html.adk #view .sbk .sbxcd b,html.adk #view .sbk .sbxcd strong{font-size:14px!important}
-html.adk #view .sbk .sbtn,html.adk #view .sbk .spbtns{grid-column:2;grid-row:1/span 4;width:auto;min-height:44px;padding:0 14px;border-radius:99px;font-size:13px;gap:6px}
-html.adk #view .sbk .sbtn i{display:none}
-/* Dial like the mock-up: dark chassis, glowing screen, red needle, gold knob */
-html.adk .rset{background:repeating-linear-gradient(90deg,rgba(255,255,255,.018) 0 1px,transparent 1px 3px),linear-gradient(170deg,#1b2230,#0b0f17)!important;border:1px solid rgba(245,166,35,.35)!important;border-radius:18px!important;box-shadow:0 18px 40px -20px #000}
-html.adk .rstop{background:#05070c;border:1px solid rgba(255,255,255,.08);border-radius:12px 12px 0 0;padding:8px 10px;margin:0}
-html.adk .rsbrand{color:#f5a623!important;font-family:var(--mono)}html.adk .rsband{color:#ffcb6b!important}html.adk .rsled{background:#22c55e!important;box-shadow:0 0 8px #22c55e!important}
-html.adk .freq{background:#05070c;margin:0!important;padding:6px 0 4px;color:#fff!important;text-shadow:0 0 14px rgba(245,166,35,.35)!important;border-left:1px solid rgba(255,255,255,.08);border-right:1px solid rgba(255,255,255,.08)}
-html.adk .freq small{color:#f5a623;opacity:1!important}
-html.adk .dialwrap{background:linear-gradient(0deg,rgba(245,166,35,.16),transparent 70%),#05070c;border:1px solid rgba(255,255,255,.08);border-top:0;border-radius:0 0 12px 12px}
-html.adk .dial .tk i{background:rgba(245,166,35,.55)!important}html.adk .dial .tk span{color:#d7c9a8!important}
-html.adk .needle{background:#ef4444!important;width:3px;box-shadow:0 0 12px #ef4444!important}
-html.adk .grille{display:none}
-html.adk .rsbot{justify-content:center;margin-top:12px}
-html.adk .knob{width:54px;height:54px;background:radial-gradient(circle at 32% 32%,#fff1cc,#f5a623 62%,#9e5a04)!important;box-shadow:0 0 18px rgba(245,166,35,.6),0 0 0 3px #06080d!important}
-html.adk .knob i{background:#06080d!important}
-html.adk .rshint{display:table;margin:10px auto 0!important;padding:3px 10px;border-radius:99px;background:rgba(245,166,35,.12);border:1px solid rgba(245,166,35,.35);color:#ffcb6b!important;opacity:1!important}
-html.adk .rshint::before{content:"🔊 tuning sound on · "}
-html.adk .dialcard{background:linear-gradient(180deg,#121a2a,#0b111c);border-color:rgba(245,166,35,.2)}
-html.adk .chip.on{background:#f5a623!important;color:#0b0e14!important;border-color:#f5a623!important;font-weight:700}
-/* Search: globe on top, like the mock-up */
-html.adk .sbar{background:#0b111c;border:1px solid rgba(245,166,35,.3)}
-html.adk #sglobe{margin:14px 0 4px}
-html.adk .sbox{background:linear-gradient(180deg,#121a2a,#0b111c)!important;border-color:rgba(245,166,35,.22)!important;box-shadow:none!important}html.adk .sglow{display:none}
-html.adk .schip{background:#101725;border-color:rgba(255,255,255,.1)}
-
-html.adk .fxcard{border-color:rgba(245,166,35,.16)}
-html.adk .fxtabs button.on,html.adk .fxmine button.on,html.adk .fxsp button.on{background:#f5a623!important;color:#0b0e14!important;border-color:#f5a623!important;font-weight:700}
-
-/*@END*/
 /* layout */
 #app{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:0 18px calc(170px + env(safe-area-inset-bottom))}
 header{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:14px 18px;margin:0 -18px;background:color-mix(in srgb,var(--bg) 88%,transparent);border-bottom:1px solid var(--line)}
@@ -1601,7 +1507,7 @@ html.a-rm .ppcover{transition:none}/*@END*/
 <body>
 <div class="sky"><div class="aur a1"></div><div class="aur a2"></div><div class="aur a3"></div><div class="aur a4"></div><div class="stars"></div></div>
 <div id="app">
-  <!--@TESTONLY--><div id="adsky" aria-hidden="true"><svg viewBox="0 0 412 200" preserveAspectRatio="xMidYMin slice"><defs><radialGradient id="admg" cx="42%" cy="38%" r="55%"><stop offset="0" stop-color="#fffdf4"/><stop offset=".65" stop-color="#f1e3bf"/><stop offset="1" stop-color="#c8b383"/></radialGradient><radialGradient id="admh"><stop offset="0" stop-color="rgba(255,244,210,.42)"/><stop offset=".5" stop-color="rgba(245,166,35,.1)"/><stop offset="1" stop-color="rgba(0,0,0,0)"/></radialGradient></defs><g fill="#fff"><circle cx="30" cy="22" r="1.1"/><circle cx="90" cy="76" r=".9" opacity=".7"/><circle cx="150" cy="96" r="1" opacity=".8"/><circle cx="212" cy="14" r=".9"/><circle cx="350" cy="80" r="1" opacity=".8"/><circle cx="395" cy="20" r=".9" opacity=".6"/><circle cx="246" cy="92" r=".8" opacity=".6"/><circle cx="300" cy="104" r=".7" opacity=".5"/></g><circle cx="262" cy="40" r="34" fill="url(#admh)"/><circle cx="262" cy="40" r="14" fill="url(#admg)"/><circle cx="258" cy="37" r="2.6" fill="rgba(150,130,95,.22)"/><circle cx="266" cy="43" r="3" fill="rgba(150,130,95,.18)"/><g transform="translate(216 62) scale(.85)" fill="#0b1220"><path d="M0 6c6-6 14-7 20-3-4 1-7 3-8 6 3-1 6-1 9 1-6 1-12 1-17-2z"/><path d="M14 3l8-4-3 5z"/></g><path d="M0 200V158l14 6 10-28 11 24 13-12 14 18 13-14 15 16 18-10 14 12 28-8 30 8 30-6 28 8 26-8 24-16 14 10 16-34 14 28 14-14 16 16 16-32 12 24 22-10v68z" fill="#060a14" opacity=".9"/><path d="M0 200v-20l40 4 50-8 50 10 60-4 60 6 60-10 92 6v16z" fill="#05080f"/></svg></div><!--@END--><header><div class="brand" id="brand"><img src="icon-192.png" alt=""><span>Nightjar <em>Radio</em></span><small>beta</small></div><div class="sp"></div><button class="dsrch" data-gotab="search" aria-label="Search stations"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Search stations, genres or places…</button><button class="ib" data-act="a11y" aria-label="Accessibility" title="Accessibility" id="a11ybtn"><svg viewBox='0 0 24 24' width='22' height='22' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><circle cx='12' cy='4.5' r='1.6'/><path d='M5 8.5l7 1.5 7-1.5'/><path d='M12 10v5'/><path d='M8.5 21l3.5-6 3.5 6'/></svg></button><button class="ib" data-act="settings" aria-label="Settings" id="setbtn"></button></header>
+  <header><div class="brand" id="brand"><img src="icon-192.png" alt=""><span>Nightjar <em>Radio</em></span><small>beta</small></div><div class="sp"></div><button class="dsrch" data-gotab="search" aria-label="Search stations"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Search stations, genres or places…</button><button class="ib" data-act="a11y" aria-label="Accessibility" title="Accessibility" id="a11ybtn"><svg viewBox='0 0 24 24' width='22' height='22' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><circle cx='12' cy='4.5' r='1.6'/><path d='M5 8.5l7 1.5 7-1.5'/><path d='M12 10v5'/><path d='M8.5 21l3.5-6 3.5 6'/></svg></button><button class="ib" data-act="settings" aria-label="Settings" id="setbtn"></button></header>
   <main id="view"></main>
 <footer class="foot"><img src="icon-192.png" alt=""><b>Nightjar <em>Radio</em></b><span>live radio after dark</span><span class="fmark">radio.churr.co.uk</span><br><a class="bmc" href="https://buymeacoffee.com/Daniturn3" target="_blank" rel="noopener">☕ Buy me a coffee</a><br><button class="footbug" data-act="bug">🐞 Report a problem</button><br><a class="footmail" href="mailto:contact@churr.co.uk" data-mail>✉ contact@churr.co.uk</a></footer></div>
 <div id="dside"><div class="brand" data-gotab="home"><img src="icon-192.png" alt=""><span>Nightjar <em>Radio</em></span></div><a class="dget" href="get/"><b>Get the Android app</b>Wake-up alarm, widgets and Android Auto</a></div>
@@ -2200,7 +2106,7 @@ let tabHist=false;
 addEventListener('keydown',e=>{const t=e.target;if(document.documentElement.classList.contains('tv'))return;if((e.key==='Enter'||e.key===' ')&&t&&t.getAttribute&&t.getAttribute('role')==='button'&&t.tagName!=='BUTTON'&&!e.repeat){e.preventDefault();t.click()}});
 function go(v,pop){const was=view;view=v;/*@TESTONLY*/if(v==='passport'&&was!=='passport'&&!window.ppForce)window.ppAt=0;window.ppForce=0;/*@END*/$$('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===v));window.scrollTo(0,0);render();
   if(pop)return;try{if(v!=='home'&&was==='home'&&!tabHist){history.pushState({tab:1},'');tabHist=true}else if(v==='home'&&tabHist){tabHist=false;skipPop++;history.back()}}catch{}}
-function render(){const tok=++renderTok;/*@TESTONLY*/if(typeof adkOn==='function')adkOn();/*@END*/document.body.dataset.view=view;const tvv=TVQ()&&{dial:tvDialView,tvset:tvSetView}[view];(tvv||VIEWS[view])($('#view'),tok);if(view==='home')dskHome();tvDeco()}
+function render(){const tok=++renderTok;document.body.dataset.view=view;const tvv=TVQ()&&{dial:tvDialView,tvset:tvSetView}[view];(tvv||VIEWS[view])($('#view'),tok);if(view==='home')dskHome();tvDeco()}
 /* ---------- TV pages (Daniel 19 Dec: "every page like the mock-ups"): each tab gets the same banner —
    small gold line, big italic title, one line of detail, a row of pill buttons, big artwork on the right — then rows of tiles. TV only. ---------- */
 function TVQ(){return document.documentElement.classList.contains('tv')}
@@ -2534,7 +2440,7 @@ function homeAll(){const def=HSEC.map(h=>h[0]).filter(id=>(id!=='vc'||vcOn())&&(
   def.forEach((id,i)=>{if(!saved.includes(id)){const prev=def.slice(0,i).reverse().find(x=>saved.includes(x));saved.splice(prev?saved.indexOf(prev)+1:0,0,id)}});
   /* Christmas Radio starts at the top in season — until you move it yourself */
   if(xmasOn()&&!raw.includes('xmas')&&saved.includes('xmas'))saved.splice(0,0,...saved.splice(saved.indexOf('xmas'),1));return saved}
-const homeOrder=()=>{const hid=LS.get('homeHide',[]);let o=homeAll().filter(id=>!hid.includes(id));/*@TESTONLY*/if(typeof adkLean==='function')o=adkLean(o);/*@END*/return o};
+const homeOrder=()=>{const hid=LS.get('homeHide',[]);return homeAll().filter(id=>!hid.includes(id))};
 function homeCustom(){const ord=homeAll(),hid=LS.get('homeHide',[]);
   sheet(`<h3>Customise Home</h3><p class="dim" style="font-size:13px;margin:0 0 12px">Move sections up or down, and switch off the ones you don’t use.</p>
   <div class="hcl">${ord.map((id,i)=>{const h=HSEC.find(x=>x[0]===id),on=!hid.includes(id);return`<div class="hcr${on?'':' off'}" style="--a:${h[4]};--b:${h[5]}"><span class="hcn">${String(i+1).padStart(2,'0')}</span><span class="hce">${h[2]}</span><div class="hct"><b>${esc(h[1])}</b><small>${on?esc(h[3]):'Hidden'}</small></div>
@@ -2630,7 +2536,6 @@ VIEWS.search=async(el,tok)=>{const sug=SSUG[S.country]||SSUG._;el.innerHTML=`<di
     ${shist.length?`<div class="slab">Recent</div><div class="schips">${shist.map(q=>`<button class="schip rec" data-sq="${esc(q)}">↺ ${esc(q)}</button>`).join('')}</div>`:''}
     ${sq||scc?'':`<div class="slab">Try</div><div class="schips">${sug.map(q=>`<button class="schip" data-sq="${esc(q)}">${esc(q)}</button>`).join('')}</div>`}</div>
   <div id="sres" style="margin-top:6px">${sq||scc?scard(sec(sq?`“${esc(sq)}”`:`${flag(scc)} ${esc(cName(scc))}`,skRows(6),'Searching…','01'),'🔎','#b8a2ff','#7b5cff'):`<div class="sempty"><div class="semo">📻</div><b>Over 50,000 stations</b><span>Type a name above, tap a suggestion, or pick a country to browse.</span></div>`}</div>`;
-  /*@TESTONLY*/if(typeof adkSearchGlobe==='function')adkSearchGlobe();/*@END*/
   $('#sform').onsubmit=e=>{e.preventDefault();$('#sq').blur();sDo($('#sq').value)};
   if($('#sx'))$('#sx').onclick=()=>{sq='';LS.set('sq','');render()};
   $$('[data-sq]').forEach(b=>b.onclick=()=>sDo(b.dataset.sq));
@@ -2890,7 +2795,7 @@ function sbkAuto(t){const a=t.c[0],b=t.c[2]||t.c[0],l=t.c[1]||'#fff3df';
 <path d="M0 226c60-30 130-34 200-12s110 10 154-12v98H0z" fill="color-mix(in srgb,${a} 45%,#0c0e16)"/><path d="M0 256c90-20 170-18 250 2s70 6 104 0v42H0z" fill="color-mix(in srgb,${b} 35%,#0a0c14)"/>
 ${sbStar(250,60,6,l,0)}${sbStar(200,120,4,'#fff3df',.9)}${sbStar(320,150,5,l,1.7)}${sbStar(160,40,3,'#fff3df',2.3)}`}}
 /* One picture-book card. sm = the smaller second card (e.g. Hanukkah under Christmas). */
-function sbkCard(id,t,{eyebrow='',sub='',btn='',sm=0,arg,extra=''}={}){const s=SBSCN[id]||SBSCN[{eurosemi:'eurovision',eidadha:'eidfitr'}[id]]||(SPK[id]?{...sbkAuto(t),svg:SPSCN[SPK[id]]}:sbkAuto(t)),nm=t.name.replace(/^Your /,''),title=id==='birthday'?'Happy<br>birthday':nm.length<=11&&!/\b(day|month)$/i.test(nm)?`${esc(nm)}<br> Radio`:esc(nm);
+function sbkCard(id,t,{eyebrow='',sub='',btn='',sm=0,arg,extra=''}={}){const s=SBSCN[id]||SBSCN[{eurosemi:'eurovision',eidadha:'eidfitr'}[id]]||(SPK[id]?{...sbkAuto(t),svg:SPSCN[SPK[id]]}:sbkAuto(t)),nm=t.name.replace(/^Your /,''),title=id==='birthday'?'Happy<br>birthday':nm.length<=11&&!/\b(day|month)$/i.test(nm)?`${esc(nm)}<br>Radio`:esc(nm);
   return`<div class="sbk${sm?' sm':''}" style="--sbg:${s.bg};--sed:${s.edge};--sgl:${s.glow};--sec:${s.ec};--stc:${s.tc};--ssc:${s.sc};--sbb:${s.bb};--sbc:${s.bc}"><svg class="scn" ${SBV} aria-hidden="true">${s.svg(arg)}</svg>
   <div class="sey">${esc(eyebrow)}</div><h3>${sm?esc(nm):title}</h3>${sub?`<p>${esc(sub)}</p>`:''}${extra}<div class="sgap"></div>
   ${btn||`<button class="sbtn" data-sgo="${esc(EVQ[id]||nm)}" data-sgoplay="${esc(nm)}"><i><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l14-8z"/></svg></i>Play ${esc(nm)} radio</button>`}</div>`}
@@ -3893,10 +3798,7 @@ function npFit(){const np=$('#np'),r=np&&np.querySelector('.radio');if(!r)return
   if(over>1){const h=r.getBoundingClientRect().height;r.style.zoom=Math.max(.55,(h-over-2)/h).toFixed(3)}}
 addEventListener('resize',()=>{if(npOpen)npFit()});
 /*@TESTONLY*//* Realistic radio effects (Daniel 27 Dec): off with reduce motion, calm, battery saver, and on TVs. */
-/*@TESTONLY*/function adkOn(){document.documentElement.classList.toggle('adk',LS.get('tester',false)&&LS.get('look','')==='adk'&&!TVQ());if(!adkOn.w){adkOn.w=1;const f=()=>document.body.classList.toggle('scr',scrollY>30);addEventListener('scroll',f,{passive:true});f()}}
-function adkLean(ids){if(!document.documentElement.classList.contains('adk'))return ids;const h=TODAY().getHours(),late=h>=21||h<5,keep=['sotd','presets','moods','near','recent',late?'night':'country'];return ids.filter(id=>keep.includes(id))}
-function adkSearchGlobe(){if(!document.documentElement.classList.contains('adk')||TVQ()||sq||scc||$('#sglobe'))return;const b=$('#sres');if(!b)return;b.insertAdjacentHTML('beforebegin',`<div id="sglobe" class="hcard">${sec('Around the world now',globeH(),'Spin the globe and land somewhere new','')}</div>`);gSetup()}
-/*@END*/function rfxOK(){return LS.get('tester',false)&&!document.documentElement.classList.contains('a-rm')&&!document.body.classList.contains('calm')&&!LS.get('bsaver',false)&&!TVQ()}
+function rfxOK(){return LS.get('tester',false)&&!document.documentElement.classList.contains('a-rm')&&!document.body.classList.contains('calm')&&!LS.get('bsaver',false)&&!TVQ()}
 function rfxOn(){const np=$('#np'),r=np&&np.querySelector('.radio');if(!r)return;const ok=rfxOK();r.classList.toggle('fx',ok);
   if(ok&&!r.querySelector('.fxsh'))r.insertAdjacentHTML('afterbegin','<i class="fxsh" aria-hidden="true"></i>');
   const L=np.querySelector('.npfx');if(ok&&!L)np.insertAdjacentHTML('beforeend','<div class="npfx" aria-hidden="true"><i class="b"></i><span class="d"><i></i><i></i><i></i><i></i><i></i></span><i class="v"></i></div>');else if(!ok&&L)L.remove()}/*@END*/
@@ -4319,7 +4221,6 @@ function settings(){const ago=S.lastBackup?Math.floor((Date.now()-S.lastBackup)/
   <div class="dbox"><div class="drow"><div><b>Data saver on mobile data</b><span>Switches to a lighter stream of the same station when one is available</span></div><label class="hsw" style="--a:#86d9a8;--b:#2fb38a"><input type="checkbox" aria-label="Data saver on mobile data" id="s_saver" ${LS.get('saver',false)?'checked':''}><i></i></label></div>
   ${dataUse()}</div>
   <label class="mono" style="display:block;margin:16px 0 6px">Battery</label>
-${''/*@TESTONLY*/+(LS.get('tester',false)?`<div class="dbox"><div class="drow"><div><b>After dark look</b><span>Night sky with the moon, gold buttons and a leaner Home. Only changes how the app looks. Test only.</span></div><label class="hsw" style="--a:#ffd07a;--b:#f5a623"><input type="checkbox" aria-label="After dark look" id="s_adk" ${LS.get('look','')==='adk'?'checked':''}><i></i></label></div></div>`:'')/*@END*/}
   <div class="dbox"><div class="drow"><div><b>Battery saver</b><span>Always plays a lighter stream of the same station when one is available, on Wi-Fi too. The sound is a little less rich.</span></div><label class="hsw" style="--a:#f3d26b;--b:#e0a33a"><input type="checkbox" aria-label="Battery saver" id="s_bsaver" ${LS.get('bsaver',false)?'checked':''}><i></i></label></div></div>
   ${NAT&&NAT.peek?`<label class="mono" style="display:block;margin:16px 0 6px">Song titles in station lists</label><select class="sel" id="s_np">${[['wifi','On Wi-Fi only'],['always','Always (uses a little mobile data)'],['off','Off']].map(([v,l])=>`<option value="${v}" ${npMode()===v?'selected':''}>${l}</option>`).join('')}</select><p class="dim" style="font-size:12px;margin:6px 0 0">Shows what’s playing on your presets and favourites, and on any list when you tap “What’s on?”. Not every station sends song titles.</p>`:''}
   <label class="mono" style="display:block;margin:16px 0 6px">Late-night dim</label><select class="sel" id="s_ld">${[['auto','At night (8pm – 5am)'],['on','Always'],['off','Off']].map(([v,l])=>`<option value="${v}" ${S.ldim===v?'selected':''}>${l}</option>`).join('')}</select>
@@ -4354,7 +4255,6 @@ ${''/*@TESTONLY*/+(LS.get('tester',false)?`<div class="dbox"><div class="drow"><
   $('#s_st').onchange=e=>{LS.set('stats',e.target.checked);if(!e.target.checked)LS.set('stDays',[])};$('#s_pl').onchange=e=>{S.playful=e.target.checked;save('playful');document.body.classList.toggle('calm',!playful())};
   if($('#s_np'))$('#s_np').onchange=e=>{LS.set('npMode',e.target.value);npScan()};
   $('#s_saver').onchange=e=>{LS.set('saver',e.target.checked);toast(e.target.checked?'📉 Data saver on':'Data saver off')};
-  /*@TESTONLY*/if($('#s_adk'))$('#s_adk').onchange=e=>{LS.set('look',e.target.checked?'adk':'');adkOn();toast(e.target.checked?'🌙 After dark look on':'Classic look back')};/*@END*/
   $('#s_bsaver').onchange=e=>{LS.set('bsaver',e.target.checked);toast(e.target.checked?'🔋 Battery saver on — takes effect from the next station you play':'Battery saver off')};
   {let n=0,t=0;$('#s_ver').onclick=()=>{if(Date.now()-t>1500)n=0;t=Date.now();if(++n<7){if(n>=4)toast(`${7-n} more…`,900);return}n=0;tester()?setTester(false):testerPin()}}
   $('#s_faq').onclick=()=>faq();$('#s_home').onclick=()=>homeCustom();if($('#s_eq'))$('#s_eq').onclick=()=>eqSheet();
