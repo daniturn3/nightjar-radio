@@ -350,6 +350,56 @@ body.playing:not(.calm) .bspk i{animation:cone .46s ease-in-out infinite alterna
 .dkk button svg{width:22px;height:22px}.dkk small{display:block;font:600 9px var(--mono,monospace);letter-spacing:.14em;color:#8d8a84;margin-top:7px}
 .dkk button.on{color:#d94a12}
 html.a-rm .radio.deck *,body.calm .radio.deck *{animation:none!important}
+
+/* Realistic radio effects (Daniel 27 Dec, from the 3D effects mock-ups): .radio.fx is set by rfxOn() unless reduce motion, calm, battery saver or TV.
+   CSS only: code-made textures (SVG noise), soft shadows, reflections, glow. No WebGL. */
+.npfx{position:fixed;inset:0;pointer-events:none;z-index:3;overflow:hidden}
+.npfx .b{position:absolute;left:-70px;top:-60px;width:260px;height:700px;background:linear-gradient(180deg,rgba(255,228,190,.32),rgba(255,228,190,0) 80%);transform:rotate(-22deg);transform-origin:top left;filter:blur(24px);mix-blend-mode:screen}
+.npfx .d{position:absolute;left:40px;top:120px;width:200px;height:320px}
+.npfx .d i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff3d6;box-shadow:0 0 6px #ffe2a0;animation:npfl 10s ease-in-out infinite}
+.npfx .d i:nth-child(1){left:20px;top:50px}.npfx .d i:nth-child(2){left:110px;top:110px;animation-delay:-3s;animation-duration:12s}.npfx .d i:nth-child(3){left:60px;top:190px;animation-delay:-6s;animation-duration:9s}.npfx .d i:nth-child(4){left:150px;top:40px;animation-delay:-8s;animation-duration:13s}.npfx .d i:nth-child(5){left:30px;top:270px;animation-delay:-2s;animation-duration:11s}
+@keyframes npfl{0%,100%{transform:translate(0,0);opacity:.15}50%{transform:translate(16px,-30px);opacity:.85}}
+.npfx .v{position:absolute;inset:0;background:radial-gradient(130% 85% at 50% 38%,rgba(0,0,0,0) 58%,rgba(0,0,0,.42) 100%)}
+.radio .fxsh{display:none}
+.radio.fx .fxsh{display:block;position:absolute;left:5%;right:5%;bottom:-16px;height:32px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.75),rgba(0,0,0,0));filter:blur(6px);z-index:-1;pointer-events:none}
+/* Turntable */
+.radio.fx .dkp{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .9' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 .2 0 0 0 -.06'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),linear-gradient(118deg,rgba(255,255,255,.1),rgba(255,255,255,0) 35% 70%,rgba(255,255,255,.05)),linear-gradient(160deg,#34363c,#1b1c20 55%,#222429);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -8px 18px rgba(0,0,0,.5),0 2px 4px rgba(0,0,0,.6),0 18px 40px rgba(0,0,0,.65)}
+.radio.fx .dkrec .dkspin{box-shadow:0 0 0 3px #222,0 0 0 5px #9a9ca1,0 12px 26px rgba(0,0,0,.85),inset 0 0 22px rgba(0,0,0,.85)}
+.radio.fx .dkrec:after{background:conic-gradient(from 310deg,rgba(255,255,255,0),rgba(255,235,210,.3) 5%,rgba(255,255,255,0) 12%,rgba(255,255,255,0) 50%,rgba(190,205,255,.22) 55%,rgba(255,255,255,0) 62%),conic-gradient(rgba(255,0,0,.03),rgba(255,255,0,.03),rgba(0,255,0,.03),rgba(0,200,255,.04),rgba(255,0,255,.03),rgba(255,0,0,.03));mix-blend-mode:screen}
+.radio.fx .dkrec .dkl{box-shadow:0 0 0 2px rgba(255,255,255,.3),0 0 18px hsl(var(--hue) 80% 60% / .4)}
+.radio.fx .dktt>svg:last-of-type{filter:drop-shadow(-4px 8px 4px rgba(0,0,0,.55))}
+.radio.fx .dkd{position:relative;background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,0) 32%),repeating-linear-gradient(180deg,rgba(0,0,0,0) 0 2px,rgba(0,0,0,.16) 2px 3px),radial-gradient(120% 140% at 50% 0%,#1a0d07,#0a0504 70%);box-shadow:inset 0 3px 14px #000,inset 0 0 0 1px rgba(255,106,42,.22),0 1px 0 rgba(255,255,255,.08);text-shadow:0 0 6px rgba(255,90,26,.9),0 0 18px rgba(255,90,26,.45)}
+.radio.fx .dkc{text-shadow:0 0 10px rgba(255,90,26,.9),0 0 28px rgba(255,90,26,.5)}
+.radio.fx .dkk button{background:linear-gradient(#f7f5f0,#d6d2ca 55%,#c4bfb6);box-shadow:0 4px 0 #8a857d,0 9px 14px rgba(0,0,0,.6),inset 0 1px 0 #fff,inset 0 -2px 3px rgba(0,0,0,.12)}
+.radio.deck.fx.on .dkk .p button:before{box-shadow:0 0 6px #ff5a1a,0 0 14px rgba(255,90,26,.7)}
+/* Car stereo */
+.radio.fx .cdash{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 .22 0 0 0 -.06'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),linear-gradient(118deg,rgba(255,255,255,.08),rgba(255,255,255,0) 35%),linear-gradient(180deg,#2d2e33 0%,#111215 50%,#0a0a0c 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 0 -10px 20px rgba(0,0,0,.6),0 2px 4px rgba(0,0,0,.6),0 18px 40px rgba(0,0,0,.65)}
+.radio.fx .cvents i{background:repeating-linear-gradient(180deg,#a3a6ad 0 1px,#3e4046 1px 3px,#07080a 3px 7px)}
+.radio.fx .chz{background:radial-gradient(circle at 40% 25%,#ff8a7a,#e0281e 45%,#8f0e09);box-shadow:0 0 18px rgba(255,50,30,.5),0 4px 8px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,220,210,.7)}
+.radio.fx .clcd{background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,0) 32%),repeating-linear-gradient(180deg,rgba(0,0,0,0) 0 2px,rgba(0,0,0,.16) 2px 3px),linear-gradient(180deg,#071318,#030a0d);text-shadow:0 0 8px hsl(var(--hue) 90% 60% / .8),0 0 22px hsl(var(--hue) 90% 60% / .4)}
+.radio.fx .cknob{background:radial-gradient(circle at 38% 30%,rgba(255,255,255,.3),rgba(255,255,255,0) 45%),conic-gradient(#3b3d42,#8d9097,#2c2e33,#a6a9af,#33353a,#7b7e85,#3b3d42)}
+.radio.fx .cpres button{background:linear-gradient(#34353b,#18191d);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 4px 8px rgba(0,0,0,.6)}
+/* Boombox */
+.radio.fx .bbody{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .9' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 .2 0 0 0 -.06'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),linear-gradient(115deg,rgba(255,255,255,.45),rgba(255,255,255,0) 30% 70%,rgba(255,255,255,.2)),linear-gradient(180deg,#eceef2,#c3c6cc 45%,#a2a5ad);box-shadow:inset 0 2px 0 #fff,inset 0 -8px 16px rgba(0,0,0,.25),0 2px 4px rgba(0,0,0,.4),0 18px 40px rgba(0,0,0,.6)}
+.radio.fx .bspk{background:radial-gradient(circle,#555 0 1.1px,transparent 1.4px) 0 0/7px 7px,radial-gradient(circle,#1d1e21 0 22%,#333438 23% 25%,#191a1d 26% 44%,#2f3034 45% 47%,#151618 48% 62%,#1a1a1c 63%);box-shadow:0 0 0 5px #3a3d46,0 0 0 7px #d4d7dd,0 6px 14px rgba(0,0,0,.45),inset 0 6px 14px rgba(0,0,0,.85)}
+.radio.fx .bspk i{background:radial-gradient(circle at 38% 30%,#9a9da3,#3a3b3f 45%,#1c1c1e 48% 60%,#333 62%,#151517 75%);box-shadow:0 0 0 2px #444,0 2px 6px rgba(0,0,0,.7)}
+.radio.fx .blcd{background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,0) 32%),repeating-linear-gradient(180deg,rgba(0,0,0,0) 0 2px,rgba(0,0,0,.16) 2px 3px),radial-gradient(120% 140% at 50% 0%,#1d3a1c,#0b170b 75%);text-shadow:0 0 6px rgba(150,255,120,.7),0 0 18px rgba(150,255,120,.35)}
+.radio.fx .bbtns i{box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 2px 3px rgba(0,0,0,.5)}
+/* Wooden (cathedral) radio */
+.radio.fx .cab{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.35 .008' numOctaves='3' seed='5'/%3E%3CfeColorMatrix values='0 0 0 0 .25 0 0 0 0 .12 0 0 0 0 .03 1.1 0 0 0 -.38'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),linear-gradient(110deg,rgba(255,240,210,0) 20%,rgba(255,240,210,.26) 35%,rgba(255,240,210,0) 50%),repeating-linear-gradient(92deg,rgba(80,40,10,.14) 0 2px,transparent 2px 7px),linear-gradient(90deg,#8a5a24,#c48f45 18%,#d6a45a 50%,#c48f45 82%,#8a5a24)}
+.radio.fx .cab{box-shadow:inset 0 3px 0 rgba(255,230,180,.5),inset 0 -10px 20px rgba(0,0,0,.35),inset 12px 0 22px rgba(0,0,0,.25),inset -12px 0 22px rgba(0,0,0,.25),0 2px 4px rgba(0,0,0,.4),0 20px 40px rgba(0,0,0,.65)}
+.radio.fx .cw .fret,.radio.fx.cw .fret{filter:drop-shadow(0 2px 1px rgba(255,220,160,.35)) drop-shadow(0 -2px 3px rgba(0,0,0,.5))}
+.radio.fx.cw .face{box-shadow:inset 0 0 0 2px #7b5a3a,inset 0 3px 10px #0006,0 0 22px rgba(255,190,120,.55)}
+.radio.fx.cw .plq{background:linear-gradient(180deg,#f3db8e,#c9a24a 50%,#e7c770 60%,#a9812f);box-shadow:inset 0 1px 0 #fffadc,0 3px 6px rgba(0,0,0,.45)}
+.radio.fx.cw .cwscr{background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,0) 32%),repeating-linear-gradient(180deg,rgba(0,0,0,0) 0 2px,rgba(0,0,0,.16) 2px 3px),radial-gradient(120% 140% at 50% 0%,#261707,#0c0703 75%)}
+.radio.fx.cw .kb{background:radial-gradient(circle at 38% 30%,#7a6a60,#2a1f1a 55%,#120c09);box-shadow:0 0 0 2px #2a1708,0 6px 10px rgba(0,0,0,.6),inset 0 1px 1px rgba(255,255,255,.3)}
+/* Modern */
+.radio.fx .rbody{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 .22 0 0 0 -.06'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),linear-gradient(118deg,rgba(255,255,255,.08),rgba(255,255,255,0) 35%),linear-gradient(180deg,#33353d,#191b21 70%);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 0 -10px 22px rgba(0,0,0,.5),0 2px 4px rgba(0,0,0,.6),0 18px 40px rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.05)}
+.radio.fx .rscr .glass{background:linear-gradient(150deg,rgba(255,255,255,.16),rgba(255,255,255,0) 34%),repeating-linear-gradient(180deg,rgba(0,0,0,0) 0 2px,rgba(0,0,0,.16) 2px 3px)}
+.radio.fx .rscr .si{text-shadow:0 0 8px hsl(var(--hue) 85% 70% / .55)}
+.radio.fx .rspk{background:radial-gradient(circle,#050608 0 1.8px,transparent 2.2px) 0 0/7px 7px,linear-gradient(180deg,#24262f,#1b1d24);box-shadow:inset 0 3px 8px rgba(0,0,0,.7),0 1px 0 rgba(255,255,255,.06)}
+.radio.fx .knob{background:radial-gradient(circle at 38% 30%,rgba(255,255,255,.28),rgba(255,255,255,0) 45%),conic-gradient(#3b3d44,#8d9097,#2c2e33,#a6a9af,#33353a,#7b7e85,#3b3d44)}
+.radio.fx .rpre i{background:linear-gradient(#3d4049,#1f2127);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 2px 3px rgba(0,0,0,.6)}
 .radio.boom.b2{margin-top:34px;position:relative}
 .b2 .hd{position:absolute;left:14%;right:14%;top:-26px;height:30px;border-radius:14px 14px 0 0;border:6px solid transparent;border-bottom:0;background:linear-gradient(#f2f3f6,#8d919a) border-box;-webkit-mask:linear-gradient(#000 0 0) padding-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) padding-box exclude,linear-gradient(#000 0 0)}
 .b2 .hm{position:absolute;top:-6px;width:20px;height:12px;border-radius:3px;background:linear-gradient(#5b5f68,#2b2d33)}
@@ -3746,6 +3796,11 @@ function styleSheet(){sheet(`<h3>🎨 Radio style</h3>${SKINS.map(([k,l])=>`<but
 function npFit(){const np=$('#np'),r=np&&np.querySelector('.radio');if(!r)return;r.style.zoom=1;const over=np.scrollHeight-np.clientHeight;
   if(over>1){const h=r.getBoundingClientRect().height;r.style.zoom=Math.max(.55,(h-over-2)/h).toFixed(3)}}
 addEventListener('resize',()=>{if(npOpen)npFit()});
+/* Realistic radio effects (Daniel 27 Dec): off with reduce motion, calm, battery saver, and on TVs. */
+function rfxOK(){return !document.documentElement.classList.contains('a-rm')&&!document.body.classList.contains('calm')&&!LS.get('bsaver',false)&&!TVQ()}
+function rfxOn(){const np=$('#np'),r=np&&np.querySelector('.radio');if(!r)return;const ok=rfxOK();r.classList.toggle('fx',ok);
+  if(ok&&!r.querySelector('.fxsh'))r.insertAdjacentHTML('afterbegin','<i class="fxsh" aria-hidden="true"></i>');
+  const L=np.querySelector('.npfx');if(ok&&!L)np.insertAdjacentHTML('beforeend','<div class="npfx" aria-hidden="true"><i class="b"></i><span class="d"><i></i><i></i><i></i><i></i><i></i></span><i class="v"></i></div>');else if(!ok&&L)L.remove()}
 function renderNP(){if(!npOpen||!cur)return;if(TVQ()){const np0=$('#np');np0.innerHTML=tvNpH();tvNpMore(cur);return}const pi=S.presets.findIndex(p=>p&&p.u===cur.u);const np=$('#np'),L0=list.length?list:S.presets.filter(Boolean),pos=Math.max(0,L0.findIndex(x=>x.u===cur.u));
   np.innerHTML=`<div class="nph"><button class="ib" data-act="closenp" aria-label="Close">${ic('down')}</button><div class="t"><div class="mono">Tuned to</div><b title="${esc(listName||'')}">${npLbl(listName||'Nightjar Radio')}</b></div><button class="ib npst" data-act="style" aria-label="Radio style">🎨</button><button class="ib" data-act="car" aria-label="Car mode">${ic('car')}</button><button class="ib" data-act="a11y" aria-label="Accessibility"><svg viewBox='0 0 24 24' width='22' height='22' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><circle cx='12' cy='4.5' r='1.6'/><path d='M5 8.5l7 1.5 7-1.5'/><path d='M12 10v5'/><path d='M8.5 21l3.5-6 3.5 6'/></svg></button><button class="ib" data-act="night" aria-label="Night-light clock — dim clock only, the radio keeps playing">${ic('moon')}</button></div>
   ${radioH(pi,L0,pos)}${npQ()}
@@ -3755,7 +3810,7 @@ function renderNP(){if(!npOpen||!cur)return;if(TVQ()){const np0=$('#np');np0.inn
   <div class="vol">${ic('vol')}<input type="range" min="0" max="1" step="0.01" value="${stVol(cur)}" id="volr"></div><div class="volnote" id="volnote"></div><div class="npmark mono">radio.churr.co.uk</div>
 `;
   $('#volr').oninput=e=>{const v=+e.target.value;applyVol(v);S.vol=v;save('vol');if(cur){S.svol[cur.u]=v;const k=Object.keys(S.svol);if(k.length>300)delete S.svol[k[0]];LS.set('svol',S.svol);const n=$('#volnote');if(n){n.textContent='Volume remembered for '+cur.n;n.classList.add('on');clearTimeout(window.vnT);window.vnT=setTimeout(()=>n.classList.remove('on'),2200)}}};
-  requestAnimationFrame(npFit);setTimeout(npFit,350);dkSpin()}
+  rfxOn();requestAnimationFrame(npFit);setTimeout(npFit,350);dkSpin()}
 function renderNPctl(){if(!npOpen)return;const b=$('#npbig');if(b)b.innerHTML=(playing||buffering?icf('pause'):icf('play'))+(b.classList.contains('tvbtn')?(playing||buffering?'Pause':'Play'):'');const s=$('#bsleep');if(s){s.classList.toggle('on',!!sleepAt);s.querySelector('span').textContent=sleepAt?Math.ceil((sleepAt-Date.now())/6e4)+' min':'Sleep'}
   $$('#np .live').forEach(lv=>lv.textContent=liveTxt());$$('#np .radio.deck,#np .radio.b2,#np .radio.dr,#np .radio.hu').forEach(dk=>dk.classList.toggle('on',playing&&!buffering));dkSpin()}
 window.knobTurn=d=>{const k=$('#k2');if(!k)return;const r=(parseFloat(k.style.getPropertyValue('--kr'))||40)+d*55;k.style.setProperty('--kr',r+'deg')};
