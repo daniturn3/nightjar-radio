@@ -351,6 +351,7 @@ body.playing:not(.calm) .bspk i{animation:cone .46s ease-in-out infinite alterna
 .dkk button.on{color:#d94a12}
 html.a-rm .radio.deck *,body.calm .radio.deck *{animation:none!important}
 
+/*@TESTONLY*/
 /* Realistic radio effects (Daniel 27 Dec, from the 3D effects mock-ups): .radio.fx is set by rfxOn() unless reduce motion, calm, battery saver or TV.
    CSS only: code-made textures (SVG noise), soft shadows, reflections, glow. No WebGL. */
 .npfx{position:fixed;inset:0;pointer-events:none;z-index:3;overflow:hidden}
@@ -399,7 +400,7 @@ html.a-rm .radio.deck *,body.calm .radio.deck *{animation:none!important}
 .radio.fx .rscr .si{text-shadow:0 0 8px hsl(var(--hue) 85% 70% / .55)}
 .radio.fx .rspk{background:radial-gradient(circle,#050608 0 1.8px,transparent 2.2px) 0 0/7px 7px,linear-gradient(180deg,#24262f,#1b1d24);box-shadow:inset 0 3px 8px rgba(0,0,0,.7),0 1px 0 rgba(255,255,255,.06)}
 .radio.fx .knob{background:radial-gradient(circle at 38% 30%,rgba(255,255,255,.28),rgba(255,255,255,0) 45%),conic-gradient(#3b3d44,#8d9097,#2c2e33,#a6a9af,#33353a,#7b7e85,#3b3d44)}
-.radio.fx .rpre i{background:linear-gradient(#3d4049,#1f2127);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 2px 3px rgba(0,0,0,.6)}
+.radio.fx .rpre i{background:linear-gradient(#3d4049,#1f2127);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 2px 3px rgba(0,0,0,.6)}/*@END*/
 .radio.boom.b2{margin-top:34px;position:relative}
 .b2 .hd{position:absolute;left:14%;right:14%;top:-26px;height:30px;border-radius:14px 14px 0 0;border:6px solid transparent;border-bottom:0;background:linear-gradient(#f2f3f6,#8d919a) border-box;-webkit-mask:linear-gradient(#000 0 0) padding-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) padding-box exclude,linear-gradient(#000 0 0)}
 .b2 .hm{position:absolute;top:-6px;width:20px;height:12px;border-radius:3px;background:linear-gradient(#5b5f68,#2b2d33)}
@@ -3796,11 +3797,11 @@ function styleSheet(){sheet(`<h3>🎨 Radio style</h3>${SKINS.map(([k,l])=>`<but
 function npFit(){const np=$('#np'),r=np&&np.querySelector('.radio');if(!r)return;r.style.zoom=1;const over=np.scrollHeight-np.clientHeight;
   if(over>1){const h=r.getBoundingClientRect().height;r.style.zoom=Math.max(.55,(h-over-2)/h).toFixed(3)}}
 addEventListener('resize',()=>{if(npOpen)npFit()});
-/* Realistic radio effects (Daniel 27 Dec): off with reduce motion, calm, battery saver, and on TVs. */
-function rfxOK(){return !document.documentElement.classList.contains('a-rm')&&!document.body.classList.contains('calm')&&!LS.get('bsaver',false)&&!TVQ()}
+/*@TESTONLY*//* Realistic radio effects (Daniel 27 Dec): off with reduce motion, calm, battery saver, and on TVs. */
+function rfxOK(){return LS.get('tester',false)&&!document.documentElement.classList.contains('a-rm')&&!document.body.classList.contains('calm')&&!LS.get('bsaver',false)&&!TVQ()}
 function rfxOn(){const np=$('#np'),r=np&&np.querySelector('.radio');if(!r)return;const ok=rfxOK();r.classList.toggle('fx',ok);
   if(ok&&!r.querySelector('.fxsh'))r.insertAdjacentHTML('afterbegin','<i class="fxsh" aria-hidden="true"></i>');
-  const L=np.querySelector('.npfx');if(ok&&!L)np.insertAdjacentHTML('beforeend','<div class="npfx" aria-hidden="true"><i class="b"></i><span class="d"><i></i><i></i><i></i><i></i><i></i></span><i class="v"></i></div>');else if(!ok&&L)L.remove()}
+  const L=np.querySelector('.npfx');if(ok&&!L)np.insertAdjacentHTML('beforeend','<div class="npfx" aria-hidden="true"><i class="b"></i><span class="d"><i></i><i></i><i></i><i></i><i></i></span><i class="v"></i></div>');else if(!ok&&L)L.remove()}/*@END*/
 function renderNP(){if(!npOpen||!cur)return;if(TVQ()){const np0=$('#np');np0.innerHTML=tvNpH();tvNpMore(cur);return}const pi=S.presets.findIndex(p=>p&&p.u===cur.u);const np=$('#np'),L0=list.length?list:S.presets.filter(Boolean),pos=Math.max(0,L0.findIndex(x=>x.u===cur.u));
   np.innerHTML=`<div class="nph"><button class="ib" data-act="closenp" aria-label="Close">${ic('down')}</button><div class="t"><div class="mono">Tuned to</div><b title="${esc(listName||'')}">${npLbl(listName||'Nightjar Radio')}</b></div><button class="ib npst" data-act="style" aria-label="Radio style">🎨</button><button class="ib" data-act="car" aria-label="Car mode">${ic('car')}</button><button class="ib" data-act="a11y" aria-label="Accessibility"><svg viewBox='0 0 24 24' width='22' height='22' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><circle cx='12' cy='4.5' r='1.6'/><path d='M5 8.5l7 1.5 7-1.5'/><path d='M12 10v5'/><path d='M8.5 21l3.5-6 3.5 6'/></svg></button><button class="ib" data-act="night" aria-label="Night-light clock — dim clock only, the radio keeps playing">${ic('moon')}</button></div>
   ${radioH(pi,L0,pos)}${npQ()}
@@ -3810,7 +3811,7 @@ function renderNP(){if(!npOpen||!cur)return;if(TVQ()){const np0=$('#np');np0.inn
   <div class="vol">${ic('vol')}<input type="range" min="0" max="1" step="0.01" value="${stVol(cur)}" id="volr"></div><div class="volnote" id="volnote"></div><div class="npmark mono">radio.churr.co.uk</div>
 `;
   $('#volr').oninput=e=>{const v=+e.target.value;applyVol(v);S.vol=v;save('vol');if(cur){S.svol[cur.u]=v;const k=Object.keys(S.svol);if(k.length>300)delete S.svol[k[0]];LS.set('svol',S.svol);const n=$('#volnote');if(n){n.textContent='Volume remembered for '+cur.n;n.classList.add('on');clearTimeout(window.vnT);window.vnT=setTimeout(()=>n.classList.remove('on'),2200)}}};
-  rfxOn();requestAnimationFrame(npFit);setTimeout(npFit,350);dkSpin()}
+  /*@TESTONLY*/rfxOn();/*@END*/requestAnimationFrame(npFit);setTimeout(npFit,350);dkSpin()}
 function renderNPctl(){if(!npOpen)return;const b=$('#npbig');if(b)b.innerHTML=(playing||buffering?icf('pause'):icf('play'))+(b.classList.contains('tvbtn')?(playing||buffering?'Pause':'Play'):'');const s=$('#bsleep');if(s){s.classList.toggle('on',!!sleepAt);s.querySelector('span').textContent=sleepAt?Math.ceil((sleepAt-Date.now())/6e4)+' min':'Sleep'}
   $$('#np .live').forEach(lv=>lv.textContent=liveTxt());$$('#np .radio.deck,#np .radio.b2,#np .radio.dr,#np .radio.hu').forEach(dk=>dk.classList.toggle('on',playing&&!buffering));dkSpin()}
 window.knobTurn=d=>{const k=$('#k2');if(!k)return;const r=(parseFloat(k.style.getPropertyValue('--kr'))||40)+d*55;k.style.setProperty('--kr',r+'deg')};
