@@ -41,9 +41,9 @@
   }
  ],
  "stable": {
-  "build": 135,
-  "web": "2d2f37b642ba",
-  "at": "2026-11-24T20:32:05+00:00",
-  "how": "straight to stable"
+  "build": 196,
+  "web": "e72f7a11a427",
+  "at": "2026-12-28T10:02:39+00:00",
+  "how": "Daniel asked"
  }
 }
