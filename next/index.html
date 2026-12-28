@@ -583,6 +583,7 @@ html.a-rm .radio.dr *,body.calm .radio.dr *{animation:none!important}
 .w-btns{display:flex;gap:10px;margin-top:14px}
 a.pill{color:inherit}
 html.play .bmc,html.play .bmc+br{display:none!important}
+.stkb{display:inline-flex;align-items:center;gap:8px;margin-top:10px;padding:6px 18px 6px 8px;border-radius:999px;background:#1d2546;border:1px solid rgba(255,179,71,.55);color:#ffb347!important;font-weight:600;font-size:14.5px;text-decoration:none}.foot .stkb img{width:30px;height:30px;border-radius:0;margin:-2px 0}
 .bmc{display:inline-flex;align-items:center;gap:6px;margin-top:14px;padding:11px 20px;border-radius:999px;background:#ffdd00;color:#1a1210!important;font-weight:600;font-size:14.5px;text-decoration:none}
 .about{text-align:center;margin:26px 0 4px;padding-top:20px;border-top:1px solid var(--line)}.about img{width:56px;height:56px;border-radius:14px;box-shadow:0 10px 24px -10px #000}
 .about b{display:block;font:600 22px var(--serif);margin-top:10px}.about b em{font-style:italic;font-weight:400;color:var(--acc2)}.about .mono{display:block;margin-top:4px;font-size:10px}
@@ -1509,7 +1510,7 @@ html.a-rm .ppcover{transition:none}/*@END*/
 <div id="app">
   <header><div class="brand" id="brand"><img src="icon-192.png" alt=""><span>Nightjar <em>Radio</em></span><small>beta</small></div><div class="sp"></div><button class="dsrch" data-gotab="search" aria-label="Search stations"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Search stations, genres or places…</button><button class="ib" data-act="a11y" aria-label="Accessibility" title="Accessibility" id="a11ybtn"><svg viewBox='0 0 24 24' width='22' height='22' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><circle cx='12' cy='4.5' r='1.6'/><path d='M5 8.5l7 1.5 7-1.5'/><path d='M12 10v5'/><path d='M8.5 21l3.5-6 3.5 6'/></svg></button><button class="ib" data-act="settings" aria-label="Settings" id="setbtn"></button></header>
   <main id="view"></main>
-<footer class="foot"><img src="icon-192.png" alt=""><b>Nightjar <em>Radio</em></b><span>live radio after dark</span><span class="fmark">radio.churr.co.uk</span><br><a class="bmc" href="https://buymeacoffee.com/Daniturn3" target="_blank" rel="noopener">☕ Buy me a coffee</a><br><button class="footbug" data-act="bug">🐞 Report a problem</button><br><a class="footmail" href="mailto:contact@churr.co.uk" data-mail>✉ contact@churr.co.uk</a></footer></div>
+<footer class="foot"><img src="icon-192.png" alt=""><b>Nightjar <em>Radio</em></b><span>live radio after dark</span><span class="fmark">radio.churr.co.uk</span><br><a class="bmc" href="https://buymeacoffee.com/Daniturn3" target="_blank" rel="noopener">☕ Buy me a coffee</a><br><a class="stkb" href="stickers/" target="_blank" rel="noopener"><img src="stickers/img/01_hi.webp" alt="" width="30" height="30">Free Nightjar stickers</a><br><button class="footbug" data-act="bug">🐞 Report a problem</button><br><a class="footmail" href="mailto:contact@churr.co.uk" data-mail>✉ contact@churr.co.uk</a></footer></div>
 <div id="dside"><div class="brand" data-gotab="home"><img src="icon-192.png" alt=""><span>Nightjar <em>Radio</em></span></div><a class="dget" href="get/"><b>Get the Android app</b>Wake-up alarm, widgets and Android Auto</a></div>
 <div id="mini" hidden></div>
 <nav id="tabs"></nav>
@@ -4948,7 +4949,7 @@ window.njrAction=a=>{if(modalOpen)closeModal();if(npOpen)closeNP();if(sheetOpen)
   else if(a==='dial'){go('dial');const t=setInterval(()=>{if(window.dialSpin&&$('.tk.has')){clearInterval(t);setTimeout(()=>window.dialSpin(),400)}},200);setTimeout(()=>clearInterval(t),12000)}
   else if(a==='bed')bedtime()
   else if(a==='favs')go('library')};
-document.addEventListener('click',e=>{const a=e.target.closest('a.bmc');if(a&&NAT){e.preventDefault();NAT.openUrl(a.href)}});
+document.addEventListener('click',e=>{const a=e.target.closest('a.bmc,a.stkb');if(a&&NAT){e.preventDefault();NAT.openUrl(a.href)}});
 /* ---------- start ---------- */
 go('home');renderMini();if(cur)meta();poke();setTimeout(onboard,700);
 /* Shortcuts from the installed app's icon (right-click on Windows/Mac, long-press on Android home screen): ?do=... */
